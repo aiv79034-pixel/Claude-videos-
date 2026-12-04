@@ -41,7 +41,7 @@ t_c = w('So') - 0.05                               # -> airbase scene
 t_d = w('And') - 0.1                              # -> satellite Greenland
 
 camA = Camera([
-    dict(t=0, lon=-55, lat=52, z=3.15),
+    dict(t=0, lon=-58, lat=47, z=3.22),
     dict(t=w('America') - 0.1, lon=-90, lat=45, z=3.25, ease='glide', dur=0.8),
     dict(t=t_whip1, lon=-42, lat=71, z=3.45, ease='whip', dur=0.6),
     dict(t=w('offer') - 0.2, lon=-42, lat=69, z=3.3, ease='glide', dur=0.7),
@@ -139,12 +139,11 @@ add(D_,
 )
 
 # ---- 2.5D clouds and cloud transitions
-L.append(in_shot(CloudField((-125, 5, 22, 58), 0, t_b, n=6, size=34, alt_z=(3.9, 4.6), kind='white', seed=2,
-                            opacity=0.62, fade=0.01), A_))
+# clouds only where the references use them: an opening descent through clouds ...
+L.append(in_shot(CloudField((-105, -15, 18, 62), 0, w('America') - 0.1, n=6, size=34, alt_z=(3.75, 4.2), kind='white',
+                            seed=2, opacity=0.75, fade=0.5, shadows=False), A_))
+# ... and one fly-through cloud wipe for the satellite -> old-map change
 L.append(CloudWipe(t_b, dur=1.0, kind='white', seed=4))
-L.append(CloudFrame(w('sent') - 0.1, w('secret') + 0.35, kind='storm', roll=0.55))
-L.append(in_shot(CloudField((-75, -55, 70, 80), t_d, DUR, n=9, size=5, alt_z=(5.6, 6.2), kind='white', seed=9,
-                            opacity=0.95, fade=0.01, shadows=False), D_))
 L.append(Captions(Captions.from_words(WORDS)))
 video = Video(DUR, shots, L)
 
