@@ -1,7 +1,7 @@
 #!/bin/bash
 # full render: prefetch tiles, 4 parallel chunks, concat, audio mix, mux
 set -e
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 python3 videos/germany_won/scene.py prefetch
 N=$(python3 videos/germany_won/scene.py frames 2>/dev/null | tail -1)
 echo "frames: $N"
