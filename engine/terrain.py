@@ -134,3 +134,53 @@ class WindFlow:
     Particles spawn along `source` (lon,lat segment), move with `vel` (deg/s); while `wall_until` > t they
     are turned sideways and fade when they reach the barrier polyline `wall` (lon/lat points)."""
     pass
+
+
+# =============================================================================================
+# Sea-level flood (real elevation): water spreads over every pixel below `level` metres that is connected
+# to the ocean. Drawn as a map layer (works on any Shot).
+from .render import Layer, rgba, smooth
+import skia as _sk
+
+
+class Flood(Layer):
+    """level_fn(t) -> sea level rise in metres. Water = connected-to-ocean land with height < level.
+    colour: flood water tone; edge foam + slow ripple shimmer."""
+    z = 12
+
+    def __init__(self, level_fn, t0, t1=1e9, color='#2f86a6', scale=0.5, seeds=None):
+        super().__init__(t0, t1)
+        self.level_fn, self.color, self.scale, self.seeds = level_fn, color, scale, seeds
+        self._cache = {}
+
+    def draw(self, c, view, t):
+        lev = self.level_fn(t)
+        if lev <= 0.05:
+            return
+        hs = height_screen(view, self.scale, zmax=10)
+        ocean = hs <= 0.5
+        low = hs < lev
+        lab, n = ndimage.label(low)
+        ids = np.unique(lab[ocean & low])
+        ids = ids[ids > 0]
+        flood = np.isin(lab, ids) & ~ocean
+        if not flood.any():
+            return
+        soft = ndimage.gaussian_filter(flood.astype(np.float32), 0.8)
+        hh, ww = soft.shape
+        rgb = np.array([int(self.color[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+        # depth-based tint: deeper = darker
+        depth = np.clip((lev - hs) / max(5.0, lev), 0, 1)
+        col = rgb[None, None] * (1.05 - 0.35 * depth[..., None])
+        # ripple shimmer
+        yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+        rip = 0.06 * np.sin(xx * 0.35 + yy * 0.2 + t * 3.0) * np.sin(yy * 0.27 - t * 2.2)
+        col = col * (1 + rip[..., None])
+        # foam edge
+        edge = soft * (1 - ndimage.gaussian_filter(soft, 2.0))
+        edge = np.clip(edge * 6, 0, 1)
+        col = col * (1 - edge[..., None] * 0.7) + 255 * edge[..., None] * 0.7
+        alpha = np.clip(soft * 0.88 + edge * 0.12, 0, 1)
+        img = np.dstack([np.clip(col, 0, 255), alpha * 255]).astype(np.uint8)
+        im = _sk.Image.fromarray(np.ascontiguousarray(img), colorType=_sk.ColorType.kRGBA_8888_ColorType)
+        c.drawImageRect(im, _sk.Rect(0, 0, W, H), _sk.SamplingOptions(_sk.FilterMode.kLinear), _sk.Paint(AntiAlias=True))
