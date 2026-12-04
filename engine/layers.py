@@ -133,14 +133,15 @@ class Region(Layer):
     z = 10
 
     def __init__(self, geom, colors, t0, t1=1e9, anim='flash', dur=0.35, origin=None, style='vintage',
-                 opacity=None, outline=None, glow=None, pulse=False, out='fade', label=None):
+                 opacity=None, outline=None, glow=None, pulse=False, out='fade', label=None, shiny=True):
         super().__init__(t0, t1)
         self.geom = geom
         self.colors = colors if isinstance(colors, list) else [(t0, colors)]
         self.anim, self.dur, self.origin, self.style = anim, dur, origin, style
-        self.opacity = opacity if opacity is not None else (0.97 if style == 'vintage' else 0.86)
+        self.opacity = opacity if opacity is not None else {'vintage': 0.97, 'pastel': 0.80}.get(style, 0.86)
         self.outline = outline
         self.glow, self.pulse, self.out = glow, pulse, out
+        self.shiny = shiny
         self.key = id(self)
 
     def color_at(self, t):
@@ -170,6 +171,14 @@ class Region(Layer):
             ox, oy = pos_screen(view, self.origin) if self.origin else (W / 2, H / 2)
             r = ease_io(x, 2) * 1.2 * math.hypot(W, H)
             c.clipPath(skia.Path().addCircle(ox, oy, max(1, r)), doAntiAlias=True)
+        if self.style == 'pastel':
+            # multiply the colour into the satellite relief (keeps the terrain visible), then lift with a normal pass
+            c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba(col, self.opacity * a)))
+            lp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.92 * a), Style=skia.Paint.kStroke_Style,
+                            StrokeWidth=2.6, StrokeJoin=skia.Paint.kRound_Join)
+            c.drawPath(path, lp)
+            c.restore()
+            return
         # drop shadow (raised paper cut-out)
         sp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.38 * a))
         sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5))
@@ -181,12 +190,30 @@ class Region(Layer):
         op = self.opacity
         if self.pulse:
             op *= 0.85 + 0.15 * math.sin((t - self.t0) * 6)
+        # --- glossy fill: base colour + light-from-upper-left gradient + inner rim light + soft outer glow
+        b = path.computeTightBounds()
+        if self.shiny:
+            gl = skia.Paint(AntiAlias=True, Color4f=rgba(col, 0.55 * a))
+            gl.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kOuter_BlurStyle, 9))
+            c.drawPath(path, gl)
         fp = skia.Paint(AntiAlias=True, Color4f=rgba(col, op * a))
         c.drawPath(path, fp)
-        # subtle inner texture: darker lower-right inner shade
-        ol = self.outline or ('#161616' if self.style == 'vintage' else mix(col, '#000000', 0.45))
-        lw = 2.4 if self.style == 'vintage' else 1.6
-        lp = skia.Paint(AntiAlias=True, Color4f=rgba(ol, a * (0.95 if self.style == 'vintage' else 0.7)),
+        if self.shiny and b.width() > 4:
+            c.save()
+            c.clipPath(path, doAntiAlias=True)
+            sh = skia.GradientShader.MakeLinear(
+                [skia.Point(b.left(), b.top()), skia.Point(b.right(), b.bottom())],
+                [rgba('#ffffff', 0.26 * a).toColor(), rgba('#ffffff', 0.0).toColor(), rgba('#000000', 0.22 * a).toColor()],
+                [0.0, 0.5, 1.0])
+            c.drawRect(b, skia.Paint(Shader=sh))
+            rim = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.55 * a), Style=skia.Paint.kStroke_Style,
+                             StrokeWidth=5)
+            rim.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3))
+            c.save(); c.translate(1.5, 2.0); c.drawPath(path, rim); c.restore()
+            c.restore()
+        ol = self.outline or ('#161616' if self.style == 'vintage' else '#ffffff')
+        lw = 2.4 if self.style == 'vintage' else 1.8
+        lp = skia.Paint(AntiAlias=True, Color4f=rgba(ol, a * (0.95 if self.style == 'vintage' else 0.85)),
                         Style=skia.Paint.kStroke_Style, StrokeWidth=lw)
         lp.setStrokeJoin(skia.Paint.kRound_Join)
         c.drawPath(path, lp)

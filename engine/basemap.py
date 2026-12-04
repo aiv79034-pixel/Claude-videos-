@@ -139,16 +139,18 @@ def _sat_tile(z, tx, ty):
     water = ndimage.gaussian_filter(water, 0.6)
     lm = (1 - water)[..., None]
     rel = _relief(z, tx, ty)[..., None] / 255.0
-    land = np.clip(rgb, 0, 1) ** 0.86
+    land = np.clip(rgb, 0, 1) ** 0.55
+    # warm olive grade like the references (less blue, a bit more red)
+    land = land * np.array([1.12, 1.04, 0.80], np.float32)
     g = land.mean(-1, keepdims=True)
-    sat = 1.35 - 0.6 * np.clip(g - 0.35, 0, 1)
+    sat = 1.55 - 0.7 * np.clip(g - 0.35, 0, 1)
     land = np.clip(g + (land - g) * sat, 0, 1)
     land = land * (1.05 + 0.9 * (rel - 0.72))
     land = np.minimum(land, 0.80 + 0.2 * np.tanh((land - 0.80) * 3) * 0.5)
     t = _shelf(z, tx, ty)[..., None]
-    deep, shallow = _hex('#174c5f'), _hex('#3a8790')
+    deep, shallow = _hex('#11506b'), _hex('#2b7c94')
     ocean = deep + (shallow - deep) * t
-    ocean = ocean * (1.0 + 0.9 * (rel - 0.62))
+    ocean = ocean * (1.0 + 1.2 * (rel - 0.62))
     out = ocean * (1 - lm) + land * lm
     return np.clip(out, 0, 1)
 

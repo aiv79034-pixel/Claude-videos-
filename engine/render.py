@@ -338,7 +338,7 @@ class Video:
         surf = skia.Surface(W, H)
         c = surf.getCanvas()
         c.clear(skia.ColorBLACK)
-        if isinstance(shot, SceneShot):
+        if hasattr(shot, 'draw_bg'):
             shot.draw_bg(c, t)
         else:
             draw_base(c, view, shot.style)
@@ -422,7 +422,7 @@ class Video:
         import concurrent.futures as cf
         need = set()
         for s in self.shots:
-            if isinstance(s, SceneShot):
+            if hasattr(s, 'draw_bg'):
                 continue
             t = s.t0
             while t <= s.t1:

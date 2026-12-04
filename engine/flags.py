@@ -191,3 +191,144 @@ class FlagChar(Layer):
                 pth.quadTo(sx_ + sgn * cx_ * L_, sy_ + cy_ * L_, sx_ + sgn * hx_ * L_, sy_ + hy_ * L_)
                 c.drawPath(pth, ap)
         c.restore()
+
+
+# ---------------------------------------------------------------------------------------------
+# "What if" series flag character (v17/v18/v02/v05): a FLAT flag rectangle with a thick black border,
+# big white eyes with black outlines and black pupils (often heavy-lidded), a small mouth, and thin black
+# stick arms/legs. It sits on its country, bobs slightly, pops in.
+BADGE_FACES = {
+    #            lid(0 open..1 closed), pupil size, mouth, brows(inner,outer) or None
+    'neutral':    (0.0, 0.42, 'line', None),
+    'bored':      (0.45, 0.42, 'line', None),          # heavy lids (Austria v17)
+    'smug':       (0.45, 0.42, 'smirk', None),          # Hungary v17
+    'happy':      (0.0, 0.42, 'smile', None),
+    'shock':      (0.0, 0.30, 'scream', None),          # screaming mouth with teeth
+    'surprised':  (0.0, 0.30, 'o', None),
+    'angry':      (0.30, 0.42, 'frown', (0.20, -0.10)),
+    'sad':        (0.25, 0.42, 'frown', (-0.18, 0.10)),
+    'worried':    (0.0, 0.42, 'wavy', (-0.18, 0.08)),
+    'suspicious': (0.55, 0.42, 'line', (0.12, 0.0)),
+}
+
+
+class FlagBadge(Layer):
+    """pos = centre of the flag (lon,lat) or ('s',x,y). w = flag width px (at z_ref if given)."""
+    z = 62
+
+    def __init__(self, code, pos, t0, t1=1e9, w=200, z_ref=None, exprs='neutral', look=0.0, arms=False,
+                 legs=False, puffs=None, move=None, shake=None):
+        super().__init__(t0, t1)
+        self.code, self.pos, self.w, self.z_ref = code, pos, w, z_ref
+        self.exprs, self.look, self.arms, self.legs, self.puffs = exprs, look, arms, legs, puffs
+        self.move, self.shake = move, shake
+        self.seed = (hash(code) % 97) / 97.0
+
+    def draw(self, c, view, t):
+        im = flag_image(self.code)
+        s = pop((t - self.t0) / 0.30)
+        if self.t1 < 1e8 and t > self.t1 - 0.18:
+            s *= clamp((self.t1 - t) / 0.18)
+        if s <= 0.01:
+            return
+        x, y = pos_screen(view, self.pos)
+        if self.move:
+            m0, m1, to = self.move
+            k = smooth((t - m0) / (m1 - m0))
+            x2, y2 = pos_screen(view, to)
+            x, y = x + (x2 - x) * k, y + (y2 - y) * k
+        w = self.w * (2 ** (view.z - self.z_ref) if self.z_ref is not None else 1) * s
+        if w < 8:
+            return
+        h = w * im.height() / im.width()
+        h = min(h, w * 0.70)
+        tt = t - self.t0 + self.seed * 4
+        y += math.sin(tt * 3.0) * w * 0.012
+        if self.shake and self.shake[0] <= t <= self.shake[1]:
+            x += math.sin(t * 70) * w * 0.03
+        bw = max(2.0, w * 0.045)
+        ink = skia.Paint(AntiAlias=True, Color4f=rgba('#0d0d0d'), Style=skia.Paint.kStroke_Style, StrokeWidth=bw,
+                         StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+        thin = skia.Paint(ink); thin.setStrokeWidth(max(1.5, w * 0.018))
+        c.save(); c.translate(x, y)
+        rect = skia.Rect(-w / 2, -h / 2, w / 2, h / 2)
+        # legs / arms (behind the flag edge)
+        if self.legs:
+            for sgn in (-1, 1):
+                p = skia.Path(); p.moveTo(sgn * w * 0.40, h * 0.45)
+                p.quadTo(sgn * w * 0.47, h * 0.62, sgn * w * 0.45, h * 0.80)
+                c.drawPath(p, thin)
+        if self.arms:
+            for sgn in (-1, 1):
+                p = skia.Path(); p.moveTo(sgn * w * 0.49, -h * 0.05)
+                p.quadTo(sgn * w * 0.60, h * 0.15, sgn * w * 0.52, h * 0.42)
+                c.drawPath(p, thin)
+        sp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.35))
+        sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(2, w * 0.03)))
+        c.drawRect(rect.makeOffset(w * 0.02, w * 0.03), sp)
+        c.save(); c.clipRect(rect, doAntiAlias=True)
+        c.drawImageRect(im, rect, SAMP, skia.Paint(AntiAlias=True))
+        c.restore()
+        c.drawRect(rect, ink)
+        # face
+        expr, _, _ = _timeline(self.exprs, t, 'neutral')
+        lid, pup, mouth, brows = BADGE_FACES.get(expr, BADGE_FACES['neutral'])
+        er = w * 0.13
+        ex = er * 0.96
+        ey = -h * 0.06
+        blink = ((t + self.seed * 3) % 3.6) < 0.08
+        look = math.sin(t * 1.3 + self.seed * 6) * 0.8 if self.look == 'track' else float(self.look)
+        for sgn in (-1, 1):
+            cx = sgn * ex
+            c.drawCircle(cx, ey, er, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff')))
+            c.drawCircle(cx + look * er * 0.35, ey + er * 0.12, er * pup, skia.Paint(AntiAlias=True, Color4f=rgba('#0d0d0d')))
+            L = 1.0 if blink else lid
+            if L > 0.02:
+                yl = ey - er + 2 * er * L
+                c.save(); c.clipPath(skia.Path().addCircle(cx, ey, er), doAntiAlias=True)
+                c.drawRect(skia.Rect(cx - er, ey - er - 1, cx + er, yl), skia.Paint(Color4f=rgba('#ffffff')))
+                c.restore()
+                lp = skia.Path(); lp.moveTo(cx - er * 1.02, yl); lp.lineTo(cx + er * 1.02, yl)
+                lw = skia.Paint(ink); lw.setStrokeWidth(bw * 1.1)
+                c.save(); c.clipPath(skia.Path().addCircle(cx, ey, er * 1.05), doAntiAlias=True)
+                c.drawPath(lp, lw); c.restore()
+            c.drawCircle(cx, ey, er, thin)
+            if brows:
+                bi, bo = brows
+                bp = skia.Path()
+                bp.moveTo(cx - sgn * er * 0.8, ey - er * 1.25 + bi * w * 0.5)
+                bp.lineTo(cx + sgn * er * 0.9, ey - er * 1.25 + bo * w * 0.5)
+                c.drawPath(bp, thin)
+        my = ey + er * 1.65
+        mw = w * 0.07
+        mp = skia.Path()
+        if mouth == 'line':
+            mp.moveTo(-mw * 0.8, my); mp.lineTo(mw * 0.8, my); c.drawPath(mp, thin)
+        elif mouth == 'smirk':
+            mp.moveTo(-mw * 0.6, my + w * 0.004); mp.quadTo(mw * 0.4, my + w * 0.02, mw * 1.0, my - w * 0.03); c.drawPath(mp, thin)
+        elif mouth == 'smile':
+            mp.moveTo(-mw, my - w * 0.01); mp.quadTo(0, my + w * 0.05, mw, my - w * 0.01); c.drawPath(mp, thin)
+        elif mouth == 'frown':
+            mp.moveTo(-mw, my + w * 0.025); mp.quadTo(0, my - w * 0.035, mw, my + w * 0.025); c.drawPath(mp, thin)
+        elif mouth == 'wavy':
+            mp.moveTo(-mw, my); mp.cubicTo(-mw * 0.4, my - w * 0.02, mw * 0.2, my + w * 0.02, mw, my); c.drawPath(mp, thin)
+        elif mouth in ('scream', 'o'):
+            rw, rh = (w * 0.09, w * 0.075) if mouth == 'scream' else (w * 0.04, w * 0.05)
+            r = skia.RRect.MakeRectXY(skia.Rect(-rw, my - rh * 0.4, rw, my + rh), rw * 0.5, rw * 0.5)
+            c.drawRRect(r, skia.Paint(AntiAlias=True, Color4f=rgba('#2a0d0d')))
+            if mouth == 'scream':
+                c.save(); c.clipRRect(r, doAntiAlias=True)
+                c.drawRect(skia.Rect(-rw, my - rh * 0.4, rw, my - rh * 0.05), skia.Paint(Color4f=rgba('#ffffff')))
+                c.drawRect(skia.Rect(-rw, my + rh * 0.65, rw, my + rh), skia.Paint(Color4f=rgba('#ffffff')))
+                c.restore()
+            c.drawRRect(r, thin)
+        # angry puffs (little white clouds next to the flag, v18 Ireland)
+        if self.puffs and self.puffs[0] <= t <= self.puffs[1]:
+            for sgn in (-1, 1):
+                ph = (t * 2.5 + (0 if sgn < 0 else 0.5)) % 1
+                px, py = sgn * (w * 0.58 + ph * w * 0.12), -h * 0.35 - ph * w * 0.10
+                pp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.85 * (1 - ph)))
+                pp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, w * 0.02))
+                for k_ in range(3):
+                    c.drawCircle(px + (k_ - 1) * w * 0.035, py + (k_ % 2) * w * 0.02, w * 0.035 * (1 + ph), pp)
+        c.restore()

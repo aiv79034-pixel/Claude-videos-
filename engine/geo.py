@@ -32,10 +32,10 @@ def _countries():
     with open(os.path.join(DATA, 'countries10.geojson')) as f:
         fc = json.load(f)
     out = {}
-    for ft in fc['features']:
-        p = ft['properties']
-        g = shape(ft['geometry'])
-        for k in ('NAME', 'NAME_LONG', 'ADMIN', 'ISO_A3', 'ADM0_A3', 'NAME_EN', 'SOVEREIGNT'):
+    feats = [(ft['properties'], shape(ft['geometry'])) for ft in fc['features']]
+    # key priority: a country's own name always wins over a territory's SOVEREIGNT (Anguilla -> 'United Kingdom')
+    for k in ('NAME', 'ADMIN', 'NAME_LONG', 'NAME_EN', 'ISO_A3', 'ADM0_A3', 'SOVEREIGNT'):
+        for p, g in feats:
             v = p.get(k)
             if v and v not in out:
                 out[v] = g
