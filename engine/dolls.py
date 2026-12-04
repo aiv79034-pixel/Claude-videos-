@@ -101,7 +101,7 @@ EXPR = {
 }
 
 
-def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha=1.0):
+def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha=1.0, eye_dx=None, eye_y=None):
     """Reference-style face: small solid black oval eyes set wide apart, thin arched brows right above
     them, a tiny mouth. Sizes are fractions of the head radius r (measured from the reference videos)."""
     e = EXPR.get(expr, EXPR['neutral'])
@@ -111,8 +111,8 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
     line = skia.Paint(AntiAlias=True, Color4f=ink, Style=skia.Paint.kStroke_Style, StrokeWidth=sw,
                       StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
     look = look + e.get('look', 0.0)
-    ex = r * 0.40                 # eye spacing (each side)
-    ey = cy + r * 0.06
+    ex = r * 0.40 if eye_dx is None else eye_dx       # eye spacing (each side)
+    ey = cy + r * 0.06 if eye_y is None else eye_y
     ew, eh = r * 0.068, r * 0.088
     lx = look * r * 0.07
     if e.get('blush'):
@@ -371,8 +371,10 @@ class Doll(Layer):
         expr, _, _ = _timeline(self.exprs, t, 'neutral')
         talking = any(a <= t <= b for (a, b) in self.talk)
         blink = ((t + self.seed * 2.7) % 3.1) < 0.09
+        edx = meta['eye_dx'] * w if 'eye_dx' in meta else None      # e.g. eyes inside glasses
+        eyy = top + meta['eye_y'] * h if 'eye_y' in meta else None
         draw_face(c, fx, fy, r, expr, t, blink=blink, talking=talking, look=self.look * (-1 if self.flip else 1),
-                  alpha=alpha * (1 - 0.5 * grey))
+                  alpha=alpha * (1 - 0.5 * grey), eye_dx=edx, eye_y=eyy)
         # arms
         lw = max(1.6, h * 0.012)
         ap = skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw,
