@@ -1,0 +1,618 @@
+"""Overlay layers: country fills, labels (serif / ink-pencil / handwriting / plate),
+hand-drawn circles & arrows, routes, years, captions, speech text, icons, flags."""
+import math, os, functools
+import numpy as np
+import skia
+from shapely.geometry import Polygon, MultiPolygon
+from .render import (Layer, W, H, FPS, font, rgba, mix, clamp, smooth, ease_out, ease_io, pop, fade, SAMP, ROOT)
+from . import geo
+
+# ---------------------------------------------------------------- text helpers
+
+def text_width(text, f, spacing=0.0):
+    return f.measureText(text) + spacing * max(0, len(text) - 1)
+
+
+def draw_text(c, text, x, y, f, color='#ffffff', alpha=1.0, align='center', shadow=None,
+              rot=0.0, sx=1.0, spacing=0.0, stroke=None, glow=None):
+    """y = baseline. shadow=(dx,dy,blur,alpha). stroke=(width,color). glow=(blur,color,alpha)."""
+    if alpha <= 0.003:
+        return
+    w = text_width(text, f, spacing) * sx
+    c.save()
+    c.translate(x, y)
+    if rot:
+        c.rotate(rot)
+    c.scale(sx, 1)
+    ox = {'center': -w / 2 / sx, 'left': 0, 'right': -w / sx}[align]
+
+    def run(paint):
+        if spacing:
+            xx = ox
+            for ch in text:
+                c.drawString(ch, xx, 0, f, paint)
+                xx += f.measureText(ch) + spacing
+        else:
+            c.drawString(text, ox, 0, f, paint)
+    if glow:
+        b, col, ga = glow
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(col, ga * alpha))
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, b))
+        run(p)
+        run(p)
+    if shadow:
+        dx, dy, b, sa = shadow
+        p = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', sa * alpha))
+        if b:
+            p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, b))
+        c.save(); c.translate(dx, dy); run(p); c.restore()
+    if stroke:
+        sw, sc = stroke
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(sc, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=sw)
+        p.setStrokeJoin(skia.Paint.kRound_Join)
+        run(p)
+    run(skia.Paint(AntiAlias=True, Color4f=rgba(color, alpha)))
+    c.restore()
+
+
+@functools.lru_cache(None)
+def pencil_noise():
+    """Alpha mask with fine paper-tooth grain for pencil-looking text."""
+    rng = np.random.default_rng(3)
+    a = rng.random((512, 512)).astype(np.float32)
+    from scipy import ndimage
+    a = ndimage.gaussian_filter(a, 0.7)
+    a = (a - a.min()) / (a.max() - a.min())
+    streak = ndimage.gaussian_filter(rng.random((512, 512)), (0.5, 4))
+    streak = (streak - streak.min()) / (streak.max() - streak.min())
+    alpha = np.clip(0.45 + 0.75 * a * 0.6 + 0.4 * streak, 0, 1)
+    img = np.zeros((512, 512, 4), np.uint8)
+    img[..., 3] = (alpha * 255).astype(np.uint8)
+    im = skia.Image.fromarray(img, colorType=skia.ColorType.kRGBA_8888_ColorType)
+    return im.makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat)
+
+
+def pos_screen(view, pos):
+    if pos[0] == 's':
+        return pos[1], pos[2]
+    return view.ll2s(pos[0], pos[1])
+
+# ---------------------------------------------------------------- region fills
+
+_path_cache = {}
+
+
+def geom_path(geom, view, key):
+    """Screen-space skia path for a world geometry (simplified per zoom bucket)."""
+    zb = round(view.z * 2) / 2
+    ck = (key, zb)
+    g = _path_cache.get(ck)
+    if g is None:
+        tol = 0.4 / (256 * 2 ** zb)
+        g = geom.simplify(tol, preserve_topology=True)
+        _path_cache[ck] = g
+    path = skia.Path()
+    path.setFillType(skia.PathFillType.kEvenOdd)
+    S = view.S
+    ox, oy = -view.x * S + W / 2 + view.sx, -view.y * S + H / 2 + view.sy
+    x0, y0, x1, y1 = view.bounds(pad=200)
+    polys = g.geoms if isinstance(g, MultiPolygon) else [g]
+    for p in polys:
+        bx0, by0, bx1, by1 = p.bounds
+        if bx1 < x0 or bx0 > x1 or by1 < y0 or by0 > y1:
+            continue
+        for ring in [p.exterior] + list(p.interiors):
+            cs = np.asarray(ring.coords)
+            if len(cs) < 3:
+                continue
+            sx = cs[:, 0] * S + ox
+            sy = cs[:, 1] * S + oy
+            path.moveTo(sx[0], sy[0])
+            for a, b in zip(sx[1:], sy[1:]):
+                path.lineTo(a, b)
+            path.close()
+    return path
+
+
+class Region(Layer):
+    """Coloured territory.
+    colors: [(t, '#hex')] -- colour changes crossfade over 0.35 s (first one animates in by `anim`).
+    anim: 'fade' | 'flash' (white -> colour) | 'wipe' (radial reveal from `origin`).
+    style: 'vintage' (opaque, dark ink outline, drop shadow) or 'sat' (85%, soft outline)."""
+    z = 10
+
+    def __init__(self, geom, colors, t0, t1=1e9, anim='flash', dur=0.35, origin=None, style='vintage',
+                 opacity=None, outline=None, glow=None, pulse=False, out='fade', label=None):
+        super().__init__(t0, t1)
+        self.geom = geom
+        self.colors = colors if isinstance(colors, list) else [(t0, colors)]
+        self.anim, self.dur, self.origin, self.style = anim, dur, origin, style
+        self.opacity = opacity if opacity is not None else (0.97 if style == 'vintage' else 0.86)
+        self.outline = outline
+        self.glow, self.pulse, self.out = glow, pulse, out
+        self.key = id(self)
+
+    def color_at(self, t):
+        cur = self.colors[0][1]
+        for i, (tc, col) in enumerate(self.colors[1:], 1):
+            if t >= tc:
+                prev = cur
+                cur = mix(prev, col, smooth((t - tc) / 0.35))
+        return cur
+
+    def draw(self, c, view, t):
+        a = 1.0
+        x = (t - self.t0) / self.dur
+        col = self.color_at(t)
+        if self.anim == 'fade':
+            a = smooth(x)
+        elif self.anim == 'flash':
+            a = smooth(x * 1.6)
+            col = mix('#ffffff', col, smooth((x - 0.25) / 0.75))
+        if self.t1 < 1e8:
+            a *= clamp((self.t1 - t) / 0.3)
+        if a <= 0:
+            return
+        path = geom_path(self.geom, view, self.key)
+        c.save()
+        if self.anim == 'wipe' and x < 1:
+            ox, oy = pos_screen(view, self.origin) if self.origin else (W / 2, H / 2)
+            r = ease_io(x, 2) * 1.2 * math.hypot(W, H)
+            c.clipPath(skia.Path().addCircle(ox, oy, max(1, r)), doAntiAlias=True)
+        # drop shadow (raised paper cut-out)
+        sp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.38 * a))
+        sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5))
+        c.save(); c.translate(3, 5); c.drawPath(path, sp); c.restore()
+        if self.glow:
+            gp = skia.Paint(AntiAlias=True, Color4f=rgba(self.glow, 0.8 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=10)
+            gp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 12))
+            c.drawPath(path, gp)
+        op = self.opacity
+        if self.pulse:
+            op *= 0.85 + 0.15 * math.sin((t - self.t0) * 6)
+        fp = skia.Paint(AntiAlias=True, Color4f=rgba(col, op * a))
+        c.drawPath(path, fp)
+        # subtle inner texture: darker lower-right inner shade
+        ol = self.outline or ('#161616' if self.style == 'vintage' else mix(col, '#000000', 0.45))
+        lw = 2.4 if self.style == 'vintage' else 1.6
+        lp = skia.Paint(AntiAlias=True, Color4f=rgba(ol, a * (0.95 if self.style == 'vintage' else 0.7)),
+                        Style=skia.Paint.kStroke_Style, StrokeWidth=lw)
+        lp.setStrokeJoin(skia.Paint.kRound_Join)
+        c.drawPath(path, lp)
+        c.restore()
+
+# ---------------------------------------------------------------- labels
+
+LABEL_STYLES = {
+    # serif white names on top of fills ("France", "Britain")
+    'serif': dict(font='Tinos-Regular', size=46, color='#ffffff', alpha=0.88, shadow=(1, 2, 3, 0.45)),
+    # yellow title serif ("Louisiana")
+    'title': dict(font='Tinos-Regular', size=74, color='#f5dc2f', shadow=(2, 3, 4, 0.6)),
+    # engraved/pencil capitals written on vintage land ("NORWAY", "SAQQAQ CULTURE")
+    'ink': dict(font='Tinos-Regular', size=44, color='#1b1a17', alpha=0.9, sx=0.80, upper=True, pencil=True),
+    # big faint era text printed on the map ("2500 BC", "985 AD")
+    'era': dict(font='CormorantGaramond-SemiBold', size=120, color='#5a6470', alpha=0.38),
+    # satellite white plate label ("Greenland", "Denmark")
+    'plate': dict(font='Roboto-Medium', size=40, color='#1e1e1e', plate=True),
+    # serif with soft shadow on satellite ("United Kingdom", "Birmingham")
+    'sat': dict(font='PlayfairDisplay-Regular', size=64, color='#ffffff', shadow=(2, 4, 5, 0.6)),
+    # handwriting marker ("Why???", "Doomsday Plane")
+    'hand': dict(font='GochiHand', size=96, color='#ffffff', shadow=(2, 4, 4, 0.55), write=True),
+    # bold sans white ("Bering Strait", "Diomede Islands")
+    'bold': dict(font='Roboto-Bold', size=64, color='#ffffff', shadow=(2, 4, 6, 0.55)),
+}
+
+
+class Label(Layer):
+    """Text on the map. pos=(lon,lat) or ('s',x,y). style from LABEL_STYLES; kwargs override.
+    scale_with_zoom: label grows/shrinks with the camera like printed map text (z_ref = zoom at size)."""
+    z = 30
+
+    def __init__(self, text, pos, t0, t1=1e9, style='serif', rot=0.0, z_ref=None, anim='fade', **kw):
+        super().__init__(t0, t1)
+        self.text, self.pos, self.rot = text, pos, rot
+        st = dict(LABEL_STYLES[style])
+        st.update(kw)
+        self.st = st
+        if st.get('upper'):
+            self.text = text.upper()
+        self.z_ref, self.anim = z_ref, anim
+
+    def draw(self, c, view, t):
+        st = self.st
+        a = fade(t, self.t0, self.t1, 0.25, 0.25) * st.get('alpha', 1.0)
+        if a <= 0:
+            return
+        x, y = pos_screen(view, self.pos)
+        size = st['size']
+        if self.z_ref is not None:
+            size *= 2 ** (view.z - self.z_ref)
+        if size < 6 or size > 900:
+            return
+        s = 1.0
+        if self.anim == 'pop':
+            s = pop((t - self.t0) / 0.3)
+        f = font(st['font'], size * s)
+        sx = st.get('sx', 1.0)
+        spacing = st.get('spacing', 0.0) * size
+        c.save()
+        if st.get('write'):
+            # handwriting: reveal left -> right
+            k = ease_out((t - self.t0) / max(0.25, 0.06 * len(self.text)), 2)
+            w = text_width(self.text, f) * sx
+            c.translate(x, y); c.rotate(self.rot)
+            c.clipRect(skia.Rect(-w / 2 - 20, -size * 1.5, -w / 2 - 20 + (w + 40) * k, size))
+            c.rotate(-self.rot); c.translate(-x, -y)
+        if st.get('plate'):
+            w = text_width(self.text, f) + size * 0.6
+            h = size * 1.25
+            rr = skia.RRect.MakeRectXY(skia.Rect(x - w / 2, y - h * 0.78, x + w / 2, y + h * 0.22 + 4), 6, 6)
+            sp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.35 * a))
+            sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5))
+            c.save(); c.translate(0, 3); c.drawRRect(rr, sp); c.restore()
+            c.drawRRect(rr, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.96 * a)))
+        if st.get('pencil'):
+            c.saveLayer()
+            draw_text(c, self.text, x, y, f, st['color'], a, rot=self.rot, sx=sx, spacing=spacing)
+            p = skia.Paint(Shader=pencil_noise())
+            p.setBlendMode(skia.BlendMode.kDstIn)
+            c.drawRect(skia.Rect(0, 0, W, H), p)
+            c.restore()
+        else:
+            draw_text(c, self.text, x, y, f, st['color'], a, shadow=st.get('shadow'), rot=self.rot, sx=sx,
+                      spacing=spacing, stroke=st.get('stroke'), glow=st.get('glow'))
+        c.restore()
+
+# ---------------------------------------------------------------- hand-drawn marks
+
+def wobble_ellipse(cx, cy, rx, ry, rot=-12, turns=1.12, seed=0):
+    path = skia.Path()
+    rng = np.random.default_rng(seed)
+    ph = rng.random(3) * 6.28
+    n = 120
+    th0 = -1.9
+    for i in range(n + 1):
+        u = i / n
+        th = th0 + u * turns * 2 * math.pi
+        k = 1 + 0.035 * math.sin(3 * th + ph[0]) + 0.02 * math.sin(5 * th + ph[1]) + 0.05 * u
+        ex, ey = rx * k * math.cos(th), ry * k * math.sin(th)
+        cr, sr = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        px, py = cx + ex * cr - ey * sr, cy + ex * sr + ey * cr
+        if i == 0:
+            path.moveTo(px, py)
+        else:
+            path.lineTo(px, py)
+    return path
+
+
+class Circle(Layer):
+    """Hand-drawn loop around something, drawn on in `dur` seconds. size in screen px (or z_ref)."""
+    z = 40
+
+    def __init__(self, pos, rx, ry, t0, t1=1e9, color='#ffffff', width=7, dur=0.5, rot=-12, z_ref=None, seed=0):
+        super().__init__(t0, t1)
+        self.pos, self.rx, self.ry, self.color, self.width = pos, rx, ry, color, width
+        self.dur, self.rot, self.z_ref, self.seed = dur, rot, z_ref, seed
+
+    def draw(self, c, view, t):
+        a = fade(t, self.t0, self.t1, 0.01, 0.2)
+        k = ease_io((t - self.t0) / self.dur, 2)
+        x, y = pos_screen(view, self.pos)
+        s = 2 ** (view.z - self.z_ref) if self.z_ref is not None else 1
+        path = wobble_ellipse(x, y, self.rx * s, self.ry * s, self.rot, seed=self.seed)
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a), Style=skia.Paint.kStroke_Style,
+                       StrokeWidth=self.width, StrokeCap=skia.Paint.kRound_Cap)
+        p.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, k)))
+        sh = skia.Paint(p)
+        sh.setColor4f(rgba('#000000', 0.35 * a))
+        sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3))
+        c.save(); c.translate(2, 3); c.drawPath(path, sh); c.restore()
+        c.drawPath(path, p)
+
+
+class Arrow(Layer):
+    """Hand-drawn curved arrow from a to b (screen or lon/lat), bulge = curvature (fraction of length).
+    kind: 'thin' (ink pen, e.g. SAQQAQ CULTURE pointer), 'bold' (white chunky arrow), 'scribble'."""
+    z = 40
+
+    def __init__(self, a, b, t0, t1=1e9, color='#ffffff', width=6, bulge=0.25, dur=0.4, head=26, shadow=True):
+        super().__init__(t0, t1)
+        self.a, self.b, self.color, self.width, self.bulge = a, b, color, width, bulge
+        self.dur, self.head, self.shadow = dur, head, shadow
+
+    def draw(self, c, view, t):
+        al = fade(t, self.t0, self.t1, 0.01, 0.2)
+        k = ease_out((t - self.t0) / self.dur, 2)
+        ax, ay = pos_screen(view, self.a)
+        bx, by = pos_screen(view, self.b)
+        mx, my = (ax + bx) / 2, (ay + by) / 2
+        dx, dy = bx - ax, by - ay
+        L = math.hypot(dx, dy) or 1
+        cx, cy = mx - dy * self.bulge, my + dx * self.bulge
+        path = skia.Path()
+        path.moveTo(ax, ay)
+        path.quadTo(cx, cy, bx, by)
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, al), Style=skia.Paint.kStroke_Style,
+                       StrokeWidth=self.width, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+        paths = [(path, k)]
+        if k > 0.85:
+            # arrow head along end tangent
+            tx, ty = bx - cx, by - cy
+            tl = math.hypot(tx, ty) or 1
+            tx, ty = tx / tl, ty / tl
+            hk = (k - 0.85) / 0.15
+            hp = skia.Path()
+            for sgn in (1, -1):
+                ang = math.radians(150 * sgn)
+                hx = tx * math.cos(ang) - ty * math.sin(ang)
+                hy = tx * math.sin(ang) + ty * math.cos(ang)
+                hp.moveTo(bx, by)
+                hp.lineTo(bx + hx * self.head * hk, by + hy * self.head * hk)
+            paths.append((hp, 1))
+        for pth, kk in paths:
+            pp = skia.Paint(p)
+            if kk < 1:
+                pp.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, kk)))
+            if self.shadow:
+                sh = skia.Paint(pp)
+                sh.setColor4f(rgba('#000000', 0.35 * al))
+                sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3))
+                c.save(); c.translate(2, 3); c.drawPath(pth, sh); c.restore()
+            c.drawPath(pth, pp)
+
+
+class Scribble(Layer):
+    """Hand-drawn double underline swoosh (under 'Why???')."""
+    z = 41
+
+    def __init__(self, pos, width, t0, t1=1e9, color='#ffffff', dur=0.35, rot=-4):
+        super().__init__(t0, t1)
+        self.pos, self.w, self.color, self.dur, self.rot = pos, width, color, dur, rot
+
+    def draw(self, c, view, t):
+        a = fade(t, self.t0, self.t1, 0.01, 0.2)
+        k = ease_out((t - self.t0) / self.dur, 2)
+        x, y = pos_screen(view, self.pos)
+        w = self.w
+        path = skia.Path()
+        path.moveTo(x - w / 2, y + 6)
+        path.cubicTo(x - w / 6, y - 4, x + w / 4, y - 6, x + w / 2, y - 2)
+        path.cubicTo(x + w / 6, y + 4, x - w / 4, y + 10, x - w / 2 + 20, y + 16)
+        c.save(); c.translate(x, y); c.rotate(self.rot); c.translate(-x, -y)
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a), Style=skia.Paint.kStroke_Style,
+                       StrokeWidth=4.5, StrokeCap=skia.Paint.kRound_Cap)
+        p.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, k)))
+        c.drawPath(path, p)
+        c.restore()
+
+
+class Route(Layer):
+    """Animated dashed route along (lon,lat) points; optional travelling layer via .follow()."""
+    z = 35
+
+    def __init__(self, pts, t0, t1=1e9, draw_dur=1.0, color='#ffffff', width=6, dashed=True, head=True, curve=0.18):
+        super().__init__(t0, t1)
+        self.pts, self.draw_dur, self.color, self.width = pts, draw_dur, color, width
+        self.dashed, self.head, self.curve = dashed, head, curve
+
+    def _path(self, view):
+        ps = [view.ll2s(*p) for p in self.pts]
+        path = skia.Path()
+        path.moveTo(*ps[0])
+        for (ax, ay), (bx, by) in zip(ps, ps[1:]):
+            mx, my = (ax + bx) / 2, (ay + by) / 2
+            dx, dy = bx - ax, by - ay
+            path.quadTo(mx - dy * self.curve, my + dx * self.curve, bx, by)
+        return path
+
+    def point_at(self, view, u):
+        path = self._path(view)
+        meas = skia.ContourMeasureIter(path, False).next()
+        L = meas.length()
+        pt, tan = meas.getPosTan(clamp(u) * L)
+        return (pt.x(), pt.y()), (tan.x(), tan.y())
+
+    def draw(self, c, view, t):
+        a = fade(t, self.t0, self.t1, 0.01, 0.3)
+        k = ease_io((t - self.t0) / self.draw_dur, 2)
+        path = self._path(view)
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a), Style=skia.Paint.kStroke_Style,
+                       StrokeWidth=self.width, StrokeCap=skia.Paint.kRound_Cap)
+        meas = skia.ContourMeasureIter(path, False).next()
+        if meas is None:
+            return
+        L = meas.length()
+        seg = skia.Path()
+        meas.getSegment(0, max(1, L * k), seg, True)
+        if self.dashed:
+            p.setPathEffect(skia.DashPathEffect.Make([self.width * 0.1, self.width * 2.6], -t * 40))
+            p.setStrokeWidth(self.width * 1.35)
+        sh = skia.Paint(p)
+        sh.setColor4f(rgba('#000000', 0.35 * a))
+        sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3))
+        c.save(); c.translate(2, 3); c.drawPath(seg, sh); c.restore()
+        c.drawPath(seg, p)
+        if self.head and k > 0.02:
+            pt, tan = meas.getPosTan(L * k)
+            tx, ty = tan.x(), tan.y()
+            hs = self.width * 3.2
+            hp = skia.Path()
+            hp.moveTo(pt.x() + tx * hs * 0.6, pt.y() + ty * hs * 0.6)
+            hp.lineTo(pt.x() - tx * hs * 0.6 - ty * hs * 0.6, pt.y() - ty * hs * 0.6 + tx * hs * 0.6)
+            hp.lineTo(pt.x() - tx * hs * 0.6 + ty * hs * 0.6, pt.y() - ty * hs * 0.6 - tx * hs * 0.6)
+            hp.close()
+            c.drawPath(hp, skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a)))
+
+# ---------------------------------------------------------------- screen text
+
+class Year(Layer):
+    """Big serif year/number in the middle of the screen (1802, 1261)."""
+    screen = True
+    z = 80
+
+    def __init__(self, text, t0, t1, pos=('s', W / 2, H * 0.44), size=230, color='#f4f1ea',
+                 fontname='CormorantGaramond-SemiBold', on_map=False):
+        super().__init__(t0, t1)
+        self.text, self.pos, self.size, self.color, self.fontname = text, pos, size, color, fontname
+        self.screen = not on_map
+
+    def draw(self, c, view, t):
+        a = fade(t, self.t0, self.t1, 0.2, 0.25)
+        s = 1.08 - 0.08 * ease_out((t - self.t0) / 0.35)
+        x, y = pos_screen(view, self.pos)
+        draw_text(c, self.text, x, y, font(self.fontname, self.size * s), self.color, a,
+                  shadow=(3, 6, 8, 0.55))
+
+
+class Big(Layer):
+    """Slammed keyword/number: heavy sans with coloured glow (ENEMIES, 2 miles, Unpredictable)."""
+    screen = True
+    z = 85
+
+    def __init__(self, text, t0, t1, pos=('s', W / 2, H * 0.30), size=150, color='#ffffff', glow='#ff2a2a',
+                 fontname='Roboto-Black', rot=-4, spread=False):
+        super().__init__(t0, t1)
+        self.text, self.pos, self.size, self.color, self.glow = text, pos, size, color, glow
+        self.fontname, self.rot, self.spread = fontname, rot, spread
+
+    def draw(self, c, view, t):
+        a = fade(t, self.t0, self.t1, 0.05, 0.2)
+        s = pop((t - self.t0) / 0.28)
+        x, y = pos_screen(view, self.pos)
+        sp = 0.0
+        if self.spread:
+            sp = self.size * 0.35 * smooth((t - self.t0 - 0.6) / 0.5)
+        draw_text(c, self.text, x, y, font(self.fontname, self.size * s), self.color, a, rot=self.rot,
+                  glow=(18, self.glow, 0.9) if self.glow else None, shadow=(0, 4, 6, 0.4), spacing=sp)
+
+
+class Captions(Layer):
+    """Bottom captions: list of (t0, t1, text). Roboto Medium white, soft shadow, ~71% height,
+    0.15 s crossfade between chunks."""
+    screen = True
+    z = 100
+
+    def __init__(self, chunks, y=0.712, size=46, fontname='Roboto-Medium'):
+        super().__init__(0, 1e9)
+        self.chunks, self.y, self.size, self.fontname = chunks, y, size, fontname
+
+    def draw(self, c, view, t):
+        f = font(self.fontname, self.size)
+        for (a0, a1, text) in self.chunks:
+            if a0 - 0.01 <= t <= a1 + 0.16:
+                a = clamp((t - a0) / 0.12) * clamp((a1 + 0.15 - t) / 0.15)
+                draw_text(c, text, W / 2, H * self.y, f, '#ffffff', a, shadow=(0, 2, 4, 0.6))
+
+    @staticmethod
+    def from_words(words, max_words=3, max_chars=22, gap=0.35):
+        """words: [(t0,t1,word)] from TTS alignment -> chunks of 1-4 words, broken at punctuation/pauses."""
+        chunks, cur = [], []
+        for i, (t0, t1, w) in enumerate(words):
+            cur.append((t0, t1, w))
+            nxt = words[i + 1] if i + 1 < len(words) else None
+            txt = ' '.join(x[2] for x in cur)
+            brk = (nxt is None or len(cur) >= max_words or w[-1] in '.,!?;:' or
+                   len(txt + ' ' + (nxt[2] if nxt else '')) > max_chars or (nxt and nxt[0] - t1 > gap))
+            if brk:
+                end = nxt[0] if nxt and nxt[0] - t1 < 0.6 else t1 + 0.25
+                chunks.append((cur[0][0], end, txt))
+                cur = []
+        return chunks
+
+
+class Speech(Layer):
+    """Doll dialogue: small white bold text above a doll with a thin curved tail line."""
+    screen = False
+    z = 70
+
+    def __init__(self, text, pos, t0, t1, size=40, highlight=None, tail=True, color='#ffffff'):
+        super().__init__(t0, t1)
+        self.text, self.pos, self.size, self.highlight, self.tail, self.color = text, pos, size, highlight, tail, color
+
+    def draw(self, c, view, t):
+        a = fade(t, self.t0, self.t1, 0.12, 0.12)
+        x, y = pos_screen(view, self.pos)
+        f = font('Roboto-Bold', self.size)
+        lines = self.text.split('\n')
+        lh = self.size * 1.12
+        y0 = y - lh * (len(lines) - 1)
+        for i, ln in enumerate(lines):
+            ly = y0 + i * lh
+            if self.highlight and self.highlight[0] in ln:
+                word, col = self.highlight
+                pre, post = ln.split(word, 1)
+                wt = text_width(ln, f)
+                xx = x - wt / 2
+                for part, pc in ((pre, self.color), (word, col), (post, self.color)):
+                    draw_text(c, part, xx, ly, f, pc, a, align='left', shadow=(0, 2, 3, 0.7))
+                    xx += text_width(part, f)
+            else:
+                draw_text(c, ln, x, ly, f, self.color, a, shadow=(0, 2, 3, 0.7))
+        if self.tail:
+            p = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', a * 0.95), Style=skia.Paint.kStroke_Style,
+                           StrokeWidth=2.5, StrokeCap=skia.Paint.kRound_Cap)
+            path = skia.Path()
+            path.moveTo(x, y + 14)
+            path.quadTo(x + 10, y + 40, x + 2, y + 62)
+            c.drawPath(path, p)
+
+# ---------------------------------------------------------------- images / icons
+
+@functools.lru_cache(None)
+def load_image(path):
+    return skia.Image.open(path)
+
+
+class Icon(Layer):
+    """PNG prop on the map (ship, castle, money...). height in px at z_ref (or fixed if z_ref None).
+    path_route=(Route, u0, u1) moves it along a route. Pops in, bobs."""
+    z = 50
+
+    def __init__(self, image, pos, t0, t1=1e9, h=120, z_ref=None, bob=4, path=None, flip=False, rot=0, shadow=True):
+        super().__init__(t0, t1)
+        self.image = image if not isinstance(image, str) else image
+        self.pos, self.h, self.z_ref, self.bob, self.path, self.flip, self.rot = pos, h, z_ref, bob, path, flip, rot
+        self.shadow = shadow
+
+    def img(self):
+        return load_image(self.image) if isinstance(self.image, str) else self.image
+
+    def draw(self, c, view, t):
+        im = self.img()
+        s = pop((t - self.t0) / 0.3)
+        if t > self.t1 - 0.2:
+            s *= clamp((self.t1 - t) / 0.2)
+        if s <= 0:
+            return
+        if self.path:
+            route, u0, u1, d0, d1 = self.path
+            (x, y), _ = route.point_at(view, u0 + (u1 - u0) * ease_io((t - d0) / (d1 - d0), 2))
+        else:
+            x, y = pos_screen(view, self.pos)
+        h = self.h * (2 ** (view.z - self.z_ref) if self.z_ref is not None else 1) * s
+        w = h * im.width() / im.height()
+        y += math.sin((t - self.t0) * 4.2) * self.bob
+        c.save()
+        c.translate(x, y)
+        c.rotate(self.rot + math.sin((t - self.t0) * 3.1) * 1.5)
+        if self.flip:
+            c.scale(-1, 1)
+        if self.shadow:
+            sp = skia.Paint(AntiAlias=True)
+            sp.setImageFilter(skia.ImageFilters.DropShadowOnly(6, 8, 5, 5, rgba('#000000', 0.4).toColor()))
+            c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, sp)
+        c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, skia.Paint(AntiAlias=True))
+        c.restore()
+
+
+class Flash(Layer):
+    screen = True
+    z = 200
+
+    def __init__(self, t0, dur=0.25, color='#ffffff', peak=0.8):
+        super().__init__(t0, t0 + dur)
+        self.dur, self.color, self.peak = dur, color, peak
+
+    def draw(self, c, view, t):
+        a = self.peak * (1 - (t - self.t0) / self.dur)
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color4f=rgba(self.color, a)))

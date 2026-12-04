@@ -1,0 +1,204 @@
+"""Voice assembly, word timing (Whisper), synthesized SFX and a light plucked music bed.
+
+  python -m engine.audio timing <dir>      lines/*.wav + script.txt -> voice.wav + timing.json
+  (mixing is done by mix(video_dir, sfx_events) from the scene script)
+"""
+import json, os, sys, glob, re
+import numpy as np
+import soundfile as sf
+
+SR = 44100
+
+
+def _load(path):
+    a, sr = sf.read(path, dtype='float32', always_2d=True)
+    a = a.mean(1)
+    if sr != SR:
+        n = int(len(a) * SR / sr)
+        a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+    return a
+
+
+def _trim(a, thr=0.012):
+    idx = np.nonzero(np.abs(a) > thr)[0]
+    if not len(idx):
+        return a
+    return a[max(0, idx[0] - int(0.03 * SR)): idx[-1] + int(0.08 * SR)]
+
+
+def assemble(d, lead=0.35, gap_stop=0.30, gap_comma=0.12, tail=0.8):
+    """Concatenate lines/NNN.wav with natural pauses -> voice.wav, returns line start/end times."""
+    lines = [l.strip() for l in open(os.path.join(d, 'script.txt')) if l.strip() and not l.startswith('[')]
+    out = [np.zeros(int(lead * SR), np.float32)]
+    t = lead
+    spans = []
+    for i, text in enumerate(lines):
+        a = _trim(_load(os.path.join(d, 'lines', f'{i:03d}.wav')))
+        spans.append((t, t + len(a) / SR, text))
+        out.append(a)
+        t += len(a) / SR
+        g = gap_stop if text[-1] in '.!?' else gap_comma
+        out.append(np.zeros(int(g * SR), np.float32))
+        t += g
+    out.append(np.zeros(int(tail * SR), np.float32))
+    v = np.concatenate(out)
+    v = v / max(1e-6, np.abs(v).max()) * 0.89
+    sf.write(os.path.join(d, 'voice.wav'), v, SR)
+    return spans
+
+
+def word_times(d, spans, model='base.en'):
+    """Whisper word timestamps on the assembled voice; falls back to proportional split."""
+    words = []
+    try:
+        import whisper
+        m = whisper.load_model(model)
+        r = m.transcribe(os.path.join(d, 'voice.wav'), word_timestamps=True, language='en')
+        for seg in r['segments']:
+            for w in seg['words']:
+                words.append((float(w['start']), float(w['end']), w['word'].strip()))
+    except Exception as e:
+        print('whisper unavailable, proportional timing:', e)
+        for (t0, t1, text) in spans:
+            ws = text.split()
+            L = sum(len(w) + 1 for w in ws)
+            t = t0
+            for w in ws:
+                dt = (t1 - t0) * (len(w) + 1) / L
+                words.append((t, t + dt, w))
+                t += dt
+    return words
+
+
+def timing(d):
+    spans = assemble(d)
+    words = word_times(d, spans)
+    json.dump({'lines': spans, 'words': words}, open(os.path.join(d, 'timing.json'), 'w'), indent=1)
+    print(json.dumps(spans, indent=1))
+    return spans, words
+
+# ---------------------------------------------------------------- SFX synthesis
+
+def _env(n, a=0.005, r=0.2):
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4))
+    return e.astype(np.float32)
+
+
+def _lp(x, k):
+    """cheap one-pole lowpass with per-sample coefficient array or scalar"""
+    y = np.zeros_like(x)
+    k = np.broadcast_to(np.asarray(k, np.float32), x.shape)
+    acc = 0.0
+    for i in range(len(x)):
+        acc += k[i] * (x[i] - acc)
+        y[i] = acc
+    return y
+
+
+def whoosh(dur=0.45, seed=0):
+    n = int(dur * SR)
+    rng = np.random.default_rng(seed)
+    x = rng.normal(0, 1, n).astype(np.float32)
+    t = np.linspace(0, 1, n)
+    k = 0.02 + 0.25 * np.sin(np.pi * t) ** 2
+    y = _lp(x, k) - _lp(x, k * 0.15)
+    env = np.sin(np.pi * t) ** 1.6
+    return (y * env / (np.abs(y * env).max() + 1e-6) * 0.8).astype(np.float32)
+
+
+def pop(seed=0):
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    f = 900 * np.exp(-t * 30) + 380
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) * _env(n, 0.002, 0.035) * 0.7).astype(np.float32)
+
+
+def slam():
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    f = 110 * np.exp(-t * 6) + 42
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.002, 0.22)
+    rng = np.random.default_rng(1)
+    crack = _lp(rng.normal(0, 1, n).astype(np.float32), 0.35) * _env(n, 0.001, 0.05)
+    y = body * 0.9 + crack * 0.6
+    return (y / np.abs(y).max() * 0.9).astype(np.float32)
+
+
+def ding():
+    n = int(1.4 * SR)
+    t = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in
+            [(1318, .5, 3.0), (2637, .25, 5), (3951, .12, 7), (1975, .15, 4)])
+    return (y * _env(n, 0.002, 2.0) / 1.0 * 0.6).astype(np.float32)
+
+
+def swish_up():
+    return whoosh(0.3, 5)[::-1].copy()
+
+
+SFX = {'whoosh': whoosh, 'pop': pop, 'slam': slam, 'ding': ding, 'swish': swish_up}
+
+
+def music(dur, bpm=104, seed=3):
+    """Light plucked bed (I-V-vi-IV arpeggio in C), soft and bright."""
+    n = int(dur * SR)
+    out = np.zeros(n + SR * 2, np.float32)
+    beat = 60 / bpm / 2
+    chords = [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]]
+    rng = np.random.default_rng(seed)
+    i = 0
+    t = 0.0
+    while t < dur:
+        ch = chords[(i // 8) % 4]
+        note = ch[[0, 2, 1, 3, 2, 1, 3, 2][i % 8]] + (12 if i % 16 >= 12 else 0)
+        f = 440 * 2 ** ((note - 69) / 12)
+        m = int(0.5 * SR)
+        tt = np.arange(m) / SR
+        tone = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt) + 0.1 * np.sin(6 * np.pi * f * tt))
+        tone *= np.exp(-tt * 7) * np.minimum(1, tt / 0.003)
+        s = int(t * SR)
+        out[s:s + m] += tone * (0.55 + 0.1 * rng.random())
+        if i % 8 == 0:   # soft bass
+            fb = f / 4
+            mb = int(beat * 8 * SR)
+            tb = np.arange(mb) / SR
+            out[s:s + mb] += 0.35 * np.sin(2 * np.pi * fb * tb) * np.exp(-tb * 1.2)
+        t += beat
+        i += 1
+    out = out[:n]
+    fo = int(1.5 * SR)
+    out[-fo:] *= np.linspace(1, 0, fo)
+    return out / (np.abs(out).max() + 1e-6)
+
+
+def db(x):
+    return 10 ** (x / 20)
+
+
+def mix(d, events, dur, out='mix.wav', music_db=-21, sfx_db=-10):
+    """events: [(t, 'whoosh'|'pop'|'slam'|'ding'|'swish')]"""
+    v = _load(os.path.join(d, 'voice.wav'))
+    n = int(dur * SR) + SR
+    bus = np.zeros(n, np.float32)
+    bus[:min(n, len(v))] += v[:n]
+    m = music(dur) * db(music_db) * 0.89
+    bus[:len(m)] += m
+    cache = {}
+    for (t, kind) in events:
+        if kind not in cache:
+            cache[kind] = SFX[kind]()
+        s = cache[kind] * db(sfx_db) * 0.89
+        i = int(t * SR)
+        if i < n:
+            e = min(n, i + len(s))
+            bus[i:e] += s[:e - i]
+    bus = np.tanh(bus * 1.1) / np.tanh(1.1)
+    sf.write(os.path.join(d, out), bus[:int(dur * SR)], SR)
+    return os.path.join(d, out)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'timing':
+        timing(sys.argv[2])

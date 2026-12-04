@@ -1,0 +1,451 @@
+"""Core renderer: camera over styled mercator tiles + layered overlays, skia, 1080x1920.
+
+A video = Video(duration, shots=[...], layers=[...], captions=[...]).
+Every layer has absolute t0/t1 (seconds). Map layers live in world coords and
+follow the camera; screen layers (captions, years, speech) are drawn on top.
+"""
+import math, os, sys, subprocess, functools, collections
+import numpy as np
+import skia
+from . import basemap, geo
+
+W, H, FPS = 1080, 1920, 30
+ROOT = os.path.join(os.path.dirname(__file__), '..')
+FONTS = os.path.join(ROOT, 'assets', 'fonts')
+
+
+@functools.lru_cache(None)
+def typeface(name):
+    return skia.Typeface.MakeFromFile(os.path.join(FONTS, name + '.ttf'))
+
+
+def font(name, size):
+    f = skia.Font(typeface(name), size)
+    f.setEdging(skia.Font.Edging.kAntiAlias)
+    f.setSubpixel(True)
+    return f
+
+
+def rgba(c, a=1.0):
+    if isinstance(c, str):
+        c = c.lstrip('#')
+        r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+    else:
+        r, g, b = c[:3]
+    return skia.Color4f(r / 255, g / 255, b / 255, max(0.0, min(1.0, a)))
+
+
+def mix(c1, c2, t):
+    a, b = c1.lstrip('#'), c2.lstrip('#')
+    x = [int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t for i in (0, 2, 4)]
+    return '#%02x%02x%02x' % tuple(int(round(v)) for v in x)
+
+# ---------------------------------------------------------------- easing
+
+def clamp(x, a=0.0, b=1.0):
+    return a if x < a else b if x > b else x
+
+
+def smooth(x):
+    x = clamp(x)
+    return x * x * (3 - 2 * x)
+
+
+def ease_io(x, p=3):
+    x = clamp(x)
+    return 0.5 * (2 * x) ** p if x < .5 else 1 - 0.5 * (2 - 2 * x) ** p
+
+
+def ease_out(x, p=3):
+    x = clamp(x)
+    return 1 - (1 - x) ** p
+
+
+def pop(x):
+    """0->1.12->1 overshoot (scale curve) for x in 0..1."""
+    x = clamp(x)
+    if x < 0.6:
+        return 1.12 * ease_out(x / 0.6, 2)
+    return 1.12 - 0.12 * smooth((x - 0.6) / 0.4)
+
+
+def fade(t, t0, t1, fin=0.15, fout=0.15):
+    if t < t0 or t > t1:
+        return 0.0
+    a = 1.0
+    if fin > 0:
+        a = min(a, (t - t0) / fin)
+    if fout > 0:
+        a = min(a, (t1 - t) / fout)
+    return clamp(a)
+
+EASES = {
+    'glide': lambda x: ease_io(x, 3),
+    'whip': lambda x: ease_io(x, 5),
+    'fly': lambda x: ease_io(x, 4),
+    'linear': lambda x: clamp(x),
+    'cut': lambda x: 1.0 if x > 0 else 0.0,
+}
+
+# ---------------------------------------------------------------- camera
+
+class Camera:
+    """keys: list of dict(t, lon, lat, z, ease='glide', dur=None).
+    z = zoom level: screen pixels per world unit = 256 * 2**z.
+    Between keys we ease; on holds we keep drifting (slow push-in)."""
+
+    def __init__(self, keys, drift=0.045):
+        self.keys = sorted(keys, key=lambda k: k['t'])
+        for k in self.keys:
+            k['wx'], k['wy'] = geo.W(k['lon'], k['lat'])
+            k.setdefault('ease', 'glide')
+            k.setdefault('dur', 0.9 if k['ease'] != 'whip' else 0.55)
+            if k['ease'] == 'cut':
+                k['dur'] = 1e-3
+        self.drift = drift
+        self.shakes = []
+
+    def shake(self, t, dur=0.35, amp=14):
+        self.shakes.append((t, dur, amp))
+        return self
+
+    def raw(self, t):
+        ks = self.keys
+        if t <= ks[0]['t']:
+            k = ks[0]
+            return k['wx'], k['wy'], k['z'] + self.drift * (t - k['t'])
+        cur = ks[0]
+        cx, cy, cz = cur['wx'], cur['wy'], cur['z']
+        tcur = cur['t']
+        for k in ks[1:]:
+            if t < k['t']:
+                break
+            # state at moment the move toward k starts (with drift accumulated)
+            sx, sy, sz = cx, cy, cz + self.drift * (k['t'] - tcur)
+            x = (t - k['t']) / k['dur']
+            if x < 1:
+                e = EASES[k['ease']](x)
+                if k['ease'] == 'fly':
+                    # zoom out in the middle of long moves
+                    dist = math.hypot(k['wx'] - sx, k['wy'] - sy) * 256 * 2 ** min(sz, k['z'])
+                    hop = max(0.0, math.log2(max(dist, 1) / 900)) * 1.0
+                    z = sz + (k['z'] - sz) * e - hop * math.sin(math.pi * e)
+                else:
+                    z = sz + (k['z'] - sz) * e
+                # interpolate position in screen space of the zoom path (log-correct)
+                return sx + (k['wx'] - sx) * e, sy + (k['wy'] - sy) * e, z
+            cx, cy, cz, tcur = k['wx'], k['wy'], k['z'], k['t'] + k['dur']
+        return cx, cy, cz + self.drift * (t - tcur)
+
+    def at(self, t):
+        x, y, z = self.raw(t)
+        sx = sy = 0.0
+        for (ts, d, a) in self.shakes:
+            if ts <= t < ts + d:
+                k = 1 - (t - ts) / d
+                sx += a * k * math.sin(t * 91.0)
+                sy += a * k * math.cos(t * 77.0)
+        return View(x, y, z, sx, sy)
+
+
+class View:
+    def __init__(self, x, y, z, sx=0.0, sy=0.0):
+        self.x, self.y, self.z = x, y, z
+        self.S = 256 * 2 ** z
+        self.sx, self.sy = sx, sy
+
+    def w2s(self, wx, wy):
+        return (wx - self.x) * self.S + W / 2 + self.sx, (wy - self.y) * self.S + H / 2 + self.sy
+
+    def ll2s(self, lon, lat):
+        return self.w2s(*geo.W(lon, lat))
+
+    def matrix(self):
+        m = skia.Matrix()
+        m.setScaleTranslate(self.S, self.S, -self.x * self.S + W / 2 + self.sx, -self.y * self.S + H / 2 + self.sy)
+        return m
+
+    def bounds(self, pad=0):
+        hw, hh = (W / 2 + pad) / self.S, (H / 2 + pad) / self.S
+        return self.x - hw, self.y - hh, self.x + hw, self.y + hh
+
+# ---------------------------------------------------------------- tiles
+
+_tile_cache = collections.OrderedDict()
+
+
+def tile_image(style, z, tx, ty):
+    key = (style, z, tx % (2 ** z), ty)
+    im = _tile_cache.get(key)
+    if im is None:
+        arr = basemap.tile(style, z, tx, ty)
+        a = np.dstack([arr, np.full(arr.shape[:2], 255, np.uint8)])
+        im = skia.Image.fromarray(np.ascontiguousarray(a), colorType=skia.ColorType.kRGBA_8888_ColorType)
+        _tile_cache[key] = im
+        if len(_tile_cache) > 900:
+            _tile_cache.popitem(last=False)
+    else:
+        _tile_cache.move_to_end(key)
+    return im
+
+
+def tiles_for(view, maxz=12):
+    z = int(clamp(math.ceil(view.z - 0.25), 0, maxz))
+    n = 2 ** z
+    x0, y0, x1, y1 = view.bounds(pad=8)
+    out = []
+    for ty in range(int(math.floor(y0 * n)), int(math.floor(y1 * n)) + 1):
+        for tx in range(int(math.floor(x0 * n)), int(math.floor(x1 * n)) + 1):
+            out.append((z, tx, ty))
+    return out
+
+
+SAMP = skia.SamplingOptions(skia.FilterMode.kLinear)
+
+
+def draw_base(canvas, view, style, alpha=1.0):
+    paint = skia.Paint(AntiAlias=False)
+    paint.setAlphaf(alpha)
+    for (z, tx, ty) in tiles_for(view):
+        n = 2 ** z
+        im = tile_image(style, z, tx, ty)
+        x0, y0 = view.w2s(tx / n, ty / n)
+        x1, y1 = view.w2s((tx + 1) / n, (ty + 1) / n)
+        # overlap by a hair to avoid seams
+        canvas.drawImageRect(im, skia.Rect(x0 - .35, y0 - .35, x1 + .35, y1 + .35), SAMP, paint)
+
+# ---------------------------------------------------------------- layer base
+
+class Layer:
+    screen = False          # drawn after map post-fx (captions etc) if True
+    z = 0
+
+    def __init__(self, t0=0, t1=1e9):
+        self.t0, self.t1 = t0, t1
+
+    def active(self, t):
+        return self.t0 <= t <= self.t1
+
+    def draw(self, c, view, t):
+        pass
+
+# ---------------------------------------------------------------- shots
+
+class Shot:
+    """A map shot: base style + camera between t0 and t1.
+    intro: 'cut' | 'zoomblur' (decaying radial blur) | 'whipblur' | 'fade'."""
+
+    def __init__(self, t0, t1, cam, style='sat', intro='cut', intro_dur=0.3, intro_dir=(1, 0)):
+        self.t0, self.t1, self.cam, self.style = t0, t1, cam, style
+        self.intro, self.intro_dur, self.intro_dir = intro, intro_dur, intro_dir
+
+
+class SceneShot:
+    """Full-screen illustrated/photo background (e.g. a pub, office, beach)."""
+
+    def __init__(self, t0, t1, image, push=0.03, blur_bg=0.0, intro='zoomblur', intro_dur=0.3):
+        self.t0, self.t1 = t0, t1
+        self.image = skia.Image.open(image) if isinstance(image, str) else image
+        self.push, self.blur_bg = push, blur_bg
+        self.intro, self.intro_dur = intro, intro_dur
+        self.style = None
+        self.cam = Camera([dict(t=t0, lon=0, lat=0, z=2)], drift=0)
+
+    def draw_bg(self, c, t):
+        im = self.image
+        s = max(W / im.width(), H / im.height()) * (1 + self.push * clamp((t - self.t0) / max(.1, self.t1 - self.t0)))
+        w, h = im.width() * s, im.height() * s
+        p = skia.Paint()
+        if self.blur_bg:
+            p.setImageFilter(skia.ImageFilters.Blur(self.blur_bg, self.blur_bg))
+        c.drawImageRect(im, skia.Rect((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2), SAMP, p)
+
+# ---------------------------------------------------------------- post fx
+
+def radial_blur(img, amount, cx=W / 2, cy=H / 2, n=10):
+    """Zoom blur: average of images scaled about (cx,cy) by up to (1+amount)."""
+    surf = skia.Surface(W, H)
+    c = surf.getCanvas()
+    c.drawImage(img, 0, 0)
+    for i in range(1, n):
+        s = 1 + amount * i / (n - 1)
+        p = skia.Paint()
+        p.setAlphaf(1.0 / (i + 1))
+        c.save()
+        c.translate(cx, cy)
+        c.scale(s, s)
+        c.translate(-cx, -cy)
+        c.drawImage(img, 0, 0, SAMP, p)
+        c.restore()
+    return surf.makeImageSnapshot()
+
+
+def dir_blur(img, dx, dy, n=10):
+    surf = skia.Surface(W, H)
+    c = surf.getCanvas()
+    c.drawImage(img, 0, 0)
+    for i in range(1, n):
+        f = i / (n - 1) - 0.5
+        p = skia.Paint()
+        p.setAlphaf(1.0 / (i + 1))
+        c.drawImage(img, dx * f, dy * f, SAMP, p)
+    return surf.makeImageSnapshot()
+
+
+_vig = None
+
+
+def vignette(c, strength=0.22):
+    global _vig
+    if _vig is None:
+        shader = skia.GradientShader.MakeRadial(
+            skia.Point(W / 2, H / 2), math.hypot(W, H) * 0.56,
+            [skia.Color4f(0, 0, 0, 0).toColor(), skia.Color4f(0, 0, 0, 0).toColor(), skia.Color4f(0, 0, 0, 1).toColor()],
+            [0.0, 0.55, 1.0])
+        _vig = shader
+    p = skia.Paint(Shader=_vig)
+    p.setAlphaf(strength)
+    c.drawRect(skia.Rect(0, 0, W, H), p)
+
+# ---------------------------------------------------------------- video
+
+class Video:
+    def __init__(self, duration, shots, layers, vignette=0.22, grain=0.025):
+        self.duration = duration
+        self.shots = sorted(shots, key=lambda s: s.t0)
+        self.layers = sorted(layers, key=lambda l: l.z)
+        self.vig = vignette
+        self.grain = grain
+        self._rng = np.random.default_rng(7)
+
+    def shot_at(self, t):
+        cur = self.shots[0]
+        for s in self.shots:
+            if s.t0 <= t:
+                cur = s
+        return cur
+
+    def view_at(self, t):
+        return self.shot_at(t).cam.at(t)
+
+    def frame(self, t):
+        shot = self.shot_at(t)
+        view = shot.cam.at(t)
+        surf = skia.Surface(W, H)
+        c = surf.getCanvas()
+        c.clear(skia.ColorBLACK)
+        if isinstance(shot, SceneShot):
+            shot.draw_bg(c, t)
+        else:
+            draw_base(c, view, shot.style)
+            # cross-dissolve to the next shot's style if it changes style w/ 'fade'
+        for l in self.layers:
+            if not l.screen and l.active(t) and getattr(l, 'shot_ok', lambda s: True)(shot):
+                l.draw(c, view, t)
+        img = surf.makeImageSnapshot()
+
+        # --- camera motion blur (velocity-driven) ---
+        dt = 1 / FPS
+        if not isinstance(shot, SceneShot) and t - dt >= shot.t0:
+            v0 = shot.cam.at(t - dt * 0.5)
+            v1 = shot.cam.at(t + dt * 0.5) if t + dt * 0.5 < shot.t1 else view
+            dz = (v1.z - v0.z)
+            dx = (v1.x - v0.x) * view.S
+            dy = (v1.y - v0.y) * view.S
+            zb = abs(2 ** dz - 1)
+            if zb > 0.012:
+                img = radial_blur(img, min(0.45, zb * 1.6) * (1 if dz > 0 else -0.7))
+            if math.hypot(dx, dy) > 6:
+                k = 0.9
+                img = dir_blur(img, clamp(dx * k, -260, 260), clamp(dy * k, -260, 260))
+        # --- shot intro effects ---
+        if shot.intro != 'cut' and t < shot.t0 + shot.intro_dur:
+            x = 1 - (t - shot.t0) / shot.intro_dur
+            if shot.intro == 'zoomblur':
+                surf2 = skia.Surface(W, H)
+                c2 = surf2.getCanvas()
+                s = 1 + 0.25 * x * x
+                c2.translate(W / 2, H / 2); c2.scale(s, s); c2.translate(-W / 2, -H / 2)
+                c2.drawImage(img, 0, 0, SAMP, skia.Paint())
+                img = radial_blur(surf2.makeImageSnapshot(), 0.35 * x * x)
+            elif shot.intro == 'whipblur':
+                dx, dy = shot.intro_dir
+                img = dir_blur(img, -dx * 300 * x * x, -dy * 300 * x * x)
+            elif shot.intro == 'fade':
+                pass
+
+        surf = skia.Surface(W, H)
+        c = surf.getCanvas()
+        c.drawImage(img, 0, 0)
+        if shot.intro == 'fade' and t < shot.t0 + shot.intro_dur:
+            p = skia.Paint(Color=skia.ColorBLACK)
+            p.setAlphaf(1 - (t - shot.t0) / shot.intro_dur)
+            c.drawRect(skia.Rect(0, 0, W, H), p)
+        if self.vig:
+            vignette(c, self.vig)
+        for l in self.layers:
+            if l.screen and l.active(t):
+                l.draw(c, view, t)
+        arr = surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
+        if self.grain:
+            g = self._rng.normal(0, 255 * self.grain, (H // 2, W // 2, 1)).astype(np.float32)
+            g = np.repeat(np.repeat(g, 2, 0), 2, 1)
+            arr = np.clip(arr.astype(np.float32) + g, 0, 255).astype(np.uint8)
+        return arr
+
+    # ---------------- output
+    def render(self, out, f0=0, f1=None, crf=17):
+        f1 = int(self.duration * FPS) if f1 is None else f1
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                              '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf),
+                              '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+        for f in range(f0, f1):
+            p.stdin.write(self.frame(f / FPS).tobytes())
+            if f % 30 == 0:
+                print(f'{out}: frame {f}/{f1}', flush=True)
+        p.stdin.close()
+        p.wait()
+
+    def still(self, t, path, scale=0.5):
+        from PIL import Image
+        im = Image.fromarray(self.frame(t))
+        if scale != 1:
+            im = im.resize((int(W * scale), int(H * scale)), Image.LANCZOS)
+        im.save(path)
+
+    def prefetch(self, step=0.1):
+        """Touch every tile the cameras will need (parallel), so rendering is not network bound."""
+        import concurrent.futures as cf
+        need = set()
+        for s in self.shots:
+            if isinstance(s, SceneShot):
+                continue
+            t = s.t0
+            while t <= s.t1:
+                v = s.cam.at(t)
+                for k in tiles_for(v):
+                    need.add((s.style,) + k)
+                t += step
+        print('prefetch tiles:', len(need), flush=True)
+        with cf.ThreadPoolExecutor(8) as ex:
+            list(ex.map(lambda k: basemap.tile(*k), sorted(need)))
+
+
+def main(video, argv=None):
+    """CLI: python scene.py stills t1,t2,... | render out.mp4 [f0 f1] | prefetch"""
+    argv = argv or sys.argv[1:]
+    cmd = argv[0] if argv else 'stills'
+    if cmd == 'prefetch':
+        video.prefetch()
+    elif cmd == 'stills':
+        ts = [float(x) for x in argv[1].split(',')]
+        out = argv[2] if len(argv) > 2 else 'stills'
+        os.makedirs(out, exist_ok=True)
+        for t in ts:
+            video.still(t, os.path.join(out, f'{t:06.2f}.jpg'))
+            print('still', t, flush=True)
+    elif cmd == 'render':
+        out = argv[1]
+        f0 = int(argv[2]) if len(argv) > 2 else 0
+        f1 = int(argv[3]) if len(argv) > 3 else None
+        video.render(out, f0, f1)
