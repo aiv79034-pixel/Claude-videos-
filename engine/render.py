@@ -193,8 +193,9 @@ def tile_image(style, z, tx, ty):
     return im
 
 
-def tiles_for(view, maxz=12):
-    z = int(clamp(math.ceil(view.z - 0.25), 0, maxz))
+def tiles_for(view, maxz=12, z=None):
+    if z is None:
+        z = int(clamp(math.ceil(view.z - 0.25), 0, maxz))
     n = 2 ** z
     x0, y0, x1, y1 = view.bounds(pad=8)
     out = []
@@ -207,16 +208,26 @@ def tiles_for(view, maxz=12):
 SAMP = skia.SamplingOptions(skia.FilterMode.kLinear)
 
 
-def draw_base(canvas, view, style, alpha=1.0):
+def _draw_level(canvas, view, style, z, alpha):
     paint = skia.Paint(AntiAlias=False)
     paint.setAlphaf(alpha)
-    for (z, tx, ty) in tiles_for(view):
-        n = 2 ** z
-        im = tile_image(style, z, tx, ty)
+    for (zz, tx, ty) in tiles_for(view, z=z):
+        n = 2 ** zz
+        im = tile_image(style, zz, tx, ty)
         x0, y0 = view.w2s(tx / n, ty / n)
         x1, y1 = view.w2s((tx + 1) / n, (ty + 1) / n)
-        # overlap by a hair to avoid seams
         canvas.drawImageRect(im, skia.Rect(x0 - .35, y0 - .35, x1 + .35, y1 + .35), SAMP, paint)
+
+
+def draw_base(canvas, view, style, alpha=1.0, maxz=12):
+    """Smooth level-of-detail: the coarser tile level is always drawn and the finer one fades in as the
+    camera zooms, so the map never 'pops' / blinks when the zoom crosses a tile level."""
+    zf = clamp(view.z - 0.25, 0, maxz)
+    z0 = int(math.floor(zf))
+    frac = zf - z0
+    _draw_level(canvas, view, style, z0, alpha)
+    if z0 + 1 <= maxz and frac > 0.02:
+        _draw_level(canvas, view, style, z0 + 1, alpha * smooth(frac))
 
 # ---------------------------------------------------------------- layer base
 
@@ -314,7 +325,7 @@ def vignette(c, strength=0.22):
 # ---------------------------------------------------------------- video
 
 class Video:
-    def __init__(self, duration, shots, layers, vignette=0.22, grain=0.014):
+    def __init__(self, duration, shots, layers, vignette=0.22, grain=0.006):
         self.duration = duration
         self.shots = sorted(shots, key=lambda s: s.t0)
         self.layers = sorted(layers, key=lambda l: l.z)
@@ -363,11 +374,11 @@ class Video:
             dx = (v1.x - v0.x) * view.S
             dy = (v1.y - v0.y) * view.S
             zb = abs(2 ** dz - 1)
-            if zb > 0.012:
-                img = radial_blur(img, min(0.45, zb * 1.6) * (1 if dz > 0 else -0.7))
-            if math.hypot(dx, dy) > 6:
-                k = 0.9
-                img = dir_blur(img, clamp(dx * k, -260, 260), clamp(dy * k, -260, 260))
+            if zb > 0.035:
+                img = radial_blur(img, min(0.25, (zb - 0.03) * 1.2) * (1 if dz > 0 else -0.7))
+            if math.hypot(dx, dy) > 28:
+                k = 0.5
+                img = dir_blur(img, clamp(dx * k, -160, 160), clamp(dy * k, -160, 160))
         # --- shot intro effects ---
         if shot.intro != 'cut' and t < shot.t0 + shot.intro_dur:
             x = 1 - (t - shot.t0) / shot.intro_dur

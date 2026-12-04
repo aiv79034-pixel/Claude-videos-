@@ -41,10 +41,11 @@ def height_tile(z, x, y):
     return np.maximum(h, 0)          # sea = 0
 
 
-def height_screen(view, scale=0.5, zmax=9):
-    """height (m) for each screen pixel at `scale` resolution."""
+def height_screen(view, scale=0.5, zmax=9, z=None):
+    """height (m) for each screen pixel at `scale` resolution (z = fixed elevation tile level if given)."""
     w, h = int(W * scale), int(H * scale)
-    z = int(clamp(math.ceil(view.z - 0.5), 0, zmax))
+    if z is None:
+        z = int(clamp(math.ceil(view.z - 0.5), 0, zmax))
     n = 2 ** z
     xs = (np.arange(w) + 0.5) / scale
     ys = (np.arange(h) + 0.5) / scale
@@ -178,7 +179,9 @@ class Flood(Layer):
         lev = self.level_fn(t)
         if lev <= 0.05:
             return
-        hs = height_screen(view, self.scale, zmax=10)
+        if getattr(self, '_hz', None) is None:          # lock the elevation level for this layer -> no popping
+            self._hz = int(clamp(math.ceil(view.z), 0, 10))
+        hs = height_screen(view, self.scale, z=self._hz)
         land = land_screen(view, hs.shape, self.scale)
         ocean = land < 0.5
         low = hs < lev
@@ -197,7 +200,7 @@ class Flood(Layer):
         col = shallow[None, None] * (1 - depth[..., None]) + rgb[None, None] * depth[..., None]
         # ripple shimmer
         yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
-        rip = 0.06 * np.sin(xx * 0.35 + yy * 0.2 + t * 3.0) * np.sin(yy * 0.27 - t * 2.2)
+        rip = 0.02 * np.sin(xx * 0.18 + yy * 0.1 + t * 1.2) * np.sin(yy * 0.13 - t * 0.9)
         col = col * (1 + rip[..., None])
         # foam edge
         edge = soft * (1 - ndimage.gaussian_filter(soft, 2.0))
