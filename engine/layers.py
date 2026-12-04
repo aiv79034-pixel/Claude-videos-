@@ -495,7 +495,7 @@ class Captions(Layer):
     screen = True
     z = 100
 
-    def __init__(self, chunks, y=0.712, size=46, fontname='Roboto-Medium'):
+    def __init__(self, chunks, y=0.712, size=50, fontname='Roboto-Medium'):
         super().__init__(0, 1e9)
         self.chunks, self.y, self.size, self.fontname = chunks, y, size, fontname
 

@@ -3,7 +3,8 @@
 set -e
 cd "$(dirname "$0")/.."
 python3 test/scene.py prefetch
-N=$(python3 -c "import sys;sys.argv=['x'];exec(open('test/scene.py').read().split('if __name__')[0]);print(int(DUR*30))" 2>/dev/null | tail -1)
+N=$(python3 test/scene.py frames 2>/dev/null | tail -1)
+echo "frames: $N"
 Q=$(( (N+3)/4 ))
 for i in 0 1 2 3; do
   python3 test/scene.py render test/out/part$i.mp4 $((i*Q)) $(( (i+1)*Q < N ? (i+1)*Q : N )) > test/out/part$i.log 2>&1 &

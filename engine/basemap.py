@@ -143,6 +143,7 @@ def _sat_tile(z, tx, ty):
     sat = 1.35 - 0.6 * np.clip(g - 0.35, 0, 1)
     land = np.clip(g + (land - g) * sat, 0, 1)
     land = land * (1.05 + 0.9 * (rel - 0.72))
+    land = np.minimum(land, 0.80 + 0.2 * np.tanh((land - 0.80) * 3) * 0.5)
     t = _shelf(z, tx, ty)[..., None]
     deep, shallow = _hex('#174c5f'), _hex('#3a8790')
     ocean = deep + (shallow - deep) * t
@@ -178,8 +179,8 @@ def _vintage_tile(z, tx, ty):
     lm = land_mask(z, tx, ty)
     rel = _relief_land(z, tx, ty) / 255.0
     n, fine = _paper(z, tx, ty)
-    landc = _hex('#cbbf97')
-    oceanc = _hex('#6698a7')
+    landc = _hex('#bfb38c')
+    oceanc = _hex('#6290a0')
     # relief: emboss-like multiply, strong in mountains
     r = (rel - 0.80)
     land = landc[None, None] * (1 + 1.05 * r[..., None])

@@ -205,20 +205,20 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
 # per arm (left=-1 side, right=+1 side): shoulder-relative control and hand points in units of doll height.
 # Values are for the RIGHT arm (screen right); the left arm is mirrored.
 POSES = {
-    'rest':    [(0.10, 0.10), (0.02, 0.22)],
-    'hips':    [(0.16, 0.08), (0.03, 0.17)],
-    'wave':    [(0.17, -0.04), (0.16, -0.22)],
+    'rest':    [(0.06, 0.10), (-0.01, 0.20)],
+    'hips':    [(0.12, 0.08), (0.02, 0.16)],
+    'wave':    [(0.13, -0.04), (0.12, -0.18)],
     'raise':   [(0.12, -0.08), (0.08, -0.26)],
     'cheer':   [(0.14, -0.10), (0.12, -0.26)],
-    'point':   [(0.16, -0.01), (0.33, -0.05)],
-    'present': [(0.15, 0.04), (0.30, -0.02)],
-    'shrug':   [(0.14, 0.02), (0.20, -0.08)],
+    'point':   [(0.15, -0.01), (0.28, -0.05)],
+    'present': [(0.12, 0.04), (0.20, -0.02)],
+    'shrug':   [(0.11, 0.02), (0.15, -0.07)],
     'think':   [(0.04, 0.10), (-0.09, -0.06)],
     'facepalm': [(0.04, 0.06), (-0.10, -0.13)],
     'cross':   [(-0.02, 0.10), (-0.16, 0.08)],
     'hold':    [(0.06, 0.12), (-0.04, 0.10)],
     'fist':    [(0.18, 0.00), (0.22, -0.14)],
-    'shock':   [(0.16, -0.06), (0.24, -0.16)],
+    'shock':   [(0.12, -0.05), (0.17, -0.13)],
 }
 
 
@@ -265,7 +265,7 @@ class Doll(Layer):
 
     def __init__(self, image, pos, t0, t1=1e9, h=220, z_ref=None, exprs='neutral', arms='rest', arm_l=None,
                  arm_r=None, talk=(), look=0.0, flip=False, enter='pop', slide_from=(0, 0), shadow=True,
-                 grey_at=None, props=None, hands=False, bob=True, exit='pop', move=None):
+                 grey_at=None, props=None, hands=False, bob=True, exit='pop', move=None, fly_out=None):
         super().__init__(t0, t1)
         self.image = image
         self.pos, self.h, self.z_ref = pos, h, z_ref
@@ -274,6 +274,7 @@ class Doll(Layer):
         self.enter, self.slide_from, self.shadow = enter, slide_from, shadow
         self.grey_at, self.props, self.hands, self.bob, self.exit = grey_at, props or [], hands, bob, exit
         self.move = move          # (t0, t1, pos_to)
+        self.fly_out = fly_out    # (t0, t1): 2.5D -- rushes toward the camera (dive transitions)
         self.seed = (hash(image) % 97) / 97.0
 
     def _pos(self, view, t):
@@ -309,6 +310,15 @@ class Doll(Layer):
         x, y = self._pos(view, t)
         x, y = x + dx, y + dy
         h = self.h * (2 ** (view.z - self.z_ref) if self.z_ref is not None else 1)
+        if self.fly_out and t > self.fly_out[0]:
+            k = clamp((t - self.fly_out[0]) / (self.fly_out[1] - self.fly_out[0]))
+            m = 2 ** (3.2 * k * k)
+            x = W / 2 + (x - W / 2) * m
+            y = H * 0.45 + (y - H * 0.45) * m
+            h *= m
+            alpha *= clamp((1 - k) / 0.35)
+            if alpha <= 0:
+                return
         if h < 4:
             return
         w = h * img.width() / img.height()

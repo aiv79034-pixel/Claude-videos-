@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from engine.render import *
 from engine.layers import *
 from engine.dolls import Doll
+from engine.clouds import CloudField, CloudFrame, CloudWipe
 from engine import geo, audio
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +45,7 @@ camA = Camera([
     dict(t=w('America') - 0.1, lon=-90, lat=45, z=3.25, ease='glide', dur=0.8),
     dict(t=t_whip1, lon=-42, lat=71, z=3.45, ease='whip', dur=0.6),
     dict(t=w('offer') - 0.2, lon=-42, lat=69, z=3.3, ease='glide', dur=0.7),
-    dict(t=t_b - 0.42, lon=-5, lat=62, z=3.0, ease='whip', dur=0.42),     # whip out to the east
+    dict(t=t_b - 0.7, lon=-38, lat=66, z=3.9, ease='glide', dur=0.9),     # push down into the clouds
 ])
 camA.shake(w('100') if any(x[2].startswith('$') for x in WORDS) else LINES[2] + 1, 0.35, 16)
 
@@ -58,13 +59,13 @@ camB = Camera([
 camB.shake(w('No'), 0.4, 22)
 
 camD = Camera([
-    dict(t=t_d, lon=-62, lat=75, z=5.0),
-    dict(t=t_d + 0.05, lon=-58, lat=74, z=4.4, ease='glide', dur=1.4),
+    dict(t=t_d, lon=-64, lat=75.5, z=5.4),
+    dict(t=t_d + 0.05, lon=-58, lat=74, z=4.4, ease='glide', dur=1.5),
 ], drift=0.03)
 
 shots = [
     Shot(0, t_b, camA, 'sat'),
-    Shot(t_b, t_c, camB, 'vintage', intro='whipblur', intro_dur=0.3, intro_dir=(1, 0)),
+    Shot(t_b, t_c, camB, 'vintage'),
     SceneShot(t_c, t_d, os.path.join(A, 'scenes', 'airbase.png'), push=0.05, intro='zoomblur', intro_dur=0.3),
     Shot(t_d, DUR, camD, 'sat', intro='zoomblur', intro_dur=0.3),
 ]
@@ -105,12 +106,13 @@ add(B_,
     Label('Denmark', (8.6, 56.9), w('Denmark') + 0.35, t_c, style='ink', size=70, rot=-8),
     Label('TOP SECRET', ('s', W / 2 + 60, H * 0.31), w('total'), w("Denmark's") - 0.1, style='hand', size=104,
           color='#ff4a3d', rot=-9),
-    Doll(doll('danish_official'), ('s', 790, 1330), w("Denmark's") - 0.15, t_c, h=560,
+    Doll(doll('danish_official'), ('s', 790, 1330), w("Denmark's") - 0.15, t_c, h=520,
          exprs=[(0, 'suspicious'), (w('No') - 0.1, 'furious')], arms=[(0, 'hips'), (w('No') - 0.1, 'cross')],
-         talk=[(w('No'), w('No') + 0.35)]),
+         talk=[(w('No'), w('No') + 0.35)], fly_out=(t_c - 0.45, t_c)),
     Doll(doll('us_diplomat'), ('s', 290, 1345), w('answer') - 0.1, t_c, h=540,
-         exprs=[(0, 'happy'), (w('No') + 0.1, 'shock')], arms=[(0, 'present'), (w('No') + 0.1, 'shock')]),
-    Big('NO.', w('No'), t_c, size=220, glow='#ff2a2a', rot=-6, pos=('s', 800, H * 0.25)),
+         exprs=[(0, 'happy'), (w('No') + 0.1, 'shock')], arms=[(0, 'present'), (w('No') + 0.1, 'shock')],
+         fly_out=(t_c - 0.45, t_c)),
+    Big('NO.', w('No'), t_c, size=230, glow='#ff2030', rot=-6, pos=('s', W / 2, H * 0.20)),
 )
 # a little letter travelling along the route
 L.append(in_shot(Icon(os.path.join(A, 'props', 'letter.png'), (-77, 38.9), w('sent'), w('Denmark') + 0.4, h=70,
@@ -118,9 +120,9 @@ L.append(in_shot(Icon(os.path.join(A, 'props', 'letter.png'), (-77, 38.9), w('se
 
 # ---- C: the air base scene
 add(C_,
-    Doll(doll('airman'), ('s', 320, 1500), t_c + 0.15, t_d, h=600, exprs=[(0, 'determined'), (w('instead') - 0.2, 'smug')],
+    Doll(doll('airman'), ('s', 320, 1460), t_c + 0.15, t_d, h=600, exprs=[(0, 'determined'), (w('instead') - 0.2, 'smug')],
          arms=[(0, 'hips'), (w('instead') - 0.2, 'present')], enter='slide', slide_from=(-500, 0)),
-    Doll(doll('us_diplomat'), ('s', 770, 1510), t_c + 0.35, t_d, h=600, exprs=[(0, 'smug')], arms=[(0, 'wave')],
+    Doll(doll('us_diplomat'), ('s', 770, 1470), t_c + 0.35, t_d, h=600, exprs=[(0, 'smug')], arms=[(0, 'wave')],
          enter='slide', slide_from=(500, 0)),
     Speech('Quietly...', ('s', 320, 800), w('quietly'), w('built') + 0.2, size=46),
     Label('Thule Air Base', ('s', W / 2, H * 0.20), w('airbase') if any(x[2] == 'airbase' for x in WORDS) else w('air'), t_d,
@@ -133,20 +135,31 @@ add(D_,
     Icon(os.path.join(A, 'props', 'pin.png'), (-68.7, 76.5), t_d + 0.2, DUR, h=90, bob=3),
     Label('Pituffik Space Base', (-68.7, 75.3), w('still'), DUR, style='plate', size=40),
     Doll(doll('airman'), (-52, 71.0), w('still') - 0.2, DUR, h=330, exprs='happy', arms='wave'),
-    Label('(still there)', ('s', W / 2, H * 0.22), w('today'), DUR, style='hand', size=86, color='#ffffff', rot=-5),
+    Label('still there!', ('s', W / 2, H * 0.22), w('today'), DUR, style='hand', size=96, color='#ffd84a', rot=-5),
 )
 
+# ---- 2.5D clouds and cloud transitions
+L.append(in_shot(CloudField((-120, 0, 20, 75), 0, t_b, n=26, size=7, alt_z=(4.1, 5.2), kind='white', seed=2,
+                            opacity=0.9, fade=0.01), A_))
+L.append(in_shot(CloudField((-55, -25, 60, 78), 0, t_b, n=10, size=9, alt_z=(4.0, 4.6), kind='white', seed=7,
+                            opacity=0.95, fade=0.01), A_))
+L.append(CloudWipe(t_b, dur=1.0, kind='white', seed=4))
+L.append(CloudFrame(w('sent') - 0.1, w('secret') + 0.35, kind='storm', roll=0.55))
+L.append(in_shot(CloudField((-75, -55, 70, 80), t_d, DUR, n=9, size=5, alt_z=(5.6, 6.2), kind='white', seed=9,
+                            opacity=0.95, fade=0.01, shadows=False), D_))
 L.append(Captions(Captions.from_words(WORDS)))
 video = Video(DUR, shots, L)
 
 SFX = [(w('1946') if any(x[2].startswith('1946') for x in WORDS) else 0.5, 'ding'), (w('America'), 'pop'),
        (t_whip1, 'whoosh'), (w('island'), 'pop'), (w('Greenland'), 'pop'), (w('100'), 'slam'), (w('gold'), 'swish'),
-       (t_b - 0.42, 'whoosh'), (w('sent'), 'whoosh'), (w('Denmark'), 'pop'), (w('total'), 'swish'),
+       (t_b - 0.45, 'whoosh'), (t_b + 0.1, 'swish'), (w('sent'), 'whoosh'), (w('Denmark'), 'pop'), (w('total'), 'swish'),
        (w("Denmark's") - 0.15, 'pop'), (w('No'), 'slam'), (t_c - 0.45, 'whoosh'), (t_c + 0.15, 'swish'),
        (t_d - 0.1, 'whoosh'), (t_d + 0.2, 'pop'), (w('today'), 'swish')]
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['mix']:
+    if sys.argv[1:2] == ['frames']:
+        print(int(DUR * FPS))
+    elif sys.argv[1:2] == ['mix']:
         print(audio.mix(D, SFX, DUR))
     else:
         main(video)

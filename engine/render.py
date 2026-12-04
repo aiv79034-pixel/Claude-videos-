@@ -314,7 +314,7 @@ def vignette(c, strength=0.22):
 # ---------------------------------------------------------------- video
 
 class Video:
-    def __init__(self, duration, shots, layers, vignette=0.22, grain=0.025):
+    def __init__(self, duration, shots, layers, vignette=0.22, grain=0.014):
         self.duration = duration
         self.shots = sorted(shots, key=lambda s: s.t0)
         self.layers = sorted(layers, key=lambda l: l.z)
