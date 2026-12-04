@@ -98,6 +98,24 @@ def world_base(exclude):
 
 
 
+
+# cumulative story highlights: a country is coloured from the line that names it until the end
+STAGES = [('de', ['Germany'], DE), ('uk', ['United Kingdom'], UK), ('su', USSR, SU),
+          ('us', ['United States of America'], US), ('desphere', GERMAN_SPHERE, DE), ('it', ITALIAN, IT),
+          ('jp', JAPAN, JP)]
+
+
+def story(upto, globe=False):
+    names = [k for k, _, _ in STAGES]
+    out = []
+    for k, ns, col in STAGES[:names.index(upto) + 1]:
+        if globe:
+            out.append(GlobeRegion(ns, -5, color=col, opacity=0.82))
+        else:
+            out += fills(ns, col)
+    return out
+
+
 EUROPE = list(OTHERS)
 
 STILLS = {}
@@ -112,7 +130,7 @@ def still(ref):
 
 @still(('v17', 4.0))
 def s01():  # "What if Germany actually won World War Two?"  -> Germany only (+ neighbours' flags)
-    return map_still(10.4, 50.6, 6.0, fills(['Germany'], DE) +
+    return map_still(10.4, 50.6, 6.0, story('de') +
                      [FlagBadge('de', (10.4, 51.0), -5, w=210, z_ref=6.0, exprs='smug', look=0.3, legs=True),
                       FlagBadge('fr', (2.5, 46.8), -5, w=150, z_ref=6.0, exprs='worried', look=0.5),
                       FlagBadge('pl', (19.3, 52.1), -5, w=150, z_ref=6.0, exprs='suspicious', look=-0.6),
@@ -121,23 +139,23 @@ def s01():  # "What if Germany actually won World War Two?"  -> Germany only (+ 
 
 @still(('v18', 1.0))
 def s02():  # "Well, Europe would look a little different."  -> Germany stays, Europe in view
-    return map_still(8, 50.5, 5.25, fills(['Germany'], DE) +
+    return map_still(8, 50.5, 5.25, story('de') +
                      [FlagBadge('de', (10.4, 51.0), -5, w=150, z_ref=5.25, exprs='smug', look=-0.3),
                       cap('look a little different.')])
 
 
 @still(('v18', 10.5))
 def s03():  # "Let's imagine Britain surrenders,"  -> Britain (+ German flag watching)
-    return map_still(-3.5, 53.6, 6.4, fills(['United Kingdom'], UK) +
-                     [FlagBadge('gb', (-1.7, 52.8), -5, w=190, z_ref=6.4, exprs='sad', look=0.4, arms=True),
+    return map_still(1.5, 53.0, 5.9, story('uk') +
+                     [FlagBadge('gb', (-1.7, 52.8), -5, w=180, z_ref=5.9, exprs='sad', look=0.4, arms=True),
                       Speech('Fine. We give up.', (-1.7, 54.6), -5, 99, size=40),
-                      FlagBadge('de', ('s', W * 0.82, H * 0.80 - 160), -5, w=150, exprs='smug', look=-0.8),
+                      FlagBadge('de', (9.5, 51.3), -5, w=150, z_ref=5.9, exprs='smug', look=-0.8),
                       cap('Britain surrenders,')])
 
 
 @still(('v18', 6.0))
 def s04():  # "the Soviet Union collapses,"  -> USSR on a flat map (Germany persists)
-    return map_still(45, 55, 4.05, fills(['Germany'], DE) + fills(USSR, SU) +
+    return map_still(45, 55, 4.05, story('su') +
                      [FlagBadge('su', (55, 58), -5, w=200, z_ref=4.05, exprs='shock', look=0.0, arms=True),
                       FlagBadge('de', (13.0, 51.0), -5, w=130, z_ref=4.05, exprs='smug', look=0.8),
                       cap('the Soviet Union collapses,')])
@@ -145,8 +163,7 @@ def s04():  # "the Soviet Union collapses,"  -> USSR on a flat map (Germany pers
 
 @still(('v18', 16.0))
 def s05():  # "and America decides Europe is no longer its problem."  -> globe: USA + Germany
-    return globe_still(-45, 38, 520, [GlobeRegion(['United States of America'], -5, color=US, opacity=0.82),
-                                      GlobeRegion(['Germany'], -5, color=DE, opacity=0.82),
+    return globe_still(-45, 38, 520, story('us', True) + [
                                       FlagBadge('us', (-98, 39), -5, w=150, exprs='bored', look=0.6),
                                       Speech('Not our problem.', (-98, 50), -5, 99, size=40),
                                       cap('no longer its problem.')])
@@ -154,7 +171,7 @@ def s05():  # "and America decides Europe is no longer its problem."  -> globe: 
 
 @still(('v18', 6.0))
 def s06():  # "Germany would dominate most of Europe,"  -> German sphere
-    return map_still(14, 50, 5.15, fills(GERMAN_SPHERE, DE) +
+    return map_still(14, 50, 5.15, story('desphere') +
                      [FlagBadge('de', (13, 51.0), -5, w=220, z_ref=5.15, exprs='smug', look=0.2, legs=True),
                       FlagBadge('fr', (2.0, 46.4), -5, w=130, z_ref=5.15, exprs='sad', look=0.6),
                       FlagBadge('pl', (21.0, 52.0), -5, w=130, z_ref=5.15, exprs='shock', look=-0.4),
@@ -163,7 +180,7 @@ def s06():  # "Germany would dominate most of Europe,"  -> German sphere
 
 @still(('v17', 13.4))
 def s07():  # "while Italy would probably demand a bigger piece of the Mediterranean."  -> + Italy
-    return map_still(15, 40, 5.4, fills(GERMAN_SPHERE, DE) + fills(ITALIAN, IT) +
+    return map_still(15, 40, 5.4, story('it') +
                      [FlagBadge('it', (12.6, 42.6), -5, w=180, z_ref=5.4, exprs='happy', look=0.4, legs=True),
                       Speech('Mine too?', (12.6, 44.6), -5, 99, size=40),
                       FlagBadge('de', (10.5, 50.0), -5, w=150, z_ref=5.4, exprs='suspicious', look=0.4),
@@ -172,16 +189,14 @@ def s07():  # "while Italy would probably demand a bigger piece of the Mediterra
 
 @still(('v18', 17.0))
 def s08():  # "Meanwhile, Japan would attempt to expand its empire across Asia."  -> flat map of Asia
-    return map_still(118, 28, 4.1, fills(JAPAN, JP) +
+    return map_still(118, 28, 4.1, story('jp') +
                      [FlagBadge('jp', (138.5, 36.5), -5, w=190, z_ref=4.1, exprs='smug', look=-0.6, legs=True),
                       cap('its empire across Asia.')])
 
 
 @still(('v18', 24.5))
 def s09():  # "Germany and Japan weren't exactly best friends."  -> globe: DE + JP (+ Italy persists)
-    return globe_still(70, 35, 520, [GlobeRegion(GERMAN_SPHERE, -5, color=DE, opacity=0.82),
-                                     GlobeRegion(ITALIAN, -5, color=IT, opacity=0.82),
-                                     GlobeRegion(JAPAN, -5, color=JP, opacity=0.82),
+    return globe_still(70, 35, 520, story('jp', True) + [
                                      FlagBadge('de', (20, 51), -5, w=130, exprs='suspicious', look=0.8),
                                      FlagBadge('jp', (112, 34), -5, w=130, exprs='suspicious', look=-0.8),
                                      Speech('Friends?', (20, 61), -5, 99, size=40),
@@ -191,10 +206,7 @@ def s09():  # "Germany and Japan weren't exactly best friends."  -> globe: DE + 
 
 @still(('v18', 31.0))
 def s10():  # "a three-way Cold War between America, Germany, and Japan."  -> globe + 3 flags
-    return globe_still(10, 30, 520, [GlobeRegion(['United States of America'], -5, color=US, opacity=0.82),
-                                     GlobeRegion(GERMAN_SPHERE, -5, color=DE, opacity=0.82),
-                                     GlobeRegion(ITALIAN, -5, color=IT, opacity=0.82),
-                                     GlobeRegion(JAPAN, -5, color=JP, opacity=0.82),
+    return globe_still(10, 30, 520, story('jp', True) + [
                                      FlagBadge('us', ('s', W * 0.22, H * 0.20), -5, w=190, exprs='angry', look=0.8),
                                      FlagBadge('de', ('s', W * 0.78, H * 0.20), -5, w=190, exprs='angry', look=-0.8),
                                      FlagBadge('jp', ('s', W * 0.50, H * 0.69), -5, w=190, exprs='angry', look='track'),
@@ -203,10 +215,7 @@ def s10():  # "a three-way Cold War between America, Germany, and Japan."  -> gl
 
 @still(('v18', 44.0))
 def s11():  # "It might just mean the beginning of a much longer one."  -> globe, the three blocs
-    return globe_still(30, 30, 400, [GlobeRegion(['United States of America'], -5, color=US, opacity=0.82),
-                                     GlobeRegion(GERMAN_SPHERE, -5, color=DE, opacity=0.82),
-                                     GlobeRegion(ITALIAN, -5, color=IT, opacity=0.82),
-                                     GlobeRegion(JAPAN, -5, color=JP, opacity=0.82),
+    return globe_still(30, 30, 400, story('jp', True) + [
                                      cap('a much longer one.')])
 
 
