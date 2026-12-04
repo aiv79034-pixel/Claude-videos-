@@ -31,7 +31,7 @@ def texture(style='sat', z=4):
     rows = np.clip(wy * n * T, 0, n * T - 1).astype(np.int32)
     eq = merc[rows]                                   # (Ht, Wt, 3)
     # ice caps beyond mercator range
-    eq[lat > 85] = np.array([235, 240, 243], np.uint8)
+    eq[lat > 85] = eq[(lat <= 85).argmax()]
     eq[lat < -85] = np.array([235, 240, 243], np.uint8)
     np.save(path, eq)
     return eq
@@ -53,7 +53,7 @@ def ll_to_xyz(lon, lat):
 class GlobeView:
     """View object for layers: ll2s() -> screen, visible() test. Exposes x, y, z, S for the motion blur."""
 
-    def __init__(self, lon, lat, R, cx=W / 2, cy=H * 0.46):
+    def __init__(self, lon, lat, R, cx=W / 2, cy=H * 0.50):
         self.lon, self.lat, self.R, self.cx, self.cy = lon, lat, R, cx, cy
         self.M = rot_matrix(lon, lat)
         self.x, self.y = geo.W(lon, lat)
@@ -111,9 +111,9 @@ class GlobeShot:
     def draw_bg(self, c, t):
         v = self.cam.at(t)
         # teal radial background (v05/v13)
-        bg = skia.GradientShader.MakeRadial(skia.Point(W / 2, v.cy), H * 0.75,
-                                            [rgba('#2a7b78').toColor(), rgba('#0f3b43').toColor(), rgba('#07181d').toColor()],
-                                            [0.0, 0.55, 1.0])
+        bg = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)],
+                                            [rgba('#0b5a40').toColor(), rgba('#11505a').toColor(), rgba('#0c2b45').toColor()],
+                                            [0.0, 0.45, 1.0])
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=bg))
         # atmosphere glow
         g = skia.Paint(AntiAlias=True, Color4f=rgba('#7fe3ff', 0.55))

@@ -281,7 +281,7 @@ class FlagBadge(Layer):
         for sgn in (-1, 1):
             cx = sgn * ex
             c.drawCircle(cx, ey, er, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff')))
-            c.drawCircle(cx + look * er * 0.35, ey + er * 0.12, er * pup, skia.Paint(AntiAlias=True, Color4f=rgba('#0d0d0d')))
+            c.drawCircle(cx + look * er * 0.35, ey + er * (0.12 + 0.35 * lid), er * pup, skia.Paint(AntiAlias=True, Color4f=rgba('#0d0d0d')))
             L = 1.0 if blink else lid
             if L > 0.02:
                 yl = ey - er + 2 * er * L
@@ -289,7 +289,7 @@ class FlagBadge(Layer):
                 c.drawRect(skia.Rect(cx - er, ey - er - 1, cx + er, yl), skia.Paint(Color4f=rgba('#ffffff')))
                 c.restore()
                 lp = skia.Path(); lp.moveTo(cx - er * 1.02, yl); lp.lineTo(cx + er * 1.02, yl)
-                lw = skia.Paint(ink); lw.setStrokeWidth(bw * 1.1)
+                lw = skia.Paint(ink); lw.setStrokeWidth(bw * 0.75)
                 c.save(); c.clipPath(skia.Path().addCircle(cx, ey, er * 1.05), doAntiAlias=True)
                 c.drawPath(lp, lw); c.restore()
             c.drawCircle(cx, ey, er, thin)
