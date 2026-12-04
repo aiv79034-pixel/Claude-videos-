@@ -158,7 +158,7 @@ Lyr += [only(Flood(rise(t8 + 0.2, 1.5), t8), S8),
         only(Label('Mediterranean', ('s', W / 2, H * 0.52), w('Mediterranean', 8, default=0.55) + 0.4, t9, style='pencil',
                    size=80), S8)]
 # --- 9-10: Asia, Bangladesh, cities devastated
-Lyr += [only(Flood(lambda t: 58, t9), S9, S10b),
+Lyr += [only(Flood(rise(t9 + 0.3, 2.0), t9), S9), only(Flood(lambda t: 58, t10b), S10b),
         only(FlagRegion(C('Bangladesh'), 'bd', t10 + 0.15, w('lose', 10, default=0.25) + 0.6), S10),
         only(Flood(rise(w('lose', 10, default=0.25), 1.6), t10), S10),
         only(Label('Bangladesh', ('s', W * 0.50, H * 0.26), t10 + 0.3, t10b, style='pencil', size=84), S10)]
