@@ -113,8 +113,13 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
     look = look + e.get('look', 0.0)
     ex = r * 0.40 if eye_dx is None else eye_dx       # eye spacing (each side)
     ey = cy + r * 0.06 if eye_y is None else eye_y
-    ew, eh = r * 0.068, r * 0.088
+    ew, eh = r * 0.080, r * 0.104
     lx = look * r * 0.07
+    if not e.get('blush'):
+        cb = skia.Paint(AntiAlias=True, Color4f=rgba('#ff8a7a', 0.28 * alpha))
+        cb.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.06))
+        for sgn in (-1, 1):
+            c.drawOval(skia.Rect(cx + sgn * ex - r * 0.13, ey + r * 0.17, cx + sgn * ex + r * 0.13, ey + r * 0.27), cb)
     if e.get('blush'):
         bp = skia.Paint(AntiAlias=True, Color4f=rgba(e['blush'], 0.50 * alpha))
         bp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.25))
@@ -124,6 +129,7 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
         x = cx + sgn * ex + lx
         if eyes == 'dot':
             c.drawOval(skia.Rect(x - ew, ey - eh, x + ew, ey + eh), fill)
+            c.drawCircle(x - ew * 0.35, ey - eh * 0.40, ew * 0.32, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.9 * alpha)))
         elif eyes == 'wide':
             wp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', alpha))
             c.drawCircle(x, ey, r * 0.13, wp)
@@ -157,8 +163,8 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
         if bi > 0.08:              # angry brows are a bit heavier, like the references
             bw.setStrokeWidth(sw * 1.6)
         c.drawPath(p, bw)
-    # mouth (tiny)
-    my = cy + r * 0.40
+    # mouth (tiny), just under the eyes like the reference dolls
+    my = ey + r * 0.26
     mw = r * 0.10
     m = e['mouth']
     if talking:
@@ -229,6 +235,7 @@ POSES = {
     'facepalm': [(0.04, 0.06), (-0.10, -0.13)],
     'cross':   [(-0.02, 0.10), (-0.16, 0.08)],
     'hold':    [(0.06, 0.12), (-0.04, 0.10)],
+    'grip':    [(0.09, 0.09), (0.09, 0.17)],
     'fist':    [(0.18, 0.00), (0.22, -0.14)],
     'shock':   [(0.12, -0.05), (0.17, -0.13)],
 }
@@ -436,18 +443,60 @@ def _draw_prop(c, kind, hand, side, h, lw, alpha, t):
         c.drawPath(fl, skia.Paint(AntiAlias=True, Color4f=rgba('#f7f7f2', alpha)))
         c.drawPath(fl, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 0.8))
     elif kind == 'shovel':
-        hp = skia.Paint(AntiAlias=True, Color4f=rgba('#7a4a22', alpha), Style=skia.Paint.kStroke_Style,
-                        StrokeWidth=lw * 1.5, StrokeCap=skia.Paint.kRound_Cap)
-        tip = (x + side * h * 0.10, y + h * 0.30)
-        pth = skia.Path(); pth.moveTo(x - side * h * 0.05, y - h * 0.18); pth.lineTo(*tip)
-        c.drawPath(pth, hp)
+        # realistic shovel held diagonally: wooden shaft with D-grip on top, steel blade with dirt at the bottom
+        top = (x - side * h * 0.022, y - h * 0.22)
+        bot = (x + side * h * 0.034, y + h * 0.34)
+        dx, dy = bot[0] - top[0], bot[1] - top[1]
+        L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+        wood = skia.Paint(AntiAlias=True, Color4f=rgba('#8a5a2b', alpha), Style=skia.Paint.kStroke_Style,
+                          StrokeWidth=h * 0.028, StrokeCap=skia.Paint.kRound_Cap)
+        shaft = skia.Path(); shaft.moveTo(*top); shaft.lineTo(bot[0] - ux * h * 0.02, bot[1] - uy * h * 0.02)
+        outline = skia.Paint(wood); outline.setColor4f(rgba(INK, alpha)); outline.setStrokeWidth(h * 0.028 + lw * 1.6)
+        c.drawPath(shaft, outline); c.drawPath(shaft, wood)
+        hl = skia.Paint(wood); hl.setColor4f(rgba('#c48a4a', alpha)); hl.setStrokeWidth(h * 0.008)
+        hp = skia.Path(); hp.moveTo(top[0] + nx * h * 0.006, top[1] + ny * h * 0.006)
+        hp.lineTo(bot[0] + nx * h * 0.006 - ux * h * 0.05, bot[1] + ny * h * 0.006 - uy * h * 0.05); c.drawPath(hp, hl)
+        # D-grip
+        gx, gy = top[0] - ux * h * 0.035, top[1] - uy * h * 0.035
+        grip = skia.Path(); grip.addOval(skia.Rect(gx - h * 0.04, gy - h * 0.03, gx + h * 0.04, gy + h * 0.03))
+        c.save(); c.translate(gx, gy); c.rotate(math.degrees(math.atan2(uy, ux)) + 90); c.translate(-gx, -gy)
+        gp = skia.Paint(AntiAlias=True, Color4f=rgba('#8a5a2b', alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=h * 0.016)
+        go = skia.Paint(gp); go.setColor4f(rgba(INK, alpha)); go.setStrokeWidth(h * 0.016 + lw * 1.4)
+        c.drawPath(grip, go); c.drawPath(grip, gp); c.restore()
+        # steel blade (spade) at the bottom
+        bx, by = bot
+        bw, bl = h * 0.075, h * 0.13
         blade = skia.Path()
-        bx, by = tip
-        blade.moveTo(bx - h * 0.055, by - h * 0.01); blade.lineTo(bx + h * 0.055, by - h * 0.01)
-        blade.quadTo(bx + h * 0.06, by + h * 0.10, bx, by + h * 0.14)
-        blade.quadTo(bx - h * 0.06, by + h * 0.10, bx - h * 0.055, by - h * 0.01); blade.close()
-        c.drawPath(blade, skia.Paint(AntiAlias=True, Color4f=rgba('#9aa3ab', alpha)))
-        c.drawPath(blade, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 0.8))
+        pts = [(-bw, 0.0), (bw, 0.0), (bw * 0.95, bl * 0.65), (0.0, bl), (-bw * 0.95, bl * 0.65)]
+        def T(px, py):
+            return bx + nx * px + ux * py, by + ny * px + uy * py
+        blade.moveTo(*T(*pts[0]))
+        blade.lineTo(*T(*pts[1]))
+        blade.quadTo(*T(bw * 1.02, bl * 0.4), *T(*pts[2]))
+        blade.quadTo(*T(bw * 0.5, bl * 0.95), *T(*pts[3]))
+        blade.quadTo(*T(-bw * 0.5, bl * 0.95), *T(*pts[4]))
+        blade.quadTo(*T(-bw * 1.02, bl * 0.4), *T(*pts[0]))
+        blade.close()
+        steel = skia.Paint(AntiAlias=True)
+        p0, p1 = T(-bw, 0), T(bw, bl)
+        steel.setShader(skia.GradientShader.MakeLinear([skia.Point(*p0), skia.Point(*p1)],
+                        [rgba('#e6ebef', alpha).toColor(), rgba('#9aa4ad', alpha).toColor(), rgba('#5f6870', alpha).toColor()],
+                        [0.0, 0.55, 1.0]))
+        c.drawPath(blade, steel)
+        c.save(); c.clipPath(blade, doAntiAlias=True)
+        dirt = skia.Paint(AntiAlias=True, Color4f=rgba('#6b4a2a', 0.85 * alpha))
+        for k in range(14):
+            ox = (math.sin(k * 2.3) * 0.85) * bw
+            oy = bl * (0.70 + 0.12 * math.cos(k * 1.7))
+            c.drawCircle(*T(ox, oy), h * (0.005 + 0.003 * (k % 3)), dirt)
+        c.drawRect(skia.Rect(-1e4, -1e4, 1e4, 1e4), skia.Paint(Color4f=rgba('#000000', 0.0)))
+        c.restore()
+        c.drawPath(blade, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style,
+                                     StrokeWidth=lw * 1.1, StrokeJoin=skia.Paint.kRound_Join))
+        # collar where the shaft meets the blade
+        cp_ = skia.Paint(AntiAlias=True, Color4f=rgba('#7d858c', alpha), Style=skia.Paint.kStroke_Style,
+                         StrokeWidth=h * 0.034, StrokeCap=skia.Paint.kRound_Cap)
+        col_ = skia.Path(); col_.moveTo(*T(0, -h * 0.03)); col_.lineTo(*T(0, h * 0.005)); c.drawPath(col_, cp_)
     elif kind == 'glove':
         c.drawCircle(x, y, lw * 4, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', alpha)))
         c.drawCircle(x, y, lw * 4, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw))

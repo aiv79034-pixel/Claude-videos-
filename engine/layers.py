@@ -975,18 +975,31 @@ class FlagRegion(Layer):
         im = flag_image(self.code)
         c.save()
         c.clipPath(path, doAntiAlias=True)
-        sc = max(b.width() / im.width(), b.height() / im.height()) * 1.08
+        sc = max(b.width() / im.width(), b.height() / im.height()) * 1.12
         wf, hf = im.width() * sc, im.height() * sc
-        N = 30
-        for i in range(N):
-            u0, u1 = i / N, (i + 1) / N
-            off = math.sin(u0 * 6 - t * 4.0) * hf * 0.03 * self.wave
-            shade = 0.86 + 0.14 * math.cos(u0 * 6 - t * 4.0)
-            p = skia.Paint(AntiAlias=True); p.setAlphaf(a * self.opacity)
-            p.setColorFilter(skia.ColorFilters.Matrix([shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, 1, 0]))
-            c.drawImageRect(im, skia.Rect(u0 * im.width(), 0, u1 * im.width() + 0.5, im.height()),
-                            skia.Rect(b.centerX() - wf / 2 + u0 * wf, b.centerY() - hf / 2 + off,
-                                      b.centerX() - wf / 2 + u1 * wf + 0.6, b.centerY() + hf / 2 + off), SAMP, p)
+        x0, y0 = b.centerX() - wf / 2, b.centerY() - hf / 2
+        # smooth cloth wave: a textured triangle mesh displaced by travelling sines + light/shadow bands
+        NX, NY = 40, 16
+        pos, tex, cols = [], [], []
+        def P(i, j):
+            u, v = i / NX, j / NY
+            ph = u * 7.0 + v * 1.5 - t * 3.2
+            dy = math.sin(ph) * hf * 0.035 * self.wave
+            dx = math.cos(ph * 0.7) * wf * 0.006 * self.wave
+            shade = 0.80 + 0.20 * (0.5 + 0.5 * math.cos(ph))
+            g = int(255 * shade)
+            return (skia.Point(x0 + u * wf + dx, y0 + v * hf + dy), skia.Point(u * im.width(), v * im.height()),
+                    skia.Color4f(shade, shade, shade, a * self.opacity).toColor())
+        grid = [[P(i, j) for i in range(NX + 1)] for j in range(NY + 1)]
+        for j in range(NY):
+            for i in range(NX):
+                for (ii, jj) in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
+                    q = grid[jj][ii]
+                    pos.append(q[0]); tex.append(q[1]); cols.append(q[2])
+        verts = skia.Vertices(skia.Vertices.kTriangles_VertexMode, pos, tex, cols)
+        fp = skia.Paint(AntiAlias=True)
+        fp.setShader(im.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, SAMP))
+        c.drawVertices(verts, skia.BlendMode.kModulate, fp)
         c.restore()
         c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.95 * a), Style=skia.Paint.kStroke_Style,
                                     StrokeWidth=3, StrokeJoin=skia.Paint.kRound_Join))
@@ -1053,3 +1066,25 @@ class PinDrop(Layer):
 
 LABEL_STYLES['pencil'] = dict(font='GochiHand', size=78, color='#ffffff', shadow=(2, 4, 5, 0.7), write=True)
 LABEL_STYLES['plate_bold'] = dict(font='Roboto-Bold', size=44, color='#1e1e1e', plate=True)
+
+
+class Ripples(Layer):
+    """Expanding water rings around a point (someone floating / splash)."""
+    z = 49
+
+    def __init__(self, pos, t0, t1=1e9, size=120, n=3, period=1.6):
+        super().__init__(t0, t1)
+        self.pos, self.size, self.n, self.period = pos, size, n, period
+
+    def draw(self, c, view, t):
+        x, y = pos_screen(view, self.pos)
+        al = fade(t, self.t0, self.t1, 0.3, 0.3)
+        for k in range(self.n):
+            ph = ((t - self.t0) / self.period + k / self.n) % 1
+            r = self.size * (0.3 + ph)
+            p = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.55 * (1 - ph) * al), Style=skia.Paint.kStroke_Style,
+                           StrokeWidth=4 * (1 - ph) + 1)
+            c.drawOval(skia.Rect(x - r, y - r * 0.32, x + r, y + r * 0.32), p)
+        fp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.35 * al))
+        fp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8))
+        c.drawOval(skia.Rect(x - self.size * 0.45, y - self.size * 0.12, x + self.size * 0.45, y + self.size * 0.12), fp)

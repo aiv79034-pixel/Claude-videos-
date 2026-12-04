@@ -68,8 +68,9 @@ class EarthCutShot:
     """Half-Earth cross-section. The hole runs along `angle` (deg, 90 = vertical) through the centre.
     cam keys: dict(t, zoom, cx, cy) -> magnification and focus point (screen fractions of the disc)."""
 
-    def __init__(self, t0, t1, R=430, cy=H * 0.47, intro='zoomblur', intro_dur=0.3, keys=None):
+    def __init__(self, t0, t1, R=430, cy=H * 0.47, intro='zoomblur', intro_dur=0.3, keys=None, half=True, lonlat=(-74, 40)):
         self.t0, self.t1, self.R, self.cy = t0, t1, R, cy
+        self.half, self.lonlat = half, lonlat
         self.intro, self.intro_dur, self.intro_dir = intro, intro_dur, (0, 1)
         self.keys = keys or [dict(t=t0, zoom=1.0, fx=0.0, fy=0.0)]
         self.style = None
@@ -105,8 +106,27 @@ class EarthCutShot:
         g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, R * 0.06))
         c.drawCircle(cx, cy, R * 1.01, g)
         img = cut_disc(self.R)
-        c.drawImageRect(img, skia.Rect(cx - R - 2 * z, cy - R - 2 * z, cx + R + 2 * z, cy + R + 2 * z), SAMP,
-                        skia.Paint(AntiAlias=True))
+        dst = skia.Rect(cx - R - 2 * z, cy - R - 2 * z, cx + R + 2 * z, cy + R + 2 * z)
+        if self.half:
+            # left half: the real satellite globe (3D), right half: the cut face showing the layers
+            sph = _sphere(self.lonlat, self.R)
+            c.save(); c.clipRect(skia.Rect(0, 0, cx, H)); c.drawImageRect(sph, dst, SAMP, skia.Paint(AntiAlias=True)); c.restore()
+            c.save(); c.clipRect(skia.Rect(cx, 0, W, H)); c.drawImageRect(img, dst, SAMP, skia.Paint(AntiAlias=True)); c.restore()
+            # thin shadow line along the cut
+            sl = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.35), Style=skia.Paint.kStroke_Style, StrokeWidth=max(2, R * 0.012))
+            sl.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, R * 0.01))
+            pth = skia.Path(); pth.moveTo(cx, cy - R); pth.lineTo(cx, cy + R); c.drawPath(pth, sl)
+        else:
+            c.drawImageRect(img, dst, SAMP, skia.Paint(AntiAlias=True))
+        # surface band (soil + grass) on the cut face rim
+        band = skia.Paint(AntiAlias=True, Color4f=rgba('#5d8a3a'), Style=skia.Paint.kStroke_Style, StrokeWidth=max(2, R * 0.010))
+        if self.half:
+            c.save(); c.clipRect(skia.Rect(cx, 0, W, H))
+        c.drawCircle(cx, cy, R * 0.995, band)
+        if self.half:
+            c.restore()
+        if self.half:
+            return
         # thin blue/green surface rim
         rim = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=max(3, R * 0.018))
         rim.setShader(skia.GradientShader.MakeSweep(cx, cy, [rgba('#2f7fa8').toColor(), rgba('#4c8f3a').toColor(),
@@ -176,3 +196,10 @@ class Tunnel:
             lp = skia.Paint(AntiAlias=True, Color4f=rgba('#bfe9ff', (u - 0.8) / 0.2))
             lp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60))
             c.drawCircle(W / 2, H * 0.46, 120 + 900 * (u - 0.8) ** 2, lp)
+
+
+@functools.lru_cache(None)
+def _sphere(lonlat, R):
+    from .globe import GlobeShot, GlobeView
+    gs = GlobeShot(0, 1, None)
+    return gs._render_sphere(GlobeView(lonlat[0], lonlat[1], R))

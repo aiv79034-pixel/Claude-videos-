@@ -193,7 +193,8 @@ def db(x):
 SFX_DIR = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sfx')
 SFX_FILES = {'pop': 'pop.mp3', 'impact': 'impact.mp3', 'ding': 'ding.mp3', 'pencil': 'pencil.mp3',
              'bubble': 'pop_bubble.mp3', 'plane': 'plane_flyby.mp3', 'waves': 'waves.mp3', 'boing': 'boing.mp3',
-             'trombone': 'trombone.mp3'}
+             'trombone': 'trombone.mp3', 'dig': 'dig.mp3', 'shovel': 'shovel_stab.mp3', 'rumble': 'rumble.mp3',
+             'splash': 'splash.mp3', 'lava': 'lava.mp3', 'click': 'click.mp3', 'firewhoosh': 'fire_whoosh.mp3'}
 BEDS = {'drone': 'drone_room_tone.mp3'}
 MUSIC_FILE = 'music_secret_garden.mp3'
 
@@ -253,6 +254,9 @@ def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0
             p = os.path.join(SFX_DIR, SFX_FILES[kind])
             cache[kind] = _decode(p) if os.path.exists(p) else np.zeros(1, np.float32)
         snd = cache[kind] * db(sfx_db + off)
+        if len(snd) > 3 * SR:
+            snd = snd[:3 * SR].copy()
+            snd[-SR:] *= np.linspace(1, 0, SR)
         i = int(t * SR)
         if i < n:
             e = min(n, i + len(snd))
