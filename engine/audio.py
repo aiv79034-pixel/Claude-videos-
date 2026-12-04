@@ -204,7 +204,7 @@ def _decode(path):
     return a / (np.abs(a).max() + 1e-6)
 
 
-def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0, mute=(), beds=()):
+def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0, mute=(), beds=(), duck_db=-9):
     """Voice on top; Mixkit music bed and SFX very quiet underneath (no transition sounds).
     events: [(t, 'pop'|'impact'|'ding'|'pencil')]. Run assets/sfx/get_mixkit.sh first."""
     v = _load(os.path.join(d, 'voice.wav'))
@@ -225,7 +225,7 @@ def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0
         for (a0, a1) in mute:
             down = np.clip((tt - (a0 - 1.2)) / 1.2, 0, 1)
             up = np.clip((tt - a1) / 1.5, 0, 1)
-            g = np.minimum(g, 1 - down + up)
+            g = np.minimum(g, np.maximum(db(duck_db), 1 - down + up))   # duck, never fully silent
         bus[:len(m)] += m * g * db(music_db)
     # ambient beds (e.g. a very quiet low drone), faded in/out over 1 s
     for (b0, b1, kind, bdb) in beds:

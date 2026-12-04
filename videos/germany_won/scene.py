@@ -7,6 +7,7 @@ from engine.render import *
 from engine.layers import *
 from engine.dolls import Doll
 from engine.clouds import CloudField, CloudWipe
+from engine.flags import FlagChar
 from engine import geo, audio
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -114,6 +115,8 @@ add(SA,
     # Soviet Union collapses
     Region(USSR, [(L(4), SOV), (w('collapses', 4) + 0.1, '#8d9096')], L(4) + 0.1, tB, anim='flash', style='sat'),
     Label('USSR', (60, 61), L(4) + 0.3, w('collapses', 4) + 0.6, style='bold', size=84, z_ref=3.55),
+    FlagChar('su', (45, 56), L(4) + 0.15, w('collapses', 4) + 0.55, h=160, z_ref=3.55,
+             exprs=[(0, 'worried'), (w('collapses', 4), 'shock')], look=0.4),
     # America shrugs
     Region(USA, TEAL, L(5) + 0.35, tB, anim='flash', style='sat'),
     Doll(doll('us_diplomat'), (-98, 38.5), w('decides', 5) - 0.1, tB, h=340, z_ref=4.0,
@@ -135,12 +138,6 @@ add(SB,
     Region(JAPAN_SPHERE, RED_JP, w('Japan', 8) + 0.2, DUR, anim='wipe', dur=1.3, origin=(139.7, 35.7), style='vintage'),
     Label('JAPAN', (104, 34), w('expand', 8), L(9), style='ink', size=60, z_ref=3.35, rot=-4),
     # "interesting": both dolls on the world map
-    Doll(doll('german_soldier'), (12, 49), L(10) - 0.1, L(13) - 0.1, h=260, z_ref=3.3,
-         exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')],
-         arms=[(0, 'rest'), (L(11), 'point'), (L(12) + 0.4, 'cross')], look=0.6),
-    Doll(doll('japanese_officer'), (121, 36), L(10) + 0.1, L(13) - 0.1, h=260, z_ref=3.3, flip=True,
-         exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')],
-         arms=[(0, 'rest'), (L(11), 'point'), (L(12) + 0.4, 'cross')], look=0.6),
     Label('best friends?', ('s', W / 2, H * 0.24), w('best', 10), L(11) - 0.1, style='hand', size=110, color='#ffd84a',
           rot=-5),
     Region(RUSSIA, [(L(11), '#8d9096'), (L(11) + 0.2, '#a8343a')], L(11), L(12) + 0.3, anim='fade', dur=0.3,
@@ -175,12 +172,21 @@ add(SB,
           head=False, curve=0.1),
     Big('X', w('Union', 16), L(17) + 0.1, size=520, glow='#ff2030', color='#ff3b30', rot=0, pos=('s', W / 2, H * 0.47)),
     # three-way Cold War
-    Route([(-95, 40), (12, 50)], w('three-way', 17) + 0.2, DUR, draw_dur=0.6, color='#ff3b30', width=7, head=False, curve=0.1),
-    Route([(12, 50), (128, 36)], w('Germany', 17), DUR, draw_dur=0.6, color='#ff3b30', width=7, head=False, curve=0.1),
-    Route([(128, 36), (-95, 40)], w('Japan', 17), DUR, draw_dur=0.6, color='#ff3b30', width=7, head=False, curve=-0.12),
-    Doll(doll('us_diplomat'), (-98, 36), w('America', 17), L(18), h=250, z_ref=2.95, exprs='suspicious', arms='cross'),
-    Doll(doll('german_soldier'), (12, 47), w('Germany', 17), L(18), h=250, z_ref=2.95, exprs='suspicious', arms='cross'),
-    Doll(doll('japanese_officer'), (130, 33), w('Japan', 17), L(18), h=250, z_ref=2.95, exprs='suspicious', arms='cross'),
+)
+# flag characters (like the references) for the country-level beats
+add(SB,
+    FlagChar('de', (13.0, 51.0), tB + 0.6, L(7) + 0.3, h=130, z_ref=3.95, exprs='smug', look=0.3),
+    FlagChar('it', (12.8, 41.0), w('Italy', 7) + 0.25, L(8) + 0.2, h=120, z_ref=4.15,
+             exprs=[(0, 'happy'), (w('demand', 7), 'determined')], look=-0.3),
+    FlagChar('jp', (137.5, 37.0), w('Japan', 8) + 0.1, L(9) + 0.4, h=110, z_ref=3.35,
+             exprs=[(0, 'smug'), (w('expand', 8), 'determined')], look=-0.6),
+    FlagChar('de', (13, 52), L(10) - 0.1, L(13) - 0.1, h=130, z_ref=3.3, look=0.7,
+             exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')]),
+    FlagChar('jp', (124, 37), L(10) + 0.1, L(13) - 0.1, h=130, z_ref=3.3, look=-0.7,
+             exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')]),
+    FlagChar('us', ('s', 250, H * 0.36), w('America', 17), L(18), h=170, exprs='suspicious', look=0.6),
+    FlagChar('de', ('s', W - 250, H * 0.36), w('Germany', 17), L(18), h=170, exprs='suspicious', look=-0.6),
+    FlagChar('jp', ('s', W / 2, H * 0.60), w('Japan', 17), L(18), h=170, exprs='suspicious', look='track'),
 )
 Lyr.append(in_shot(Big('3-WAY COLD WAR', w('three-way', 17), L(18) - 0.1, size=104, glow='#ff2030', rot=-5,
                        pos=('s', W / 2, H * 0.20)), SB))
@@ -198,6 +204,33 @@ class Dim(Layer):
         a = self.amount * min(clamp((t - self.t0) / 0.8), clamp((self.t1 - t) / 0.8))
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color4f=rgba('#0b0b0d', a)))
 
+
+class ScreenLine(Layer):
+    """glowing red tension line between two screen points (3-way Cold War)"""
+    z = 58
+
+    def __init__(self, a, b, t0, t1, dur=0.5):
+        super().__init__(t0, t1)
+        self.a, self.b, self.dur = a, b, dur
+
+    def draw(self, c, view, t):
+        k = smooth((t - self.t0) / self.dur)
+        al = clamp((self.t1 - t) / 0.3)
+        (ax, ay), (bx, by) = self.a, self.b
+        ex, ey = ax + (bx - ax) * k, ay + (by - ay) * k
+        for wdt, col, aa, blur in ((22, '#ff2030', 0.45, 10), (7, '#ff5a4a', 1.0, 0)):
+            p = skia.Paint(AntiAlias=True, Color4f=rgba(col, aa * al), Style=skia.Paint.kStroke_Style, StrokeWidth=wdt,
+                           StrokeCap=skia.Paint.kRound_Cap)
+            if blur:
+                p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+            p.setPathEffect(skia.DashPathEffect.Make([26, 18], -t * 60))
+            path = skia.Path(); path.moveTo(ax, ay); path.lineTo(ex, ey)
+            c.drawPath(path, p)
+
+
+P_US, P_DE, P_JP = (250, H * 0.36 - 85), (W - 250, H * 0.36 - 85), (W / 2, H * 0.60 - 85)
+for (a_, b_, tt_) in ((P_US, P_DE, w('Germany', 17)), (P_DE, P_JP, w('Japan', 17) + 0.1), (P_JP, P_US, w('Japan', 17) + 0.4)):
+    Lyr.append(in_shot(ScreenLine(a_, b_, tt_, L(18) + 0.2), SB))
 
 Lyr.append(in_shot(Dim(L(18) - 0.2, L(20) + 0.4, 0.6), SB))
 Lyr.append(in_shot(Region(GERMAN_SPHERE, [(L(18), GREY), (L(18) + 0.5, '#5a2a2a')], L(18) - 0.1, L(20) + 0.6,
@@ -218,6 +251,6 @@ if __name__ == '__main__':
         print(int(DUR * FPS))
     elif sys.argv[1:2] == ['mix']:
         print(audio.mix(D, SFX, DUR, music_db=-31, mute=[(L(18), L(20) - 0.3)],
-                        beds=[(L(18) - 0.6, L(20) + 0.2, 'drone', -27)]))
+                        beds=[(L(18) - 0.6, L(20) + 0.2, 'drone', -22)]))
     else:
         main(video)
