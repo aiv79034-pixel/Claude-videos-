@@ -89,10 +89,13 @@ def geom_path(geom, view, key):
     g = _path_cache.get(ck)
     if g is None:
         tol = 0.4 / (256 * 2 ** zb)
+        from shapely.geometry.polygon import orient
         g = geom.simplify(tol, preserve_topology=True)
+        parts = g.geoms if isinstance(g, MultiPolygon) else [g]
+        g = MultiPolygon([orient(p, 1.0) for p in parts if p.geom_type == 'Polygon' and not p.is_empty])
         _path_cache[ck] = g
     path = skia.Path()
-    path.setFillType(skia.PathFillType.kEvenOdd)
+    path.setFillType(skia.PathFillType.kWinding)
     S = view.S
     ox, oy = -view.x * S + W / 2 + view.sx, -view.y * S + H / 2 + view.sy
     x0, y0, x1, y1 = view.bounds(pad=200)
@@ -407,8 +410,8 @@ class Route(Layer):
 
     def point_at(self, view, u):
         path = self._path(view)
-        meas = skia.ContourMeasureIter(path, False).next()
-        L = meas.length()
+        meas = skia.PathMeasure(path, False)
+        L = meas.getLength()
         pt, tan = meas.getPosTan(clamp(u) * L)
         return (pt.x(), pt.y()), (tan.x(), tan.y())
 
@@ -418,10 +421,10 @@ class Route(Layer):
         path = self._path(view)
         p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a), Style=skia.Paint.kStroke_Style,
                        StrokeWidth=self.width, StrokeCap=skia.Paint.kRound_Cap)
-        meas = skia.ContourMeasureIter(path, False).next()
-        if meas is None:
+        meas = skia.PathMeasure(path, False)
+        L = meas.getLength()
+        if L <= 0:
             return
-        L = meas.length()
         seg = skia.Path()
         meas.getSegment(0, max(1, L * k), seg, True)
         if self.dashed:

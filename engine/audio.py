@@ -61,12 +61,14 @@ def word_times(d, spans, model='base.en'):
         if m is not None:
             a = _trim(_load(os.path.join(d, 'lines', f'{i:03d}.wav')))
             a16 = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / SR)), np.arange(len(a)), a).astype(np.float32)
-            r = m.transcribe(a16, word_timestamps=True, language='en', initial_prompt=text)
+            r = m.transcribe(a16, word_timestamps=True, language='en')
             for seg in r['segments']:
                 for w in seg['words']:
                     got.append((t0 + max(0.0, float(w['start'])), t0 + float(w['end']), w['word'].strip()))
             print(i, repr(r['text']))
         ws = text.split()
+        if len(got) > len(ws):
+            got = got[:len(ws)]
         if len(got) == len(ws):
             # keep script spelling (numerals etc. are fixed in captions separately), whisper times
             got = [(a, b, w) for (a, b, _), w in zip(got, ws)]

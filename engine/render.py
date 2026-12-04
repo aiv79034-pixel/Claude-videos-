@@ -139,6 +139,10 @@ class Camera:
 
     def at(self, t):
         x, y, z = self.raw(t)
+        # never show the edge of the map: keep the view inside the mercator square
+        z = max(z, math.log2(H / 256) + 0.02)
+        S = 256 * 2 ** z
+        y = min(max(y, H / 2 / S), 1 - H / 2 / S)
         sx = sy = 0.0
         for (ts, d, a) in self.shakes:
             if ts <= t < ts + d:
