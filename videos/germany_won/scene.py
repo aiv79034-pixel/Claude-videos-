@@ -213,6 +213,7 @@ if __name__ == '__main__':
     if sys.argv[1:2] == ['frames']:
         print(int(DUR * FPS))
     elif sys.argv[1:2] == ['mix']:
-        print(audio.mix(D, SFX, DUR, music_db=-31))
+        print(audio.mix(D, SFX, DUR, music_db=-31, mute=[(L(18), L(20) - 0.3)],
+                        beds=[(L(18) - 0.6, L(20) + 0.2, 'drone', -27)]))
     else:
         main(video)

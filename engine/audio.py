@@ -192,6 +192,7 @@ def db(x):
 
 SFX_DIR = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sfx')
 SFX_FILES = {'pop': 'pop.mp3', 'impact': 'impact.mp3', 'ding': 'ding.mp3', 'pencil': 'pencil.mp3'}
+BEDS = {'drone': 'drone_room_tone.mp3'}
 MUSIC_FILE = 'music_secret_garden.mp3'
 
 
@@ -203,7 +204,7 @@ def _decode(path):
     return a / (np.abs(a).max() + 1e-6)
 
 
-def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0):
+def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0, mute=(), beds=()):
     """Voice on top; Mixkit music bed and SFX very quiet underneath (no transition sounds).
     events: [(t, 'pop'|'impact'|'ding'|'pencil')]. Run assets/sfx/get_mixkit.sh first."""
     v = _load(os.path.join(d, 'voice.wav'))
@@ -218,7 +219,28 @@ def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0
         end = min(len(m), int(dur * SR))
         m[end - fo:end] *= np.linspace(1, 0, fo)
         m[end:] = 0
-        bus[:len(m)] += m * db(music_db)
+        # mute windows: music fades out (1.2 s) and back in (1.5 s), e.g. for a somber passage
+        g = np.ones(len(m), np.float32)
+        tt = np.arange(len(m)) / SR
+        for (a0, a1) in mute:
+            down = np.clip((tt - (a0 - 1.2)) / 1.2, 0, 1)
+            up = np.clip((tt - a1) / 1.5, 0, 1)
+            g = np.minimum(g, 1 - down + up)
+        bus[:len(m)] += m * g * db(music_db)
+    # ambient beds (e.g. a very quiet low drone), faded in/out over 1 s
+    for (b0, b1, kind, bdb) in beds:
+        p = os.path.join(SFX_DIR, BEDS[kind])
+        if not os.path.exists(p):
+            continue
+        bsnd = _decode(p)
+        L_ = int((b1 - b0) * SR)
+        bsnd = np.resize(bsnd, L_)
+        f = min(int(1.0 * SR), L_ // 3)
+        bsnd[:f] *= np.linspace(0, 1, f)
+        bsnd[-f:] *= np.linspace(1, 0, f)
+        i0 = int(b0 * SR)
+        e = min(n, i0 + L_)
+        bus[i0:e] += bsnd[:e - i0] * db(bdb)
     cache = {}
     for (t, kind) in events:
         if kind not in SFX_FILES:

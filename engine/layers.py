@@ -627,3 +627,112 @@ class Flash(Layer):
     def draw(self, c, view, t):
         a = self.peak * (1 - (t - self.t0) / self.dur)
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color4f=rgba(self.color, a)))
+
+
+class Vehicle(Layer):
+    """2.5D moving vehicle along a (lon, lat) path.
+    kind='plane': top-down art (nose UP), rotates to its heading, banks, flies at altitude alt_z (parallax via
+                  camera depth), drops a soft shadow on the map offset by altitude, leaves a contrail.
+    kind='ship':  3/4-view art (bow RIGHT), flips to face its direction, bobs/rolls on the water and leaves a
+                  widening V-shaped foam wake behind it.
+    h = size in px at zoom z_ref."""
+    z = 52
+
+    def __init__(self, image, pts, t0, t1, move=(None, None), kind='plane', h=160, z_ref=3.5, alt_z=None,
+                 contrail=True, wake=True, curve=0.0):
+        super().__init__(t0, t1)
+        self.image, self.kind, self.h, self.z_ref = image, kind, h, z_ref
+        self.route = Route(pts, 0, 1e9, curve=curve)
+        self.m0 = move[0] if move[0] is not None else t0
+        self.m1 = move[1] if move[1] is not None else t1
+        self.alt_z = alt_z if alt_z is not None else (z_ref + 2.2 if kind == 'plane' else None)
+        self.contrail, self.wake = contrail, wake
+
+    def _u(self, t):
+        return clamp((t - self.m0) / max(1e-3, self.m1 - self.m0))
+
+    def draw(self, c, view, t):
+        im = load_image(self.image)
+        a = fade(t, self.t0, self.t1, 0.25, 0.25)
+        if a <= 0:
+            return
+        u = self._u(t)
+        (x, y), (tx, ty) = self.route.point_at(view, u)
+        heading = math.degrees(math.atan2(ty, tx))           # 0 = east (screen)
+        s = 2 ** (view.z - self.z_ref)
+        h = self.h * s
+        w = h * im.width() / im.height()
+        if self.kind == 'plane':
+            m = 1.0
+            if self.alt_z is not None:
+                from .clouds import magnification
+                mm = magnification(view.z, self.alt_z)
+                m = mm if mm else 1.0
+            px, py = W / 2 + (x - W / 2) * m, H / 2 + (y - H / 2) * m
+            # bank into turns: compare heading a bit ahead
+            (_, _), (tx2, ty2) = self.route.point_at(view, min(1, u + 0.03))
+            turn = math.degrees(math.atan2(tx * ty2 - ty * tx2, tx * tx2 + ty * ty2))
+            bank = clamp(turn * 3, -25, 25)
+            if self.contrail and u > 0.02:
+                seg = skia.Path()
+                n = 24
+                for i in range(n + 1):
+                    uu = max(0, u - 0.25 * i / n)
+                    (qx, qy), _ = self.route.point_at(view, uu)
+                    qx, qy = W / 2 + (qx - W / 2) * m, H / 2 + (qy - H / 2) * m
+                    (seg.moveTo if i == 0 else seg.lineTo)(qx, qy)
+                cp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=max(2, h * 0.05),
+                                StrokeCap=skia.Paint.kRound_Cap)
+                cp.setShader(skia.GradientShader.MakeLinear(
+                    [skia.Point(px, py), skia.Point(*self.route.point_at(view, max(0, u - 0.25))[0])],
+                    [rgba('#ffffff', 0.55 * a).toColor(), rgba('#ffffff', 0).toColor()]))
+                cp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(1, h * 0.02)))
+                c.drawPath(seg, cp)
+            # ground shadow, displaced by altitude (light from upper-left)
+            off = h * 0.55 * (m - 0.6)
+            sp = skia.Paint(AntiAlias=True)
+            sp.setColorFilter(skia.ColorFilters.Blend(skia.Color4f(0, 0, 0, 1).toColor(), skia.BlendMode.kSrcIn))
+            sp.setAlphaf(0.28 * a)
+            sp.setImageFilter(skia.ImageFilters.Blur(h * 0.04, h * 0.04))
+            c.save(); c.translate(x + off, y + off * 1.3); c.rotate(heading + 90)
+            c.drawImageRect(im, skia.Rect(-w / 2 * 0.9, -h / 2 * 0.9, w / 2 * 0.9, h / 2 * 0.9), SAMP, sp)
+            c.restore()
+            p = skia.Paint(AntiAlias=True); p.setAlphaf(a)
+            c.save(); c.translate(px, py); c.rotate(heading + 90)
+            c.scale(m * (1 - abs(bank) / 120), m)      # banking squeezes the wings a little
+            c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, p)
+            c.restore()
+        else:
+            left = tx < 0
+            if self.wake and u > 0.01:
+                for i in range(14):
+                    uu = max(0, u - 0.012 * i)
+                    (qx, qy), _ = self.route.point_at(view, uu)
+                    k = i / 14
+                    spread = w * (0.12 + 0.55 * k)
+                    wp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.55 * (1 - k) * a),
+                                    Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.5, h * 0.035 * (1 - k * 0.5)))
+                    wp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(1, h * 0.02)))
+                    nx, ny = -ty, tx
+                    for sgn in (-1, 1):
+                        c.drawCircle(qx + nx * spread * 0.35 * sgn, qy + ny * spread * 0.18 * sgn + h * 0.18,
+                                     max(1, h * 0.03 * (1 + k)), wp)
+            bob = math.sin((t - self.t0) * 2.6) * h * 0.02
+            roll = math.sin((t - self.t0) * 1.9) * 2.0
+            p = skia.Paint(AntiAlias=True); p.setAlphaf(a)
+            sp = skia.Paint(AntiAlias=True)
+            sp.setColorFilter(skia.ColorFilters.Blend(skia.Color4f(0, 0, 0, 1).toColor(), skia.BlendMode.kSrcIn))
+            sp.setAlphaf(0.22 * a)
+            sp.setImageFilter(skia.ImageFilters.Blur(h * 0.05, h * 0.05))
+            c.save(); c.translate(x, y + bob); c.rotate(roll)
+            if left:
+                c.scale(-1, 1)
+            c.save(); c.translate(h * 0.05, h * 0.12); c.scale(1, 0.35)
+            c.drawImageRect(im, skia.Rect(-w / 2, -h * 0.2, w / 2, h * 0.8), SAMP, sp)
+            c.restore()
+            # foam at the bow/sides
+            fp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.5 * a))
+            fp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(1, h * 0.04)))
+            c.drawOval(skia.Rect(-w * 0.45, h * 0.22, w * 0.5, h * 0.36), fp)
+            c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, p)
+            c.restore()
