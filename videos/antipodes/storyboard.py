@@ -79,10 +79,11 @@ class CutOverlay(Layer):
         if self.top:
             draw_text(c, self.top, ax, ay - 40, font('GochiHand', 66), '#ffffff', 1, shadow=(2, 4, 6, 0.8))
         if self.bottom and self.k >= 0.99:
-            draw_text(c, self.bottom, bx, by + 86, font('GochiHand', 66), '#ffffff', 1, shadow=(2, 4, 6, 0.8))
+            draw_text(c, self.bottom, bx + (40 if bx < W / 2 else -40), by + 70, font('GochiHand', 66), '#ffffff', 1,
+                      shadow=(2, 4, 6, 0.8))
         if self.km:
             mx, my = (ax + bx) / 2, (ay + by) / 2
-            draw_text(c, self.km, mx + 150, my + 20, font('GochiHand', 72), '#ffd84a', 1, rot=-80, shadow=(2, 4, 6, 0.8))
+            draw_text(c, self.km, mx + sh.R * 1.08, my - 10, font('GochiHand', 72), '#ffd84a', 1, rot=-90, shadow=(2, 4, 6, 0.8))
         if self.tiny:
             # the deepest borehole: a tiny notch at the surface
             tx, ty = sh.to_screen(0.0, 1.0, t)
@@ -114,7 +115,7 @@ def s01():  # "If you started digging a hole in America ..."
     return map_video(-80, 38.5, 5.35, [
         FlagRegion(C('United States of America'), 'us', -5),
         Doll(DOLL, (-77.0, 37.2), -5, h=280, z_ref=5.35, exprs='determined', arms='hold', props=[(-5, 99, 'r', 'shovel')]),
-        Label('New York', (-70.0, 43.6), -5, style='pencil', size=78, z_ref=5.35),
+        Label('New York', (-70.5, 47.0), -5, style='pencil', size=78, z_ref=5.35),
         cap('digging a hole in America'), ]), 1.0
 
 
@@ -145,7 +146,7 @@ def s05():  # "... you'd find yourself in the middle of the Indian Ocean."
     return map_video(p[0], p[1] + 1.0, 6.2, [
         PinDrop(p, -5, h=120),
         Label('Indian Ocean', (p[0], p[1] + 3.2), -5, style='pencil', size=86, z_ref=6.2),
-        Doll(DOLL, (p[0] + 2.2, p[1] - 0.9), -5, h=260, z_ref=6.2, exprs='shock', arms='shock', bob=True),
+        Doll(DOLL, (p[0] + 3.4, p[1] - 1.6), -5, h=240, z_ref=6.2, exprs='shock', arms='shock', bob=True),
         cap('in the middle of the Indian Ocean.')]), 1.0
 
 
@@ -154,7 +155,7 @@ def s06():  # "Okay, what about London?"
     return map_video(-2.5, 53.5, 6.2, [
         FlagRegion(C('United Kingdom'), 'gb', -5),
         PinDrop(LON, -5, h=100),
-        Label('London', (LON[0] + 3.6, LON[1] + 0.4), -5, style='pencil', size=78, z_ref=6.2),
+        Label('London', (LON[0] + 3.4, LON[1] - 1.3), -5, style='pencil', size=78, z_ref=6.2),
         cap('Okay, what about London?')]), 1.0
 
 
@@ -171,8 +172,8 @@ def s07():  # "... near New Zealand. Except you'd still be in the ocean."
 @still
 def s08():  # "... about 71 percent of Earth's surface is covered in water."
     return globe_video(-160, 0, 520, [
-        FlyText('71%', 0.4, 4.6, pos=('s', W / 2, H * 0.20), size=230, glow='#2aa8ff'),
-        Label('water', ('s', W / 2, H * 0.27), 0.6, style='pencil', size=90),
+        FlyText('71%', 0.4, 4.6, pos=('s', W / 2, H * 0.17), size=230, glow='#2aa8ff'),
+        Label('of Earth is water', ('s', W / 2, H * 0.25), 0.1, style='pencil', size=80),
         cap('is covered in water.')]), 1.3
 
 
@@ -184,6 +185,7 @@ def s09():  # "Madrid, Spain ... New Zealand's North Island."
         PinDrop(p, -5, h=110),
         FlagBadge('es', ('s', W * 0.28, H * 0.20), -5, w=200, exprs='happy', look=0.5, arms=True),
         Speech('Hola!', ('s', W * 0.28, H * 0.20 - 95), -5, 99, size=44),
+        Label('from Madrid', ('s', W * 0.28, H * 0.20 + 120), -5, style='pencil', size=60),
         Label('North Island', (p[0] + 4.5, p[1] + 1.5), -5, style='pencil', size=76, z_ref=5.9),
         cap('on New Zealand\'s North Island.')]), 1.0
 
@@ -224,7 +226,7 @@ def s13():  # "... I'd probably recommend taking a plane."
         Vehicle(P('b17'), [(116.4, 39.9), (150, 10), (175, -15)], -1, 9, move=(-1, 6), kind='plane', h=170,
                 z_ref=3.4, alt_z=5.5, props=[(0.245, 0.19, 0.075), (0.385, 0.17, 0.075), (0.615, 0.17, 0.075),
                                              (0.755, 0.19, 0.075)], curve=0.1),
-        Label('to Argentina', ('s', W * 0.66, H * 0.60), -5, style='pencil', size=80),
+        Label('to Argentina', ('s', W * 0.60, H * 0.66), -5, style='pencil', size=80),
         cap('recommend taking a plane.')]), 2.2
 
 

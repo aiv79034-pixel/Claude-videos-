@@ -15,3 +15,13 @@ get waves.mp3       https://assets.mixkit.co/active_storage/sfx/1204/1204-previe
 get boing.mp3       https://assets.mixkit.co/active_storage/sfx/2894/2894-preview.mp3
 get trombone.mp3    https://assets.mixkit.co/active_storage/sfx/744/744-preview.mp3
 ls -la
+get dig.mp3          https://assets.mixkit.co/active_storage/sfx/1917/1917-preview.mp3
+get shovel_stab.mp3  https://assets.mixkit.co/active_storage/sfx/1923/1923-preview.mp3
+get rumble.mp3       https://assets.mixkit.co/active_storage/sfx/2297/2297-preview.mp3
+get splash.mp3       https://assets.mixkit.co/active_storage/sfx/1180/1180-preview.mp3
+get lava.mp3         https://assets.mixkit.co/active_storage/sfx/2444/2444-preview.mp3
+get fire_whoosh.mp3  https://assets.mixkit.co/active_storage/sfx/1346/1346-preview.mp3
+get click.mp3        https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3
+get music_discover.mp3 https://assets.mixkit.co/music/587/587.mp3
+get music_forest_treasure.mp3 https://assets.mixkit.co/music/138/138.mp3
+ls -la
