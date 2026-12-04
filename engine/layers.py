@@ -9,6 +9,14 @@ from . import geo
 
 # ---------------------------------------------------------------- text helpers
 
+def set_trim(paint, k):
+    """draw-on effect: show the first k (0..1) of a path. No effect once fully drawn."""
+    if k < 0.999:
+        e = skia.TrimPathEffect.Make(0, max(0.001, k))
+        if e is not None:
+            paint.setPathEffect(e)
+
+
 def text_width(text, f, spacing=0.0):
     return f.measureText(text) + spacing * max(0, len(text) - 1)
 
@@ -305,7 +313,7 @@ class Circle(Layer):
         path = wobble_ellipse(x, y, self.rx * s, self.ry * s, self.rot, seed=self.seed)
         p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a), Style=skia.Paint.kStroke_Style,
                        StrokeWidth=self.width, StrokeCap=skia.Paint.kRound_Cap)
-        p.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, k)))
+        set_trim(p, k)
         sh = skia.Paint(p)
         sh.setColor4f(rgba('#000000', 0.35 * a))
         sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3))
@@ -355,7 +363,7 @@ class Arrow(Layer):
         for pth, kk in paths:
             pp = skia.Paint(p)
             if kk < 1:
-                pp.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, kk)))
+                set_trim(pp, kk)
             if self.shadow:
                 sh = skia.Paint(pp)
                 sh.setColor4f(rgba('#000000', 0.35 * al))
@@ -384,7 +392,7 @@ class Scribble(Layer):
         c.save(); c.translate(x, y); c.rotate(self.rot); c.translate(-x, -y)
         p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a), Style=skia.Paint.kStroke_Style,
                        StrokeWidth=4.5, StrokeCap=skia.Paint.kRound_Cap)
-        p.setPathEffect(skia.TrimPathEffect.Make(0, max(0.001, k)))
+        set_trim(p, k)
         c.drawPath(path, p)
         c.restore()
 

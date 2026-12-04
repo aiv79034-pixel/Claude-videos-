@@ -7,3 +7,4 @@ test/lines/
 test/out/
 test/voice.wav
 test/mix.wav
+assets/sfx/*.mp3

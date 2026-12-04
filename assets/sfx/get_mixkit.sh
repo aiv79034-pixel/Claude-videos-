@@ -1,0 +1,10 @@
+#!/bin/bash
+# Mixkit (free license: OK to use in videos, not to redistribute the raw files) -> not committed.
+cd "$(dirname "$0")"
+get(){ [ -f "$1" ] || curl -sfL -o "$1" "$2"; }
+get music_secret_garden.mp3 https://assets.mixkit.co/music/595/595.mp3
+get pop.mp3     https://assets.mixkit.co/active_storage/sfx/3005/3005-preview.mp3
+get impact.mp3  https://assets.mixkit.co/active_storage/sfx/772/772-preview.mp3
+get ding.mp3    https://assets.mixkit.co/active_storage/sfx/933/933-preview.mp3
+get pencil.mp3  https://assets.mixkit.co/active_storage/sfx/2369/2369-preview.mp3
+ls -la

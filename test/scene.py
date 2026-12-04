@@ -151,10 +151,10 @@ L.append(Captions(Captions.from_words(WORDS)))
 video = Video(DUR, shots, L)
 
 SFX = [(w('1946') if any(x[2].startswith('1946') for x in WORDS) else 0.5, 'ding'), (w('America'), 'pop'),
-       (t_whip1, 'whoosh'), (w('island'), 'pop'), (w('Greenland'), 'pop'), (w('100'), 'slam'), (w('gold'), 'swish'),
-       (t_b - 0.45, 'whoosh'), (t_b + 0.1, 'swish'), (w('sent'), 'whoosh'), (w('Denmark'), 'pop'), (w('total'), 'swish'),
-       (w("Denmark's") - 0.15, 'pop'), (w('No'), 'slam'), (t_c - 0.45, 'whoosh'), (t_c + 0.15, 'swish'),
-       (t_d - 0.1, 'whoosh'), (t_d + 0.2, 'pop'), (w('today'), 'swish')]
+       (w('island') - 0.05, 'pop'), (w('Greenland'), 'pop'), (w('100'), 'impact'), (w('gold') - 0.05, 'pencil'),
+       (w('Denmark') + 0.1, 'pop'), (w('total'), 'pencil'), (w("Denmark's") - 0.15, 'pop'), (w('No'), 'impact'),
+       (w('airbase') if any(x[2] == 'airbase' for x in WORDS) else w('air'), 'pencil'),
+       (t_d + 0.2, 'pop'), (w('still'), 'pop'), (w('today'), 'pencil')]
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['frames']:

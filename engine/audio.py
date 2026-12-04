@@ -190,24 +190,50 @@ def db(x):
     return 10 ** (x / 20)
 
 
-def mix(d, events, dur, out='mix.wav', music_db=-21, sfx_db=-10):
-    """events: [(t, 'whoosh'|'pop'|'slam'|'ding'|'swish')]"""
+SFX_DIR = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sfx')
+SFX_FILES = {'pop': 'pop.mp3', 'impact': 'impact.mp3', 'ding': 'ding.mp3', 'pencil': 'pencil.mp3'}
+MUSIC_FILE = 'music_secret_garden.mp3'
+
+
+def _decode(path):
+    import subprocess
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).copy()
+    return a / (np.abs(a).max() + 1e-6)
+
+
+def mix(d, events, dur, out='mix.wav', music_db=-30, sfx_db=-24, music_start=0.0):
+    """Voice on top; Mixkit music bed and SFX very quiet underneath (no transition sounds).
+    events: [(t, 'pop'|'impact'|'ding'|'pencil')]. Run assets/sfx/get_mixkit.sh first."""
     v = _load(os.path.join(d, 'voice.wav'))
     n = int(dur * SR) + SR
     bus = np.zeros(n, np.float32)
     bus[:min(n, len(v))] += v[:n]
-    m = music(dur) * db(music_db) * 0.89
-    bus[:len(m)] += m
+    mpath = os.path.join(SFX_DIR, MUSIC_FILE)
+    if os.path.exists(mpath):
+        m = _decode(mpath)[int(music_start * SR):][:n]
+        fi, fo = int(0.6 * SR), int(1.8 * SR)
+        m[:fi] *= np.linspace(0, 1, fi)
+        end = min(len(m), int(dur * SR))
+        m[end - fo:end] *= np.linspace(1, 0, fo)
+        m[end:] = 0
+        bus[:len(m)] += m * db(music_db)
     cache = {}
     for (t, kind) in events:
+        if kind not in SFX_FILES:
+            continue
         if kind not in cache:
-            cache[kind] = SFX[kind]()
-        s = cache[kind] * db(sfx_db) * 0.89
+            p = os.path.join(SFX_DIR, SFX_FILES[kind])
+            cache[kind] = _decode(p) if os.path.exists(p) else np.zeros(1, np.float32)
+        snd = cache[kind] * db(sfx_db)
         i = int(t * SR)
         if i < n:
-            e = min(n, i + len(s))
-            bus[i:e] += s[:e - i]
-    bus = np.tanh(bus * 1.1) / np.tanh(1.1)
+            e = min(n, i + len(snd))
+            bus[i:e] += snd[:e - i]
+    peak = np.abs(bus).max()
+    if peak > 0.98:
+        bus *= 0.98 / peak
     sf.write(os.path.join(d, out), bus[:int(dur * SR)], SR)
     return os.path.join(d, out)
 
