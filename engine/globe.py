@@ -103,7 +103,7 @@ class GlobeCam:
 class GlobeShot:
     """A shot showing the 3D globe. intro like Shot ('cut'|'zoomblur'|'whipblur')."""
 
-    def __init__(self, t0, t1, cam, style='sat', intro='zoomblur', intro_dur=0.3, intro_dir=(1, 0)):
+    def __init__(self, t0, t1, cam, style='bm', intro='zoomblur', intro_dur=0.3, intro_dir=(1, 0)):
         self.t0, self.t1, self.cam, self.style = t0, t1, cam, style
         self.intro, self.intro_dur, self.intro_dir = intro, intro_dur, intro_dir
         self._grid = None
@@ -279,3 +279,26 @@ class GlobeEyes(Layer):
         else:
             p.moveTo(x - s * 0.25, my); p.lineTo(x + s * 0.25, my)
         c.drawPath(p, ol)
+
+
+class GlobePoly(Layer):
+    """A hand-drawn lon/lat polygon on the globe (e.g. a basin), with fill animation."""
+    z = 14
+
+    def __init__(self, pts, t0, t1=1e9, color='#2f86a6', dur=1.0, opacity=0.85, outline=None):
+        super().__init__(t0, t1)
+        self.geom = Polygon(pts)
+        self.color, self.dur, self.opacity, self.outline = color, dur, opacity, outline
+
+    def draw(self, c, v, t):
+        if not isinstance(v, GlobeView):
+            return
+        a = smooth((t - self.t0) / self.dur) * (clamp((self.t1 - t) / 0.3) if self.t1 < 1e8 else 1)
+        if a <= 0:
+            return
+        path = globe_path(self.geom, v)
+        p = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, self.opacity * a))
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3))
+        c.drawPath(path, p)
+        if self.outline:
+            c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba(self.outline, 0.8 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=2))

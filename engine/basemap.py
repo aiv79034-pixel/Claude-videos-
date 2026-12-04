@@ -72,13 +72,14 @@ def land_mask(z, tx, ty):
 # ---------- satellite ----------
 EOX = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'
 
-def _eox(z, tx, ty):
-    p = os.path.join(CACHE, 'eox', str(z), str(tx), f'{ty}.jpg')
+def _eox(z, tx, ty, layer='s2cloudless_3857'):
+    sub = 'eox' if layer == 's2cloudless_3857' else 'eox_' + layer.split('_')[0]
+    p = os.path.join(CACHE, sub, str(z), str(tx), f'{ty}.jpg')
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         for attempt in range(4):
             try:
-                data = urllib.request.urlopen(EOX.format(z=z, x=tx, y=ty), timeout=30).read()
+                data = urllib.request.urlopen(EOX.replace('s2cloudless_3857', layer).format(z=z, x=tx, y=ty), timeout=30).read()
                 tmp = f'{p}.{os.getpid()}.{threading.get_ident()}.tmp'
                 with open(tmp, 'wb') as f:
                     f.write(data)
@@ -203,14 +204,43 @@ def _vintage_tile(z, tx, ty):
     out = out * (1 - 0.35 * ink[..., None]) + 0.35 * ink[..., None] * _hex('#5b5a4c')
     return np.clip(out, 0, 1)
 
-STYLES = {'sat': _sat_tile, 'vintage': _vintage_tile}
+def _bm_tile(z, tx, ty):
+    """Blue Marble look (like the reference fact videos): seamless NASA Blue Marble land, hillshade punch,
+    deep teal ocean with ocean-floor relief. Above z8 the Blue Marble is upsampled from z8."""
+    zz = min(z, 8)
+    if zz == z:
+        rgb = _eox(z, tx, ty, 'bluemarble_3857')
+    else:
+        f = 2 ** (z - zz)
+        big = _eox(zz, tx // f, ty // f, 'bluemarble_3857')
+        n = TS // f
+        ox, oy = (tx % f) * n, (ty % f) * n
+        crop = big[oy:oy + n, ox:ox + n]
+        rgb = np.asarray(Image.fromarray((crop * 255).astype(np.uint8)).resize((TS, TS), Image.BICUBIC), np.float32) / 255
+    lm = land_mask(z, tx, ty)[..., None]
+    lm = ndimage.gaussian_filter(lm[..., 0], 0.7)[..., None]
+    relL = _relief_land(z, tx, ty)[..., None] / 255.0
+    relO = _relief(z, tx, ty)[..., None] / 255.0
+    land = np.clip(rgb, 0, 1) ** 0.85
+    g = land.mean(-1, keepdims=True)
+    land = np.clip(g + (land - g) * 1.25, 0, 1)
+    land = land * (0.92 + 0.75 * (relL - 0.72))
+    t = _shelf(z, tx, ty)[..., None]
+    deep, shallow = _hex('#0c3a55'), _hex('#1f6f83')
+    ocean = deep + (shallow - deep) * t
+    ocean = ocean * (0.72 + 0.70 * relO)
+    out = ocean * (1 - lm) + land * lm
+    return np.clip(out, 0, 1)
+
+
+STYLES = {'sat': _sat_tile, 'vintage': _vintage_tile, 'bm': _bm_tile}
 
 def tile(style, z, tx, ty):
     """Return uint8 RGB tile array (cached on disk)."""
     n = 2 ** z
     tx %= n
     if ty < 0 or ty >= n:
-        c = '#103f52' if style == 'sat' else '#6698a7'
+        c = '#103f52' if style in ('sat', 'bm') else '#6698a7'
         return np.tile((_hex(c) * 255).astype(np.uint8), (TS, TS, 1))
     p = os.path.join(CACHE, style, str(z), str(tx), f'{ty}.png')
     if os.path.exists(p):

@@ -1306,3 +1306,76 @@ class Clock(Layer):
             c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba('#1e1e1e'), Style=skia.Paint.kStroke_Style, StrokeWidth=r * wd,
                                      StrokeCap=skia.Paint.kRound_Cap))
         c.drawCircle(x, y, r * 0.07, skia.Paint(AntiAlias=True, Color4f=rgba('#e23b30')))
+
+
+class Gauge(Layer):
+    """Sea-level gauge: a vertical ruler on the side of the screen with water filling up and a metre counter."""
+    screen = True
+    z = 87
+
+    def __init__(self, t0, t1, top=58, dur=2.5, x=W * 0.86, y0=H * 0.62, y1=H * 0.22):
+        super().__init__(t0, t1)
+        self.top, self.dur, self.x, self.y0, self.y1 = top, dur, x, y0, y1
+
+    def draw(self, c, view, t):
+        al = clamp((t - self.t0) / 0.25) * clamp((self.t1 - t) / 0.25)
+        if al <= 0:
+            return
+        k = ease_io(clamp((t - self.t0 - 0.2) / self.dur), 2)
+        x, y0, y1 = self.x, self.y0, self.y1
+        wd = 70
+        box = skia.RRect.MakeRectXY(skia.Rect(x - wd / 2, y1, x + wd / 2, y0), 14, 14)
+        sh = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.4 * al)); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8))
+        c.drawRRect(box, sh)
+        c.drawRRect(box, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.18 * al)))
+        c.save(); c.clipRRect(box, doAntiAlias=True)
+        yl = y0 - (y0 - y1) * k
+        wp = skia.Paint(AntiAlias=True)
+        wp.setShader(skia.GradientShader.MakeLinear([skia.Point(0, yl), skia.Point(0, y0)],
+                     [rgba('#5fd0ff', al).toColor(), rgba('#1b5f78', al).toColor()]))
+        wave = skia.Path(); wave.moveTo(x - wd, yl)
+        for i in range(21):
+            xx = x - wd / 2 + wd * i / 20
+            wave.lineTo(xx, yl + math.sin(i * 0.9 + t * 8) * 4)
+        wave.lineTo(x + wd, y0 + 5); wave.lineTo(x - wd, y0 + 5); wave.close()
+        c.drawPath(wave, wp)
+        c.restore()
+        c.drawRRect(box, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.9 * al), Style=skia.Paint.kStroke_Style, StrokeWidth=4))
+        for i in range(0, 61, 10):
+            yy = y0 - (y0 - y1) * i / self.top
+            if yy < y1:
+                continue
+            c.drawLine(x - wd / 2 - 16, yy, x - wd / 2, yy, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', al), StrokeWidth=3))
+        v = int(round(self.top * k))
+        draw_text(c, f'+{v} m', x - wd / 2 - 24, yl + 18, font('Roboto-Black', 64), '#ffffff', al, align='right',
+                  glow=(14, '#2aa8ff', 0.9), shadow=(0, 4, 6, 0.5))
+
+
+class WaterRise(Layer):
+    """Water rising up the screen (B-roll flood): wavy surface, transparency, foam."""
+    screen = True
+    z = 80
+
+    def __init__(self, t0, t1, y_from=H * 1.05, y_to=H * 0.62, dur=2.0):
+        super().__init__(t0, t1)
+        self.y_from, self.y_to, self.dur = y_from, y_to, dur
+
+    def draw(self, c, view, t):
+        k = ease_io(clamp((t - self.t0) / self.dur), 2)
+        y = self.y_from + (self.y_to - self.y_from) * k
+        for layer, (amp, ph, col, al) in enumerate(((22, 0.0, '#1f7c96', 0.78), (14, 1.7, '#3aa6bd', 0.55))):
+            p = skia.Path(); p.moveTo(-10, H + 10)
+            for i in range(0, 61):
+                xx = W * i / 60
+                p.lineTo(xx, y + layer * 18 + amp * math.sin(i * 0.45 + t * (3.2 + layer) + ph))
+            p.lineTo(W + 10, H + 10); p.close()
+            c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba(col, al)))
+        foam = skia.Path()
+        for i in range(0, 61):
+            xx = W * i / 60
+            yy = y + 22 * math.sin(i * 0.45 + t * 3.2)
+            (foam.moveTo if i == 0 else foam.lineTo)(xx, yy)
+        fp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.85), Style=skia.Paint.kStroke_Style, StrokeWidth=7,
+                        StrokeCap=skia.Paint.kRound_Cap)
+        fp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 2))
+        c.drawPath(foam, fp)

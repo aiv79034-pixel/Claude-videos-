@@ -143,12 +143,33 @@ from .render import Layer, rgba, smooth
 import skia as _sk
 
 
+def land_screen(view, shape, scale):
+    """rasterised Natural Earth land (minus lakes) for the current view at low resolution."""
+    from PIL import ImageDraw
+    from . import geo
+    from shapely.geometry import box as _box
+    hh, ww = shape
+    x0, y0, x1, y1 = view.bounds(pad=20)
+    im = Image.new('L', (ww, hh), 0)
+    d = ImageDraw.Draw(im)
+    k = view.S * scale
+    ox, oy = (-view.x * view.S + W / 2 + view.sx) * scale, (-view.y * view.S + H / 2 + view.sy) * scale
+    for layer, val in ((geo.land, 255),):
+        geoms, tree = layer()
+        for i in tree.query(_box(x0, y0, x1, y1)):
+            g = geoms[i]
+            d.polygon([(x * k + ox, y * k + oy) for x, y in g.exterior.coords], fill=val)
+            for r in g.interiors:
+                d.polygon([(x * k + ox, y * k + oy) for x, y in r.coords], fill=255 - val)
+    return np.asarray(im, np.float32) / 255
+
+
 class Flood(Layer):
     """level_fn(t) -> sea level rise in metres. Water = connected-to-ocean land with height < level.
     colour: flood water tone; edge foam + slow ripple shimmer."""
     z = 12
 
-    def __init__(self, level_fn, t0, t1=1e9, color='#2f86a6', scale=0.5, seeds=None):
+    def __init__(self, level_fn, t0, t1=1e9, color='#1b5f78', scale=0.5, seeds=None):
         super().__init__(t0, t1)
         self.level_fn, self.color, self.scale, self.seeds = level_fn, color, scale, seeds
         self._cache = {}
@@ -158,7 +179,8 @@ class Flood(Layer):
         if lev <= 0.05:
             return
         hs = height_screen(view, self.scale, zmax=10)
-        ocean = hs <= 0.5
+        land = land_screen(view, hs.shape, self.scale)
+        ocean = land < 0.5
         low = hs < lev
         lab, n = ndimage.label(low)
         ids = np.unique(lab[ocean & low])
@@ -169,17 +191,18 @@ class Flood(Layer):
         soft = ndimage.gaussian_filter(flood.astype(np.float32), 0.8)
         hh, ww = soft.shape
         rgb = np.array([int(self.color[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
-        # depth-based tint: deeper = darker
+        # depth-based tint: shallow = lighter turquoise, deep = sea blue
         depth = np.clip((lev - hs) / max(5.0, lev), 0, 1)
-        col = rgb[None, None] * (1.05 - 0.35 * depth[..., None])
+        shallow = np.array([58, 150, 160], np.float32)
+        col = shallow[None, None] * (1 - depth[..., None]) + rgb[None, None] * depth[..., None]
         # ripple shimmer
         yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
         rip = 0.06 * np.sin(xx * 0.35 + yy * 0.2 + t * 3.0) * np.sin(yy * 0.27 - t * 2.2)
         col = col * (1 + rip[..., None])
         # foam edge
         edge = soft * (1 - ndimage.gaussian_filter(soft, 2.0))
-        edge = np.clip(edge * 6, 0, 1)
-        col = col * (1 - edge[..., None] * 0.7) + 255 * edge[..., None] * 0.7
+        edge = np.clip(edge * 4, 0, 1) ** 1.5
+        col = col * (1 - edge[..., None] * 0.45) + 235 * edge[..., None] * 0.45
         alpha = np.clip(soft * 0.88 + edge * 0.12, 0, 1)
         img = np.dstack([np.clip(col, 0, 255), alpha * 255]).astype(np.uint8)
         im = _sk.Image.fromarray(np.ascontiguousarray(img), colorType=_sk.ColorType.kRGBA_8888_ColorType)
