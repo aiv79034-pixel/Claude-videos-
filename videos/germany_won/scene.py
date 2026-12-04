@@ -228,11 +228,29 @@ caps = [(a, b, t.replace('a lot.', 'a LOT.')) for (a, b, t) in caps]
 Lyr.append(Captions(caps, y=0.80))
 video = Video(DUR, shots, Lyr, grain=0.012)
 
+# gentle sound effects (Mixkit): pops when flag characters appear, a few accents; NO transition sounds
+SFX = []
+for l in Lyr:
+    if isinstance(l, FlagBadge) and l.t0 > 0.2:
+        SFX.append((l.t0 + 0.02, 'bubble', -3))
+SFX += [(w('lot', 2), 'impact', -2), (w('surrenders', 3) + 0.1, 'trombone', -6),
+        (w('collapses', 4), 'impact', -4), (w('economy', 13), 'pencil', -2),
+        (w('Mediterranean', 7) - 0.2, 'boing', -6), (w('interesting', 9), 'ding', -8),
+        (L(14) - 0.6, 'plane', -6), (L(15) - 0.2, 'waves', -6)]
+# de-duplicate pops that land within 0.12 s of each other
+SFX.sort()
+_ded = []
+for e in SFX:
+    if _ded and e[1] == 'bubble' and _ded[-1][1] == 'bubble' and e[0] - _ded[-1][0] < 0.12:
+        continue
+    _ded.append(e)
+SFX = _ded
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['frames']:
         print(int(DUR * FPS))
     elif sys.argv[1:2] == ['mix']:
-        print(audio.mix(D, [], DUR, music_db=-31, mute=[(L(18), L(20) - 0.3)],
+        print(audio.mix(D, SFX, DUR, music_db=-21, sfx_db=-20, mute=[(L(18), L(20) - 0.3)],
                         beds=[(L(18) - 0.6, L(20) + 0.2, 'drone', -22)]))
     else:
         main(video)
