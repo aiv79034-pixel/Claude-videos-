@@ -19,6 +19,7 @@ def key(a):
 
 
 def split(sheet, names, outdir='assets/dolls'):
+    outdir = os.environ.get('CHROMA_OUT', outdir)
     a = np.asarray(Image.open(sheet).convert('RGB'))
     rgb, alpha = key(a)
     fg = alpha > 0.5
@@ -26,6 +27,14 @@ def split(sheet, names, outdir='assets/dolls'):
     lab, n = ndimage.label(fg)
     sizes = ndimage.sum(fg, lab, range(1, n + 1))
     big = [i + 1 for i, s in enumerate(sizes) if s > 0.05 * sizes.max()]
+    # attach small detached bits (flags, antennas, propeller discs) to the nearest big object
+    cents = {i: np.array(ndimage.center_of_mass(fg, lab, i)) for i in big}
+    for i in range(1, n + 1):
+        if i in big or sizes[i - 1] < 30:
+            continue
+        ci = np.array(ndimage.center_of_mass(fg, lab, i))
+        j = min(big, key=lambda b: np.linalg.norm(cents[b] - ci))
+        lab[lab == i] = j
     objs = ndimage.find_objects(lab)
     boxes = sorted([(objs[i - 1], i) for i in big], key=lambda o: (round(o[0][0].start / (a.shape[0] / 4)), o[0][1].start))
     outs = []

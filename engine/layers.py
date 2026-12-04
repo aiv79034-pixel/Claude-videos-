@@ -636,11 +636,12 @@ class Vehicle(Layer):
     kind='ship':  3/4-view art (bow RIGHT), flips to face its direction, bobs/rolls on the water and leaves a
                   widening V-shaped foam wake behind it.
     h = size in px at zoom z_ref."""
-    z = 52
+    z = 75
 
     def __init__(self, image, pts, t0, t1, move=(None, None), kind='plane', h=160, z_ref=3.5, alt_z=None,
-                 contrail=True, wake=True, curve=0.0):
+                 contrail=True, wake=True, curve=0.0, props=()):
         super().__init__(t0, t1)
+        self.props = props          # [(x, y, r)] propeller centres/radius as fractions of the art
         self.image, self.kind, self.h, self.z_ref = image, kind, h, z_ref
         self.route = Route(pts, 0, 1e9, curve=curve)
         self.m0 = move[0] if move[0] is not None else t0
@@ -701,6 +702,20 @@ class Vehicle(Layer):
             c.save(); c.translate(px, py); c.rotate(heading + 90)
             c.scale(m * (1 - abs(bank) / 120), m)      # banking squeezes the wings a little
             c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, p)
+            for (ppx, ppy, pr) in self.props:
+                cx_, cy_, rr = (ppx - 0.5) * w, (ppy - 0.5) * h, pr * w
+                disc = skia.Paint(AntiAlias=True, Color4f=rgba('#3a3a3a', 0.22 * a))
+                disc.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(0.8, rr * 0.08)))
+                c.drawOval(skia.Rect(cx_ - rr, cy_ - rr * 0.16, cx_ + rr, cy_ + rr * 0.16), disc)
+                ang = (t * 2200) % 360
+                bl = skia.Paint(AntiAlias=True, Color4f=rgba('#222222', 0.45 * a), Style=skia.Paint.kStroke_Style,
+                                StrokeWidth=max(1, rr * 0.12), StrokeCap=skia.Paint.kRound_Cap)
+                bl.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(0.6, rr * 0.05)))
+                for kk in range(3):
+                    aa = math.radians(ang + kk * 120)
+                    bp_ = skia.Path(); bp_.moveTo(cx_, cy_)
+                    bp_.lineTo(cx_ + math.cos(aa) * rr, cy_ + math.sin(aa) * rr * 0.16)
+                    c.drawPath(bp_, bl)
             c.restore()
         else:
             left = tx < 0
@@ -736,3 +751,105 @@ class Vehicle(Layer):
             c.drawOval(skia.Rect(-w * 0.45, h * 0.22, w * 0.5, h * 0.36), fp)
             c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, p)
             c.restore()
+
+
+class Ship(Layer):
+    """Realistic 2.5D ship on the water (3/4-view artwork, e.g. ChatGPT render).
+    The ship sails along its own bow direction (bow_angle, screen degrees, measured from the art) at `speed`
+    px/s (at z_ref) from an anchor (lon, lat). Bobs, rolls and pitches gently; foam at the bow; a time-based
+    Kelvin wake (two spreading arms + turbulent centre foam) is emitted from the stern and stays on the water.
+    stern/bow: points in the art as fractions of image width/height."""
+    z = 51
+
+    def __init__(self, image, anchor, t0, t1, h=160, z_ref=3.5, bow_angle=15.0, speed=22.0,
+                 stern=(0.03, 0.32), bow=(0.97, 0.74), waterline=0.80, flip=False, wake_len=3.2, seed=0):
+        super().__init__(t0, t1)
+        self.image, self.anchor, self.h, self.z_ref = image, anchor, h, z_ref
+        self.ang = math.radians(bow_angle)
+        self.speed, self.stern, self.bow, self.wl, self.flip = speed, stern, bow, waterline, flip
+        self.wake_len = wake_len
+        self.rng = np.random.default_rng(seed)
+        self.jit = self.rng.random((400, 3))
+
+    def _center(self, view, tt):
+        s = 2 ** (view.z - self.z_ref)
+        x, y = pos_screen(view, self.anchor)
+        d = self.speed * s * (tt - self.t0)
+        dx, dy = math.cos(self.ang), math.sin(self.ang)
+        if self.flip:
+            dx = -dx
+        return x + dx * d, y + dy * d, s
+
+    def draw(self, c, view, t):
+        im = load_image(self.image)
+        a = fade(t, self.t0, self.t1, 0.35, 0.35)
+        if a <= 0:
+            return
+        x, y, s = self._center(view, t)
+        h = self.h * s
+        w = h * im.width() / im.height()
+        fx = -1 if self.flip else 1
+
+        def art(px, py):       # art fraction -> screen (no bob)
+            return x + fx * (px - 0.5) * w, y + (py - 0.5) * h
+        dx, dy = math.cos(self.ang) * fx, math.sin(self.ang)
+        nx, ny = -dy, dx
+        # --- wake (emitted from the stern over the last wake_len seconds, fixed on the water)
+        sx0, sy0 = art(*self.stern)
+        offx, offy = sx0 - x, sy0 - y
+        N = 70
+        for i in range(N):
+            age = (i + (t * 30) % 1) / N * self.wake_len
+            tau = t - age
+            if tau < self.t0:
+                continue
+            cx, cy, _ = self._center(view, tau)
+            ex, ey = cx + offx, cy + offy
+            k = age / self.wake_len
+            fadek = (1 - k) ** 1.6
+            j = self.jit[i]
+            # turbulent centre foam
+            r = h * (0.035 + 0.08 * k) * (0.7 + 0.6 * j[0])
+            p = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.38 * fadek * a))
+            p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(1, r * 0.6)))
+            c.drawCircle(ex + nx * (j[1] - 0.5) * r, ey + ny * (j[1] - 0.5) * r, r, p)
+            # Kelvin arms (~19.5 deg each side)
+            spread = age * self.speed * s * 0.36
+            for sgn in (-1, 1):
+                ax = ex + nx * spread * sgn
+                ay = ey + ny * spread * sgn
+                rr = h * (0.018 + 0.03 * k)
+                q = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.45 * fadek * a))
+                q.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(1, rr * 0.7)))
+                c.drawOval(skia.Rect(ax - rr * 1.6, ay - rr * 0.7, ax + rr * 1.6, ay + rr * 0.7), q)
+        # --- motion: bob, roll, pitch
+        tt = t - self.t0
+        bob = math.sin(tt * 2.1) * h * 0.010 + math.sin(tt * 3.7 + 1) * h * 0.004
+        roll = math.sin(tt * 1.6) * 1.1
+        pitch = 1 + math.sin(tt * 2.1 + 0.8) * 0.010
+        # shadow / dark water under the hull
+        bx0, by0 = art(self.stern[0], self.wl)
+        bx1, by1 = art(self.bow[0], self.bow[1])
+        sh = skia.Paint(AntiAlias=True, Color4f=rgba('#0a2633', 0.30 * a), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=h * 0.10, StrokeCap=skia.Paint.kRound_Cap)
+        sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, h * 0.05))
+        pth = skia.Path(); pth.moveTo(bx0, by0 + h * 0.03); pth.lineTo(bx1, by1 + h * 0.02)
+        c.drawPath(pth, sh)
+        # bow wave: two foamy crescents at the bow
+        bwx, bwy = art(*self.bow)
+        for sgn in (-1, 1):
+            fp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', (0.55 + 0.15 * math.sin(tt * 6)) * a),
+                            Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.5, h * 0.025), StrokeCap=skia.Paint.kRound_Cap)
+            fp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(1, h * 0.012)))
+            bp = skia.Path()
+            bp.moveTo(bwx, bwy)
+            bp.quadTo(bwx - dx * h * 0.10 + nx * sgn * h * 0.05, bwy - dy * h * 0.10 + ny * sgn * h * 0.05,
+                      bwx - dx * h * 0.28 + nx * sgn * h * 0.10, bwy - dy * h * 0.28 + ny * sgn * h * 0.10)
+            c.drawPath(bp, fp)
+        p = skia.Paint(AntiAlias=True); p.setAlphaf(a)
+        c.save()
+        c.translate(x, y + bob)
+        c.rotate(roll)
+        c.scale(fx, pitch)
+        c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, p)
+        c.restore()
