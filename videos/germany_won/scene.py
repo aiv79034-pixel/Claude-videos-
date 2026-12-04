@@ -8,6 +8,7 @@ from engine.layers import *
 from engine.dolls import Doll
 from engine.clouds import CloudField, CloudWipe
 from engine.flags import FlagChar
+from engine.countryface import CountryFace
 from engine import geo, audio
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -64,7 +65,7 @@ BRIT = '#c0262c'
 # ------------------------------------------------------------------ shots / cameras
 tB = L(6) - 0.1        # satellite -> old map (cloud wipe)
 camA = Camera([
-    dict(t=0, lon=12, lat=50, z=4.35),
+    dict(t=0, lon=10.5, lat=50.5, z=5.0),
     dict(t=L(1) - 0.1, lon=12, lat=50, z=3.75, ease='glide', dur=1.0),                 # Europe a little different
     dict(t=L(3), lon=-2.5, lat=54.5, z=5.1, ease='whip', dur=0.55),                     # Britain
     dict(t=L(4) - 0.05, lon=55, lat=58, z=3.55, ease='whip', dur=0.6),                  # Soviet Union
@@ -103,25 +104,27 @@ add = lambda s, *ls: [Lyr.append(in_shot(l, s)) for l in ls]
 # ------------------------------------------------------------------ A: satellite intro
 add(SA,
     Region(GERMANY, GREY, w('Germany', 0) - 0.05, tB, anim='flash', style='sat'),
-    Label('Germany', (10.4, 46.2), w('Germany', 0) + 0.2, L(3), style='plate', size=46),
-    Doll(doll('german_soldier'), (10.3, 49.6), w('actually', 0), L(3), h=320, z_ref=4.35,
-         exprs=[(0, 'smug'), (w('different', 1), 'happy')], arms=[(0, 'hips'), (w('different', 1), 'present')]),
+    Label('Germany', (10.4, 55.6), w('Germany', 0) + 0.2, L(3), style='plate', size=46),
     Big('A LOT', w('lot', 2), L(3) - 0.05, size=190, glow='#ff2030', rot=-6, pos=('s', W / 2, H * 0.24)),
     # Britain surrenders
     Region(UK, BRIT, L(3) + 0.25, tB, anim='flash', style='sat'),
-    Doll(doll('british_soldier'), (-1.8, 52.6), L(3) + 0.35, L(4) + 0.5, h=420, z_ref=5.1,
-         exprs=[(0, 'worried'), (w('surrenders', 3), 'sad')], arms=[(0, 'rest'), (w('surrenders', 3) - 0.1, 'raise')],
-         arm_l=[(0, 'rest'), (w('surrenders', 3) - 0.1, 'raise')], props=[(w('surrenders', 3) - 0.1, 99, 'r', 'whiteflag')]),
     # Soviet Union collapses
     Region(USSR, [(L(4), SOV), (w('collapses', 4) + 0.1, '#8d9096')], L(4) + 0.1, tB, anim='flash', style='sat'),
-    Label('USSR', (60, 61), L(4) + 0.3, w('collapses', 4) + 0.6, style='bold', size=84, z_ref=3.55),
-    FlagChar('su', (45, 56), L(4) + 0.15, w('collapses', 4) + 0.55, h=160, z_ref=3.55,
-             exprs=[(0, 'worried'), (w('collapses', 4), 'shock')], look=0.4),
+    Label('USSR', (48, 64), L(4) + 0.3, w('collapses', 4) + 0.6, style='bold', size=84, z_ref=3.55),
+    # country characters: the country itself gets a face + arms (people get dolls)
+    CountryFace((10.3, 50.6), w('Germany', 0) + 0.15, L(3), size=78, z_ref=5.0, color=GREY,
+                exprs=[(0, 'smug'), (w('different', 1), 'happy'), (w('lot', 2), 'smug')], arms='hips', look=0.3),
+    CountryFace((-1.8, 53.0), L(3) + 0.35, L(4) + 0.3, size=66, z_ref=5.1, color=BRIT,
+                exprs=[(0, 'worried'), (w('surrenders', 3), 'sad')],
+                arms=[(0, 'rest'), (w('surrenders', 3) - 0.1, 'raise')], props=[(w('surrenders', 3) - 0.1, 99, 'r', 'whiteflag')]),
+    CountryFace((75, 60), L(4) + 0.15, w('collapses', 4) + 0.6, size=125, z_ref=3.55, color=SOV,
+                exprs=[(0, 'worried'), (w('collapses', 4), 'shock')], arms=[(0, 'rest'), (w('collapses', 4), 'shock')]),
+    CountryFace((-99, 40), L(5) + 0.4, tB, size=180, z_ref=4.0, color=TEAL,
+                exprs=[(0, 'neutral'), (w('problem', 5) - 0.3, 'unimpressed')],
+                arms=[(0, 'rest'), (w('problem', 5) - 0.4, 'shrug')], look=-0.4),
     # America shrugs
     Region(USA, TEAL, L(5) + 0.35, tB, anim='flash', style='sat'),
-    Doll(doll('us_diplomat'), (-98, 38.5), w('decides', 5) - 0.1, tB, h=340, z_ref=4.0,
-         exprs=[(0, 'neutral'), (w('problem', 5) - 0.3, 'smug')], arms=[(0, 'rest'), (w('problem', 5) - 0.4, 'shrug')]),
-    Speech('Not our problem.', (-98, 46.5), w('problem', 5) - 0.2, tB - 0.2, size=48),
+    Speech('Not our problem.', (-99, 49.5), w('problem', 5) - 0.2, tB - 0.2, size=48),
 )
 Lyr.append(in_shot(Label('What if...?', ('s', W / 2, H * 0.21), w('What', 0) + 0.1, L(1) + 0.4, style='hand',
                          size=120, color='#ffd84a', rot=-5), SA))
@@ -175,11 +178,14 @@ add(SB,
 )
 # flag characters (like the references) for the country-level beats
 add(SB,
-    FlagChar('de', (13.0, 51.0), tB + 0.6, L(7) + 0.3, h=130, z_ref=3.95, exprs='smug', look=0.3),
+    CountryFace((20, 51), tB + 0.6, L(7) + 0.3, size=120, z_ref=3.95, color=GREY, exprs='smug', arms='hips', look=0.3),
+    CountryFace((104, 32), w('Japan', 8) + 0.3, L(9) + 0.4, size=120, z_ref=3.35, color=RED_JP,
+                exprs=[(0, 'smug'), (w('expand', 8), 'determined')], arms=[(0, 'rest'), (w('expand', 8), 'point')],
+                look=-0.5),
+    CountryFace((-99, 40), L(13) + 0.4, L(16), size=160, z_ref=3.7, color=TEAL,
+                exprs=[(0, 'happy'), (L(15), 'smug')], arms=[(0, 'present'), (L(15), 'hips')]),
     FlagChar('it', (12.8, 41.0), w('Italy', 7) + 0.25, L(8) + 0.2, h=120, z_ref=4.15,
              exprs=[(0, 'happy'), (w('demand', 7), 'determined')], look=-0.3),
-    FlagChar('jp', (137.5, 37.0), w('Japan', 8) + 0.1, L(9) + 0.4, h=110, z_ref=3.35,
-             exprs=[(0, 'smug'), (w('expand', 8), 'determined')], look=-0.6),
     FlagChar('de', (13, 52), L(10) - 0.1, L(13) - 0.1, h=130, z_ref=3.3, look=0.7,
              exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')]),
     FlagChar('jp', (124, 37), L(10) + 0.1, L(13) - 0.1, h=130, z_ref=3.3, look=-0.7,
