@@ -342,6 +342,12 @@ class Video:
             shot.draw_bg(c, t)
         else:
             draw_base(c, view, shot.style)
+            if getattr(shot, 'lift', None) is not None:
+                k = shot.lift(t)
+                if k > 0.01:
+                    from .terrain import terrain_warp
+                    base = terrain_warp(surf.makeImageSnapshot(), view, k, getattr(shot, 'lift_mask', None))
+                    c.drawImage(base, 0, 0)
             # cross-dissolve to the next shot's style if it changes style w/ 'fade'
         for l in self.layers:
             if not l.screen and l.active(t) and getattr(l, 'shot_ok', lambda s: True)(shot):
