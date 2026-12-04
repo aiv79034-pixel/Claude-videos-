@@ -79,9 +79,10 @@ def _eox(z, tx, ty):
         for attempt in range(4):
             try:
                 data = urllib.request.urlopen(EOX.format(z=z, x=tx, y=ty), timeout=30).read()
-                with open(p + '.tmp', 'wb') as f:
+                tmp = f'{p}.{os.getpid()}.{threading.get_ident()}.tmp'
+                with open(tmp, 'wb') as f:
                     f.write(data)
-                os.replace(p + '.tmp', p)
+                os.replace(tmp, p)
                 break
             except Exception:
                 if attempt == 3:
@@ -215,6 +216,10 @@ def tile(style, z, tx, ty):
             pass
     arr = (STYLES[style](z, tx, ty) * 255 + 0.5).astype(np.uint8)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    Image.fromarray(arr).save(p + '.tmp.png')
-    os.replace(p + '.tmp.png', p)
+    tmp = f'{p}.{os.getpid()}.{threading.get_ident()}.tmp.png'
+    Image.fromarray(arr).save(tmp)
+    try:
+        os.replace(tmp, p)
+    except OSError:
+        pass
     return arr
