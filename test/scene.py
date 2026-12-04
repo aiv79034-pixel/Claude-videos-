@@ -120,29 +120,27 @@ L.append(in_shot(Icon(os.path.join(A, 'props', 'letter.png'), (-77, 38.9), w('se
 
 # ---- C: the air base scene
 add(C_,
-    Doll(doll('airman'), ('s', 320, 1460), t_c + 0.15, t_d, h=600, exprs=[(0, 'determined'), (w('instead') - 0.2, 'smug')],
+    Doll(doll('airman'), ('s', 320, 1290), t_c + 0.15, t_d, h=560, exprs=[(0, 'determined'), (w('instead') - 0.2, 'smug')],
          arms=[(0, 'hips'), (w('instead') - 0.2, 'present')], enter='slide', slide_from=(-500, 0)),
-    Doll(doll('us_diplomat'), ('s', 770, 1470), t_c + 0.35, t_d, h=600, exprs=[(0, 'smug')], arms=[(0, 'wave')],
+    Doll(doll('us_diplomat'), ('s', 770, 1300), t_c + 0.35, t_d, h=560, exprs=[(0, 'smug')], arms=[(0, 'wave')],
          enter='slide', slide_from=(500, 0)),
-    Speech('Quietly...', ('s', 320, 800), w('quietly'), w('built') + 0.2, size=46),
+    Speech('Quietly...', ('s', 320, 680), w('quietly'), w('built') + 0.2, size=46),
     Label('Thule Air Base', ('s', W / 2, H * 0.20), w('airbase') if any(x[2] == 'airbase' for x in WORDS) else w('air'), t_d,
           style='hand', size=110, color='#ffffff', rot=-4, shadow=(3, 5, 6, 0.85)),
 )
 
 # ---- D: still there today
 add(D_,
-    Region(GRL, '#dd5a5b', t_d, DUR, anim='fade', dur=0.01, style='sat', opacity=0.55),
-    Icon(os.path.join(A, 'props', 'pin.png'), (-68.7, 76.5), t_d + 0.2, DUR, h=90, bob=3),
-    Label('Pituffik Space Base', (-68.7, 75.3), w('still'), DUR, style='plate', size=40),
-    Doll(doll('airman'), (-52, 71.0), w('still') - 0.2, DUR, h=330, exprs='happy', arms='wave'),
-    Label('still there!', ('s', W / 2, H * 0.22), w('today'), DUR, style='hand', size=96, color='#ffd84a', rot=-5),
+    Region(GRL, '#dd5a5b', t_d, 1e9, anim='fade', dur=0.01, style='sat', opacity=0.55),
+    Icon(os.path.join(A, 'props', 'pin.png'), (-68.7, 76.5), t_d + 0.2, 1e9, h=90, bob=3),
+    Label('Pituffik Space Base', (-68.7, 75.3), w('still'), 1e9, style='plate', size=40),
+    Doll(doll('airman'), (-52, 71.0), w('still') - 0.2, 1e9, h=330, exprs='happy', arms='wave'),
+    Label('still there!', ('s', W / 2, H * 0.22), w('today'), 1e9, style='hand', size=96, color='#ffd84a', rot=-5),
 )
 
 # ---- 2.5D clouds and cloud transitions
-L.append(in_shot(CloudField((-120, 0, 20, 75), 0, t_b, n=26, size=7, alt_z=(4.1, 5.2), kind='white', seed=2,
-                            opacity=0.9, fade=0.01), A_))
-L.append(in_shot(CloudField((-55, -25, 60, 78), 0, t_b, n=10, size=9, alt_z=(4.0, 4.6), kind='white', seed=7,
-                            opacity=0.95, fade=0.01), A_))
+L.append(in_shot(CloudField((-125, 5, 22, 58), 0, t_b, n=6, size=34, alt_z=(3.9, 4.6), kind='white', seed=2,
+                            opacity=0.62, fade=0.01), A_))
 L.append(CloudWipe(t_b, dur=1.0, kind='white', seed=4))
 L.append(CloudFrame(w('sent') - 0.1, w('secret') + 0.35, kind='storm', roll=0.55))
 L.append(in_shot(CloudField((-75, -55, 70, 80), t_d, DUR, n=9, size=5, alt_z=(5.6, 6.2), kind='white', seed=9,
