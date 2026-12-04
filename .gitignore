@@ -8,3 +8,7 @@ test/out/
 test/voice.wav
 test/mix.wav
 assets/sfx/*.mp3
+videos/*/lines/
+videos/*/out/
+videos/*/*.wav
+videos/*/*.log
