@@ -188,3 +188,45 @@ def reshape_body(path, out=None, flare=1.30, power=1.25, corner=0.07, ink=(29, 2
 
 if __name__ == '__main__' and len(sys.argv) > 3 and sys.argv[3] == '--reshape':
     reshape_body(sys.argv[2])
+
+
+def round_head(path, out=None):
+    """Make the (often egg-shaped) ChatGPT face a perfect circle like the reference peg dolls:
+    squash everything above the bottom of the face vertically by face_width/face_height."""
+    from PIL import Image
+    im = Image.open(path).convert('RGBA')
+    a = np.asarray(im)
+    h, w = a.shape[:2]
+    rgb = a[..., :3].astype(np.float32)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    skin = (a[..., 3] > 200) & (r > 170) & (r - b > 35) & (r - b < 130) & (g > b) & (r > g)
+    skin[int(h * 0.7):] = False
+    lab, n = ndimage.label(skin)
+    sizes = ndimage.sum(skin, lab, range(1, n + 1))
+    face = lab == int(np.argmax(sizes)) + 1
+    face = ndimage.binary_fill_holes(face)
+    ys, xs = np.nonzero(face)
+    fy0, fy1 = ys.min(), ys.max()
+    # width measured at the widest row of the face
+    widths = np.array([face[y].sum() for y in range(fy0, fy1 + 1)])
+    fw = widths.max()
+    fh = fy1 - fy0
+    # hair/hat cover the top of the face: estimate the true top from the widest row (circle-ish bottom half)
+    ywide = fy0 + int(np.argmax(widths))
+    true_h = 2 * (fy1 - ywide) if (fy1 - ywide) > fw * 0.35 else fh
+    s = min(1.0, fw / max(true_h, 1))
+    if s > 0.97:
+        im.save(out or path)
+        return out or path
+    cut = fy1 + int(fw * 0.02)
+    top = Image.fromarray(a[:cut]).resize((w, int(cut * s)), Image.LANCZOS)
+    rest = Image.fromarray(a[cut:])
+    res = Image.new('RGBA', (w, top.height + rest.height), (0, 0, 0, 0))
+    res.paste(top, (0, 0))
+    res.paste(rest, (0, top.height))
+    res.save(out or path)
+    return out or path
+
+
+if __name__ == '__main__' and len(sys.argv) > 3 and sys.argv[3] == '--round':
+    round_head(sys.argv[2])
