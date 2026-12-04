@@ -1088,3 +1088,221 @@ class Ripples(Layer):
         fp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.35 * al))
         fp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8))
         c.drawOval(skia.Rect(x - self.size * 0.45, y - self.size * 0.12, x + self.size * 0.45, y + self.size * 0.12), fp)
+
+
+# =============================================================================================
+# railway: track that drops in from above (2.5D) + articulated train following it
+_RS_CACHE = {}
+
+
+def _route_world(pts, n=24000):
+    key = tuple(pts)
+    r = _RS_CACHE.get(key)
+    if r is None:
+        from . import geo as _g
+        w = np.array([_g.W(*p) for p in pts], np.float64)
+        seg = np.hypot(*(w[1:] - w[:-1]).T)
+        cum = np.concatenate([[0], np.cumsum(seg)])
+        sm = np.linspace(0, cum[-1], n)
+        X = np.interp(sm, cum, w[:, 0]); Y = np.interp(sm, cum, w[:, 1])
+        from scipy.ndimage import gaussian_filter1d
+        X = gaussian_filter1d(X, n / 900, mode='nearest'); Y = gaussian_filter1d(Y, n / 900, mode='nearest')
+        r = (X, Y)
+        _RS_CACHE[key] = r
+    return r
+
+
+def _route_samples(view, pts, n=None):
+    """dense screen polyline along lon/lat waypoints (smoothed in world space) + cumulative screen length."""
+    X, Y = _route_world(pts)
+    x = (X - view.x) * view.S + W / 2 + view.sx
+    y = (Y - view.y) * view.S + H / 2 + view.sy
+    seg = np.hypot(np.diff(x), np.diff(y))
+    cum = np.concatenate([[0], np.cumsum(seg)])
+    return x, y, cum
+
+
+def _visible(x, y, pad=300):
+    return (x > -pad) & (x < W + pad) & (y > -pad) & (y < H + pad)
+
+
+class Track(Layer):
+    """Railway track along lon/lat waypoints. Draw-on from start (u_draw over t0..t0+draw_dur).
+    drop=True: the first `drop_len` px of sleepers fall from above with shadows (2.5D intro).
+    At low zoom it becomes a crisp dark line with white edge (like a rail map)."""
+    z = 34
+
+    def __init__(self, pts, t0, t1=1e9, draw_dur=1.0, drop=False, drop_dur=1.2, gauge=14, glow=None, ease='io'):
+        super().__init__(t0, t1)
+        self.pts, self.draw_dur, self.drop, self.drop_dur, self.gauge, self.glow = pts, draw_dur, drop, drop_dur, gauge, glow
+        self.ease = ease
+
+    def draw(self, c, view, t):
+        al = fade(t, self.t0, self.t1, 0.01, 0.3)
+        x, y, cum = _route_samples(view, self.pts)
+        Ltot = cum[-1]
+        vis = _visible(x, y)
+        k = ease_io((t - self.t0) / max(1e-3, self.draw_dur), 2) if (self.ease == 'io' and not self.drop) else clamp((t - self.t0) / self.draw_dur)
+        Lk = Ltot * k
+        # with drop: ballast/rails exist only where sleepers have already landed (0.35 s behind the front)
+        Lland = Ltot * clamp((t - 0.35 - self.t0) / self.draw_dur) if self.drop else Lk
+        m = (cum <= Lland) & vis
+        if m.sum() < 2:
+            return
+        xs, ys = x[m], y[m]
+        path = skia.Path(); path.moveTo(xs[0], ys[0])
+        brk = np.nonzero(np.diff(np.nonzero(m)[0]) > 1)[0]
+        for q in range(1, len(xs)):
+            if (q - 1) in brk:
+                path.moveTo(xs[q], ys[q])
+            else:
+                path.lineTo(xs[q], ys[q])
+        g = self.gauge
+        if self.glow:
+            gp = skia.Paint(AntiAlias=True, Color4f=rgba(self.glow, 0.55 * al), Style=skia.Paint.kStroke_Style,
+                            StrokeWidth=g * 2.6, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+            gp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, g * 0.9))
+            c.drawPath(path, gp)
+        # ballast bed
+        bp = skia.Paint(AntiAlias=True, Color4f=rgba('#5b5048', 0.85 * al), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=g * 1.9, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+        sh = skia.Paint(bp); sh.setColor4f(rgba('#000000', 0.35 * al)); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4))
+        c.save(); c.translate(3, 4); c.drawPath(path, sh); c.restore()
+        c.drawPath(path, bp)
+        # sleepers (ties), each one can drop in from above
+        spacing = max(6.0, g * 0.75)
+        idx_vis = np.nonzero(vis)[0]
+        s_lo = cum[idx_vis[0]] if len(idx_vis) else 0
+        s_hi = min(Lk, cum[idx_vis[-1]] if len(idx_vis) else 0)
+        nsl = int(Lk / spacing)
+        tp = skia.Paint(AntiAlias=True, Color4f=rgba('#6e4a2c', al), Style=skia.Paint.kStroke_Style, StrokeWidth=max(2, g * 0.34),
+                        StrokeCap=skia.Paint.kButt_Cap)
+        for i in range(int(s_lo / spacing), int(s_hi / spacing) + 1):
+            if spacing > 0 and g < 5:
+                break                        # far away: no individual sleepers
+            s = i * spacing
+            j = min(len(cum) - 2, np.searchsorted(cum, s))
+            px, py = x[j], y[j]
+            dx, dy = x[j + 1] - x[j], y[j + 1] - y[j]
+            dl = math.hypot(dx, dy) or 1
+            nx, ny = -dy / dl, dx / dl
+            off, sa = 0.0, al
+            if self.drop:
+                # sleeper i lands at time t0 + (s/Ltot)*draw_dur; it falls during the 0.35 s before
+                land = self.t0 + (s / max(1, Ltot)) * self.draw_dur
+                f = clamp((t - (land - 0.35)) / 0.35)
+                if f <= 0:
+                    continue
+                off = (1 - ease_out(f, 2)) * 220
+                sa = al * clamp(f * 2)
+            hw = g * 0.95
+            sp = skia.Paint(tp); sp.setAlphaf(sa)
+            if off > 0.5:
+                shp = skia.Paint(tp); shp.setColor4f(rgba('#000000', 0.3 * sa))
+                pth = skia.Path(); pth.moveTo(px - nx * hw + off * 0.2, py - ny * hw + off * 0.3); pth.lineTo(px + nx * hw + off * 0.2, py + ny * hw + off * 0.3)
+                c.drawPath(pth, shp)
+            pth = skia.Path(); pth.moveTo(px - nx * hw, py - ny * hw - off); pth.lineTo(px + nx * hw, py + ny * hw - off)
+            c.drawPath(pth, sp)
+        # two steel rails
+        landed = Lk
+        if self.drop:
+            frac = clamp((t - self.t0 - 0.35) / self.draw_dur)
+            landed = Ltot * frac
+        mr = (cum <= Lland) & vis
+        if mr.sum() >= 2:
+            ids = np.nonzero(mr)[0]
+            rx, ry = x[mr], y[mr]
+            for sgn in (-1, 1):
+                rp = skia.Path()
+                for q in range(len(rx)):
+                    j = ids[q]
+                    dx = x[min(j + 1, len(x) - 1)] - x[max(j - 1, 0)]; dy = y[min(j + 1, len(y) - 1)] - y[max(j - 1, 0)]
+                    dl = math.hypot(dx, dy) or 1
+                    nx, ny = -dy / dl, dx / dl
+                    X, Y = rx[q] + sgn * nx * g * 0.45, ry[q] + sgn * ny * g * 0.45
+                    (rp.moveTo if q == 0 else rp.lineTo)(X, Y)
+                c.drawPath(rp, skia.Paint(AntiAlias=True, Color4f=rgba('#2b2f33', al), Style=skia.Paint.kStroke_Style,
+                                          StrokeWidth=max(1.5, g * 0.22), StrokeJoin=skia.Paint.kRound_Join))
+                c.drawPath(rp, skia.Paint(AntiAlias=True, Color4f=rgba('#d9dee2', al), Style=skia.Paint.kStroke_Style,
+                                          StrokeWidth=max(0.8, g * 0.09), StrokeJoin=skia.Paint.kRound_Join))
+
+
+class Train(Layer):
+    """Articulated train on a Track: a locomotive + n carriages, each placed and rotated at its own point of
+    the curve (so the train bends through turns). Moves from u0 to u1 (fraction of the route) between m0..m1.
+    car_len = locomotive length in screen px; gentle sway, contact shadow, motion streaks when fast."""
+    z = 52
+
+    def __init__(self, pts, t0, t1, move, loco, carriage, n_cars=3, car_len=150, gap=0.06):
+        super().__init__(t0, t1)
+        self.pts, self.move = pts, move          # move = (m0, m1, u0, u1, ease)
+        self.loco, self.car, self.n, self.car_len, self.gap = loco, carriage, n_cars, car_len, gap
+
+    def draw(self, c, view, t):
+        m0, m1, u0, u1 = self.move[:4]
+        ez = self.move[4] if len(self.move) > 4 else 'io'
+        x, y, cum = _route_samples(view, self.pts)
+        L = cum[-1]
+        k = clamp((t - m0) / max(1e-3, m1 - m0))
+        k = ease_io(k, 2) if ez == 'io' else k
+        head = (u0 + (u1 - u0) * k) * L
+        al = fade(t, self.t0, self.t1, 0.25, 0.25)
+        lo, ca = load_image(self.loco), load_image(self.car)
+        Ll = self.car_len
+        Lc = Ll * (ca.height() / ca.width()) / (lo.height() / lo.width())
+        wpx = Ll * lo.width() / lo.height()
+        speed = abs(u1 - u0) * L / max(0.1, m1 - m0) if m0 <= t <= m1 else 0
+        cars = [(lo, Ll)] + [(ca, Lc)] * self.n
+        s = head
+        for idx, (im, ln) in enumerate(cars):
+            centre = s - ln / 2
+            if centre < 0:
+                break
+            j = min(len(cum) - 2, max(0, np.searchsorted(cum, centre)))
+            a = min(len(cum) - 1, np.searchsorted(cum, centre + ln * 0.45))
+            b = max(0, np.searchsorted(cum, centre - ln * 0.45))
+            ang = math.degrees(math.atan2(y[a] - y[b], x[a] - x[b])) + 90
+            px, py = x[j], y[j]
+            sway = math.sin(t * 9 + idx * 1.3) * 0.6
+            c.save(); c.translate(px, py); c.rotate(ang + sway)
+            sp = skia.Paint(AntiAlias=True)
+            sp.setColorFilter(skia.ColorFilters.Blend(skia.Color4f(0, 0, 0, 1).toColor(), skia.BlendMode.kSrcIn))
+            sp.setAlphaf(0.35 * al); sp.setImageFilter(skia.ImageFilters.Blur(wpx * 0.12, wpx * 0.12))
+            c.drawImageRect(im, skia.Rect(-wpx / 2 + wpx * 0.12, -ln / 2 + wpx * 0.18, wpx / 2 + wpx * 0.12, ln / 2 + wpx * 0.18), SAMP, sp)
+            p = skia.Paint(AntiAlias=True); p.setAlphaf(al)
+            if speed > 900:
+                p.setImageFilter(skia.ImageFilters.Blur(0.1, min(10, speed / 400)))
+            c.drawImageRect(im, skia.Rect(-wpx / 2, -ln / 2, wpx / 2, ln / 2), SAMP, p)
+            c.restore()
+            s -= ln * (1 + self.gap)
+
+
+class Clock(Layer):
+    """Simple analog clock icon with spinning hands (time zones)."""
+    screen = True
+    z = 88
+
+    def __init__(self, pos, t0, t1, r=80, speed=6.0):
+        super().__init__(t0, t1)
+        self.pos, self.r, self.speed = pos, r, speed
+
+    def draw(self, c, view, t):
+        x, y = pos_screen(view, self.pos)
+        s = pop((t - self.t0) / 0.3) * (clamp((self.t1 - t) / 0.2))
+        if s <= 0:
+            return
+        r = self.r * s
+        sh = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.35)); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
+        c.drawCircle(x + 4, y + 6, r, sh)
+        c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff')))
+        c.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Color4f=rgba('#1e1e1e'), Style=skia.Paint.kStroke_Style, StrokeWidth=r * 0.09))
+        for i in range(12):
+            a = i / 12 * 2 * math.pi
+            c.drawCircle(x + math.cos(a) * r * 0.78, y + math.sin(a) * r * 0.78, r * 0.04, skia.Paint(AntiAlias=True, Color4f=rgba('#1e1e1e')))
+        tt = (t - self.t0) * self.speed
+        for ln, wd, sp in ((0.62, 0.07, 1.0), (0.42, 0.10, 1 / 12)):
+            a = tt * sp * 2 * math.pi - math.pi / 2
+            p = skia.Path(); p.moveTo(x, y); p.lineTo(x + math.cos(a) * r * ln, y + math.sin(a) * r * ln)
+            c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba('#1e1e1e'), Style=skia.Paint.kStroke_Style, StrokeWidth=r * wd,
+                                     StrokeCap=skia.Paint.kRound_Cap))
+        c.drawCircle(x, y, r * 0.07, skia.Paint(AntiAlias=True, Color4f=rgba('#e23b30')))
