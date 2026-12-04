@@ -435,6 +435,19 @@ def _draw_prop(c, kind, hand, side, h, lw, alpha, t):
         fl.close()
         c.drawPath(fl, skia.Paint(AntiAlias=True, Color4f=rgba('#f7f7f2', alpha)))
         c.drawPath(fl, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 0.8))
+    elif kind == 'shovel':
+        hp = skia.Paint(AntiAlias=True, Color4f=rgba('#7a4a22', alpha), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=lw * 1.5, StrokeCap=skia.Paint.kRound_Cap)
+        tip = (x + side * h * 0.10, y + h * 0.30)
+        pth = skia.Path(); pth.moveTo(x - side * h * 0.05, y - h * 0.18); pth.lineTo(*tip)
+        c.drawPath(pth, hp)
+        blade = skia.Path()
+        bx, by = tip
+        blade.moveTo(bx - h * 0.055, by - h * 0.01); blade.lineTo(bx + h * 0.055, by - h * 0.01)
+        blade.quadTo(bx + h * 0.06, by + h * 0.10, bx, by + h * 0.14)
+        blade.quadTo(bx - h * 0.06, by + h * 0.10, bx - h * 0.055, by - h * 0.01); blade.close()
+        c.drawPath(blade, skia.Paint(AntiAlias=True, Color4f=rgba('#9aa3ab', alpha)))
+        c.drawPath(blade, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 0.8))
     elif kind == 'glove':
         c.drawCircle(x, y, lw * 4, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', alpha)))
         c.drawCircle(x, y, lw * 4, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw))

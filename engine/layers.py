@@ -880,3 +880,176 @@ class Ship(Layer):
         c.scale(fx, pitch)
         c.drawImageRect(im, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), SAMP, p)
         c.restore()
+
+
+# =============================================================================================
+# "fact" series (v01/v04/v09-v12) pieces
+class FlyText(Layer):
+    """Big text that drops in THROUGH the camera (starts huge + blurred above, shrinks down into place),
+    holds with a slow push, then explodes outward letter by letter / flies back through the camera.
+    pos = ('s', x, y) or (lon,lat). out: 'spread' (letters fly apart, v01 ENEMIES) | 'fly' (zoom past camera)."""
+    screen = True
+    z = 90
+
+    def __init__(self, text, t0, t1, pos=('s', W / 2, H * 0.30), size=150, color='#ffffff', glow='#ff2030',
+                 fontname='Roboto-Black', out='spread', rot=-4, stroke=None):
+        super().__init__(t0, t1)
+        self.text, self.pos, self.size, self.color, self.glow = text, pos, size, color, glow
+        self.fontname, self.out, self.rot, self.stroke = fontname, out, rot, stroke
+
+    def draw(self, c, view, t):
+        x, y = pos_screen(view, self.pos)
+        k_in = clamp((t - self.t0) / 0.35)
+        k_out = clamp((t - (self.t1 - 0.45)) / 0.45)
+        e_in = ease_out(k_in, 3)
+        s = 1 + 5.0 * (1 - e_in) ** 2 + 0.04 * clamp((t - self.t0) / max(0.1, self.t1 - self.t0))
+        dy = -H * 0.35 * (1 - e_in) ** 2
+        a = clamp(k_in * 1.6)
+        blur = 14 * (1 - e_in) ** 2
+        f = font(self.fontname, self.size)
+        letters = list(self.text)
+        total = text_width(self.text, f)
+        xx = -total / 2
+        c.save()
+        c.translate(x, y + dy)
+        c.rotate(self.rot)
+        c.scale(s, s)
+        for i, ch in enumerate(letters):
+            cw = f.measureText(ch)
+            ox, oy, al, sc = 0.0, 0.0, a, 1.0
+            if k_out > 0:
+                if self.out == 'spread':
+                    rel = (xx + cw / 2) / max(1, total / 2)
+                    ox = rel * W * 0.9 * k_out ** 1.6
+                    oy = math.sin(i * 1.7) * 40 * k_out
+                    al = a * (1 - k_out)
+                    sc = 1 - 0.4 * k_out
+                else:
+                    sc = 1 + 4 * k_out ** 2
+                    al = a * (1 - k_out)
+            p = skia.Paint(AntiAlias=True)
+            c.save()
+            c.translate(xx + cw / 2 + ox, oy)
+            c.scale(sc, sc)
+            if blur > 0.5:
+                c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur)))
+            draw_text(c, ch, 0, 0, f, self.color, al, glow=(16, self.glow, 0.95) if self.glow else None,
+                      shadow=(0, 5, 8, 0.45), stroke=self.stroke)
+            if blur > 0.5:
+                c.restore()
+            c.restore()
+            xx += cw
+        c.restore()
+
+
+class FlagRegion(Layer):
+    """Country filled with its (waving) flag, white outline + shadow (v12 USA)."""
+    z = 11
+
+    def __init__(self, geom, code, t0, t1=1e9, dur=0.4, wave=1.0, opacity=1.0):
+        super().__init__(t0, t1)
+        self.geom, self.code, self.dur, self.wave, self.opacity = geom, code, dur, wave, opacity
+        self.key = id(self)
+
+    def draw(self, c, view, t):
+        from .flags import flag_image
+        a = smooth((t - self.t0) / self.dur) * (clamp((self.t1 - t) / 0.3) if self.t1 < 1e8 else 1)
+        if a <= 0:
+            return
+        path = geom_path(self.geom, view, self.key)
+        # flag is sized to the largest landmass (so Alaska/Hawaii don't blow up the USA flag)
+        g = self.geom
+        if hasattr(g, 'geoms'):
+            big = max(q.area for q in g.geoms)
+            from shapely.geometry import MultiPolygon as _MP
+            main = _MP([q for q in g.geoms if q.area >= 0.08 * big])
+        else:
+            main = g
+        mpath = geom_path(main, view, ('main', self.key))
+        b = mpath.computeTightBounds()
+        if b.width() < 2:
+            return
+        sp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.45 * a))
+        sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
+        c.save(); c.translate(4, 6); c.drawPath(path, sp); c.restore()
+        im = flag_image(self.code)
+        c.save()
+        c.clipPath(path, doAntiAlias=True)
+        sc = max(b.width() / im.width(), b.height() / im.height()) * 1.08
+        wf, hf = im.width() * sc, im.height() * sc
+        N = 30
+        for i in range(N):
+            u0, u1 = i / N, (i + 1) / N
+            off = math.sin(u0 * 6 - t * 4.0) * hf * 0.03 * self.wave
+            shade = 0.86 + 0.14 * math.cos(u0 * 6 - t * 4.0)
+            p = skia.Paint(AntiAlias=True); p.setAlphaf(a * self.opacity)
+            p.setColorFilter(skia.ColorFilters.Matrix([shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, 1, 0]))
+            c.drawImageRect(im, skia.Rect(u0 * im.width(), 0, u1 * im.width() + 0.5, im.height()),
+                            skia.Rect(b.centerX() - wf / 2 + u0 * wf, b.centerY() - hf / 2 + off,
+                                      b.centerX() - wf / 2 + u1 * wf + 0.6, b.centerY() + hf / 2 + off), SAMP, p)
+        c.restore()
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.95 * a), Style=skia.Paint.kStroke_Style,
+                                    StrokeWidth=3, StrokeJoin=skia.Paint.kRound_Join))
+
+
+class Laser(Layer):
+    """Glowing beam drawn between two points (v12 purple line); draws on, pulses."""
+    z = 45
+
+    def __init__(self, a, b, t0, t1=1e9, color='#c15cff', dur=0.5, width=7):
+        super().__init__(t0, t1)
+        self.a, self.b, self.color, self.dur, self.width = a, b, color, dur, width
+
+    def draw(self, c, view, t):
+        k = ease_out((t - self.t0) / self.dur, 2)
+        al = clamp((self.t1 - t) / 0.3) if self.t1 < 1e8 else 1
+        (ax, ay), (bx, by) = pos_screen(view, self.a), pos_screen(view, self.b)
+        ex, ey = ax + (bx - ax) * k, ay + (by - ay) * k
+        pulse = 0.85 + 0.15 * math.sin(t * 9)
+        for wdt, col, aa, blur in ((self.width * 4, self.color, 0.45, 14), (self.width * 1.6, self.color, 0.9, 3),
+                                   (self.width * 0.6, '#ffffff', 1.0, 0)):
+            p = skia.Paint(AntiAlias=True, Color4f=rgba(col, aa * al * pulse), Style=skia.Paint.kStroke_Style,
+                           StrokeWidth=wdt, StrokeCap=skia.Paint.kRound_Cap)
+            if blur:
+                p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+            pth = skia.Path(); pth.moveTo(ax, ay); pth.lineTo(ex, ey)
+            c.drawPath(pth, p)
+
+
+class PinDrop(Layer):
+    """Red map pin that drops in with a bounce + a pulsing ring (v10 style marker)."""
+    z = 66
+
+    def __init__(self, pos, t0, t1=1e9, h=110, color='#e23b30'):
+        super().__init__(t0, t1)
+        self.pos, self.h, self.color = pos, h, color
+
+    def draw(self, c, view, t):
+        k = clamp((t - self.t0) / 0.35)
+        if k <= 0:
+            return
+        x, y = pos_screen(view, self.pos)
+        drop = (1 - ease_out(k, 3)) * -H * 0.25
+        al = clamp((self.t1 - t) / 0.25) if self.t1 < 1e8 else 1
+        ring = ((t - self.t0) * 1.2) % 1
+        rp = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, 0.6 * (1 - ring) * al), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=4)
+        c.drawOval(skia.Rect(x - 70 * ring, y - 22 * ring, x + 70 * ring, y + 22 * ring), rp)
+        h = self.h
+        c.save(); c.translate(x, y + drop)
+        p = skia.Path()
+        p.moveTo(0, 0); p.cubicTo(-h * 0.25, -h * 0.35, -h * 0.38, -h * 0.5, -h * 0.38, -h * 0.68)
+        p.cubicTo(-h * 0.38, -h * 0.92, h * 0.38, -h * 0.92, h * 0.38, -h * 0.68)
+        p.cubicTo(h * 0.38, -h * 0.5, h * 0.25, -h * 0.35, 0, 0); p.close()
+        sh = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.4 * al))
+        sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5))
+        c.save(); c.translate(4, 5); c.drawPath(p, sh); c.restore()
+        c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba(self.color, al)))
+        hl = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.25 * al))
+        c.drawOval(skia.Rect(-h * 0.28, -h * 0.86, -h * 0.02, -h * 0.62), hl)
+        c.drawCircle(0, -h * 0.68, h * 0.14, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', al)))
+        c.restore()
+
+
+LABEL_STYLES['pencil'] = dict(font='GochiHand', size=78, color='#ffffff', shadow=(2, 4, 5, 0.7), write=True)
+LABEL_STYLES['plate_bold'] = dict(font='Roboto-Bold', size=44, color='#1e1e1e', plate=True)
