@@ -421,6 +421,7 @@ def _draw_prop(c, kind, hand, side, h, lw, alpha, t):
     elif kind == 'whiteflag':
         st = skia.Paint(AntiAlias=True, Color4f=rgba('#6b3f1f', alpha), Style=skia.Paint.kStroke_Style,
                         StrokeWidth=lw * 1.1, StrokeCap=skia.Paint.kRound_Cap)
+        h = h * 1.5
         top = (x + side * h * 0.02, y - h * 0.42)
         pole = skia.Path(); pole.moveTo(x, y + h * 0.03); pole.lineTo(*top)
         c.drawPath(pole, st)

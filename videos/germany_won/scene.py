@@ -1,0 +1,218 @@
+"""What if Germany actually won World War Two?
+python3 videos/germany_won/scene.py stills t1,t2 [dir] | render out.mp4 [f0 f1] | prefetch | frames | mix
+"""
+import os, sys, json
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+from engine.render import *
+from engine.layers import *
+from engine.dolls import Doll
+from engine.clouds import CloudField, CloudWipe
+from engine import geo, audio
+
+D = os.path.dirname(os.path.abspath(__file__))
+A = os.path.join(D, '..', '..', 'assets')
+T = json.load(open(os.path.join(D, 'timing.json')))
+WORDS = [tuple(x) for x in T['words']]
+LN = [l[0] for l in T['lines']]
+LE = [l[1] for l in T['lines']]
+
+
+def L(i):
+    return LN[i]
+
+
+def w(word, line=None, n=0):
+    """start of a word (optionally searched only inside script line `line`)"""
+    lo, hi = (LN[line] - 0.05, LE[line] + 0.05) if line is not None else (-1, 1e9)
+    k = 0
+    for (a, b, x) in WORDS:
+        if lo <= a <= hi and x.strip('.,?!$').lower() == word.lower():
+            if k == n:
+                return a
+            k += 1
+    raise KeyError(word)
+
+
+doll = lambda n: os.path.join(A, 'dolls', n + '.png')
+DUR = round(LE[-1] + 1.2, 2)
+
+C = geo.countries_union
+GERMANY = geo.country('Germany')
+GERMAN_SPHERE = C('Germany', 'France', 'Belgium', 'Netherlands', 'Luxembourg', 'Denmark', 'Norway', 'Poland', 'Czechia',
+                  'Austria', 'Slovakia', 'Hungary', 'Lithuania', 'Latvia', 'Estonia', 'Belarus', 'Ukraine', 'Slovenia',
+                  'Croatia', 'Serbia', 'Bosnia and Herz.', 'Romania', 'Bulgaria', 'Moldova')
+ITALY = geo.country('Italy')
+ITALIAN_SPHERE = C('Italy', 'Albania', 'Greece', 'Montenegro', 'Libya', 'Tunisia', 'Egypt', 'Kosovo')
+JAPAN = geo.country('Japan')
+JAPAN_SPHERE = C('Japan', 'South Korea', 'North Korea', 'China', 'Taiwan', 'Mongolia', 'Vietnam', 'Laos', 'Cambodia',
+                 'Thailand', 'Myanmar', 'Malaysia', 'Indonesia', 'Philippines')
+UK = geo.country('United Kingdom')
+USSR = C('Russia', 'Ukraine', 'Belarus', 'Lithuania', 'Latvia', 'Estonia', 'Moldova', 'Georgia', 'Armenia', 'Azerbaijan',
+         'Kazakhstan', 'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan')
+RUSSIA = geo.country('Russia')
+USA = geo.country('United States of America')
+
+GREY = '#5c6068'      # Germany
+GREEN = '#3f8a4a'     # Italy
+RED_JP = '#c0392b'    # Japan
+TEAL = '#14a39a'      # USA
+SOV = '#b3262b'       # USSR
+BRIT = '#c0262c'
+
+# ------------------------------------------------------------------ shots / cameras
+tB = L(6) - 0.1        # satellite -> old map (cloud wipe)
+camA = Camera([
+    dict(t=0, lon=12, lat=50, z=4.35),
+    dict(t=L(1) - 0.1, lon=12, lat=50, z=3.75, ease='glide', dur=1.0),                 # Europe a little different
+    dict(t=L(3), lon=-2.5, lat=54.5, z=5.1, ease='whip', dur=0.55),                     # Britain
+    dict(t=L(4) - 0.05, lon=55, lat=58, z=3.55, ease='whip', dur=0.6),                  # Soviet Union
+    dict(t=L(5) + 0.3, lon=-97, lat=40, z=4.0, ease='fly', dur=1.2),                    # America
+    dict(t=tB - 0.6, lon=-90, lat=42, z=4.4, ease='glide', dur=0.8),
+])
+camA.shake(w('lot', 2), 0.35, 18)
+
+camB = Camera([
+    dict(t=tB, lon=14, lat=50, z=3.95),
+    dict(t=L(7), lon=17, lat=39, z=4.15, ease='glide', dur=0.9),                        # Mediterranean
+    dict(t=L(8), lon=118, lat=28, z=3.35, ease='fly', dur=1.4),                         # Asia
+    dict(t=L(9), lon=70, lat=36, z=3.3, ease='glide', dur=1.1),                        # interesting: world
+    dict(t=L(12) + 0.2, lon=72, lat=38, z=3.5, ease='glide', dur=1.0),                  # friendship crack
+    dict(t=L(13), lon=-97, lat=38, z=3.7, ease='fly', dur=1.3),                         # America
+    dict(t=L(15), lon=-95, lat=32, z=3.3, ease='glide', dur=1.0),                      # oceans
+    dict(t=L(16), lon=-25, lat=45, z=3.2, ease='glide', dur=1.0),                      # cold war US-USSR
+    dict(t=L(17), lon=20, lat=38, z=2.95, ease='glide', dur=1.0),                       # three-way
+    dict(t=L(18), lon=20, lat=50, z=4.2, ease='glide', dur=1.4),                        # occupation (somber)
+    dict(t=L(20), lon=45, lat=36, z=3.25, ease='glide', dur=1.6),                        # pull back
+], drift=0.03)
+camB.shake(w('three-way'), 0.3, 10)
+
+shots = [Shot(0, tB, camA, 'sat'), Shot(tB, DUR, camB, 'vintage')]
+SA, SB = shots
+
+
+def in_shot(layer, s):
+    layer.shot_ok = lambda shot, s=s: shot is s
+    return layer
+
+
+Lyr = []
+add = lambda s, *ls: [Lyr.append(in_shot(l, s)) for l in ls]
+
+# ------------------------------------------------------------------ A: satellite intro
+add(SA,
+    Region(GERMANY, GREY, w('Germany', 0) - 0.05, tB, anim='flash', style='sat'),
+    Label('Germany', (10.4, 46.2), w('Germany', 0) + 0.2, L(3), style='plate', size=46),
+    Doll(doll('german_soldier'), (10.3, 49.6), w('actually', 0), L(3), h=320, z_ref=4.35,
+         exprs=[(0, 'smug'), (w('different', 1), 'happy')], arms=[(0, 'hips'), (w('different', 1), 'present')]),
+    Big('A LOT', w('lot', 2), L(3) - 0.05, size=190, glow='#ff2030', rot=-6, pos=('s', W / 2, H * 0.24)),
+    # Britain surrenders
+    Region(UK, BRIT, L(3) + 0.25, tB, anim='flash', style='sat'),
+    Doll(doll('british_soldier'), (-1.8, 52.6), L(3) + 0.35, L(4) + 0.5, h=420, z_ref=5.1,
+         exprs=[(0, 'worried'), (w('surrenders', 3), 'sad')], arms=[(0, 'rest'), (w('surrenders', 3) - 0.1, 'raise')],
+         arm_l=[(0, 'rest'), (w('surrenders', 3) - 0.1, 'raise')], props=[(w('surrenders', 3) - 0.1, 99, 'r', 'whiteflag')]),
+    # Soviet Union collapses
+    Region(USSR, [(L(4), SOV), (w('collapses', 4) + 0.1, '#8d9096')], L(4) + 0.1, tB, anim='flash', style='sat'),
+    Label('USSR', (60, 61), L(4) + 0.3, w('collapses', 4) + 0.6, style='bold', size=84, z_ref=3.55),
+    Doll(doll('soviet_soldier'), (40, 55), L(4) + 0.2, tB, h=300, z_ref=3.55, exprs=[(0, 'shock')], arms='shock',
+         grey_at=w('collapses', 4) + 0.15),
+    # America shrugs
+    Region(USA, TEAL, L(5) + 0.35, tB, anim='flash', style='sat'),
+    Doll(doll('us_diplomat'), (-98, 38.5), w('decides', 5) - 0.1, tB, h=340, z_ref=4.0,
+         exprs=[(0, 'neutral'), (w('problem', 5) - 0.3, 'smug')], arms=[(0, 'rest'), (w('problem', 5) - 0.4, 'shrug')]),
+    Speech('Not our problem.', (-98, 46.5), w('problem', 5) - 0.2, tB - 0.2, size=48),
+)
+Lyr.append(in_shot(Label('What if...?', ('s', W / 2, H * 0.21), w('What', 0) + 0.1, L(1) + 0.4, style='hand',
+                         size=120, color='#ffd84a', rot=-5), SA))
+Lyr.append(in_shot(Scribble(('s', W / 2 + 10, H * 0.21 + 30), 430, w('What', 0) + 0.6, L(1) + 0.4, color='#ffd84a'), SA))
+Lyr.append(CloudWipe(tB, dur=1.0, kind='white', seed=4))
+
+# ------------------------------------------------------------------ B: old map, the new world order
+add(SB,
+    Region(GERMAN_SPHERE, GREY, tB + 0.15, DUR, anim='wipe', dur=1.1, origin=(13.4, 52.5), style='vintage'),
+    Label('GERMANY', (16, 51), tB + 0.8, L(9), style='ink', size=64, z_ref=3.95, rot=-6),
+    Doll(doll('german_soldier'), (12.5, 49.0), tB + 0.5, L(7) + 0.2, h=420, z_ref=3.95, exprs='smug', arms='hips'),
+    Region(ITALIAN_SPHERE, GREEN, w('Italy', 7) + 0.1, DUR, anim='wipe', dur=1.0, origin=(12.5, 41.9), style='vintage'),
+    Label('ITALY', (13.5, 42.6), w('Italy', 7) + 0.6, L(9), style='ink', size=54, z_ref=4.15, rot=-35),
+    Label('Mediterranean', (18.5, 35.2), w('Mediterranean', 7), L(8), style='ink', size=48, z_ref=4.15, rot=-4),
+    Doll(doll('italian_soldier'), (14.0, 40.0), w('Italy', 7) + 0.2, L(8) + 0.4, h=430, z_ref=4.15,
+         exprs=[(0, 'happy'), (w('demand', 7), 'determined')], arms=[(0, 'rest'), (w('demand', 7), 'fist')]),
+    Region(JAPAN_SPHERE, RED_JP, w('Japan', 8) + 0.2, DUR, anim='wipe', dur=1.3, origin=(139.7, 35.7), style='vintage'),
+    Label('JAPAN', (104, 34), w('expand', 8), L(9), style='ink', size=60, z_ref=3.35, rot=-4),
+    Doll(doll('japanese_officer'), (138.5, 34.6), w('Japan', 8), L(9) + 0.3, h=330, z_ref=3.35,
+         exprs=[(0, 'smug'), (w('expand', 8), 'determined')], arms=[(0, 'rest'), (w('expand', 8), 'point')]),
+    # "interesting": both dolls on the world map
+    Doll(doll('german_soldier'), (12, 49), L(10) - 0.1, L(13) - 0.1, h=260, z_ref=3.3,
+         exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')],
+         arms=[(0, 'rest'), (L(11), 'point'), (L(12) + 0.4, 'cross')], look=0.6),
+    Doll(doll('japanese_officer'), (121, 36), L(10) + 0.1, L(13) - 0.1, h=260, z_ref=3.3, flip=True,
+         exprs=[(0, 'neutral'), (L(11), 'angry'), (L(12) + 0.4, 'suspicious')],
+         arms=[(0, 'rest'), (L(11), 'point'), (L(12) + 0.4, 'cross')], look=0.6),
+    Label('best friends?', ('s', W / 2, H * 0.24), w('best', 10), L(11) - 0.1, style='hand', size=110, color='#ffd84a',
+          rot=-5),
+    Region(RUSSIA, [(L(11), '#8d9096'), (L(11) + 0.2, '#a8343a')], L(11), L(12) + 0.3, anim='fade', dur=0.3,
+           style='vintage', pulse=True, opacity=0.85),
+    Route([(75, 52), (78, 40), (88, 28)], w('friendship', 12), L(13) - 0.1, draw_dur=0.9, color='#d92a2a', width=8,
+          dashed=False, head=False, curve=0.05),
+    # America: economy, military, ocean
+    Region(USA, TEAL, L(13) + 0.2, DUR, anim='flash', style='vintage'),
+    Label('USA', (-99, 40), L(13) + 0.5, DUR, style='serif', size=60, z_ref=3.7),
+    Doll(doll('us_diplomat'), (-104, 35.5), w('economy', 13) - 0.3, L(16), h=380, z_ref=3.7, exprs='happy',
+         arms=[(0, 'present')]),
+    Label('$$$', (-104, 47.5), w('economy', 13), L(15), style='hand', size=96, color='#ffd84a', z_ref=3.7, rot=-6),
+    Doll(doll('airman'), (-90, 35.5), w('military', 14) - 0.2, L(16), h=380, z_ref=3.7, exprs='determined', arms='hips'),
+    Label('Atlantic', (-48, 30), w('ocean', 15), L(16) + 0.3, style='hand', size=76, color='#ffffff', z_ref=3.3, rot=-6),
+    Label('Pacific', (-135, 25), w('ocean', 15) + 0.15, L(16) + 0.3, style='hand', size=76, color='#ffffff', z_ref=3.3,
+          rot=6),
+    Arrow((-60, 22), (-78, 30), w('ocean', 15) + 0.1, L(16) + 0.3, width=7, bulge=0.25),
+    Arrow((-130, 18), (-118, 28), w('ocean', 15) + 0.25, L(16) + 0.3, width=7, bulge=-0.25),
+    # the Cold War that would NOT happen
+    Region(USSR, SOV, L(16) + 0.1, L(17) + 0.1, anim='flash', style='vintage'),
+    Route([(-95, 42), (-20, 65), (45, 58)], w('Cold', 16), L(17), draw_dur=0.8, color='#ff3b30', width=7, dashed=True,
+          head=False, curve=0.1),
+    Big('X', w('Union', 16), L(17) + 0.1, size=520, glow='#ff2030', color='#ff3b30', rot=0, pos=('s', W / 2, H * 0.47)),
+    # three-way Cold War
+    Route([(-95, 40), (12, 50)], w('three-way', 17) + 0.2, DUR, draw_dur=0.6, color='#ff3b30', width=7, head=False, curve=0.1),
+    Route([(12, 50), (128, 36)], w('Germany', 17), DUR, draw_dur=0.6, color='#ff3b30', width=7, head=False, curve=0.1),
+    Route([(128, 36), (-95, 40)], w('Japan', 17), DUR, draw_dur=0.6, color='#ff3b30', width=7, head=False, curve=-0.12),
+    Doll(doll('us_diplomat'), (-98, 36), w('America', 17), L(18), h=250, z_ref=2.95, exprs='suspicious', arms='cross'),
+    Doll(doll('german_soldier'), (12, 47), w('Germany', 17), L(18), h=250, z_ref=2.95, exprs='suspicious', arms='cross'),
+    Doll(doll('japanese_officer'), (130, 33), w('Japan', 17), L(18), h=250, z_ref=2.95, exprs='suspicious', arms='cross'),
+)
+Lyr.append(in_shot(Big('3-WAY COLD WAR', w('three-way', 17), L(18) - 0.1, size=104, glow='#ff2030', rot=-5,
+                       pos=('s', W / 2, H * 0.20)), SB))
+
+
+class Dim(Layer):
+    """Somber darkening for the occupation/genocide lines (no cartoon gags there)."""
+    z = 55
+
+    def __init__(self, t0, t1, amount=0.55):
+        super().__init__(t0, t1)
+        self.amount = amount
+
+    def draw(self, c, view, t):
+        a = self.amount * min(clamp((t - self.t0) / 0.8), clamp((self.t1 - t) / 0.8))
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color4f=rgba('#0b0b0d', a)))
+
+
+Lyr.append(in_shot(Dim(L(18) - 0.2, L(20) + 0.4, 0.6), SB))
+Lyr.append(in_shot(Region(GERMAN_SPHERE, [(L(18), GREY), (L(18) + 0.5, '#5a2a2a')], L(18) - 0.1, L(20) + 0.6,
+                          anim='fade', dur=0.6, style='vintage', opacity=0.9, pulse=True), SB))
+Lyr.append(in_shot(Label('millions', ('s', W / 2, H * 0.30), w('millions', 18), L(20), style='serif', size=110,
+                         color='#f1ece4', alpha=0.92), SB))
+
+caps = Captions.from_words(WORDS)
+caps = [(a, b, t.replace('a lot.', 'a LOT.').replace(' lot.', ' LOT.') if t.rstrip('.').endswith('lot') else t)
+        for (a, b, t) in caps]
+Lyr.append(Captions(caps))
+video = Video(DUR, shots, Lyr)
+
+SFX = []          # no sound effects: voice + very quiet music only
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['frames']:
+        print(int(DUR * FPS))
+    elif sys.argv[1:2] == ['mix']:
+        print(audio.mix(D, SFX, DUR, music_db=-31))
+    else:
+        main(video)
