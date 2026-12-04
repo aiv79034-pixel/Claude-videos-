@@ -26,22 +26,50 @@ def _trim(a, thr=0.012):
     return a[max(0, idx[0] - int(0.03 * SR)): idx[-1] + int(0.08 * SR)]
 
 
-def assemble(d, lead=0.35, gap_stop=0.30, gap_comma=0.12, tail=0.8):
-    """Concatenate lines/NNN.wav with natural pauses -> voice.wav, returns line start/end times."""
+def _trim_soft(a, thr=0.008, pre=0.12, post=0.22):
+    """keep a little breath before/after the words (no hard clipped starts/ends)"""
+    idx = np.nonzero(np.abs(a) > thr)[0]
+    if not len(idx):
+        return a
+    a = a[max(0, idx[0] - int(pre * SR)): idx[-1] + int(post * SR)].copy()
+    f = int(0.03 * SR)
+    a[:f] *= np.linspace(0, 1, f)
+    a[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR))
+    return a
+
+
+def _room_tone(n, seed=0):
+    """very quiet pink-ish noise so gaps between lines never drop to digital silence"""
+    rng = np.random.default_rng(seed)
+    x = rng.normal(0, 1, n).astype(np.float32)
+    y = np.cumsum(x) * 0.02
+    y -= np.convolve(y, np.ones(2000) / 2000, mode='same')
+    y = y / (np.abs(y).max() + 1e-6)
+    return y * db(-58)
+
+
+def assemble(d, lead=0.30, gap_stop=0.30, gap_comma=0.14, tail=0.8):
+    """Concatenate lines/NNN.wav with natural pauses (soft trims, short overlaps) -> voice.wav."""
     lines = [l.strip() for l in open(os.path.join(d, 'script.txt')) if l.strip() and not l.startswith('[')]
-    out = [np.zeros(int(lead * SR), np.float32)]
+    clips = [_trim_soft(_load(os.path.join(d, 'lines', f'{i:03d}.wav'))) for i in range(len(lines))]
+    # level-match lines so no line suddenly jumps louder/softer
+    rms = [np.sqrt((c ** 2).mean()) + 1e-6 for c in clips]
+    target = np.median(rms)
+    clips = [c * min(2.0, target / r) for c, r in zip(clips, rms)]
+    total = int((lead + tail + sum(len(c) / SR + 0.4 for c in clips)) * SR)
+    out = np.zeros(total, np.float32)
     t = lead
     spans = []
-    for i, text in enumerate(lines):
-        a = _trim(_load(os.path.join(d, 'lines', f'{i:03d}.wav')))
-        spans.append((t, t + len(a) / SR, text))
-        out.append(a)
-        t += len(a) / SR
+    for i, (text, a) in enumerate(zip(lines, clips)):
+        s0 = int(t * SR)
+        out[s0:s0 + len(a)] += a
+        # spans mark the spoken part (soft trim added ~0.12 s before / 0.22 s after)
+        spans.append((t + 0.10, t + len(a) / SR - 0.18, text))
         g = gap_stop if text[-1] in '.!?' else gap_comma
-        out.append(np.zeros(int(g * SR), np.float32))
-        t += g
-    out.append(np.zeros(int(tail * SR), np.float32))
-    v = np.concatenate(out)
+        t += len(a) / SR - 0.10 + g          # breaths overlap slightly -> continuous flow
+    end = int((t + tail) * SR)
+    v = out[:end]
+    v = v + _room_tone(len(v))
     v = v / max(1e-6, np.abs(v).max()) * 0.89
     sf.write(os.path.join(d, 'voice.wav'), v, SR)
     return spans
@@ -59,12 +87,12 @@ def word_times(d, spans, model='base.en'):
     for i, (t0, t1, text) in enumerate(spans):
         got = []
         if m is not None:
-            a = _trim(_load(os.path.join(d, 'lines', f'{i:03d}.wav')))
+            a = _trim_soft(_load(os.path.join(d, 'lines', f'{i:03d}.wav')))
             a16 = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / SR)), np.arange(len(a)), a).astype(np.float32)
             r = m.transcribe(a16, word_timestamps=True, language='en')
             for seg in r['segments']:
                 for w in seg['words']:
-                    got.append((t0 + max(0.0, float(w['start'])), t0 + float(w['end']), w['word'].strip()))
+                    got.append((t0 - 0.10 + max(0.0, float(w['start'])), t0 - 0.10 + float(w['end']), w['word'].strip()))
             print(i, repr(r['text']))
         ws = text.split()
         if len(got) > len(ws):
