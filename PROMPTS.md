@@ -9,11 +9,11 @@ The engine adds the face (eyes, eyebrows, mouth and expressions) and the black s
 ## 1. Master doll prompt (copy it and change only the [CHARACTER] line)
 
 ```
-Create a single cute "peg doll" cartoon character, full body, front view, centered, on a fully TRANSPARENT background (PNG).
+Create a single cute "peg doll" cartoon character, full body, front view, centered, on a plain flat pure WHITE background (#FFFFFF) with NO glow, NO vignette, NO shadow and NO border around the character.
 
 STYLE (very important, keep identical for every character):
 - Hand-drawn 2D cartoon illustration, like a modern YouTube history-explainer channel.
-- Shape: a wooden peg doll. A big perfectly ROUND head (about 45% of total height) sits directly on a bell-shaped body that gets wider toward a flat bottom. No neck, no legs, no feet.
+- Shape: a wooden peg doll. A big perfectly ROUND head (about 45% of total height) sits directly on a smooth bell-shaped body (like a chess pawn). The body flares gently and evenly, is about 1.3x as wide as the head at the bottom, and ends in a flat base with softly rounded bottom corners. Both sides of the body are symmetrical smooth curves with nothing sticking out. No neck, no legs, no feet.
 - Thick dark-brown/black outline (uniform weight), clean vector-like lines.
 - Soft cel shading: light comes from the upper-left, and the right side of the body and head is a bit darker. Subtle paper texture, no gradients that look 3D/plastic.
 - Muted, slightly desaturated historical colours.
@@ -24,11 +24,11 @@ ARMS: NO arms and NO hands at all. The costume is painted onto the body like on 
 
 [CHARACTER]: <describe here: who, era, clothes, hat, hair, beard, colours, any badge/sash/medal>
 
-Output: one character only, no text, no shadow on the ground, no background, transparent PNG, 1024x1536, character fills about 90% of the height.
+Output: one character only, no text, no shadow on the ground, plain white background, PNG, 1024x1536, character fills about 90% of the height.
 ```
 
 > Tip: if ChatGPT draws eyes or arms anyway, reply: **"Same image, but remove the eyes, eyebrows, mouth and arms completely. Leave a blank face."**
-> If it gives a white background instead of transparent, that's fine. The engine removes a plain white background automatically.
+> The engine cuts the white background out automatically (`python3 -m engine.cutout raw.png assets/dolls/name.png`). A black background also works, but white gives the cleanest edges.
 
 ---
 

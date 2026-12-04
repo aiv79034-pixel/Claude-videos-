@@ -48,25 +48,36 @@ def assemble(d, lead=0.35, gap_stop=0.30, gap_comma=0.12, tail=0.8):
 
 
 def word_times(d, spans, model='base.en'):
-    """Whisper word timestamps on the assembled voice; falls back to proportional split."""
+    """Whisper word timestamps per line (offset into the assembled voice); proportional fallback."""
     words = []
     try:
         import whisper
         m = whisper.load_model(model)
-        r = m.transcribe(os.path.join(d, 'voice.wav'), word_timestamps=True, language='en')
-        for seg in r['segments']:
-            for w in seg['words']:
-                words.append((float(w['start']), float(w['end']), w['word'].strip()))
     except Exception as e:
         print('whisper unavailable, proportional timing:', e)
-        for (t0, t1, text) in spans:
-            ws = text.split()
+        m = None
+    for i, (t0, t1, text) in enumerate(spans):
+        got = []
+        if m is not None:
+            a = _trim(_load(os.path.join(d, 'lines', f'{i:03d}.wav')))
+            a16 = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / SR)), np.arange(len(a)), a).astype(np.float32)
+            r = m.transcribe(a16, word_timestamps=True, language='en', initial_prompt=text)
+            for seg in r['segments']:
+                for w in seg['words']:
+                    got.append((t0 + max(0.0, float(w['start'])), t0 + float(w['end']), w['word'].strip()))
+            print(i, repr(r['text']))
+        ws = text.split()
+        if len(got) == len(ws):
+            # keep script spelling (numerals etc. are fixed in captions separately), whisper times
+            got = [(a, b, w) for (a, b, _), w in zip(got, ws)]
+        elif not got:
             L = sum(len(w) + 1 for w in ws)
             t = t0
             for w in ws:
                 dt = (t1 - t0) * (len(w) + 1) / L
-                words.append((t, t + dt, w))
+                got.append((t, t + dt, w))
                 t += dt
+        words.extend(got)
     return words
 
 
