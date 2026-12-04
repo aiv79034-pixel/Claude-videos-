@@ -404,6 +404,22 @@ def _draw_prop(c, kind, hand, side, h, lw, alpha, t):
         c.drawPath(path, p)
         p2 = skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 0.8)
         c.drawPath(path, p2)
+    elif kind == 'whiteflag':
+        st = skia.Paint(AntiAlias=True, Color4f=rgba('#6b3f1f', alpha), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=lw * 1.1, StrokeCap=skia.Paint.kRound_Cap)
+        top = (x + side * h * 0.02, y - h * 0.42)
+        pole = skia.Path(); pole.moveTo(x, y + h * 0.03); pole.lineTo(*top)
+        c.drawPath(pole, st)
+        wv = math.sin(t * 7) * h * 0.015
+        fl = skia.Path()
+        fx, fy = top
+        fl.moveTo(fx, fy)
+        fl.cubicTo(fx + side * h * 0.08, fy - h * 0.03 + wv, fx + side * h * 0.14, fy + h * 0.03 - wv, fx + side * h * 0.22, fy + wv)
+        fl.lineTo(fx + side * h * 0.22, fy + h * 0.13 + wv)
+        fl.cubicTo(fx + side * h * 0.14, fy + h * 0.16 - wv, fx + side * h * 0.08, fy + h * 0.10 + wv, fx, fy + h * 0.13)
+        fl.close()
+        c.drawPath(fl, skia.Paint(AntiAlias=True, Color4f=rgba('#f7f7f2', alpha)))
+        c.drawPath(fl, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw * 0.8))
     elif kind == 'glove':
         c.drawCircle(x, y, lw * 4, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', alpha)))
         c.drawCircle(x, y, lw * 4, skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw))
