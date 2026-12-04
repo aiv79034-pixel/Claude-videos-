@@ -97,8 +97,8 @@ S10 = Shot(t10, t10b, Camera([dict(t=t10, lon=90.3, lat=23.6, z=6.6),
                               dict(t=t10 + 0.05, lon=90.3, lat=23.4, z=6.9, ease='glide', dur=2.0)], drift=0.0), 'bm', **ZB)
 S10b = Shot(t10b, t11, Camera([dict(t=t10b, lon=97, lat=21, z=3.95),
                                dict(t=t10b + 0.05, lon=98, lat=21, z=4.05, ease='glide', dur=2.0)], drift=0.0), 'bm', **ZB)
-S11 = Shot(t11, t13, Camera([dict(t=t11, lon=73.5, lat=4.1, z=9.0),
-                             dict(t=t11 + 0.05, lon=73.5, lat=4.15, z=9.5, ease='glide', dur=3.0)], drift=0.0), 'bm', **ZB)
+S11 = Shot(t11, t13, Camera([dict(t=t11, lon=73.5, lat=4.2, z=9.9),
+                             dict(t=t11 + 0.05, lon=73.5, lat=4.22, z=10.3, ease='glide', dur=3.0)], drift=0.0), 'bm', **ZB)
 S13 = GlobeShot(t13, t16, GlobeCam([dict(t=t13, lon=100, lat=-70, R=560),
                                     dict(t=t13 + 0.05, lon=150, lat=-82, R=640, ease='glide', dur=2.5),
                                     dict(t=L(15) - 0.1, lon=-140, lat=-80, R=680, ease='glide', dur=3.0)], spin=3), **ZB)
@@ -125,7 +125,7 @@ Lyr += [only(GlobeRegion(ANT, 0.2, color=ICE, opacity=0.92, outline='#bfefff'), 
         FlyText('MELTED?', w('melted', 0, default=0.8) - 0.15, t1 - 0.05, pos=('s', W / 2, H * 0.17), size=170, glow='#5fd0ff')]
 # --- 1: Miami floods, then the balcony
 Lyr += [only(PinDrop(MIAMI, t1 + 0.1, t1b, h=110), S1),
-        only(Label('Miami', (MIAMI[0] + 0.16, MIAMI[1] + 0.05), t1 + 0.25, t1b, style='pencil', size=80, z_ref=9.1), S1),
+        only(Label('Miami', (MIAMI[0] + 0.32, MIAMI[1] - 0.06), t1 + 0.25, t1b, style='pencil', size=80, z_ref=9.1), S1),
         only(Flood(rise(t1 + 0.6, 1.6), t1), S1),
         only(Doll(MIAMI_DOLL, ('s', W * 0.50, H * 0.80), t1b + 0.1, t2, h=620,
                   exprs=[(0, 'happy'), (t1b + 1.1, 'shock')], arms=[(0, 'wave'), (t1b + 1.1, 'shock')]), S1b),
@@ -153,7 +153,7 @@ Lyr += [only(FlagRegion(C('Netherlands'), 'nl', t7 + 0.15, t8), S7),
 # --- 8: London + Mediterranean
 Lyr += [only(Flood(rise(t8 + 0.2, 1.5), t8), S8),
         only(PinDrop(LONDON, t8 + 0.15, t9, h=100), S8),
-        only(Label('London', (LONDON[0] + 0.35, LONDON[1] + 0.12), t8 + 0.3, w('Mediterranean', 8, default=0.55) - 0.2,
+        only(Label('London', (LONDON[0] + 0.55, LONDON[1] - 0.12), t8 + 0.3, w('Mediterranean', 8, default=0.55) - 0.2,
                    style='pencil', size=76, z_ref=8.4), S8),
         only(Label('Mediterranean', ('s', W / 2, H * 0.52), w('Mediterranean', 8, default=0.55) + 0.4, t9, style='pencil',
                    size=80), S8)]
@@ -175,9 +175,9 @@ Lyr += [only(Label('Maldives?', ('s', W / 2, H * 0.24), t11 + 0.3, t13, style='p
 # --- 13-15: Antarctica under the ice
 Lyr += [only(GlobeRegion(ANT, t13, color=ROCK, opacity=0.95, outline='#cfc2b0'), S13),
         only(GlobeRegion(ANT, t13 - 1, w('Beneath', 14, default=0.1) + 1.6, color=ICE, opacity=0.95, outline='#bfefff', dur=0.01), S13),
-        only(Label('mountains', ('s', W * 0.30, H * 0.34), w('mountains', 14, default=0.55), t16, style='pencil', size=72), S13),
-        only(Label('valleys', ('s', W * 0.70, H * 0.42), w('valleys', 14, default=0.7), t16, style='pencil', size=72), S13),
-        only(Label('basins', ('s', W * 0.50, H * 0.58), w('basins', 14, default=0.9), t16, style='pencil', size=72), S13)]
+        only(Label('mountains', ('s', W * 0.36, H * 0.40), w('mountains', 14, default=0.55), t16, style='pencil', size=72), S13),
+        only(Label('valleys', ('s', W * 0.66, H * 0.46), w('valleys', 14, default=0.7), t16, style='pencil', size=72), S13),
+        only(Label('basins', ('s', W * 0.48, H * 0.54), w('basins', 14, default=0.9), t16, style='pencil', size=72), S13)]
 for k, poly in enumerate((BASIN_W, BASIN_WILKES, BASIN_AURORA)):
     Lyr.append(only(GlobePoly(poly, w('flooded', 15, default=0.3) + 0.3 * k, t16, color=MELT, dur=1.4), S13))
 # --- 16: migration inland
@@ -188,8 +188,8 @@ Lyr += [only(Flood(lambda t: 58, t16), S16),
         FlyText('HUNDREDS OF MILLIONS', w('hundreds', 16, default=0.1) - 0.1, w('inland', 16, default=0.45) + 0.6,
                 pos=('s', W / 2, H * 0.13), size=92, glow='#ffb02a')]
 # --- 17: thousands of years
-Lyr += [only(Clock(('s', W / 2, H * 0.62), t17 + 0.2, t18, r=110, speed=30), S17),
-        FlyText('THOUSANDS OF YEARS', w('thousands', 17, default=0.6) - 0.1, t18 - 0.05, pos=('s', W / 2, H * 0.15), size=100,
+Lyr += [only(Clock(('s', W / 2, H * 0.30), t17 + 0.2, t18, r=150, speed=30), S17),
+        FlyText('THOUSANDS OF YEARS', w('thousands', 17, default=0.6) - 0.1, t18 - 0.05, pos=('s', W / 2, H * 0.13), size=100,
                 glow='#5fd0ff')]
 # --- 18: even a small fraction
 Lyr += [only(Flood(rise(t18 + 0.3, 1.6, top=2.0), t18), S18),
