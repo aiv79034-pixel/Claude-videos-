@@ -999,7 +999,7 @@ class FlagRegion(Layer):
         verts = skia.Vertices(skia.Vertices.kTriangles_VertexMode, pos, tex, cols)
         fp = skia.Paint(AntiAlias=True)
         fp.setShader(im.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, SAMP))
-        c.drawVertices(verts, skia.BlendMode.kModulate, fp)
+        c.drawVertices(verts, fp, skia.BlendMode.kModulate)
         c.restore()
         c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.95 * a), Style=skia.Paint.kStroke_Style,
                                     StrokeWidth=3, StrokeJoin=skia.Paint.kRound_Join))

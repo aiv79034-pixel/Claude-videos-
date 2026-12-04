@@ -176,7 +176,7 @@ Lyr += [
     only(FlagRegion(C('United States of America'), 'us', 0.15), S0),
     only(Doll(DIG, (-74.6, 40.2), 0.35, t1, h=300, z_ref=5.6, exprs=[(0, 'determined'), (w('where', 0, default=0.75), 'confused')],
               arms='rest', arm_r='grip', props=[(0, 99, 'r', 'shovel')]), S0),
-    only(Label('New York', (-73.2, 42.6), 0.6, t1, style='pencil', size=70, z_ref=5.6), S0),
+    only(Label('New York', (-69.0, 41.6), 0.6, t1, style='pencil', size=70, z_ref=5.6), S0),
 ]
 # --- 1: China?
 Lyr += [only(GlobeRegion(['China'], t1 + 0.2, flag='cn', opacity=1.0), S1),
@@ -188,13 +188,13 @@ Lyr += [
     only(PinDrop(NYC, t3 + 0.1, t3b, h=110), S3),
     only(Doll(DIG, (-73.93, 40.68), t3 + 0.15, t3b, h=300, z_ref=8.2, exprs='determined', arms='rest', arm_r='grip',
               props=[(0, 99, 'r', 'shovel')]), S3),
-    only(Label('New York', (-73.6, 40.95), t3 + 0.3, t3b, style='pencil', size=70, z_ref=8.2), S3),
+    only(Label('New York', (-73.35, 40.45), t3 + 0.3, t3b, style='pencil', size=70, z_ref=8.2), S3),
     only(Label("Earth's core", ('s', W / 2, H * 0.20), w('core', 3, default=0.45), t3c, style='pencil', size=96), S3b),
     only(Ripples((p_nyc[0] + 1.3, p_nyc[1] - 0.25), t3c + 0.2, t5, size=150), S3c),
     only(Doll(DIG, (p_nyc[0] + 1.3, p_nyc[1] - 0.25), t3c + 0.25, t5, h=250, z_ref=6.4, enter='slide', slide_from=(0, 120),
               exprs=[(0, 'shock'), (L(4), 'sad')], arms=[(0, 'shock'), (L(4), 'rest')]), S3c),
     only(PinDrop(p_nyc, t3c + 0.15, t5, h=110), S3c),
-    only(Label('Indian Ocean', (p_nyc[0] + 1.0, p_nyc[1] + 2.0), w('Indian', 3, default=0.85), t5, style='pencil', size=86,
+    only(Label('Indian Ocean', (p_nyc[0] + 1.0, p_nyc[1] - 1.4), w('Indian', 3, default=0.85), t5, style='pencil', size=86,
                z_ref=6.4), S3c),
 ]
 # --- 5-7: London -> New Zealand (ocean)

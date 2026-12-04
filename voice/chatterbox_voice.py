@@ -13,7 +13,7 @@ m.prepare_conditionals(REF, exaggeration=0.5)
 for i, t in enumerate(lines):
     f = f'{out}/{i:03d}.wav'
     if os.path.exists(f): continue          # resumable
-    torch.manual_seed(1000 + i)
+    torch.manual_seed(int(os.environ.get('SEED', 1000)) + i)
     w = m.generate(t, exaggeration=0.5, cfg_weight=0.3, temperature=0.75)
     ta.save(f + '.tmp.wav', w, m.sr); os.replace(f + '.tmp.wav', f)
     print(i, round(w.shape[-1] / m.sr, 2), flush=True)
