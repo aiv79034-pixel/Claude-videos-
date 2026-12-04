@@ -102,53 +102,64 @@ EXPR = {
 
 
 def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha=1.0):
+    """Reference-style face: small solid black oval eyes set wide apart, thin arched brows right above
+    them, a tiny mouth. Sizes are fractions of the head radius r (measured from the reference videos)."""
     e = EXPR.get(expr, EXPR['neutral'])
     ink = rgba(INK, alpha)
     fill = skia.Paint(AntiAlias=True, Color4f=ink)
-    line = skia.Paint(AntiAlias=True, Color4f=ink, Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.4, r * 0.055),
+    sw = max(1.2, r * 0.034)
+    line = skia.Paint(AntiAlias=True, Color4f=ink, Style=skia.Paint.kStroke_Style, StrokeWidth=sw,
                       StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
     look = look + e.get('look', 0.0)
-    ex = r * 0.36
-    ey = cy + r * 0.02
-    ew, eh = r * 0.085, r * 0.13
-    lx = look * r * 0.08
+    ex = r * 0.40                 # eye spacing (each side)
+    ey = cy + r * 0.06
+    ew, eh = r * 0.068, r * 0.088
+    lx = look * r * 0.07
     if e.get('blush'):
-        bp = skia.Paint(AntiAlias=True, Color4f=rgba(e['blush'], 0.55 * alpha))
+        bp = skia.Paint(AntiAlias=True, Color4f=rgba(e['blush'], 0.50 * alpha))
         bp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.25))
-        c.drawCircle(cx, cy + r * 0.05, r * 0.7, bp)
+        c.drawCircle(cx, cy + r * 0.05, r * 0.68, bp)
     eyes = 'closed' if blink and e['eyes'] in ('dot', 'wide', 'half') else e['eyes']
-    for s in (-1, 1):
-        x = cx + s * ex + lx
+    for sgn in (-1, 1):
+        x = cx + sgn * ex + lx
         if eyes == 'dot':
             c.drawOval(skia.Rect(x - ew, ey - eh, x + ew, ey + eh), fill)
         elif eyes == 'wide':
             wp = skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', alpha))
-            c.drawCircle(x, ey, r * 0.17, wp)
-            c.drawCircle(x, ey, r * 0.17, line)
-            c.drawCircle(x + lx * 0.5, ey, r * 0.07, fill)
+            c.drawCircle(x, ey, r * 0.13, wp)
+            c.drawCircle(x, ey, r * 0.13, line)
+            c.drawCircle(x + lx * 0.4, ey, r * 0.055, fill)
         elif eyes == 'half':
-            c.drawOval(skia.Rect(x - ew * 1.1, ey - eh * 0.45, x + ew * 1.1, ey + eh * 0.75), fill)
+            c.drawOval(skia.Rect(x - ew * 1.15, ey - eh * 0.35, x + ew * 1.15, ey + eh * 0.8), fill)
+            lid = skia.Path(); lid.moveTo(x - ew * 1.9, ey - eh * 0.35); lid.lineTo(x + ew * 1.9, ey - eh * 0.35)
+            c.drawPath(lid, line)
         elif eyes == 'closed':
-            p = skia.Path(); p.moveTo(x - ew * 1.6, ey); p.lineTo(x + ew * 1.6, ey)
+            p = skia.Path(); p.moveTo(x - ew * 1.5, ey); p.quadTo(x, ey + eh * 0.5, x + ew * 1.5, ey)
             c.drawPath(p, line)
         elif eyes == 'arc':
-            p = skia.Path(); p.moveTo(x - ew * 1.7, ey + eh * 0.3)
-            p.quadTo(x, ey - eh * 1.3, x + ew * 1.7, ey + eh * 0.3)
+            p = skia.Path(); p.moveTo(x - ew * 1.6, ey + eh * 0.3)
+            p.quadTo(x, ey - eh * 1.2, x + ew * 1.6, ey + eh * 0.3)
             c.drawPath(p, line)
-    # brows
+    # brows: thin arcs right above each eye; (inner_dy, outer_dy) tilt them for emotion
     bi, bo = e['brow']
     asym = e.get('brow_asym', 0.0)
-    by = cy - r * 0.26
-    for s in (-1, 1):
-        x_in, x_out = cx + s * r * 0.18 + lx, cx + s * r * 0.50 + lx
-        d = asym if s > 0 else 0
+    by = ey - r * 0.27
+    bl = r * 0.17
+    for sgn in (-1, 1):
+        x = cx + sgn * ex + lx
+        d = asym if sgn > 0 else 0.0
+        xi, xo = x - sgn * bl, x + sgn * bl
+        yi, yo = by + bi * r * 0.8 - d * r, by + bo * r * 0.8 - d * r
         p = skia.Path()
-        p.moveTo(x_in, by + bi * r - d * r)
-        p.lineTo(x_out, by + bo * r - d * r)
-        c.drawPath(p, line)
-    # mouth
+        p.moveTo(xi, yi)
+        p.quadTo(x, min(yi, yo) - r * 0.06, xo, yo)
+        bw = skia.Paint(line)
+        if bi > 0.08:              # angry brows are a bit heavier, like the references
+            bw.setStrokeWidth(sw * 1.6)
+        c.drawPath(p, bw)
+    # mouth (tiny)
     my = cy + r * 0.40
-    mw = r * 0.16
+    mw = r * 0.10
     m = e['mouth']
     if talking:
         m = 'open' if int(t * 9.0 + math.sin(t * 13) * 2) % 2 == 0 else ('line' if m in ('line', 'open') else m)
@@ -156,18 +167,18 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
     if m == 'line':
         p.moveTo(cx - mw, my); p.lineTo(cx + mw, my); c.drawPath(p, line)
     elif m == 'smile':
-        p.moveTo(cx - mw * 1.3, my - r * 0.03); p.quadTo(cx, my + r * 0.14, cx + mw * 1.3, my - r * 0.03); c.drawPath(p, line)
+        p.moveTo(cx - mw * 1.4, my - r * 0.02); p.quadTo(cx, my + r * 0.10, cx + mw * 1.4, my - r * 0.02); c.drawPath(p, line)
     elif m == 'frown':
-        p.moveTo(cx - mw * 1.2, my + r * 0.05); p.quadTo(cx, my - r * 0.10, cx + mw * 1.2, my + r * 0.05); c.drawPath(p, line)
+        p.moveTo(cx - mw * 1.2, my + r * 0.04); p.quadTo(cx, my - r * 0.07, cx + mw * 1.2, my + r * 0.04); c.drawPath(p, line)
     elif m == 'smirk':
-        p.moveTo(cx - mw * 1.1, my + r * 0.02); p.quadTo(cx + mw * 0.4, my + r * 0.05, cx + mw * 1.4, my - r * 0.08); c.drawPath(p, line)
+        p.moveTo(cx - mw * 1.0, my + r * 0.01); p.quadTo(cx + mw * 0.4, my + r * 0.04, cx + mw * 1.3, my - r * 0.06); c.drawPath(p, line)
     elif m == 'wavy':
         p.moveTo(cx - mw * 1.3, my)
-        p.cubicTo(cx - mw * 0.6, my - r * 0.08, cx - mw * 0.1, my + r * 0.08, cx + mw * 0.4, my)
-        p.quadTo(cx + mw * 0.9, my - r * 0.06, cx + mw * 1.3, my); c.drawPath(p, line)
+        p.cubicTo(cx - mw * 0.6, my - r * 0.06, cx - mw * 0.1, my + r * 0.06, cx + mw * 0.4, my)
+        p.quadTo(cx + mw * 0.9, my - r * 0.05, cx + mw * 1.3, my); c.drawPath(p, line)
     elif m in ('open', 'o', 'grin', 'teeth', 'scream', 'wail'):
-        dims = {'open': (0.13, 0.10), 'o': (0.10, 0.13), 'grin': (0.24, 0.13), 'teeth': (0.22, 0.10),
-                'scream': (0.20, 0.42), 'wail': (0.22, 0.20)}[m]
+        dims = {'open': (0.13, 0.08), 'o': (0.08, 0.10), 'grin': (0.20, 0.11), 'teeth': (0.18, 0.08),
+                'scream': (0.16, 0.34), 'wail': (0.18, 0.16)}[m]
         mw2, mh = dims[0] * r, dims[1] * r
         yy = my + mh * 0.3
         rect = skia.Rect(cx - mw2, yy - mh / 2, cx + mw2, yy + mh / 2)
@@ -177,28 +188,29 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
             p.close()
         else:
             p.addOval(rect)
-        c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba('#7a1f24', alpha)))
-        if m in ('scream', 'wail', 'grin', 'open'):
+        c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba('#2a1214', alpha)))
+        if m in ('scream', 'wail', 'grin'):
             c.save(); c.clipPath(p, doAntiAlias=True)
-            c.drawOval(skia.Rect(cx - mw2 * 0.7, yy + mh * 0.05, cx + mw2 * 0.7, yy + mh * 0.9),
-                       skia.Paint(AntiAlias=True, Color4f=rgba('#e86a7a', alpha)))
+            c.drawOval(skia.Rect(cx - mw2 * 0.7, yy + mh * 0.15, cx + mw2 * 0.7, yy + mh * 0.95),
+                       skia.Paint(AntiAlias=True, Color4f=rgba('#d9606f', alpha)))
             c.restore()
         if m == 'teeth':
             c.save(); c.clipPath(p, doAntiAlias=True)
-            c.drawRect(skia.Rect(cx - mw2, yy - mh / 2, cx + mw2, yy - mh * 0.1), skia.Paint(Color4f=rgba('#ffffff', alpha)))
+            c.drawRect(skia.Rect(cx - mw2, yy - mh / 2, cx + mw2, yy - mh * 0.05), skia.Paint(Color4f=rgba('#ffffff', alpha)))
             c.restore()
-        c.drawPath(p, line)
     if e.get('sweat'):
-        sx, sy = cx + r * 0.75, cy - r * 0.35 + (t * 20) % (r * 0.3)
+        sx, sy = cx + r * 0.72, cy - r * 0.30 + (t * 20) % (r * 0.25)
         sp = skia.Path()
-        sp.moveTo(sx, sy - r * 0.16)
-        sp.quadTo(sx + r * 0.1, sy, sx, sy + r * 0.05); sp.quadTo(sx - r * 0.1, sy, sx, sy - r * 0.16)
+        sp.moveTo(sx, sy - r * 0.13)
+        sp.quadTo(sx + r * 0.08, sy, sx, sy + r * 0.04); sp.quadTo(sx - r * 0.08, sy, sx, sy - r * 0.13)
         c.drawPath(sp, skia.Paint(AntiAlias=True, Color4f=rgba('#7cc6f0', alpha)))
         c.drawPath(sp, line)
     if e.get('tears'):
-        for s in (-1, 1):
+        for sgn in (-1, 1):
             k = (t * 1.5) % 1
-            c.drawCircle(cx + s * ex, ey + r * (0.15 + 0.5 * k), r * 0.05, skia.Paint(AntiAlias=True, Color4f=rgba('#7cc6f0', alpha * (1 - k))))
+            c.drawCircle(cx + sgn * ex, ey + r * (0.12 + 0.45 * k), r * 0.04,
+                         skia.Paint(AntiAlias=True, Color4f=rgba('#7cc6f0', alpha * (1 - k))))
+
 
 # ---------------------------------------------------------------- arms
 
