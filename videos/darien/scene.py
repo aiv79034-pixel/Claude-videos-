@@ -79,9 +79,9 @@ S_A = Shot(0, t4, Camera([
     intro='cut')
 S_B = SceneShot(t4, t5, os.path.join(A, 'scenes', 'darien_jungle.png'), push=0.06, **ZB)
 S_C = Shot(t5, t7, Camera([
-    dict(t=t5, lon=-77.2, lat=8.0, z=7.6, pitch=36, roll=-5),
-    dict(t=t5 + 0.02, lon=-77.15, lat=7.95, z=7.2, pitch=30, roll=-2, ease='glide', dur=1.4),
-    dict(t=L(6) - 0.05, lon=-77.3, lat=8.3, z=7.9, pitch=46, roll=4, ease='glide', dur=2.6)], drift=0.0), 'bm', **ZB)
+    dict(t=t5, lon=-77.2, lat=7.95, z=8.9, pitch=36, roll=-5),
+    dict(t=t5 + 0.02, lon=-77.15, lat=7.95, z=8.4, pitch=30, roll=-2, ease='glide', dur=1.4),
+    dict(t=L(6) - 0.05, lon=-77.2, lat=8.0, z=8.75, pitch=44, roll=4, ease='glide', dur=2.6)], drift=0.0), 'bm', **ZB)
 S_D = Shot(t7, t9, Camera([
     dict(t=t7, lon=-80, lat=10, z=5.6, pitch=24, roll=-3),
     dict(t=t7 + 0.02, lon=-78.6, lat=8.8, z=6.0, pitch=20, roll=0, ease='glide', dur=2.2),
@@ -90,13 +90,13 @@ S_D = Shot(t7, t9, Camera([
 S_E = Shot(t9, t12, Camera([
     dict(t=t9, lon=-77, lat=8, z=5.0, pitch=20, roll=2),
     dict(t=t9 + 0.02, lon=-85, lat=12, z=2.9, pitch=26, roll=-3, ease='glide', dur=1.8),
-    dict(t=L(10) - 0.05, lon=-77.4, lat=8.0, z=7.4, pitch=38, roll=3, ease='glide', dur=1.6),
+    dict(t=L(10) - 0.05, lon=-77.2, lat=7.95, z=8.3, pitch=38, roll=3, ease='glide', dur=1.6),
     dict(t=L(11) - 0.05, lon=-77.8, lat=9.4, z=6.25, pitch=24, roll=-2, ease='glide', dur=1.4)], drift=0.0), 'bm',
     intro='cut')
 S_F = SceneShot(t12, t14, os.path.join(A, 'scenes', 'darien_jungle.png'), push=0.07, **ZB)
 S_G = Shot(t14, DUR, Camera([
-    dict(t=t14, lon=-77.2, lat=7.95, z=7.3, pitch=34, roll=-4),
-    dict(t=t14 + 0.02, lon=-77.15, lat=7.9, z=7.0, pitch=30, roll=-1, ease='glide', dur=1.8),
+    dict(t=t14, lon=-77.2, lat=7.95, z=8.6, pitch=34, roll=-4),
+    dict(t=t14 + 0.02, lon=-77.15, lat=7.9, z=8.2, pitch=30, roll=-1, ease='glide', dur=1.8),
     dict(t=L(15) - 0.05, lon=-84, lat=8, z=3.0, pitch=30, roll=-5, ease='glide', dur=2.4)], drift=0.0), 'bm', **ZB)
 shots = [S_A, S_B, S_C, S_D, S_E, S_F, S_G]
 MAPS = [S_A, S_C, S_E, S_G]
@@ -131,7 +131,7 @@ Lyr += [Title3D('PAN-AMERICAN', w('Pan', 2, default=0.1) - 0.1, L(3) - 0.05, pos
 Lyr += [only(Region(C('Panama'), '#3b7bdc', w('Panama', 3, default=0.6), t4, anim='flash', dur=0.55, style='sat',
                     opacity=0.55), S_A),
         only(Region(C('Colombia'), '#f2c230', w('Colombia', 3, default=0.7), t4, anim='flash', dur=0.55, style='sat',
-                    opacity=0.5), S_A),
+                    opacity=0.22), S_A),
         only(pencil('Panama', (-79.6, 8.6), w('Panama', 3, default=0.6) + 0.1, t4, size=58, z_ref=6.6), S_A),
         only(pencil('Colombia', (-75.6, 7.3), w('Colombia', 3, default=0.7) + 0.1, t4, size=58, z_ref=6.6), S_A),
         only(Ring(YAVIZA, w('stops', 3, default=0.9) - 0.1, t4, color='#ff3b30'), S_A),
@@ -146,12 +146,12 @@ Lyr += [only(Region(DARIEN, '#38e07b', w('nothing', 5, default=0.4), t7, anim='f
                     glow='#38e07b'), S_C),
         Title3D('DARIÉN GAP', w('Dari', 5, default=0.75) - 0.15, L(6) + 0.6, pos=('s', W / 2, H * 0.24), size=140,
                 glow='#38e07b', sub='~100 km of jungle', sub_size=66),
-        only(pencil('Yaviza', (YAVIZA[0] - 0.12, YAVIZA[1] + 0.08), t5 + 0.2, t7, size=52, z_ref=7.2), S_C),
-        only(pencil('Turbo', (TURBO[0] + 0.25, TURBO[1] - 0.05), t5 + 0.3, t7, size=52, z_ref=7.2), S_C),
+        only(pencil('Yaviza', (YAVIZA[0] - 0.15, YAVIZA[1] + 0.12), t5 + 0.2, t7, size=56, z_ref=8.4), S_C),
+        only(pencil('Turbo', (TURBO[0] + 0.3, TURBO[1] - 0.02), t5 + 0.3, t7, size=56, z_ref=8.4), S_C),
         only(Rain(w('rains', 6, default=0.8) - 0.2, t7 - 0.1), S_C)]
-for word, pos, txt in (('rainforest', (-77.7, 8.6), 'rainforest'), ('swamps', (-76.9, 7.5), 'swamps'),
-                       ('mountains', (-77.1, 8.55), 'mountains')):
-    Lyr.append(only(pencil(txt, pos, w(word, 6, default=0.5) - 0.05, t7, size=56, color='#ffe9a8', z_ref=7.9), S_C))
+for word, pos, txt in (('rainforest', (-77.55, 8.62), 'rainforest'), ('swamps', (-76.85, 7.3), 'swamps'),
+                       ('mountains', (-77.45, 7.55), 'mountains')):
+    Lyr.append(only(pencil(txt, pos, w(word, 6, default=0.5) - 0.05, t7, size=58, color='#ffe9a8', z_ref=8.6), S_C))
 # --- 7-8: 1970s on the old map, the court, the cows
 Lyr += [BlobWipe(t7, dur=0.7),
         only(Label('1970s', ('s', W / 2, H * 0.20), t7 + 0.3, t9, style='era', size=190, alpha=0.8, color='#3a3128'), S_D),
@@ -176,9 +176,9 @@ Lyr += [only(Region(geo.countries_union(*SOUTH_AM), '#e5483f', w('South', 9, def
 # --- 10: indigenous peoples & rainforest
 Lyr += [only(Region(DARIEN, '#38e07b', L(10), L(11) - 0.1, anim='flash', dur=0.55, style='sat', opacity=0.4,
                     glow='#38e07b'), S_E),
-        only(pencil('indigenous peoples', (-77.5, 8.55), w('indigenous', 10, default=0.4), L(11) - 0.1, size=54,
-                    z_ref=7.4, color='#ffe9a8'), S_E),
-        only(pencil('rainforest', (-77.0, 7.7), w('rainforests', 10, default=0.85), L(11) - 0.1, size=54, z_ref=7.4,
+        only(pencil('indigenous peoples', (-77.45, 8.55), w('indigenous', 10, default=0.4), L(11) - 0.1, size=56,
+                    z_ref=8.3, color='#ffe9a8'), S_E),
+        only(pencil('rainforest', (-76.95, 7.45), w('rainforests', 10, default=0.85), L(11) - 0.1, size=56, z_ref=8.3,
                     color='#ffe9a8'), S_E)]
 # --- 11: car on a ship around the gap
 Lyr += [only(Route(SEA_ROUTE, w('ship', 11, default=0.5) - 0.2, t12, draw_dur=1.0, color='#ffffff', width=7, curve=0.0),
