@@ -193,9 +193,10 @@ class GlobeRegion(Layer):
     """Country/countries on the globe, filled with a colour or a flag image (clipped to the shape, like v13)."""
     z = 10
 
-    def __init__(self, names, t0, t1=1e9, color='#c0392b', flag=None, dur=0.4, opacity=0.95, outline='#ffffff'):
+    def __init__(self, names, t0, t1=1e9, color='#c0392b', flag=None, dur=0.4, opacity=0.95, outline='#ffffff', geom=None):
         super().__init__(t0, t1)
-        self.names = tuple([names] if isinstance(names, str) else names)
+        self.geom = geom
+        self.names = tuple([names] if isinstance(names, str) else names) if names else ()
         self.color, self.flag, self.dur, self.opacity, self.outline = color, flag, dur, opacity, outline
 
     def draw(self, c, v, t):
@@ -204,7 +205,7 @@ class GlobeRegion(Layer):
         a = smooth((t - self.t0) / self.dur) * (clamp((self.t1 - t) / 0.3) if self.t1 < 1e8 else 1)
         if a <= 0:
             return
-        g = _ll_geom(self.names)
+        g = self.geom if self.geom is not None else _ll_geom(self.names)
         path = globe_path(g, v)
         if path.isEmpty():
             return
