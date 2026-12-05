@@ -105,6 +105,21 @@ class Camera:
         self.drift = drift
         self.shakes = []
 
+    def tilt(self, t):
+        """(pitch, roll) in degrees: keys may carry 'pitch'/'roll'; eased like the position move."""
+        ks = self.keys
+        p, r = ks[0].get('pitch', 0.0), ks[0].get('roll', 0.0)
+        for k in ks[1:]:
+            if t < k['t']:
+                break
+            kp, kr = k.get('pitch', p), k.get('roll', r)
+            x = (t - k['t']) / k['dur']
+            if x < 1:
+                e = EASES[k['ease']](x)
+                return p + (kp - p) * e, r + (kr - r) * e
+            p, r = kp, kr
+        return p, r
+
     def shake(self, t, dur=0.35, amp=14):
         self.shakes.append((t, dur, amp))
         return self
@@ -169,7 +184,13 @@ class View:
         m.setScaleTranslate(self.S, self.S, -self.x * self.S + W / 2 + self.sx, -self.y * self.S + H / 2 + self.sy)
         return m
 
+    ext = None      # (left, top, right, bottom) px around the centre when rendering an oversized (tilted) plane
+
     def bounds(self, pad=0):
+        if self.ext:
+            l, tp, r, b = self.ext
+            return (self.x - (l + pad) / self.S, self.y - (tp + pad) / self.S,
+                    self.x + (r + pad) / self.S, self.y + (b + pad) / self.S)
         hw, hh = (W / 2 + pad) / self.S, (H / 2 + pad) / self.S
         return self.x - hw, self.y - hh, self.x + hw, self.y + hh
 
@@ -275,6 +296,59 @@ class SceneShot:
             p.setImageFilter(skia.ImageFilters.Blur(self.blur_bg, self.blur_bg))
         c.drawImageRect(im, skia.Rect((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2), SAMP, p)
 
+# ---------------------------------------------------------------- 2.5D map plane
+
+class PlaneWarp:
+    """The map is a plane in 3D seen by a perspective camera: pitch tips the top of the plane away from the
+    camera, roll turns the camera about its view axis. Map + map layers are rendered flat on an oversized canvas
+    (only as big as the visible trapezoid needs) and then projected with one homography."""
+    F = 2200.0
+
+    def __init__(self, pitch, roll):
+        self.th = math.radians(clamp(pitch, -60, 60))
+        self.ro = math.radians(roll)
+
+    def project(self, X, Y):
+        c, s = math.cos(self.th), math.sin(self.th)
+        d = self.F - Y * s
+        x, y = self.F * X / d, self.F * Y * c / d
+        cr, sr = math.cos(self.ro), math.sin(self.ro)
+        return W / 2 + x * cr - y * sr, H / 2 + x * sr + y * cr
+
+    def unproject(self, sx, sy):
+        cr, sr = math.cos(self.ro), math.sin(self.ro)
+        x, y = sx - W / 2, sy - H / 2
+        x, y = x * cr + y * sr, -x * sr + y * cr
+        c, s = math.cos(self.th), math.sin(self.th)
+        Y = y * self.F / (self.F * c + y * s)
+        X = x * (self.F - Y * s) / self.F
+        return X, Y
+
+    def extents(self, margin=60):
+        pts = [self.unproject(x, y) for x, y in ((0, 0), (W, 0), (W, H), (0, H), (W / 2, 0), (0, H / 2), (W, H / 2))]
+        l = max(-min(p[0] for p in pts), W / 2) + margin
+        r = max(max(p[0] for p in pts), W / 2) + margin
+        tp = max(-min(p[1] for p in pts), H / 2) + margin
+        b = max(max(p[1] for p in pts), H / 2) + margin
+        lim = 4200
+        return min(l, lim), min(tp, lim), min(r, lim), min(b, lim)
+
+    def warp(self, img, ext):
+        l, tp, r, b = ext
+        src = [skia.Point(0, 0), skia.Point(l + r, 0), skia.Point(l + r, tp + b), skia.Point(0, tp + b)]
+        dst = [skia.Point(*self.project(X, Y)) for X, Y in ((-l, -tp), (r, -tp), (r, b), (-l, b))]
+        m = skia.Matrix()
+        m.setPolyToPoly(src, dst)
+        surf = skia.Surface(W, H)
+        c = surf.getCanvas()
+        # navy void beyond the plane edge (refs n14/n16 openers)
+        c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear(
+            [skia.Point(0, 0), skia.Point(0, H)], [skia.Color(10, 28, 58), skia.Color(18, 52, 86)])))
+        c.concat(m)
+        mi = img.withDefaultMipmaps() if hasattr(img, 'withDefaultMipmaps') else img
+        c.drawImage(mi, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Paint())
+        return surf.makeImageSnapshot()
+
 # ---------------------------------------------------------------- post fx
 
 def radial_blur(img, amount, cx=W / 2, cy=H / 2, n=10):
@@ -346,9 +420,20 @@ class Video:
     def frame(self, t):
         shot = self.shot_at(t)
         view = shot.cam.at(t)
-        surf = skia.Surface(W, H)
-        c = surf.getCanvas()
-        c.clear(skia.ColorBLACK)
+        pitch, roll = (shot.cam.tilt(t) if isinstance(shot, Shot) and hasattr(shot.cam, 'tilt') else (0.0, 0.0))
+        tilted = abs(pitch) > 0.05 or abs(roll) > 0.05
+        if tilted:
+            plane = PlaneWarp(pitch, roll)
+            l, tp, r, b = plane.extents()
+            view.ext = (l, tp, r, b)
+            surf = skia.Surface(int(l + r), int(tp + b))
+            c = surf.getCanvas()
+            c.clear(skia.Color(12, 40, 60))
+            c.translate(l - W / 2, tp - H / 2)
+        else:
+            surf = skia.Surface(W, H)
+            c = surf.getCanvas()
+            c.clear(skia.ColorBLACK)
         if hasattr(shot, 'draw_bg'):
             shot.draw_bg(c, t)
         else:
@@ -364,6 +449,8 @@ class Video:
             if not l.screen and l.active(t) and getattr(l, 'shot_ok', lambda s: True)(shot):
                 l.draw(c, view, t)
         img = surf.makeImageSnapshot()
+        if tilted:
+            img = plane.warp(img, view.ext)
 
         # --- camera motion blur (velocity-driven) ---
         dt = 1 / FPS
