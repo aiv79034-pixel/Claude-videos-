@@ -377,3 +377,43 @@ class Walkers(Layer):
             g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
             c.drawCircle(sx, sy, self.r * 1.8, g)
             c.drawCircle(sx, sy, self.r, skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a * fade)))
+
+
+class GlowZone(Layer):
+    """Soft neon zone (no hard polygon corners): smoothed (Chaikin) lon/lat outline filled with a feathered
+    colour + blurred glowing rim; flashes white first (white -> colour in ~12 f) like the references."""
+    z = 12
+
+    def __init__(self, pts, t0, t1=1e9, color='#38e07b', fill=0.32, dur=0.5, iters=4):
+        super().__init__(t0, t1)
+        p = list(pts)
+        for _ in range(iters):
+            q = []
+            for i in range(len(p)):
+                a, b = p[i], p[(i + 1) % len(p)]
+                q += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]), (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+            p = q
+        self.w = [geo.W(*x) for x in p]
+        self.color, self.fill, self.dur = color, fill, dur
+
+    def draw(self, c, view, t):
+        x = (t - self.t0) / self.dur
+        a = smooth(min(1, x * 3)) * (clamp((self.t1 - t) / 0.3) if self.t1 < 1e8 else 1)
+        if a <= 0:
+            return
+        from .render import mix
+        col = mix('#ffffff', self.color, smooth((x - 0.15) / 0.85))
+        path = skia.Path()
+        for i, (wx, wy) in enumerate(self.w):
+            sx, sy = view.w2s(wx, wy)
+            (path.moveTo if i == 0 else path.lineTo)(sx, sy)
+        path.close()
+        sc = max(0.5, min(2.0, 2 ** (view.z - 8)))
+        f = skia.Paint(AntiAlias=True, Color4f=rgba(col, self.fill * a))
+        f.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 10 * sc))
+        c.drawPath(path, f)
+        g = skia.Paint(AntiAlias=True, Color4f=rgba(col, 0.8 * a), Style=skia.Paint.kStroke_Style, StrokeWidth=9 * sc)
+        g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9 * sc))
+        c.drawPath(path, g)
+        c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.85 * a), Style=skia.Paint.kStroke_Style,
+                                    StrokeWidth=2.2 * sc))

@@ -330,7 +330,7 @@ class PlaneWarp:
         r = max(max(p[0] for p in pts), W / 2) + margin
         tp = max(-min(p[1] for p in pts), H / 2) + margin
         b = max(max(p[1] for p in pts), H / 2) + margin
-        lim = 4200
+        lim = 6500
         return min(l, lim), min(tp, lim), min(r, lim), min(b, lim)
 
     def warp(self, img, ext):

@@ -7,7 +7,7 @@ from engine.render import *
 from engine.layers import *
 from engine.dolls import Doll
 from engine.flags import FlagBadge
-from engine.fx2 import (GlowRoute, PopIcon, Stamp, Odometer, BobGlyph, BlobWipe, Ring, Captions2, Rain, Walkers)
+from engine.fx2 import (GlowZone, GlowRoute, PopIcon, Stamp, Odometer, BobGlyph, BlobWipe, Ring, Captions2, Rain, Walkers)
 from engine import geo, audio
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -50,8 +50,8 @@ SOUTH = [(-76.68, 7.67), (-75.57, 6.25), (-76.5, 3.45), (-77.3, 1.2), (-78.5, -0
          (-69.2, -51.6), (-68.3, -54.8)]
 GAP = [(-77.69, 8.16), (-77.3, 7.95), (-76.98, 7.8), (-76.68, 7.67)]
 YAVIZA, TURBO = (-77.69, 8.16), (-76.68, 7.67)
-DARIEN = geo.poly_lonlat([(-78.25, 8.45), (-77.65, 8.95), (-77.2, 8.65), (-76.75, 8.05), (-76.55, 7.45),
-                          (-76.95, 7.15), (-77.55, 7.35), (-78.1, 7.85)])
+DARIEN_PTS = [(-78.25, 8.45), (-77.65, 8.95), (-77.2, 8.65), (-76.75, 8.05), (-76.55, 7.45), (-76.95, 7.15),
+              (-77.55, 7.35), (-78.1, 7.85)]
 COLON, CARTAGENA = (-79.9, 9.36), (-75.5, 10.4)
 SEA_ROUTE = [COLON, (-78.5, 10.2), (-76.8, 10.6), CARTAGENA]
 SOUTH_AM = ['Colombia', 'Venezuela', 'Ecuador', 'Peru', 'Bolivia', 'Brazil', 'Paraguay', 'Uruguay', 'Argentina', 'Chile',
@@ -142,8 +142,7 @@ Lyr += [only(Doll(DL('traveller'), ('s', W * 0.40, H * 0.86), t4 + 0.15, t5, h=6
              S_B),
         only(PopIcon(P('car'), ('s', W * 0.78, H * 0.80), t4 + 0.3, t5, h=230), S_B)]
 # --- 5-6: the Darien Gap
-Lyr += [only(Region(DARIEN, '#38e07b', w('nothing', 5, default=0.4), t7, anim='flash', dur=0.55, style='sat', opacity=0.35,
-                    glow='#38e07b'), S_C),
+Lyr += [only(GlowZone(DARIEN_PTS, w('nothing', 5, default=0.4), t7), S_C),
         Title3D('DARIÉN GAP', w('Dari', 5, default=0.75) - 0.15, L(6) + 0.6, pos=('s', W / 2, H * 0.24), size=140,
                 glow='#38e07b', sub='~100 km of jungle', sub_size=66),
         only(pencil('Yaviza', (YAVIZA[0] - 0.15, YAVIZA[1] + 0.12), t5 + 0.2, t7, size=56, z_ref=8.4), S_C),
@@ -174,8 +173,7 @@ Lyr += [only(Region(geo.countries_union(*SOUTH_AM), '#e5483f', w('South', 9, def
                            [(-75.6, 6.3), (-79.5, 9.0), (-86.3, 12.1), (-90.5, 14.6), (-99.1, 19.4), (-104, 32)])), S_E),
         only(BobGlyph((-100, 38), w('North', 9, default=0.85), L(10) - 0.1, text='!', n=1, size=100, glow='#ff3b30'), S_E)]
 # --- 10: indigenous peoples & rainforest
-Lyr += [only(Region(DARIEN, '#38e07b', L(10), L(11) - 0.1, anim='flash', dur=0.55, style='sat', opacity=0.4,
-                    glow='#38e07b'), S_E),
+Lyr += [only(GlowZone(DARIEN_PTS, L(10), L(11) - 0.1), S_E),
         only(pencil('indigenous peoples', (-77.45, 8.55), w('indigenous', 10, default=0.4), L(11) - 0.1, size=56,
                     z_ref=8.3, color='#ffe9a8'), S_E),
         only(pencil('rainforest', (-76.95, 7.45), w('rainforests', 10, default=0.85), L(11) - 0.1, size=56, z_ref=8.3,
@@ -204,8 +202,7 @@ Lyr += [only(PopIcon(P('landrover'), ('s', W * 0.58, H * 0.76), t12 + 0.15, t14,
 FOOT = [[(-77.9, 8.3), (-77.5, 8.05), (-77.1, 7.8), (-76.7, 7.55)], [(-77.8, 8.5), (-77.3, 8.2), (-76.9, 7.9), (-76.6, 7.6)],
         [(-78.0, 8.1), (-77.6, 7.9), (-77.2, 7.65), (-76.8, 7.4)]]
 Lyr += [only(Walkers([list(reversed(p)) for p in FOOT], t14, DUR, n=70, speed=0.12), S_G),
-        only(Region(DARIEN, '#38e07b', t14, L(15) + 0.4, anim='fade', dur=0.4, style='sat', opacity=0.3, glow='#38e07b'),
-             S_G),
+        only(GlowZone(DARIEN_PTS, t14, L(15) + 0.4, fill=0.25), S_G),
         Odometer(0, 500000, ('s', W / 2, H * 0.22), w('hundreds', 14, default=0.3) - 0.2, L(15) - 0.05, dur=1.4,
                  fmt='{:,.0f}+', size=150, sub='PEOPLE A YEAR')]
 # --- 15: the most dangerous road that doesn't exist
