@@ -7,6 +7,7 @@ from engine.render import *
 from engine.layers import *
 from engine.globe import GlobeCam, GlobeShot, GlobeRegion
 from engine.flags import FlagBadge
+from engine.dolls import Doll
 from engine.clouds import CloudWipe
 from engine.empires import empire, W_, Stripes, ClaimBar, C as CC
 from engine import geo, audio
@@ -60,6 +61,7 @@ t17 = L(17) - 0.1        # flat: Mongol vs Russia/China
 t18 = L(18) - 0.1        # world: everything at once
 t19 = L(19) - 0.1        # Iraq: five empires
 t20 = L(20) - 0.1        # globe finale
+tthr = w('end', 20, default=0.4) - 0.15   # throne room: the rulers argue
 
 # ------------------------------------------------------------------ shots
 S0 = GlobeShot(0, t2, GlobeCam([dict(t=0, lon=10, lat=30, R=430),
@@ -69,17 +71,18 @@ S1 = Shot(t2, t3, Camera([dict(t=t2, lon=-2.5, lat=54.2, z=5.55),
 S2 = GlobeShot(t3, t4, GlobeCam([dict(t=t3, lon=-10, lat=40, R=470),
                                  dict(t=t3 + 0.05, lon=50, lat=15, R=470, ease='glide', dur=t4 - t3)], spin=0), **ZB)
 S3 = Shot(t4, t7, Camera([dict(t=t4, lon=40, lat=15, z=2.75),
-                          dict(t=t4 + 0.05, lon=30, lat=12, z=2.7, ease='glide', dur=t6b - t4),
+                          dict(t=t4 + 0.05, lon=62, lat=8, z=2.5, ease='glide', dur=2.4),
+                          dict(t=w('France', 5, default=0.1) - 0.2, lon=40, lat=12, z=2.7, ease='glide', dur=1.6),
                           dict(t=t6b, lon=-62, lat=-5, z=2.85, ease='glide', dur=1.2)], drift=0.0), 'bm', **ZB)
 S4 = Shot(t7, t10b, Camera([dict(t=t7, lon=18, lat=38, z=3.75),
                             dict(t=t7 + 0.05, lon=20, lat=37, z=3.7, ease='glide', dur=L(10) - t7),
                             dict(t=L(10) - 0.1, lon=55, lat=52, z=2.75, ease='glide', dur=1.6)], drift=0.0), 'bm', **WB((1, 0)))
 S5 = Shot(t10b, t13, Camera([dict(t=t10b, lon=-125, lat=50, z=3.25),
                              dict(t=t10b + 0.05, lon=-118, lat=45, z=3.35, ease='glide', dur=L(12) - t10b),
-                             dict(t=L(12) - 0.1, lon=-105, lat=33, z=4.05, ease='glide', dur=1.4)], drift=0.0), 'bm',
+                             dict(t=L(12) - 0.1, lon=-110, lat=35, z=4.55, ease='glide', dur=1.4)], drift=0.0), 'bm',
           **WB((-1, 0)))
-S6 = Shot(t13, t15, Camera([dict(t=t13, lon=-112, lat=46, z=3.3),
-                            dict(t=t13 + 0.05, lon=-110, lat=45, z=3.4, ease='glide', dur=t15 - t13)], drift=0.0), 'vintage',
+S6 = Shot(t13, t15, Camera([dict(t=t13, lon=-110, lat=49, z=3.5),
+                            dict(t=t13 + 0.05, lon=-108, lat=48, z=3.62, ease='glide', dur=t15 - t13)], drift=0.0), 'vintage',
           intro='cut')
 S7 = Shot(t15, t16, Camera([dict(t=t15, lon=103, lat=46.5, z=4.6),
                             dict(t=t15 + 0.05, lon=103, lat=46.5, z=5.4, ease='glide', dur=t16 - t15)], drift=0.0), 'bm',
@@ -92,9 +95,10 @@ S10 = Shot(t18, t19, Camera([dict(t=t18, lon=30, lat=25, z=2.45),
                              dict(t=t18 + 0.05, lon=35, lat=25, z=2.5, ease='glide', dur=t19 - t18)], drift=0.0), 'bm', **ZB)
 S11 = Shot(t19, t20, Camera([dict(t=t19, lon=43.5, lat=33, z=5.0),
                              dict(t=t19 + 0.05, lon=43.5, lat=33, z=5.25, ease='glide', dur=t20 - t19)], drift=0.0), 'bm', **ZB)
-S12 = GlobeShot(t20, DUR, GlobeCam([dict(t=t20, lon=40, lat=35, R=520),
-                                    dict(t=t20 + 0.05, lon=10, lat=25, R=430, ease='glide', dur=DUR - t20)], spin=8), **ZB)
-shots = [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12]
+S12 = GlobeShot(t20, tthr, GlobeCam([dict(t=t20, lon=40, lat=35, R=520),
+                                     dict(t=t20 + 0.05, lon=20, lat=30, R=440, ease='glide', dur=tthr - t20)], spin=8), **ZB)
+S13 = SceneShot(tthr, DUR, os.path.join(D, '..', '..', 'assets', 'scenes', 'throne_room.png'), push=0.06, intro='zoomblur')
+shots = [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13]
 
 
 def only(layer, *ss):
@@ -173,7 +177,7 @@ Lyr += [only(badge('us', (-100, 40), L(11) + 0.1, t13, w=150, exprs=[(0, 'angry'
 # --- 12: Mexico wants the south-west back
 Lyr += [only(claim('mexico', MX, L(12) + 0.15, t18 + 2.0, MEXICO, dur=1.4, op=0.7), S5, S6, S10),
         only(badge('mx', (-110, 30), L(12) + 0.4, t13, w=120, exprs='happy'), S5)]
-for word, pos, txt in (('California', (-119.5, 37.3), 'California'), ('Nevada', (-116.8, 39.3), 'Nevada'),
+for word, pos, txt in (('California', (-121.5, 35.5), 'California'), ('Nevada', (-116.5, 41.0), 'Nevada'),
                        ('Utah', (-111.6, 39.4), 'Utah')):
     Lyr.append(only(pencil(txt, pos, w(word, 12, default=0.4) - 0.05, t13, size=50), S5))
 # --- 13-14: colonial America (cloud fly-through into an old parchment map)
@@ -222,13 +226,19 @@ Lyr += [FlyText('5 EMPIRES', w('five', 19, default=0.4) - 0.2, w('depending', 19
                 size=130, glow='#ffb02a'),
         only(pencil('Iraq', (43.5, 33), t19 + 0.3, t20, size=80), S11)]
 # --- 20: the biggest territorial argument in history
+DOLL = lambda n: os.path.join(D, '..', '..', 'assets', 'dolls', n + '.png')
+rulers = [('roman_emperor', 'Mine!', [(0, 'angry'), (tthr + 1.0, 'furious')], [(0, 'fist'), (tthr + 1.0, 'point')], False),
+          ('ottoman_sultan', 'No, MINE!', [(0, 'furious')], [(0, 'point')], False),
+          ('mongol_khan', 'All of it!', [(0, 'smug'), (tthr + 1.4, 'angry')], [(0, 'cross'), (tthr + 1.4, 'fist')], True),
+          ('british_king', 'Ahem... 1/4!', [(0, 'angry')], [(0, 'hips'), (tthr + 1.2, 'point')], True)]
+for k, (n, txt, ex, ar, fl) in enumerate(rulers):
+    x = W * (0.13 + 0.248 * k)
+    tk = tthr + 0.15 + 0.12 * k
+    Lyr += [only(Doll(DOLL(n), ('s', x, H * 0.86), tk, DUR, h=600, exprs=ex, arms=ar, flip=fl,
+                      talk=[(tk + 0.3 + 0.25 * k, DUR)]), S13),
+            only(Speech(txt, ('s', x, H * (0.48 if k % 2 == 0 else 0.44)), tk + 0.4 + 0.3 * k, DUR, size=40), S13)]
 for k, (nm, col) in enumerate(ALL):
-    Lyr.append(only(GlobeRegion(None, t20 + 0.05 * k, DUR, color=col, geom=E(nm), opacity=0.5, dur=0.4), S12))
-for k, (code, pos, txt) in enumerate((('gb', ('s', W * 0.20, H * 0.30), 'Mine!'), ('ru', ('s', W * 0.78, H * 0.28), 'MINE!'),
-                                      ('mn', ('s', W * 0.70, H * 0.55), 'No, mine!'), ('tr', ('s', W * 0.26, H * 0.56), 'Mine!'))):
-    tk = w('argument', 20, default=0.75) - 0.6 + 0.15 * k
-    Lyr += [only(badge(code, pos, tk, DUR, w=120, exprs='angry', shake=(tk + 0.2, DUR)), S12),
-            only(Speech(txt, ('s', pos[1], pos[2] - 80), tk + 0.15, DUR, size=40), S12)]
+    Lyr.append(only(GlobeRegion(None, t20 + 0.05 * k, tthr, color=col, geom=E(nm), opacity=0.5, dur=0.4), S12))
 Lyr += [FlyText('BIGGEST ARGUMENT', w('biggest', 20, default=0.6) - 0.15, DUR - 0.1, pos=('s', W / 2, H * 0.13), size=110,
                 glow='#ff2030')]
 # --- claims HUD (from the flat world map until the finale)
