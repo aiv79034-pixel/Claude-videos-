@@ -68,11 +68,17 @@ def _rot(axis, ang):
     return np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
 
 
+def _T(p):
+    """rotation taking (0,0) to p=(lon,lat) with north kept up."""
+    lo, la = math.radians(p[0]), math.radians(p[1])
+    Ry = np.array([[math.cos(la), 0, -math.sin(la)], [0, 1, 0], [math.sin(la), 0, math.cos(la)]])
+    Rz = np.array([[math.cos(lo), -math.sin(lo), 0], [math.sin(lo), math.cos(lo), 0], [0, 0, 1]])
+    return Rz @ Ry
+
+
 def move_matrix(src, dst, spin=0.0):
-    a, b = _vec(*src), _vec(*dst)
-    ang = math.acos(clamp(float(a @ b), -1, 1))
-    R = _rot(np.cross(a, b), ang) if ang > 1e-9 else np.eye(3)
-    return _rot(b, math.radians(spin)) @ R
+    """north-preserving move of a shape centred at src to dst, then spun `spin` deg (counter-clockwise)."""
+    return _rot(_vec(*dst), math.radians(spin)) @ _T(dst) @ _T(src).T
 
 
 def centroid_ll(g):
@@ -129,25 +135,21 @@ class TrueSize(Layer):
 
     def __init__(self, names, keys, t0, t1=1e9, color='#e8b33a', label=None, label_size=64, label_dy=0,
                  drop=False, drop_dur=0.55, outline='#ffffff', opacity=0.9, box=None, keep=0.02, geom=None,
-                 fade_in=0.3, label_t=None, colors=None):
+                 fade_in=0.3, label_t=None, colors=None, label_t1=1e9):
         super().__init__(t0, t1)
         self.g = geom if geom is not None else shape_ll(names if isinstance(names, str) else tuple(names), keep, box)
         self.src = centroid_ll(self.g)
         self.keys = keys
         self.color, self.colors, self.label, self.label_size, self.label_dy = color, colors, label, label_size, label_dy
         self.drop, self.drop_dur, self.outline, self.opacity, self.fade_in = drop, drop_dur, outline, opacity, fade_in
-        self.label_t = label_t
+        self.label_t, self.label_t1 = label_t, label_t1
 
     def state(self, t):
         pos, spin = self.keys[0][1], self.keys[0][2]
         for (tk, p, s, d) in self.keys[1:]:
             if t >= tk:
                 k = ease_io(clamp((t - tk) / max(1e-3, d)), 2)
-                a, b = _vec(*pos), _vec(*p)
-                ang = math.acos(clamp(float(a @ b), -1, 1))
-                if ang > 1e-9:
-                    v = (math.sin((1 - k) * ang) * a + math.sin(k * ang) * b) / math.sin(ang)
-                    pos = tuple(float(x) for x in _ll(v))
+                pos = (pos[0] + (p[0] - pos[0]) * k, pos[1] + (p[1] - pos[1]) * k)
                 spin = spin + (s - spin) * k
         return pos, spin
 
@@ -223,7 +225,7 @@ class TrueSize(Layer):
         # label (pencil handwriting) on the piece
         if self.label:
             lt = self.label_t if self.label_t is not None else self.t0 + (self.drop_dur if self.drop else 0.2)
-            la = a * smooth(clamp((t - lt) / 0.25))
+            la = a * smooth(clamp((t - lt) / 0.25)) * clamp((self.label_t1 - t) / 0.25)
             if la > 0:
                 f = font('GochiHand', self.label_size)
                 y = cy + self.label_dy
@@ -319,3 +321,52 @@ class Tissot(Layer):
             c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba(self.color, 0.42 * a)))
             c.drawPath(path, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.9 * a), Style=skia.Paint.kStroke_Style,
                                         StrokeWidth=2.5))
+
+
+class AreaBars(Layer):
+    """Screen-space comparison bars: rows = [(label, value, color)] or a stacked row [(label, [(part,val,col),..])].
+    Bars grow from the left one after another."""
+    screen = True
+    z = 85
+
+    def __init__(self, rows, t0, t1=1e9, vmax=None, y=0.30, unit='M km²', step=0.35, width=0.78):
+        super().__init__(t0, t1)
+        self.rows, self.y, self.unit, self.step, self.width = rows, y, unit, step, width
+        self.vmax = vmax or max(sum(p[1] for p in r[1]) if isinstance(r[1], list) else r[1] for r in rows)
+
+    def draw(self, c, view, t):
+        fa = clamp((self.t1 - t) / 0.3) if self.t1 < 1e8 else 1
+        x0 = W * (1 - self.width) / 2
+        bw = W * self.width
+        f = font('GochiHand', 64)
+        fv = font('Roboto-Black', 46)
+        for i, (lab, val) in enumerate(self.rows):
+            k = ease_io(clamp((t - self.t0 - i * self.step) / 0.7), 2)
+            a = smooth(clamp((t - self.t0 - i * self.step) / 0.2)) * fa
+            if a <= 0:
+                continue
+            y = H * self.y + i * 190
+            sp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.45 * a))
+            sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4))
+            c.drawString(lab, x0 + 2, y - 18 + 4, f, sp)
+            c.drawString(lab, x0, y - 18, f, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', a)))
+            parts = val if isinstance(val, list) else [(None, val, '#e8b33a')]
+            xx = x0
+            tot = 0
+            for (pn, v, col) in parts:
+                w = bw * v / self.vmax * k
+                r = skia.RRect.MakeRectXY(skia.Rect(xx, y, xx + w, y + 70), 14, 14)
+                sh = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.4 * a))
+                sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
+                c.save(); c.translate(3, 6); c.drawRRect(r, sh); c.restore()
+                c.drawRRect(r, skia.Paint(AntiAlias=True, Color4f=rgba(col, 0.95 * a)))
+                c.drawRRect(r, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', 0.9 * a), Style=skia.Paint.kStroke_Style,
+                                          StrokeWidth=3))
+                if pn and w > 120:
+                    ff = font('GochiHand', 46)
+                    c.drawString(pn, xx + 16, y + 52, ff, skia.Paint(AntiAlias=True, Color4f=rgba('#1b1a17', 0.85 * a)))
+                xx += w
+                tot += v
+            txt = f'{tot * k:.0f}{self.unit}' if k < 1 else f'{tot:.0f}{self.unit}'
+            tw = fv.measureText(txt)
+            c.drawString(txt, min(W - tw - 20, xx + 16), y + 54, fv, skia.Paint(AntiAlias=True, Color4f=rgba('#ffffff', a)))
