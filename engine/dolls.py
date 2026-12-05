@@ -87,7 +87,7 @@ EXPR = {
     'joy':        dict(brow=(-0.08, -0.04), mouth='grin', eyes='arc'),
     'smug':       dict(brow=(0.06, -0.06), mouth='smirk', eyes='half', brow_asym=0.08),
     'angry':      dict(brow=(0.14, -0.06), mouth='frown', eyes='dot', blush='#e8473a'),
-    'furious':    dict(brow=(0.18, -0.08), mouth='teeth', eyes='dot', blush='#e8473a'),
+    'furious':    dict(brow=(0.18, -0.08), mouth='shout', eyes='dot', blush='#e8473a'),
     'sad':        dict(brow=(-0.12, 0.06), mouth='frown', eyes='dot'),
     'cry':        dict(brow=(-0.14, 0.08), mouth='wail', eyes='closed', tears=True),
     'shock':      dict(brow=(-0.16, -0.12), mouth='scream', eyes='wide'),
@@ -101,7 +101,7 @@ EXPR = {
 }
 
 
-def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha=1.0, eye_dx=None, eye_y=None):
+def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha=1.0, eye_dx=None, eye_y=None, mouth=True):
     """Reference-style face: small solid black oval eyes set wide apart, thin arched brows right above
     them, a tiny mouth. Sizes are fractions of the head radius r (measured from the reference videos)."""
     e = EXPR.get(expr, EXPR['neutral'])
@@ -166,8 +166,8 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
     # mouth (tiny), just under the eyes like the reference dolls
     my = ey + r * 0.26
     mw = r * 0.10
-    m = e['mouth']
-    if talking:
+    m = e['mouth'] if mouth else None        # bearded dolls: eyes + brows only (the beard hides the mouth)
+    if talking and m:
         m = 'open' if int(t * 9.0 + math.sin(t * 13) * 2) % 2 == 0 else ('line' if m in ('line', 'open') else m)
     p = skia.Path()
     if m == 'line':
@@ -175,7 +175,20 @@ def draw_face(c, cx, cy, r, expr, t, blink=False, talking=False, look=0.0, alpha
     elif m == 'smile':
         p.moveTo(cx - mw * 1.4, my - r * 0.02); p.quadTo(cx, my + r * 0.10, cx + mw * 1.4, my - r * 0.02); c.drawPath(p, line)
     elif m == 'frown':
-        p.moveTo(cx - mw * 1.2, my + r * 0.04); p.quadTo(cx, my - r * 0.07, cx + mw * 1.2, my + r * 0.04); c.drawPath(p, line)
+        p.moveTo(cx - mw * 1.45, my + r * 0.05); p.quadTo(cx, my - r * 0.09, cx + mw * 1.45, my + r * 0.05); c.drawPath(p, line)
+    elif m == 'shout':                       # wide open yelling mouth: flat top, round bottom, teeth + tongue
+        k = 1 + 0.12 * math.sin(t * 17)
+        mw2, mh = r * 0.19, r * 0.17 * k
+        yt = my - r * 0.02
+        p.moveTo(cx - mw2, yt); p.quadTo(cx, yt - r * 0.03, cx + mw2, yt)
+        p.cubicTo(cx + mw2 * 0.95, yt + mh * 1.1, cx - mw2 * 0.95, yt + mh * 1.1, cx - mw2, yt); p.close()
+        c.drawPath(p, skia.Paint(AntiAlias=True, Color4f=rgba('#2a1214', alpha)))
+        c.save(); c.clipPath(p, doAntiAlias=True)
+        c.drawRect(skia.Rect(cx - mw2, yt - r * 0.05, cx + mw2, yt + mh * 0.22), skia.Paint(Color4f=rgba('#ffffff', alpha)))
+        c.drawOval(skia.Rect(cx - mw2 * 0.6, yt + mh * 0.55, cx + mw2 * 0.6, yt + mh * 1.15),
+                   skia.Paint(AntiAlias=True, Color4f=rgba('#d9606f', alpha)))
+        c.restore()
+        c.drawPath(p, line)
     elif m == 'smirk':
         p.moveTo(cx - mw * 1.0, my + r * 0.01); p.quadTo(cx + mw * 0.4, my + r * 0.04, cx + mw * 1.3, my - r * 0.06); c.drawPath(p, line)
     elif m == 'wavy':
@@ -381,7 +394,8 @@ class Doll(Layer):
         edx = meta['eye_dx'] * w if 'eye_dx' in meta else None      # e.g. eyes inside glasses
         eyy = top + meta['eye_y'] * h if 'eye_y' in meta else None
         draw_face(c, fx, fy, r, expr, t, blink=blink, talking=talking, look=self.look * (-1 if self.flip else 1),
-                  alpha=alpha * (1 - 0.5 * grey), eye_dx=edx, eye_y=eyy)
+                  alpha=alpha * (1 - 0.5 * grey), eye_dx=edx, eye_y=eyy,
+                  mouth=meta.get('mouth', True))
         # arms
         lw = max(1.6, h * 0.012)
         ap = skia.Paint(AntiAlias=True, Color4f=rgba(INK, alpha), Style=skia.Paint.kStroke_Style, StrokeWidth=lw,
