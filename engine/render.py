@@ -375,10 +375,10 @@ class Video:
             dy = (v1.y - v0.y) * view.S
             zb = abs(2 ** dz - 1)
             if zb > 0.035:
-                img = radial_blur(img, min(0.25, (zb - 0.03) * 1.2) * (1 if dz > 0 else -0.7))
-            if math.hypot(dx, dy) > 28:
-                k = 0.5
-                img = dir_blur(img, clamp(dx * k, -160, 160), clamp(dy * k, -160, 160))
+                img = radial_blur(img, min(0.12, (zb - 0.03) * 0.8) * (1 if dz > 0 else -0.7))
+            if math.hypot(dx, dy) > 40:
+                k = 0.3
+                img = dir_blur(img, clamp(dx * k, -70, 70), clamp(dy * k, -70, 70))
         # --- shot intro effects ---
         if shot.intro != 'cut' and t < shot.t0 + shot.intro_dur:
             x = 1 - (t - shot.t0) / shot.intro_dur
@@ -388,10 +388,10 @@ class Video:
                 s = 1 + 0.25 * x * x
                 c2.translate(W / 2, H / 2); c2.scale(s, s); c2.translate(-W / 2, -H / 2)
                 c2.drawImage(img, 0, 0, SAMP, skia.Paint())
-                img = radial_blur(surf2.makeImageSnapshot(), 0.35 * x * x)
+                img = radial_blur(surf2.makeImageSnapshot(), 0.22 * x * x)
             elif shot.intro == 'whipblur':
                 dx, dy = shot.intro_dir
-                img = dir_blur(img, -dx * 300 * x * x, -dy * 300 * x * x)
+                img = dir_blur(img, -dx * 180 * x * x, -dy * 180 * x * x)
             elif shot.intro == 'fade':
                 pass
 

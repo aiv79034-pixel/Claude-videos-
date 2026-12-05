@@ -1379,3 +1379,28 @@ class WaterRise(Layer):
                         StrokeCap=skia.Paint.kRound_Cap)
         fp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 2))
         c.drawPath(foam, fp)
+
+
+class SinkBase(Layer):
+    """Islands 'go under': cross-fades the shot's base map to another style (e.g. sat -> bm, where tiny
+    islands are just open ocean) between t0 and t0+dur, with a soft turquoise wash. No popping."""
+    z = 1
+
+    def __init__(self, t0, t1=1e9, dur=2.0, style='bm', wash='#1f6f83'):
+        super().__init__(t0, t1)
+        self.dur, self.style, self.wash = dur, style, wash
+
+    def draw(self, c, view, t):
+        from .render import draw_base
+        k = smooth(clamp((t - self.t0) / self.dur))
+        if k <= 0.005:
+            return
+        if self.style:
+            draw_base(c, view, self.style, alpha=k)
+        else:                                   # plain open ocean (sampled from the satellite sea tone)
+            sh = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)],
+                                                [skia.Color4f(17 / 255, 67 / 255, 86 / 255, k).toColor(),
+                                                 skia.Color4f(16 / 255, 64 / 255, 83 / 255, k).toColor()])
+            c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh))
+        col = skia.Color4f(*[int(self.wash[i:i + 2], 16) / 255 for i in (1, 3, 5)], 0.35 * k * (1 - k) * 4 * 0.6)
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color4f=col))

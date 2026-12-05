@@ -53,7 +53,7 @@ MOUNT_LABEL = (175, -84)
 
 # ------------------------------------------------------------------ shots
 t1 = L(1) - 0.1                          # Miami map
-t1b = w('bad', 1, default=0.6) - 0.15     # balcony B-roll
+t1b = w('have', 1, default=0.55) - 0.15     # balcony B-roll
 t2 = L(2) - 0.1                          # 90% (globe south)
 t3 = L(3) - 0.1                          # 58 m (world map + gauge)
 t5 = L(5) - 0.1                          # Florida
@@ -89,7 +89,7 @@ S6 = Shot(t6, t7, Camera([dict(t=t6, lon=-74.2, lat=40.6, z=7.2),
 S7 = Shot(t7, t8, Camera([dict(t=t7, lon=5.3, lat=52.3, z=7.4),
                           dict(t=t7 + 0.05, lon=5.2, lat=52.2, z=7.7, ease='glide', dur=2.5)], drift=0.0), 'bm', **WB((1, 0)))
 S8 = Shot(t8, t9, Camera([dict(t=t8, lon=0.2, lat=51.5, z=8.4),
-                          dict(t=w('Mediterranean', 8, default=0.55) - 0.2, lon=15, lat=39, z=5.0, ease='whip', dur=0.6)],
+                          dict(t=w('Mediterranean', 8, default=0.55) - 0.35, lon=15, lat=39, z=5.0, ease='glide', dur=1.1)],
                          drift=0.02), 'bm', **WB((-1, 0)))
 S9 = Shot(t9, t10, Camera([dict(t=t9, lon=95, lat=22, z=4.0),
                            dict(t=t9 + 0.05, lon=95, lat=22, z=4.2, ease='glide', dur=1.8)], drift=0.0), 'bm', **WB((1, 0)))
@@ -97,8 +97,8 @@ S10 = Shot(t10, t10b, Camera([dict(t=t10, lon=90.3, lat=23.6, z=6.6),
                               dict(t=t10 + 0.05, lon=90.3, lat=23.4, z=6.9, ease='glide', dur=2.0)], drift=0.0), 'bm', **ZB)
 S10b = Shot(t10b, t11, Camera([dict(t=t10b, lon=97, lat=21, z=3.95),
                                dict(t=t10b + 0.05, lon=98, lat=21, z=4.05, ease='glide', dur=2.0)], drift=0.0), 'bm', **ZB)
-S11 = Shot(t11, t13, Camera([dict(t=t11, lon=73.5, lat=4.2, z=9.9),
-                             dict(t=t11 + 0.05, lon=73.5, lat=4.22, z=10.3, ease='glide', dur=3.0)], drift=0.0), 'bm', **ZB)
+S11 = Shot(t11, t13, Camera([dict(t=t11, lon=73.52, lat=4.22, z=12.2),
+                             dict(t=t11 + 0.05, lon=73.52, lat=4.21, z=12.5, ease='glide', dur=3.5)], drift=0.0), 'sat', **ZB)
 S13 = GlobeShot(t13, t16, GlobeCam([dict(t=t13, lon=100, lat=-70, R=560),
                                     dict(t=t13 + 0.05, lon=150, lat=-82, R=640, ease='glide', dur=2.5),
                                     dict(t=L(15) - 0.1, lon=-140, lat=-80, R=680, ease='glide', dur=3.0)], spin=3), **ZB)
@@ -170,7 +170,9 @@ Lyr.append(FlyText('DEVASTATED', w('devastated', 10, default=0.9) - 0.15, t11 - 
                    glow='#ff2030'))
 # --- 11-12: the Maldives disappear
 Lyr += [only(Label('Maldives?', ('s', W / 2, H * 0.24), t11 + 0.3, t13, style='pencil', size=96), S11),
-        only(Flood(rise(L(12) + 0.2, 1.8, top=6), t11), S11),
+        only(SinkBase(L(12) + 0.2, t13, dur=1.8, style=None), S11),
+        only(Ripples(('s', W * 0.555, H * 0.525), L(12) + 0.5, t13, size=150), S11),
+        only(Ripples(('s', W * 0.32, H * 0.565), L(12) + 0.7, t13, size=120), S11),
         only(Label('...gone.', ('s', W / 2, H * 0.31), L(12) + 1.6, t13, style='pencil', size=86, color='#ffd84a'), S11)]
 # --- 13-15: Antarctica under the ice
 Lyr += [only(GlobeRegion(ANT, t13, color=ROCK, opacity=0.95, outline='#cfc2b0'), S13),
@@ -199,7 +201,7 @@ Lyr += [only(Label('thanks, Antarctica', ('s', W / 2, H * 0.22), w('favour', 19,
                    size=86), S19)]
 
 Lyr.append(Captions(Captions.from_words(WORDS), y=0.712))
-video = Video(DUR, shots, Lyr, grain=0.01)
+video = Video(DUR, shots, Lyr)
 
 SFX = [(t1 + 0.6, 'waves', -14), (t1b + 0.6, 'splash', -10), (t3 + 0.3, 'waves', -16), (w('devastated', 10, default=0.9), 'click', -12),
        (L(12) + 0.3, 'waves', -16), (w('flooded', 15, default=0.3), 'waves', -16), (t17 + 0.2, 'click', -14)]
