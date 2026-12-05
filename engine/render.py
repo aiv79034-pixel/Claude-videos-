@@ -362,8 +362,8 @@ class PlaneWarp:
         # aerial perspective: the far part of the plane fades into a light atmospheric haze
         k = clamp(abs(math.degrees(self.th)) / 45.0)
         if k > 0.02:
-            hz = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H * 0.42)],
-                                                [skia.Color4f(58 / 255, 128 / 255, 148 / 255, 0.55 * k).toColor(),
+            hz = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H * 0.30)],
+                                                [skia.Color4f(58 / 255, 128 / 255, 148 / 255, 0.30 * k).toColor(),
                                                  skia.Color4f(58 / 255, 128 / 255, 148 / 255, 0).toColor()])
             c.drawRect(skia.Rect(-W, -H, 2 * W, H), skia.Paint(Shader=hz))
         return surf.makeImageSnapshot()
