@@ -339,14 +339,33 @@ class PlaneWarp:
         dst = [skia.Point(*self.project(X, Y)) for X, Y in ((-l, -tp), (r, -tp), (r, b), (-l, b))]
         m = skia.Matrix()
         m.setPolyToPoly(src, dst)
+        # feather every edge of the oversized plane so a plane border can never show as a hard line
+        fs = skia.Surface(int(l + r), int(tp + b))
+        fc = fs.getCanvas()
+        fc.drawImage(img, 0, 0)
+        fw, fh = l + r, tp + b
+        band = max(60.0, fh * 0.10)
+        for (p0, p1) in (((0, 0), (0, band)), ((0, fh), (0, fh - band)), ((0, 0), (band, 0)), ((fw, 0), (fw - band, 0))):
+            sh = skia.GradientShader.MakeLinear([skia.Point(*p0), skia.Point(*p1)],
+                                                [skia.Color4f(0, 0, 0, 0).toColor(), skia.Color4f(0, 0, 0, 1).toColor()])
+            fc.drawRect(skia.Rect(0, 0, fw, fh), skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kDstIn))
+        img = fs.makeImageSnapshot()
         surf = skia.Surface(W, H)
         c = surf.getCanvas()
-        # navy void beyond the plane edge (refs n14/n16 openers)
-        c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear(
-            [skia.Point(0, 0), skia.Point(0, H)], [skia.Color(10, 28, 58), skia.Color(18, 52, 86)])))
+        haze = skia.Color(58, 128, 148)
+        c.drawPaint(skia.Paint(Color=haze))
+        c.save()
         c.concat(m)
         mi = img.withDefaultMipmaps() if hasattr(img, 'withDefaultMipmaps') else img
         c.drawImage(mi, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Paint())
+        c.restore()
+        # aerial perspective: the far part of the plane fades into a light atmospheric haze
+        k = clamp(abs(math.degrees(self.th)) / 45.0)
+        if k > 0.02:
+            hz = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H * 0.42)],
+                                                [skia.Color4f(58 / 255, 128 / 255, 148 / 255, 0.55 * k).toColor(),
+                                                 skia.Color4f(58 / 255, 128 / 255, 148 / 255, 0).toColor()])
+            c.drawRect(skia.Rect(-W, -H, 2 * W, H), skia.Paint(Shader=hz))
         return surf.makeImageSnapshot()
 
 # ---------------------------------------------------------------- post fx

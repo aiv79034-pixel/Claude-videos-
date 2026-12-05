@@ -75,13 +75,13 @@ S_A = Shot(0, t4, Camera([
     dict(t=2.9, lon=-70, lat=-20, z=3.2, pitch=26, roll=3, ease='glide', dur=1.4),
     dict(t=L(1) - 0.05, lon=-82, lat=8, z=2.85, pitch=22, roll=2, ease='glide', dur=1.4),
     dict(t=L(2) + 1.2, lon=-86, lat=12, z=2.75, pitch=26, roll=-3, ease='glide', dur=3.5),
-    dict(t=L(3) - 0.05, lon=-77.6, lat=8.2, z=6.6, pitch=18, roll=4, ease='glide', dur=1.6)], drift=0.0), 'bm',
+    dict(t=L(3) - 0.05, lon=-77.6, lat=8.2, z=6.6, pitch=18, roll=4, ease='glide', dur=1.6)], drift=0.0), 'ref',
     intro='cut')
 S_B = SceneShot(t4, t5, os.path.join(A, 'scenes', 'darien_jungle.png'), push=0.06, **ZB)
 S_C = Shot(t5, t7, Camera([
     dict(t=t5, lon=-77.2, lat=7.95, z=8.9, pitch=36, roll=-5),
     dict(t=t5 + 0.02, lon=-77.15, lat=7.95, z=8.4, pitch=30, roll=-2, ease='glide', dur=1.4),
-    dict(t=L(6) - 0.05, lon=-77.2, lat=8.0, z=8.75, pitch=44, roll=4, ease='glide', dur=2.6)], drift=0.0), 'bm', **ZB)
+    dict(t=L(6) - 0.05, lon=-77.2, lat=8.0, z=8.75, pitch=44, roll=4, ease='glide', dur=2.6)], drift=0.0), 'ref', **ZB)
 S_D = Shot(t7, t9, Camera([
     dict(t=t7, lon=-80, lat=10, z=5.6, pitch=24, roll=-3),
     dict(t=t7 + 0.02, lon=-78.6, lat=8.8, z=6.0, pitch=20, roll=0, ease='glide', dur=2.2),
@@ -91,13 +91,13 @@ S_E = Shot(t9, t12, Camera([
     dict(t=t9, lon=-77, lat=8, z=5.0, pitch=20, roll=2),
     dict(t=t9 + 0.02, lon=-85, lat=12, z=2.9, pitch=26, roll=-3, ease='glide', dur=1.8),
     dict(t=L(10) - 0.05, lon=-77.2, lat=7.95, z=8.3, pitch=38, roll=3, ease='glide', dur=1.6),
-    dict(t=L(11) - 0.05, lon=-77.8, lat=9.4, z=6.25, pitch=24, roll=-2, ease='glide', dur=1.4)], drift=0.0), 'bm',
+    dict(t=L(11) - 0.05, lon=-77.8, lat=9.4, z=6.25, pitch=24, roll=-2, ease='glide', dur=1.4)], drift=0.0), 'ref',
     intro='cut')
 S_F = SceneShot(t12, t14, os.path.join(A, 'scenes', 'darien_jungle.png'), push=0.07, **ZB)
 S_G = Shot(t14, DUR, Camera([
     dict(t=t14, lon=-77.2, lat=7.95, z=8.6, pitch=34, roll=-4),
     dict(t=t14 + 0.02, lon=-77.15, lat=7.9, z=8.2, pitch=30, roll=-1, ease='glide', dur=1.8),
-    dict(t=L(15) - 0.05, lon=-84, lat=8, z=3.0, pitch=30, roll=-5, ease='glide', dur=2.4)], drift=0.0), 'bm', **ZB)
+    dict(t=L(15) - 0.05, lon=-84, lat=8, z=3.0, pitch=30, roll=-5, ease='glide', dur=2.4)], drift=0.0), 'ref', **ZB)
 shots = [S_A, S_B, S_C, S_D, S_E, S_F, S_G]
 MAPS = [S_A, S_C, S_E, S_G]
 

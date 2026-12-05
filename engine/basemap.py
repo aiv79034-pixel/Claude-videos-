@@ -233,14 +233,82 @@ def _bm_tile(z, tx, ty):
     return np.clip(out, 0, 1)
 
 
-STYLES = {'sat': _sat_tile, 'vintage': _vintage_tile, 'bm': _bm_tile}
+GIBS = ('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/2004-08-01/'
+        'GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg')
+
+
+def _gibs(z, tx, ty):
+    p = os.path.join(CACHE, 'gibs_bathy', str(z), str(tx), f'{ty}.jpg')
+    if not os.path.exists(p):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        for attempt in range(4):
+            try:
+                data = urllib.request.urlopen(GIBS.format(z=z, x=tx, y=ty), timeout=30).read()
+                tmp = f'{p}.{os.getpid()}.{threading.get_ident()}.tmp'
+                with open(tmp, 'wb') as f:
+                    f.write(data)
+                os.replace(tmp, p)
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+    return np.asarray(Image.open(p).convert('RGB'), np.float32) / 255
+
+
+def _up(fetch, z, tx, ty, zmax):
+    zz = min(z, zmax)
+    if zz == z:
+        return fetch(z, tx, ty)
+    f = 2 ** (z - zz)
+    big = fetch(zz, tx // f, ty // f)
+    n = TS // f
+    ox, oy = (tx % f) * n, (ty % f) * n
+    crop = big[oy:oy + n, ox:ox + n]
+    return np.asarray(Image.fromarray((np.clip(crop, 0, 1) * 255).astype(np.uint8)).resize((TS, TS), Image.BICUBIC),
+                      np.float32) / 255
+
+
+def _ref_tile(z, tx, ty):
+    """Reference look (style v2): NASA Blue Marble shaded relief + BATHYMETRY (seafloor ridges, trenches,
+    continental shelves) recoloured to the references' light teal sea; land = Blue Marble, a bit brighter and
+    more saturated, with hillshade; from z9 the land blends into Sentinel-2 detail."""
+    bathy = _up(_gibs, z, tx, ty, 8)
+    land = _up(lambda a, b, c: _eox(a, b, c, 'bluemarble_3857'), z, tx, ty, 8)
+    lm = ndimage.gaussian_filter(land_mask(z, tx, ty).astype(np.float32), 0.7)[..., None]
+    # sea: luminance of the bathymetry image -> teal ramp (deep -> shelf), keep the relief texture
+    L = (bathy * np.array([0.25, 0.35, 0.40], np.float32)).sum(-1, keepdims=True)
+    L = np.clip((L - 0.04) / 0.42, 0, 1) ** 0.75
+    deep, mid, shelf = _hex('#1a5670'), _hex('#2b7890'), _hex('#5fb4b8')
+    sea = np.where(L < 0.5, deep + (mid - deep) * (L / 0.5), mid + (shelf - mid) * ((L - 0.5) / 0.5))
+    t = _shelf(z, tx, ty)[..., None]
+    sea = sea * (1 - 0.35 * t) + shelf * 0.35 * t
+    relO = _relief(z, tx, ty)[..., None] / 255.0
+    sea = sea * (0.86 + 0.30 * relO)
+    land = np.clip(land, 0, 1) ** 0.80
+    g = land.mean(-1, keepdims=True)
+    land = np.clip(g + (land - g) * 1.35, 0, 1)
+    relL = _relief_land(z, tx, ty)[..., None] / 255.0
+    land = land * (0.95 + 0.80 * (relL - 0.72))
+    if z >= 9:
+        try:
+            s2 = _eox(z, tx, ty)
+            s2 = np.clip(s2 * 1.15, 0, 1) ** 0.9
+            k = min(1.0, (z - 8) / 2.0) * 0.75
+            land = land * (1 - k) + s2 * k
+        except Exception:
+            pass
+    out = sea * (1 - lm) + land * lm
+    return np.clip(out, 0, 1)
+
+
+STYLES = {'sat': _sat_tile, 'vintage': _vintage_tile, 'bm': _bm_tile, 'ref': _ref_tile}
 
 def tile(style, z, tx, ty):
     """Return uint8 RGB tile array (cached on disk)."""
     n = 2 ** z
     tx %= n
     if ty < 0 or ty >= n:
-        c = '#103f52' if style in ('sat', 'bm') else '#6698a7'
+        c = '#1a5670' if style == 'ref' else ('#103f52' if style in ('sat', 'bm') else '#6698a7')
         return np.tile((_hex(c) * 255).astype(np.uint8), (TS, TS, 1))
     p = os.path.join(CACHE, style, str(z), str(tx), f'{ty}.png')
     if os.path.exists(p):
