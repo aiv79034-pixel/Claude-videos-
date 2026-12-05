@@ -1404,3 +1404,123 @@ class SinkBase(Layer):
             c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh))
         col = skia.Color4f(*[int(self.wash[i:i + 2], 16) / 255 for i in (1, 3, 5)], 0.35 * k * (1 - k) * 4 * 0.6)
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color4f=col))
+
+
+class Title3D(Layer):
+    """Reference-style 2.5D title (v01 'ENEMIES', v16 'Napoleonic Wars'):
+    - IN: letters come out of the camera one after another (each starts big/close and blurred and lands
+      in place, left to right) while the whole word swings into a 3D perspective;
+    - HOLD: upright (no flat tilt), slowly turning in 3D (yaw) with a gentle push toward the camera;
+    - OUT: 'spread' = letters drift apart and sink back into the map (v01), 'past' = the word rushes
+      past the camera (v16).
+    Optional yellow subtitle line under it (v16 '(1803-1815)'). pos = ('s', x, y) or (lon, lat)."""
+    screen = True
+    z = 90
+
+    def __init__(self, text, t0, t1, pos=('s', W / 2, H * 0.32), size=120, color='#ffffff', glow='#ff2030',
+                 sub=None, sub_color='#ffd84a', sub_size=None, fontname='Roboto-Black', out='spread',
+                 yaw=(-16, 9), pitch=10, stagger=0.035):
+        super().__init__(t0, t1)
+        self.text, self.pos, self.size, self.color, self.glow = text, pos, size, color, glow
+        self.sub, self.sub_color, self.sub_size = sub, sub_color, sub_size or int(size * 0.55)
+        self.fontname, self.out, self.yaw, self.pitch, self.stagger = fontname, out, yaw, pitch, stagger
+
+    def _proj(self, X, Y, Z, yaw, pitch, cx, cy, F=1500.0):
+        cyw, syw = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        cp, sp = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
+        x1, z1 = X * cyw + Z * syw, -X * syw + Z * cyw
+        y1, z2 = Y * cp - z1 * sp, Y * sp + z1 * cp
+        s = F / max(60.0, F + z2)
+        return cx + x1 * s, cy + y1 * s
+
+    def _line(self, c, txt, f, ybase, cx, cy, t, col, glow, yaw, pitch, push, k_out, delay0, total_w=None):
+        n = len(txt)
+        widths = [f.measureText(ch) for ch in txt]
+        total = sum(widths)
+        xx = -total / 2
+        for i, ch in enumerate(txt):
+            cw = widths[i]
+            if ch == ' ':
+                xx += cw
+                continue
+            u = clamp((t - self.t0 - delay0 - i * self.stagger) / 0.32)
+            if u <= 0:
+                xx += cw
+                continue
+            e = ease_out(u, 3)
+            Zl = -push                               # negative = toward the camera
+            ox, oy, al = 0.0, 0.0, min(1.0, u * 2.2)
+            if k_out > 0:
+                if self.out == 'spread':
+                    rel = (xx + cw / 2) / max(1.0, total / 2)
+                    ox = rel * 260 * k_out ** 1.3
+                    oy = math.sin(i * 1.9) * 18 * k_out
+                    Zl += 900 * k_out ** 1.4
+                else:
+                    Zl -= 1300 * k_out ** 2
+                al *= 1 - k_out ** 1.5
+            if al <= 0.01:
+                xx += cw
+                continue
+            asc, desc = -f.getMetrics().fAscent, f.getMetrics().fDescent
+            x0, x1 = xx + ox, xx + cw + ox
+            y0, y1 = ybase - asc + oy, ybase + desc + oy
+            quad = [self._proj(x0, y0, Zl, yaw, pitch, cx, cy), self._proj(x1, y0, Zl, yaw, pitch, cx, cy),
+                    self._proj(x1, y1, Zl, yaw, pitch, cx, cy), self._proj(x0, y1, Zl, yaw, pitch, cx, cy)]
+            # entering: the letter comes out of the camera -- huge around its own landing spot, shrinking onto it
+            g = 1 + 2.6 * (1 - e) ** 2
+            qcx = sum(q[0] for q in quad) / 4
+            qcy = sum(q[1] for q in quad) / 4 - 60 * (1 - e) ** 2
+            quad = [(qcx + (q[0] - qcx) * g, qcy + (q[1] - qcy) * g) for q in quad]
+            m = skia.Matrix()
+            ok = m.setPolyToPoly([skia.Point(0, -asc), skia.Point(cw, -asc), skia.Point(cw, desc), skia.Point(0, desc)],
+                                 [skia.Point(*q) for q in quad])
+            if not ok:
+                xx += cw
+                continue
+            blur = 10 * (1 - e) ** 2
+            c.save()
+            c.concat(m)
+            if blur > 0.6:
+                c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur)))
+            # dark drop shadow, coloured glow, then the white letter
+            sh = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.55 * al))
+            sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
+            c.drawString(ch, 3, 7, f, sh)
+            if glow:
+                gp = skia.Paint(AntiAlias=True, Color4f=rgba(glow, 0.95 * al))
+                gp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14))
+                c.drawString(ch, 0, 0, f, gp)
+                gp2 = skia.Paint(AntiAlias=True, Color4f=rgba(glow, 0.9 * al), Style=skia.Paint.kStroke_Style,
+                                 StrokeWidth=f.getSize() * 0.08, StrokeJoin=skia.Paint.kRound_Join)
+                c.drawString(ch, 0, 0, f, gp2)
+            c.drawString(ch, 0, 0, f, skia.Paint(AntiAlias=True, Color4f=rgba(col, al)))
+            if blur > 0.6:
+                c.restore()
+            c.restore()
+            xx += cw
+
+    def draw(self, c, view, t):
+        cx, cy = pos_screen(view, self.pos)
+        dur = max(0.1, self.t1 - self.t0)
+        k_out = clamp((t - (self.t1 - 0.45)) / 0.45)
+        h = clamp((t - self.t0) / dur)
+        # 3D swing: comes in turned, settles, then keeps slowly turning the other way
+        e_in = ease_out(clamp((t - self.t0) / 0.6), 3)
+        yaw = self.yaw[0] * 1.8 * (1 - e_in) + (self.yaw[0] + (self.yaw[1] - self.yaw[0]) * smooth(h)) * e_in
+        pitch = self.pitch * (0.6 + 0.4 * e_in)
+        push = 120 * h                              # slow push toward the camera
+        f = font(self.fontname, self.size)
+        # soft dark pool behind the words (keeps them readable on busy maps, like the references)
+        da = 0.38 * smooth(clamp((t - self.t0) / 0.3)) * (1 - k_out)
+        if da > 0.01:
+            tw = f.measureText(self.text)
+            hh = self.size * (1.6 if self.sub else 1.0)
+            dp = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', da))
+            dp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60))
+            c.drawOval(skia.Rect(cx - tw * 0.62, cy - hh * 0.9, cx + tw * 0.62, cy + hh * 0.9), dp)
+        self._line(c, self.text, f, 0, cx, cy, t, self.color, self.glow, yaw, pitch, push, k_out, 0.0)
+        if self.sub:
+            fs = font('Roboto-Black', self.sub_size)
+            self._line(c, self.sub, fs, self.size * 0.62 + self.sub_size * 0.6, cx, cy, t, self.sub_color, None, yaw,
+                       pitch, push, k_out, 0.12 + len(self.text) * self.stagger * 0.5)

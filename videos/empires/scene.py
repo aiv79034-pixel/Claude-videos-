@@ -122,18 +122,18 @@ Lyr = []
 # --- 0-1: the globe with every empire at once -> nightmare
 ALL = [('british', GB), ('french', FR), ('spanish', ES), ('portuguese', PT), ('roman', ROME), ('ottoman', OTT),
        ('russian', RU), ('mongol', MN)]
-Lyr += [FlyText('OLD TERRITORY?', w('territory', 0, default=0.75) - 0.15, L(1) - 0.1, pos=('s', W / 2, H * 0.15), size=120,
+Lyr += [Title3D('OLD TERRITORY?', w('territory', 0, default=0.75) - 0.15, L(1) - 0.1, pos=('s', W / 2, H * 0.2), size=120,
                 glow='#ffb02a')]
 for k, (nm, col) in enumerate(ALL):
     Lyr.append(only(GlobeRegion(None, L(1) + 0.08 * k, t2, color=col, geom=E(nm), opacity=0.55, dur=0.3), S0))
-Lyr += [FlyText('NIGHTMARE', w('nightmare', 1, default=0.85) - 0.15, t2 - 0.05, pos=('s', W / 2, H * 0.15), size=160,
+Lyr += [Title3D('NIGHTMARE', w('nightmare', 1, default=0.85) - 0.15, t2 - 0.05, pos=('s', W / 2, H * 0.21), size=145,
                 glow='#ff2030')]
 # --- 2: Britain
 Lyr += [only(FlagRegion(C('United Kingdom'), 'gb', t2 + 0.15, t3), S1),
         only(badge('gb', ('s', W * 0.70, H * 0.30), t2 + 0.45, t3, w=170, exprs='smug'), S1)]
 # --- 3: a quarter of the world's land
 Lyr += [only(GlobeRegion(None, t3 + 0.2, t4, color=GB, geom=E('british'), opacity=0.78, dur=0.8), S2),
-        FlyText('1/4 OF ALL LAND', w('quarter', 3, default=0.6) - 0.15, t4 - 0.05, pos=('s', W / 2, H * 0.15), size=120,
+        Title3D('BRITISH EMPIRE', w('quarter', 3, default=0.6) - 0.15, t4 - 0.05, pos=('s', W / 2, H * 0.16), size=110, sub='¼ of all the land',
                 glow='#ff2030')]
 # --- 4-6: empires spread over the flat world map
 brit = [('Canada', (-100, 58), 'Canada'), ('Australia', (134, -25), 'Australia'), ('India', (79, 22), 'India'),
@@ -151,7 +151,7 @@ Lyr += [only(claim('french', FR, w('France', 5, default=0.1) - 0.05, t18 + 2.0, 
         only(badge('pt', (-50, -8), w('Portugal', 6, default=0.7) + 0.25, t7, w=95, exprs='happy'), S3),
         only(Speech('Brazil is mine!', (-50, -2), w('Brazil', 6, default=0.9), t7, size=42), S3)]
 # --- 7-9: Europe -- Rome vs the Ottomans
-Lyr += [FlyText('COMPLICATED', w('complicated', 7, default=0.7) - 0.15, L(8) - 0.05, pos=('s', W / 2, H * 0.15), size=130,
+Lyr += [Title3D('COMPLICATED', w('complicated', 7, default=0.7) - 0.15, L(8) - 0.05, pos=('s', W / 2, H * 0.21), size=112,
                 glow='#ffb02a'),
         only(claim('roman', ROME, w('Roman', 8, default=0.3) - 0.1, t18 + 2.0, ROMA, dur=1.6), S4, S10),
         only(badge('it', (12.5, 43), w('Italy', 8, default=0.05) + 0.1, L(10), w=110, exprs='smug'), S4),
@@ -191,7 +191,7 @@ for k, (nm, col, code, pos) in enumerate((('us_britain', GB, 'gb', (-79, 39)), (
                        shake=(L(14) + 0.2, t15)), S6)]
 Lyr += [only(Stripes(E('us_spain').intersection(E('mexico')), [ES, MX], L(14) - 0.1, t15), S6),
         only(badge('mx', (-104, 27.5), L(14), t15, w=95, exprs='angry', shake=(L(14) + 0.2, t15)), S6),
-        FlyText('WHO GETS AMERICA?', w('who', 14, default=0.3) - 0.1, t15 - 0.05, pos=('s', W / 2, H * 0.15), size=104,
+        Title3D('WHO GETS', w('who', 14, default=0.3) - 0.1, t15 - 0.05, pos=('s', W / 2, H * 0.19), size=130, sub='AMERICA?', sub_size=110,
                 glow='#ff2030')]
 # --- 15: Mongolia
 Lyr += [only(FlagRegion(C('Mongolia'), 'mn', t15 + 0.15, t16), S7),
@@ -213,17 +213,17 @@ Lyr += [only(claim('mongol', MN, t18 + 0.1, t19, KARAKORUM, dur=0.6, op=0.55), S
         only(Stripes(E('roman').intersection(E('british')), [ROME, GB], t18 + 0.3, t19), S10),
         only(Stripes(E('mongol').intersection(E('russian')), [MN, RU], t18 + 0.3, t19), S10),
         only(Stripes(E('ottoman').intersection(E('mongol')), [OTT, MN], t18 + 0.3, t19), S10),
-        FlyText('THE PROBLEM', w('problem', 18, default=0.5) - 0.15, t19 - 0.05, pos=('s', W / 2, H * 0.15), size=140,
+        Title3D('THE PROBLEM', w('problem', 18, default=0.5) - 0.15, t19 - 0.05, pos=('s', W / 2, H * 0.21), size=140,
                 glow='#ff2030')]
 # --- 19: one piece of land, five empires (Iraq: Roman, Mongol, Ottoman, British ... and Persia)
 IRQ = CC('Iraq')
 Lyr += [only(Stripes(IRQ, [ROME, MN, OTT, GB, '#3aa655'], t19 + 0.2, t20, width=30), S11)]
 for k, (code, ex) in enumerate((('it', 'angry'), ('mn', 'angry'), ('tr', 'angry'), ('gb', 'angry'), ('ir', 'angry'))):
     x = W * (0.14 + 0.18 * k)
-    Lyr.append(only(badge(code, ('s', x, H * 0.27), w('five', 19, default=0.4) + 0.12 * k, t20, w=130, exprs=ex,
+    Lyr.append(only(badge(code, ('s', x, H * 0.32), w('five', 19, default=0.4) + 0.12 * k, t20, w=130, exprs=ex,
                           shake=(w('century', 19, default=0.8), t20)), S11))
-Lyr += [FlyText('5 EMPIRES', w('five', 19, default=0.4) - 0.2, w('depending', 19, default=0.6), pos=('s', W / 2, H * 0.15),
-                size=130, glow='#ffb02a'),
+Lyr += [Title3D('5 EMPIRES', w('five', 19, default=0.4) - 0.2, w('depending', 19, default=0.6), pos=('s', W / 2, H * 0.14),
+                size=130, sub='one piece of land', glow='#ffb02a'),
         only(pencil('Iraq', (43.5, 33), t19 + 0.3, t20, size=80), S11)]
 # --- 20: the biggest territorial argument in history
 DOLL = lambda n: os.path.join(D, '..', '..', 'assets', 'dolls', n + '.png')
@@ -239,7 +239,7 @@ for k, (n, txt, ex, ar, fl) in enumerate(rulers):
             only(Speech(txt, ('s', x, H * (0.48 if k % 2 == 0 else 0.44)), tk + 0.4 + 0.3 * k, DUR, size=40), S13)]
 for k, (nm, col) in enumerate(ALL):
     Lyr.append(only(GlobeRegion(None, t20 + 0.05 * k, tthr, color=col, geom=E(nm), opacity=0.5, dur=0.4), S12))
-Lyr += [FlyText('BIGGEST ARGUMENT', w('biggest', 20, default=0.6) - 0.15, DUR - 0.1, pos=('s', W / 2, H * 0.13), size=110,
+Lyr += [Title3D('BIGGEST ARGUMENT', w('biggest', 20, default=0.6) - 0.15, DUR - 0.1, pos=('s', W / 2, H * 0.12), size=110, sub='in human history',
                 glow='#ff2030')]
 # --- claims HUD (from the flat world map until the finale)
 Lyr.append(ClaimBar([(t4 + 0.2, 'gb', GB), (w('France', 5, default=0.1), 'fr', FR), (w('Spain', 6, default=0.1) + 0.1, 'es', ES),
