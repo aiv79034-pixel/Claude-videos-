@@ -201,12 +201,8 @@ class Odometer(Layer):
         f = font('Roboto-Black', self.size)
         tw = f.measureText(txt)
         c.save(); c.translate(px, py); c.scale(s, s)
-        g = skia.Paint(AntiAlias=True, Color4f=rgba(self.glow, 0.9 * a))
-        g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 18))
-        c.drawString(txt, -tw / 2, 0, f, g)
-        sh = skia.Paint(AntiAlias=True, Color4f=rgba('#000000', 0.5 * a))
-        sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5))
-        c.drawString(txt, -tw / 2 + 3, 6, f, sh)
+        sh = skia.Paint(AntiAlias=True, Color4f=rgba('#1a1a1a', 0.85 * a))
+        c.drawString(txt, -tw / 2 + 5, 8, f, sh)
         c.drawString(txt, -tw / 2, 0, f, skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a)))
         if self.sub:
             fs = font('Roboto-Black', int(self.size * 0.42))
@@ -303,9 +299,9 @@ class Captions2(Layer):
     screen = True
     z = 100
 
-    def __init__(self, chunks, y=0.712, size=58, italic=()):
+    def __init__(self, chunks, y=0.712, size=48, italic=(), low=(), y_low=0.83):
         super().__init__(0, 1e9)
-        self.chunks, self.y, self.size, self.italic = chunks, y, size, italic
+        self.chunks, self.y, self.size, self.italic, self.low, self.y_low = chunks, y, size, italic, low, y_low
 
     def draw(self, c, view, t):
         from .layers import draw_text
@@ -316,10 +312,11 @@ class Captions2(Layer):
             if a0 <= t < end:
                 a = clamp((t - a0) / 0.1)
                 it = any(s <= a0 < e for s, e in self.italic)
+                yy = self.y_low if any(s <= a0 < e for s, e in self.low) else self.y
                 c.save()
                 if it:
-                    c.translate(W / 2, H * self.y); c.skew(-0.2, 0); c.translate(-W / 2, -H * self.y)
-                draw_text(c, text, W / 2, H * self.y, f, '#ffffff', a, shadow=(0, 3, 6, 0.65))
+                    c.translate(W / 2, H * yy); c.skew(-0.2, 0); c.translate(-W / 2, -H * yy)
+                draw_text(c, text, W / 2, H * yy, f, '#ffffff', a, shadow=(0, 2, 5, 0.5))
                 c.restore()
 
 

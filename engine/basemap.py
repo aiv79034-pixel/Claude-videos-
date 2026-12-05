@@ -274,11 +274,11 @@ def _ref_tile(z, tx, ty):
     more saturated, with hillshade; from z9 the land blends into Sentinel-2 detail."""
     bathy = _up(_gibs, z, tx, ty, 8)
     land = _up(lambda a, b, c: _eox(a, b, c, 'bluemarble_3857'), z, tx, ty, 8)
-    lm = ndimage.gaussian_filter(land_mask(z, tx, ty).astype(np.float32), 0.7)[..., None]
+    lm = ndimage.gaussian_filter(land_mask(z, tx, ty).astype(np.float32), 1.3)[..., None]
     # sea: luminance of the bathymetry image -> teal ramp (deep -> shelf), keep the relief texture
     L = (bathy * np.array([0.25, 0.35, 0.40], np.float32)).sum(-1, keepdims=True)
     L = np.clip((L - 0.04) / 0.42, 0, 1) ** 0.75
-    deep, mid, shelf = _hex('#1a5670'), _hex('#2b7890'), _hex('#5fb4b8')
+    deep, mid, shelf = _hex('#123f58'), _hex('#22677f'), _hex('#3f97a2')
     sea = np.where(L < 0.5, deep + (mid - deep) * (L / 0.5), mid + (shelf - mid) * ((L - 0.5) / 0.5))
     t = _shelf(z, tx, ty)[..., None]
     sea = sea * (1 - 0.35 * t) + shelf * 0.35 * t
@@ -289,15 +289,18 @@ def _ref_tile(z, tx, ty):
     land = np.clip(g + (land - g) * 1.35, 0, 1)
     relL = _relief_land(z, tx, ty)[..., None] / 255.0
     land = land * (0.95 + 0.80 * (relL - 0.72))
-    if z >= 9:
-        try:
+    if z >= 7:
+        try:                       # crisp Sentinel-2 detail on land when zoomed in (Blue Marble is only z8)
             s2 = _eox(z, tx, ty)
-            s2 = np.clip(s2 * 1.15, 0, 1) ** 0.9
-            k = min(1.0, (z - 8) / 2.0) * 0.75
+            s2 = np.clip(s2 * 1.12, 0, 1) ** 0.88
+            g2 = s2.mean(-1, keepdims=True)
+            s2 = np.clip(g2 + (s2 - g2) * 1.25, 0, 1)
+            k = min(1.0, (z - 6.5) / 1.5) * 0.85
             land = land * (1 - k) + s2 * k
         except Exception:
             pass
     out = sea * (1 - lm) + land * lm
+    out = np.clip(0.5 + (out - 0.5) * 1.12, 0, 1)        # +12 % contrast like the references
     return np.clip(out, 0, 1)
 
 

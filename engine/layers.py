@@ -1512,7 +1512,7 @@ class Title3D(Layer):
         push = 120 * h                              # slow push toward the camera
         f = font(self.fontname, self.size)
         # soft dark pool behind the words (keeps them readable on busy maps, like the references)
-        da = 0.38 * smooth(clamp((t - self.t0) / 0.3)) * (1 - k_out)
+        da = 0.16 * smooth(clamp((t - self.t0) / 0.3)) * (1 - k_out)
         if da > 0.01:
             tw = f.measureText(self.text)
             hh = self.size * (1.6 if self.sub else 1.0)

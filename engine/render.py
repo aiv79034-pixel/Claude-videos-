@@ -368,6 +368,95 @@ class PlaneWarp:
             c.drawRect(skia.Rect(-W, -H, 2 * W, H), skia.Paint(Shader=hz))
         return surf.makeImageSnapshot()
 
+class SphereWarp:
+    """The map lies on the real (curved) Earth. A perspective camera F px from the surface looks at the view centre,
+    tipped by `pitch` (top of frame farther away) and turned by `roll`. Earth radius in px follows the zoom
+    (R = S / (2 pi cos lat)), so wide shots become a globe with a curved horizon + atmosphere and close shots are
+    almost flat. The map and all map layers are rendered flat (Mercator) on an oversized canvas covering every
+    visible lon/lat, then sampled per pixel."""
+    F = 2200.0
+    STEP = 2              # ray grid at half resolution, coordinates upsampled (they are smooth)
+
+    def __init__(self, view, pitch, roll, curve=1.0):
+        self.view = view
+        lon0, lat0 = geo.world_to_lonlat(view.x, view.y)
+        self.lon0, self.lat0 = float(lon0), float(lat0)
+        self.R = view.S / (2 * math.pi * max(0.05, math.cos(math.radians(self.lat0)))) / curve
+        th, ro = math.radians(clamp(pitch, -70, 70)), math.radians(roll)
+        # local frame at the tangent point: e (east), s (south), n (up)
+        la, lo = math.radians(self.lat0), math.radians(self.lon0)
+        n = np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)])
+        e = np.array([-math.sin(lo), math.cos(lo), 0.0])
+        north = np.cross(n, e)
+        sth = -north
+        back = n * math.cos(th) + sth * math.sin(th)           # from target toward the camera
+        cam = n * self.R + back * self.F                        # sphere centre at origin
+        down = sth * math.cos(th) - n * math.sin(th)            # screen +y
+        hs, ws = H // self.STEP, W // self.STEP
+        ys, xs = np.mgrid[0:hs, 0:ws].astype(np.float32)
+        u = (xs + 0.5) * self.STEP - W / 2
+        v = (ys + 0.5) * self.STEP - H / 2
+        cr, sr = math.cos(ro), math.sin(ro)
+        u, v = u * cr + v * sr, -u * sr + v * cr
+        d = (-back)[None, None] * self.F + e[None, None] * u[..., None] + down[None, None] * v[..., None]
+        d /= np.linalg.norm(d, axis=-1, keepdims=True)
+        bq = (d * cam).sum(-1)
+        cq = float(cam @ cam) - self.R ** 2
+        disc = bq * bq - cq
+        hit = disc > 0
+        tq = -bq - np.sqrt(np.maximum(disc, 0))
+        hit &= tq > 0
+        P = cam[None, None] + d * tq[..., None]
+        P /= np.linalg.norm(P, axis=-1, keepdims=True)
+        lat = np.degrees(np.arcsin(np.clip(P[..., 2], -1, 1)))
+        lon = np.degrees(np.arctan2(P[..., 1], P[..., 0]))
+        self.hit = hit
+        # limb / atmosphere terms
+        mu = np.clip(-(d * P).sum(-1), 0, 1)                       # cos of view angle on the surface
+        self.rim = np.where(hit, (1 - mu) ** 3, 0.0)
+        miss_d = np.sqrt(np.maximum(float(cam @ cam) - bq * bq, 0)) - self.R   # ray's closest approach above surface
+        self.glow = np.where(hit, 0.0, np.exp(-np.maximum(miss_d, 0) / (self.R * 0.035 + 6)))
+        lat = np.clip(lat, -84.5, 84.5)
+        wx, wy = geo.lonlat_to_world(lon, lat)
+        wx = view.x + ((wx - view.x + 0.5) % 1.0 - 0.5)
+        self.cx = (wx - view.x) * view.S
+        self.cy = (wy - view.y) * view.S
+
+    def extents(self, margin=40, lim=7000):
+        h = self.hit
+        if not h.any():
+            return W / 2, H / 2, W / 2, H / 2
+        l = min(lim, max(W / 2, -self.cx[h].min() + margin))
+        r = min(lim, max(W / 2, self.cx[h].max() + margin))
+        tp = min(lim, max(H / 2, -self.cy[h].min() + margin))
+        b = min(lim, max(H / 2, self.cy[h].max() + margin))
+        return l, tp, r, b
+
+    def warp(self, img, ext):
+        from scipy import ndimage
+        l, tp, r, b = ext
+        arr = img.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3].astype(np.float32)
+        px = np.clip(self.cx + l, 0, arr.shape[1] - 1)
+        py = np.clip(self.cy + tp, 0, arr.shape[0] - 1)
+        k = self.STEP
+        px = ndimage.zoom(px, k, order=1)[:H, :W]
+        py = ndimage.zoom(py, k, order=1)[:H, :W]
+        out = np.empty((H, W, 3), np.float32)
+        for ch in range(3):
+            out[..., ch] = ndimage.map_coordinates(arr[..., ch], [py, px], order=1, mode='nearest')
+        hit = ndimage.zoom(self.hit.astype(np.float32), k, order=1)[:H, :W]
+        rim = ndimage.zoom(self.rim, k, order=1)[:H, :W]
+        glow = ndimage.zoom(self.glow, k, order=1)[:H, :W]
+        # space: deep navy vertical gradient + atmosphere glow hugging the limb
+        yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+        space = np.array([8, 22, 44], np.float32) * (1 - yy) + np.array([14, 40, 70], np.float32) * yy
+        atm = np.array([120, 200, 235], np.float32)
+        out = out * (1 - 0.55 * rim[..., None]) + atm * 0.55 * rim[..., None]
+        bg = space + (atm - space) * (0.85 * glow[..., None])
+        out = out * hit[..., None] + np.broadcast_to(bg, out.shape) * (1 - hit[..., None])
+        out = np.dstack([np.clip(out, 0, 255).astype(np.uint8), np.full((H, W), 255, np.uint8)])
+        return skia.Image.fromarray(np.ascontiguousarray(out), colorType=skia.kRGBA_8888_ColorType)
+
 # ---------------------------------------------------------------- post fx
 
 def radial_blur(img, amount, cx=W / 2, cy=H / 2, n=10):
@@ -440,9 +529,10 @@ class Video:
         shot = self.shot_at(t)
         view = shot.cam.at(t)
         pitch, roll = (shot.cam.tilt(t) if isinstance(shot, Shot) and hasattr(shot.cam, 'tilt') else (0.0, 0.0))
-        tilted = abs(pitch) > 0.05 or abs(roll) > 0.05
+        curved = isinstance(shot, Shot) and getattr(shot, 'curved', shot.style == 'ref')
+        tilted = curved or abs(pitch) > 0.05 or abs(roll) > 0.05
         if tilted:
-            plane = PlaneWarp(pitch, roll)
+            plane = SphereWarp(view, pitch, roll) if curved else PlaneWarp(pitch, roll)
             l, tp, r, b = plane.extents()
             view.ext = (l, tp, r, b)
             surf = skia.Surface(int(l + r), int(tp + b))
