@@ -69,12 +69,12 @@ yrs = w('1970s', 7, default=0.1)
 
 # ------------------------------------------------------------------ shots (map shots continue each other's framing)
 S_A = Shot(0, t4, Camera([
-    dict(t=0, lon=-146, lat=64.5, z=5.6, pitch=40, roll=-6),
-    dict(t=0.02, lon=-118, lat=48, z=5.0, pitch=34, roll=-3, ease='glide', dur=1.6),
-    dict(t=1.55, lon=-98, lat=24, z=4.9, pitch=30, roll=0, ease='glide', dur=1.4),
-    dict(t=2.9, lon=-68, lat=-22, z=4.8, pitch=30, roll=2, ease='glide', dur=1.4),
-    dict(t=L(1) - 0.05, lon=-82, lat=10, z=4.3, pitch=8, roll=0, ease='glide', dur=1.4),
-    dict(t=L(2) + 1.2, lon=-84, lat=12, z=4.35, pitch=12, roll=-2, ease='glide', dur=3.5),
+    dict(t=0, lon=-146, lat=65, z=4.7, pitch=36, roll=-6),
+    dict(t=0.02, lon=-118, lat=50, z=3.8, pitch=30, roll=-3, ease='glide', dur=1.6),
+    dict(t=1.55, lon=-98, lat=24, z=3.6, pitch=26, roll=0, ease='glide', dur=1.4),
+    dict(t=2.9, lon=-68, lat=-20, z=3.4, pitch=24, roll=2, ease='glide', dur=1.4),
+    dict(t=L(1) - 0.05, lon=-80, lat=6, z=3.45, pitch=12, roll=0, ease='glide', dur=1.4),
+    dict(t=L(2) + 1.2, lon=-82, lat=4, z=3.5, pitch=16, roll=-2, ease='glide', dur=3.5),
     dict(t=L(3) - 0.05, lon=-77.6, lat=8.2, z=7.0, pitch=30, roll=2, ease='glide', dur=1.6)], drift=0.0), 'ref',
     intro='cut')
 S_B = SceneShot(t4, t5, os.path.join(A, 'scenes', 'darien_jungle.png'), push=0.06, **ZB)
@@ -89,7 +89,7 @@ S_D = Shot(t7, t9, Camera([
     intro='cut')
 S_E = Shot(t9, t12, Camera([
     dict(t=t9, lon=-77, lat=8, z=6.0, pitch=24, roll=2),
-    dict(t=t9 + 0.02, lon=-82, lat=12, z=4.3, pitch=10, roll=-2, ease='glide', dur=1.8),
+    dict(t=t9 + 0.02, lon=-80, lat=6, z=3.45, pitch=12, roll=-2, ease='glide', dur=1.8),
     dict(t=L(10) - 0.05, lon=-77.2, lat=7.95, z=8.3, pitch=38, roll=3, ease='glide', dur=1.6),
     dict(t=L(11) - 0.05, lon=-77.8, lat=9.4, z=6.25, pitch=24, roll=-2, ease='glide', dur=1.4)], drift=0.0), 'ref',
     intro='cut')
@@ -97,7 +97,7 @@ S_F = SceneShot(t12, t14, os.path.join(A, 'scenes', 'darien_jungle.png'), push=0
 S_G = Shot(t14, DUR, Camera([
     dict(t=t14, lon=-77.2, lat=7.95, z=8.6, pitch=34, roll=-4),
     dict(t=t14 + 0.02, lon=-77.15, lat=7.9, z=8.2, pitch=30, roll=-1, ease='glide', dur=1.8),
-    dict(t=L(15) - 0.05, lon=-82, lat=10, z=4.3, pitch=10, roll=-2, ease='glide', dur=2.4)], drift=0.0), 'ref', **ZB)
+    dict(t=L(15) - 0.05, lon=-80, lat=5, z=3.45, pitch=14, roll=-2, ease='glide', dur=2.4)], drift=0.0), 'ref', **ZB)
 shots = [S_A, S_B, S_C, S_D, S_E, S_F, S_G]
 MAPS = [S_A, S_C, S_E, S_G]
 
@@ -119,16 +119,16 @@ south = GlowRoute(SOUTH, draw_t0 + draw_dur * 0.5, DUR, dur=draw_dur * 0.5, widt
 Lyr += [only(north, *MAPS), only(south, *MAPS),
         only(GlowRoute(GAP, L(1) + 0.4, DUR, dur=0.5, color='#ff3b30', width=10, blink=(L(1) + 0.9, DUR)), *MAPS),
         only(BobGlyph((-77.2, 9.6), w('tiny', 1, default=0.5), L(2), n=3, size=90, spread=70), S_A),
-        only(pencil('Alaska', (-150, 66), 0.2, 1.4, size=70, z_ref=5.6), S_A),
-        only(pencil('Argentina', (-66, -50), 3.0, L(1) + 0.3, size=64, z_ref=4.8), S_A)]
+        only(pencil('Alaska', (-150, 66), 0.2, 1.4, size=70, z_ref=4.7), S_A),
+        only(pencil('Argentina', (-66, -50), 3.0, L(1) + 0.3, size=64, z_ref=3.4), S_A)]
 # --- 2: the Pan-American Highway, ~30,000 km
 Lyr += [Title3D('PAN-AMERICAN', w('Pan', 2, default=0.1) - 0.1, L(3) - 0.05, pos=('s', W / 2, H * 0.24), size=118,
                 glow='#ff9a1f', sub='HIGHWAY  ·  30,000 km', sub_size=70),
-        only(pencil('North America', (-102, 45), w('North', 2, default=0.7), L(3), size=60, z_ref=4.35), S_A),
-        only(pencil('Central America', (-87, 15.5), w('Central', 2, default=0.8), L(3), size=52, z_ref=4.35), S_A),
-        only(pencil('South America', (-60, -12), w('South', 2, default=0.9), L(3), size=60, z_ref=4.35), S_A)]
+        only(pencil('North America', (-102, 45), w('North', 2, default=0.7), L(3), size=60, z_ref=3.5), S_A),
+        only(pencil('Central America', (-87, 15.5), w('Central', 2, default=0.8), L(3), size=52, z_ref=3.5), S_A),
+        only(pencil('South America', (-60, -12), w('South', 2, default=0.9), L(3), size=60, z_ref=3.5), S_A)]
 # ocean / region labels (yellow heavy sans like the references), keep wide shots busy
-for txt, pos, a0, a1, zr in (('Pacific Ocean', (-110, 2), L(1) + 0.3, L(3) - 0.1, 4.3), ('Atlantic Ocean', (-50, 22), L(1) + 0.5, L(3) - 0.1, 4.3),
+for txt, pos, a0, a1, zr in (('Pacific Ocean', (-102, -4), L(1) + 0.3, L(3) - 0.1, 3.45), ('Atlantic Ocean', (-55, 20), L(1) + 0.5, L(3) - 0.1, 3.45),
                              ('Caribbean Sea', (-76.5, 13.2), L(3) + 0.6, t4, 7.0), ('Pacific Ocean', (-79.6, 6.2), L(3) + 0.8, t4, 7.0)):
     Lyr.append(only(Label(txt, pos, a0, a1, style='bold', size=44, color='#ffd23a', z_ref=zr), S_A))
 # --- 3: here the road just stops
@@ -170,9 +170,9 @@ Lyr += [BlobWipe(t7, dur=0.7),
 # --- 9: foot-and-mouth could travel north
 Lyr += [only(Region(geo.countries_union(*SOUTH_AM), '#e5483f', w('South', 9, default=0.2), L(10) - 0.1, anim='flash',
                     dur=0.55, style='sat', opacity=0.72), S_E),
-        only(pencil('foot-and-mouth disease', (-60, -15), w('foot', 9, default=0.4), L(10) - 0.1, size=58, z_ref=4.3,
+        only(pencil('foot-and-mouth disease', (-60, -15), w('foot', 9, default=0.4), L(10) - 0.1, size=58, z_ref=3.45,
                     color='#ffd0c8'), S_E),
-        only(PopIcon(P('cow'), (-75, 5), w('road', 9, default=0.6), L(10) - 0.1, h=110, z_ref=4.3, flip=True,
+        only(PopIcon(P('cow'), (-75, 5), w('road', 9, default=0.6), L(10) - 0.1, h=110, z_ref=3.45, flip=True,
                      move=(w('road', 9, default=0.6) + 0.2, L(10) - 0.15,
                            [(-75.6, 6.3), (-79.5, 9.0), (-86.3, 12.1), (-90.5, 14.6), (-99.1, 19.4), (-104, 32)])), S_E),
         only(BobGlyph((-100, 38), w('North', 9, default=0.85), L(10) - 0.1, text='!', n=1, size=100, glow='#ff3b30'), S_E)]

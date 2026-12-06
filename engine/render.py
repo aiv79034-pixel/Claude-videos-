@@ -377,11 +377,14 @@ class SphereWarp:
     F = 2200.0
     STEP = 2              # ray grid at half resolution, coordinates upsampled (they are smooth)
 
-    def __init__(self, view, pitch, roll, curve=1.0):
-        self.view = view
+    def __init__(self, view, pitch, roll, globe=False, Rmin=5200.0):
+        self.view, self.globe = view, globe
         lon0, lat0 = geo.world_to_lonlat(view.x, view.y)
         self.lon0, self.lat0 = float(lon0), float(lat0)
-        self.R = view.S / (2 * math.pi * max(0.05, math.cos(math.radians(self.lat0)))) / curve
+        Rtrue = view.S / (2 * math.pi * max(0.05, math.cos(math.radians(self.lat0))))
+        # default: the flat map is gently BENT over a big sphere (curved horizon, never a plane edge, no globe);
+        # globe=True: real Earth geometry (wide shots become a globe)
+        self.R = Rtrue if globe else max(Rtrue, Rmin)
         th, ro = math.radians(clamp(pitch, -70, 70)), math.radians(roll)
         # local frame at the tangent point: e (east), s (south), n (up)
         la, lo = math.radians(self.lat0), math.radians(self.lon0)
@@ -408,19 +411,28 @@ class SphereWarp:
         hit &= tq > 0
         P = cam[None, None] + d * tq[..., None]
         P /= np.linalg.norm(P, axis=-1, keepdims=True)
-        lat = np.degrees(np.arcsin(np.clip(P[..., 2], -1, 1)))
-        lon = np.degrees(np.arctan2(P[..., 1], P[..., 0]))
         self.hit = hit
         # limb / atmosphere terms
         mu = np.clip(-(d * P).sum(-1), 0, 1)                       # cos of view angle on the surface
         self.rim = np.where(hit, (1 - mu) ** 3, 0.0)
         miss_d = np.sqrt(np.maximum(float(cam @ cam) - bq * bq, 0)) - self.R   # ray's closest approach above surface
         self.glow = np.where(hit, 0.0, np.exp(-np.maximum(miss_d, 0) / (self.R * 0.035 + 6)))
-        lat = np.clip(lat, -84.5, 84.5)
-        wx, wy = geo.lonlat_to_world(lon, lat)
-        wx = view.x + ((wx - view.x + 0.5) % 1.0 - 0.5)
-        self.cx = (wx - view.x) * view.S
-        self.cy = (wy - view.y) * view.S
+        if globe:
+            lat = np.clip(np.degrees(np.arcsin(np.clip(P[..., 2], -1, 1))), -84.5, 84.5)
+            lon = np.degrees(np.arctan2(P[..., 1], P[..., 0]))
+            wx, wy = geo.lonlat_to_world(lon, lat)
+            wx = view.x + ((wx - view.x + 0.5) % 1.0 - 0.5)
+            self.cx = (wx - view.x) * view.S
+            self.cy = (wy - view.y) * view.S
+        else:
+            # azimuthal-equidistant unbending: arc length from the tangent point = distance on the flat map
+            cosc = np.clip((P * n).sum(-1), -1, 1)
+            cang = np.arccos(cosc)
+            tvec = P - n[None, None] * cosc[..., None]
+            tn = np.linalg.norm(tvec, axis=-1)
+            tn = np.where(tn < 1e-9, 1.0, tn)
+            self.cx = self.R * cang * (tvec * e).sum(-1) / tn
+            self.cy = self.R * cang * (tvec * sth).sum(-1) / tn
 
     def extents(self, margin=40, lim=7000):
         h = self.hit
@@ -532,7 +544,7 @@ class Video:
         curved = isinstance(shot, Shot) and getattr(shot, 'curved', shot.style == 'ref')
         tilted = curved or abs(pitch) > 0.05 or abs(roll) > 0.05
         if tilted:
-            plane = SphereWarp(view, pitch, roll) if curved else PlaneWarp(pitch, roll)
+            plane = SphereWarp(view, pitch, roll, globe=getattr(shot, 'globe', False)) if curved else PlaneWarp(pitch, roll)
             l, tp, r, b = plane.extents()
             view.ext = (l, tp, r, b)
             surf = skia.Surface(int(l + r), int(tp + b))
