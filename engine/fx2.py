@@ -32,6 +32,18 @@ class GlowRoute(Layer):
         self.pts, self.dur, self.color, self.width, self.glow, self.ease = pts, dur, color, width, glow, ease
         self.blink, self.alpha = blink, alpha
         w = [geo.W(lo, la) for lo, la in pts]
+        if len(w) > 2:                               # Catmull-Rom spline: smooth road, no angular polyline
+            P = [w[0]] + w + [w[-1]]
+            sm = []
+            for i in range(1, len(P) - 2):
+                p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+                for k in range(8):
+                    t = k / 8
+                    t2, t3 = t * t, t * t * t
+                    sm.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2
+                                           + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+            sm.append(w[-1])
+            w = sm
         seg = [math.hypot(w[i + 1][0] - w[i][0], w[i + 1][1] - w[i][1]) for i in range(len(w) - 1)]
         self.w, self.cum, self.total = w, np.concatenate([[0], np.cumsum(seg)]), sum(seg)
 
@@ -370,10 +382,20 @@ class Walkers(Layer):
             sx, sy = view.w2s(x, y)
             sx += off * 14
             fade = min(1, u * 8, (1 - u) * 8)
-            g = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, 0.5 * a * fade))
-            g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
-            c.drawCircle(sx, sy, self.r * 1.8, g)
-            c.drawCircle(sx, sy, self.r, skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a * fade)))
+            # little person pictogram (head + rounded body) with a dark outline, bobbing as it walks
+            r = self.r
+            bob = abs(math.sin((t - self.t0) * 9 + ph * 20)) * r * 0.35
+            sy -= bob
+            ink = skia.Paint(AntiAlias=True, Color4f=rgba('#1b1b1b', 0.85 * a * fade))
+            fill = skia.Paint(AntiAlias=True, Color4f=rgba(self.color, a * fade))
+            body = skia.RRect.MakeRectXY(skia.Rect(sx - r * 0.75, sy - r * 0.6, sx + r * 0.75, sy + r * 1.4), r * 0.6, r * 0.6)
+            c.drawRRect(body.makeOffset(0, 0) if hasattr(body, 'makeOffset') else body, ink)
+            c.drawCircle(sx, sy - r * 1.25, r * 0.62, ink)
+            c.save(); c.scale(1, 1)
+            inner = skia.RRect.MakeRectXY(skia.Rect(sx - r * 0.55, sy - r * 0.42, sx + r * 0.55, sy + r * 1.22), r * 0.5, r * 0.5)
+            c.drawRRect(inner, fill)
+            c.drawCircle(sx, sy - r * 1.25, r * 0.45, fill)
+            c.restore()
 
 
 class GlowZone(Layer):
