@@ -544,7 +544,21 @@ class Video:
         curved = isinstance(shot, Shot) and getattr(shot, 'curved', shot.style == 'ref')
         tilted = curved or abs(pitch) > 0.05 or abs(roll) > 0.05
         if tilted:
-            plane = SphereWarp(view, pitch, roll, globe=getattr(shot, 'globe', False)) if curved else PlaneWarp(pitch, roll)
+            if curved:
+                globe = getattr(shot, 'globe', False)
+                plane = SphereWarp(view, pitch, roll, globe=globe)
+                if not globe:
+                    # the map must ALWAYS fill the whole frame: no sky, no plane edge, nothing past the map's
+                    # top/bottom -- ease the pitch down until it fits
+                    for _ in range(12):
+                        l_, tp_, r_, b_ = plane.extents(margin=0, lim=1e9)
+                        ok = plane.hit.all() and tp_ < view.y * view.S - 4 and b_ < (1 - view.y) * view.S - 4
+                        if ok or abs(pitch) < 0.5:
+                            break
+                        pitch *= 0.8
+                        plane = SphereWarp(view, pitch, roll, globe=False)
+            else:
+                plane = PlaneWarp(pitch, roll)
             l, tp, r, b = plane.extents()
             view.ext = (l, tp, r, b)
             surf = skia.Surface(int(l + r), int(tp + b))
