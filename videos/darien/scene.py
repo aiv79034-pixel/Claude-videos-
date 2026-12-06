@@ -135,7 +135,7 @@ for txt, pos, a0, a1, zr in (('Pacific Ocean', (-102, -4), L(1) + 0.3, L(3) - 0.
 Lyr += [only(Region(C('Panama'), '#3b7bdc', w('Panama', 3, default=0.6), t4, anim='flash', dur=0.55, style='sat',
                     opacity=0.8), S_A),
         only(Region(C('Colombia'), '#f2c230', w('Colombia', 3, default=0.7), t4, anim='flash', dur=0.55, style='sat',
-                    opacity=0.6), S_A),
+                    opacity=0.42), S_A),
         only(pencil('Panama', (-79.6, 8.6), w('Panama', 3, default=0.6) + 0.1, t4, size=58, z_ref=7.0), S_A),
         only(pencil('Colombia', (-75.6, 7.3), w('Colombia', 3, default=0.7) + 0.1, t4, size=58, z_ref=7.0), S_A),
         only(Ring(YAVIZA, w('stops', 3, default=0.9) - 0.1, t4, color='#ff3b30'), S_A),

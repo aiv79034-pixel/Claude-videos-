@@ -541,7 +541,7 @@ class Video:
         shot = self.shot_at(t)
         view = shot.cam.at(t)
         pitch, roll = (shot.cam.tilt(t) if isinstance(shot, Shot) and hasattr(shot.cam, 'tilt') else (0.0, 0.0))
-        curved = isinstance(shot, Shot) and getattr(shot, 'curved', shot.style == 'ref')
+        curved = isinstance(shot, Shot) and getattr(shot, 'curved', True)
         tilted = curved or abs(pitch) > 0.05 or abs(roll) > 0.05
         if tilted:
             if curved:
