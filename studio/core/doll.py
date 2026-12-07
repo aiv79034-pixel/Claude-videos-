@@ -187,7 +187,7 @@ def _costume(cv, spec, body):
 
 
 def _keyed(path):
-    """load a ChatGPT doll PNG; a green-screen (or white) background is keyed out with soft edges + green despill"""
+    """load a ChatGPT doll PNG; a green / magenta screen (or white) background is keyed out with soft edges + green despill"""
     import cv2
     im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
     if im.ndim == 2:
@@ -203,6 +203,12 @@ def _keyed(path):
         a = 1 - np.clip((k - 30) / 70, 0, 1)
         g2 = np.minimum(g, np.maximum(r, b) + 8)          # despill green fringes
         bgr = np.dstack([b, g2, r])
+    elif cr > cg + 40 and cb > cg + 40:                 # magenta screen (props that contain green, e.g. the trophy)
+        k = np.minimum(r, b) - g                           # how magenta a pixel is
+        a = 1 - np.clip((k - 30) / 70, 0, 1)
+        m = np.minimum(r, b); lim = g + 8
+        bgr = np.dstack([np.where(b > r, np.minimum(b, np.maximum(r, lim)), b), g,
+                         np.where(r >= b, np.minimum(r, np.maximum(b, lim)), r)])   # despill magenta fringes
     else:                                                  # plain white: flood from the border
         d = np.abs(bgr - np.array([cb, cg, cr])).max(2)
         mask = (d < 18).astype(np.uint8)
