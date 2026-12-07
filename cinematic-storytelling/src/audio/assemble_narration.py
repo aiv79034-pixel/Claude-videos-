@@ -4,8 +4,12 @@ Outputs <out>.wav (48 kHz stereo, cleaned, -16 LUFS, TP < -1.5 dBTP), <out>_raw.
 Processing: high-pass 70 Hz, gentle presence EQ, light de-ess, 2.5:1 compression, loudnorm (two-pass)."""
 import sys, json, subprocess, numpy as np
 plan = json.load(open(sys.argv[1])); out = sys.argv[2]; SR = plan["sr"]; pad = plan["pad"]
+TEMPO = plan.get("tempo", 1.0)  # optional pitch-preserving tempo (keep within 1.00-1.07 so it stays natural)
+
+
 def load(f):
-    return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+    af = ["-af", f"atempo={TEMPO}"] if abs(TEMPO - 1.0) > 1e-3 else []
+    return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, *af, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                                         capture_output=True, check=True).stdout, np.float32).copy()
 def trim(a, thr_db=-42):
     env = np.convolve(np.abs(a), np.ones(SR // 100) / (SR // 100), "same")

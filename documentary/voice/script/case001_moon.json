@@ -1,0 +1,49 @@
+{
+ "voice": {
+  "ref": "bm_lewis",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.42,
+  "temperature": 0.7
+ },
+ "factcheck": {
+  "L1": "Audience estimates for the Apollo 11 moonwalk broadcast are commonly given as ~600 million (NASA / contemporary estimates); phrased as an estimate.",
+  "L3-L5": "Claims made by moon-hoax proponents (flag movement, no stars, non-parallel shadows); presented as their claims, not facts.",
+  "L7": "Apollo 11-17 returned 382 kg (842 lb) of lunar samples (NASA). Retroreflectors left by Apollo 11, 14 and 15 are still used for lunar laser ranging (NASA/observatories)."
+ },
+ "lines": [
+  {
+   "id": "L1",
+   "text": "July twentieth, nineteen sixty-nine. An estimated six hundred million people watched two men walk on the Moon.",
+   "caption": "July 20th, 1969. An estimated 600 million people watched two men walk on the Moon."
+  },
+  {
+   "id": "L2",
+   "text": "But some believe... it never happened."
+  },
+  {
+   "id": "L3",
+   "text": "They point to a flag that seems to wave... with no air."
+  },
+  {
+   "id": "L4",
+   "text": "A sky without a single star."
+  },
+  {
+   "id": "L5",
+   "text": "Shadows that don't line up."
+  },
+  {
+   "id": "L6",
+   "text": "To them, it wasn't a landing. It was a film set."
+  },
+  {
+   "id": "L7",
+   "text": "But Apollo brought back three hundred eighty-two kilograms of moon rock... and left mirrors that scientists still hit with lasers today.",
+   "caption": "But Apollo brought back 382 kilograms of moon rock... and left mirrors that scientists still hit with lasers today."
+  },
+  {
+   "id": "L8",
+   "text": "So why do millions still believe it was faked?"
+  }
+ ]
+}
