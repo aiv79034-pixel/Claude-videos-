@@ -1,0 +1,367 @@
+time,layer,sound,source,gain_db,align,event
+0.0,music,"original score: D-minor drone, 59 BPM heartbeat pulse, glass pad, final chord",synthesised in-house (numpy),"-11 dB vs speech, ducked 7 dB",start,whole film; dips 55.2-57.8 and 81.6-85.6
+0.0,ambience,candle crackle,synthesised,-30,start,owl hook ambience
+0.03,fx,low impact,Mixkit 1143,-6,peak,frame-0 impact on the owl
+0.27,fx,low impact,Mixkit 1143,-14,peak,ILLUMINATI title
+2.75,fx,line/wipe scrape,Mixkit 2380,-16,peak,banner wipe ONLY 9 YEARS
+3.8,fx,swish,Mixkit 1468,-11,peak,whip into the world map
+3.84,fx,low impact,Mixkit 1143,-13,peak,map open
+4.4,fx,map blip,synthesised,-31,onset,red dot appears
+4.613,fx,map blip,synthesised,-31,onset,red dot appears
+4.669,fx,map blip,synthesised,-31,onset,red dot appears
+4.724,fx,map blip,synthesised,-31,onset,red dot appears
+4.75,fx,line/wipe scrape,Mixkit 2380,-22,peak,MILLIONS STILL BELIEVE
+4.993,fx,map blip,synthesised,-31,onset,red dot appears
+5.048,fx,map blip,synthesised,-31,onset,red dot appears
+5.103,fx,map blip,synthesised,-31,onset,red dot appears
+5.372,fx,map blip,synthesised,-31,onset,red dot appears
+5.427,fx,map blip,synthesised,-31,onset,red dot appears
+5.483,fx,map blip,synthesised,-31,onset,red dot appears
+5.751,fx,map blip,synthesised,-31,onset,red dot appears
+5.807,fx,map blip,synthesised,-31,onset,red dot appears
+5.862,fx,map blip,synthesised,-31,onset,red dot appears
+6.131,fx,map blip,synthesised,-31,onset,red dot appears
+6.186,fx,map blip,synthesised,-31,onset,red dot appears
+6.2,fx,low impact,Mixkit 1143,-14,peak,IT CONTROLS
+6.241,fx,map blip,synthesised,-31,onset,red dot appears
+6.51,fx,map blip,synthesised,-31,onset,red dot appears
+6.565,fx,map blip,synthesised,-31,onset,red dot appears
+6.6,fx,low impact,Mixkit 1143,-11,peak,THE WORLD
+6.621,fx,map blip,synthesised,-31,onset,red dot appears
+6.834,fx,map blip,synthesised,-31,onset,red dot appears
+6.889,fx,map blip,synthesised,-31,onset,red dot appears
+6.945,fx,map blip,synthesised,-31,onset,red dot appears
+8.4,fx,deep whoosh,Mixkit 2604,-12,peak,flight into Bavaria
+9.02,fx,low impact,Mixkit 1143,-9,peak,1776 slam
+10.35,fx,map blip,synthesised,-20,onset,Ingolstadt pin
+10.42,fx,low impact,Mixkit 1143,-17,peak,arrival thump at Ingolstadt
+11.6,fx,ink brush,synthesised,-12,peak,ink reveal map->table
+11.94,fx,paper slap,synthesised,-10,peak,Weishaupt portrait lands
+12.85,fx,line/wipe scrape,Mixkit 2380,-17,peak,name banner
+14.87,fx,low impact,Mixkit 1143,-16,peak,title: Order of the Illuminati
+16.3,ambience,night wind,synthesised,-24,start,forest ambience
+16.4,ambience,lantern crackle,synthesised,-29,start,forest lantern
+16.6,fx,ink brush,synthesised,-12,peak,ink reveal into the forest
+16.7,fx,deep whoosh,Mixkit 2604,-18,peak,forest reveal
+21.47,fx,low impact,Mixkit 1143,-14,peak,THE CHURCH
+22.17,fx,low impact,Mixkit 1143,-11,peak,THE MONARCHY
+23.0,fx,swish,Mixkit 1468,-12,peak,whip to the code-name sheet
+23.092,fx,typewriter key,Mixkit,-20.689300242991813,onset,ORDENSNAMEN typed
+23.152,fx,typewriter key,Mixkit,-24.370969812650166,onset,ORDENSNAMEN typed
+23.219,fx,typewriter key,Mixkit,-21.875034227503605,onset,ORDENSNAMEN typed
+23.264,fx,typewriter key,Mixkit,-24.177956479895734,onset,ORDENSNAMEN typed
+23.319,fx,typewriter key,Mixkit,-22.37878057083719,onset,ORDENSNAMEN typed
+23.373,fx,typewriter key,Mixkit,-22.88065608129155,onset,ORDENSNAMEN typed
+23.441,fx,typewriter key,Mixkit,-22.193337522190273,onset,ORDENSNAMEN typed
+23.488,fx,typewriter key,Mixkit,-23.21908185267978,onset,ORDENSNAMEN typed
+23.543,fx,typewriter key,Mixkit,-21.859796778289613,onset,ORDENSNAMEN typed
+23.599,fx,typewriter key,Mixkit,-25.47050491983543,onset,ORDENSNAMEN typed
+23.656,fx,typewriter key,Mixkit,-22.344656366054412,onset,ORDENSNAMEN typed
+23.855,fx,typewriter key,Mixkit,-23.429525169819065,onset,Knigge typed
+23.88,fx,typewriter key,Mixkit,-26.90581240999884,onset,Knigge typed
+23.919,fx,typewriter key,Mixkit,-23.742566558876234,onset,Knigge typed
+23.952,fx,typewriter key,Mixkit,-27.60909950330921,onset,Knigge typed
+23.99,fx,typewriter key,Mixkit,-24.19093028835569,onset,Knigge typed
+24.014,fx,typewriter key,Mixkit,-28.157852468089175,onset,Knigge typed
+24.058,fx,typewriter key,Mixkit,-25.268948044906175,onset,Knigge typed
+24.086,fx,typewriter key,Mixkit,-28.008473906033196,onset,Knigge typed
+24.117,fx,typewriter key,Mixkit,-23.825368259533636,onset,Knigge typed
+24.15,fx,typewriter key,Mixkit,-26.284636546231457,onset,Knigge typed
+24.187,fx,typewriter key,Mixkit,-23.119702424274333,onset,Knigge typed
+24.225,fx,typewriter key,Mixkit,-26.97388368331731,onset,Knigge typed
+24.254,fx,typewriter key,Mixkit,-23.583287445196866,onset,Knigge typed
+24.282,fx,typewriter key,Mixkit,-26.87870707079432,onset,Knigge typed
+24.302,fx,typewriter key,Mixkit,-21.51177841998345,onset,PHILO
+24.324,fx,typewriter key,Mixkit,-24.219897006336144,onset,Knigge typed
+24.343,fx,typewriter key,Mixkit,-26.16023404376118,onset,Knigge typed
+24.348,fx,typewriter key,Mixkit,-27.051850809349972,onset,PHILO
+24.388,fx,typewriter key,Mixkit,-22.973999027287356,onset,Knigge typed
+24.406,fx,typewriter key,Mixkit,-21.745251574454826,onset,PHILO
+24.446,fx,typewriter key,Mixkit,-25.14533444205568,onset,Zwackh typed
+24.457,fx,typewriter key,Mixkit,-27.071005162149152,onset,PHILO
+24.49,fx,typewriter key,Mixkit,-27.42464183097597,onset,Zwackh typed
+24.506,fx,typewriter key,Mixkit,-23.745797034758493,onset,PHILO
+24.517,fx,typewriter key,Mixkit,-24.294216578801407,onset,Zwackh typed
+24.55,fx,typewriter key,Mixkit,-24.638620963638804,onset,PHILO
+24.554,fx,typewriter key,Mixkit,-28.110749999966078,onset,Zwackh typed
+24.58,fx,typewriter key,Mixkit,-24.707518824380834,onset,Zwackh typed
+24.605,fx,typewriter key,Mixkit,-21.869656780376225,onset,PHILO
+24.621,fx,typewriter key,Mixkit,-26.267095150069892,onset,Zwackh typed
+24.645,fx,typewriter key,Mixkit,-22.651410474322493,onset,Zwackh typed
+24.686,fx,typewriter key,Mixkit,-26.888264146820653,onset,Zwackh typed
+24.716,fx,typewriter key,Mixkit,-22.63076204519258,onset,Zwackh typed
+24.746,fx,typewriter key,Mixkit,-25.856716629815637,onset,Zwackh typed
+24.778,fx,typewriter key,Mixkit,-24.259670660831365,onset,Zwackh typed
+24.814,fx,typewriter key,Mixkit,-26.561471693766446,onset,Zwackh typed
+24.849,fx,typewriter key,Mixkit,-24.673818412075853,onset,Zwackh typed
+24.883,fx,typewriter key,Mixkit,-26.76463406769086,onset,Zwackh typed
+24.908,fx,typewriter key,Mixkit,-21.924615399440153,onset,CATO
+24.91,fx,typewriter key,Mixkit,-23.449628910308007,onset,Zwackh typed
+24.942,fx,typewriter key,Mixkit,-27.18905130330715,onset,CATO
+24.946,fx,typewriter key,Mixkit,-28.284308966513446,onset,Zwackh typed
+24.987,fx,typewriter key,Mixkit,-24.544065536327622,onset,Zwackh typed
+24.998,fx,typewriter key,Mixkit,-23.23097771924367,onset,CATO
+25.014,fx,typewriter key,Mixkit,-26.335209036246763,onset,Zwackh typed
+25.043,fx,typewriter key,Mixkit,-22.841406555462548,onset,Zwackh typed
+25.046,fx,typewriter key,Mixkit,-27.040458714357385,onset,CATO
+25.076,fx,typewriter key,Mixkit,-26.319854052855028,onset,Zwackh typed
+25.106,fx,typewriter key,Mixkit,-22.53781001458891,onset,CATO
+25.122,fx,typewriter key,Mixkit,-24.260007962741057,onset,Zwackh typed
+25.144,fx,typewriter key,Mixkit,-27.900106687942834,onset,Zwackh typed
+25.153,fx,typewriter key,Mixkit,-27.205398843720328,onset,CATO
+25.453,fx,typewriter key,Mixkit,-23.728085451331694,onset,Weishaupt typed
+25.488,fx,typewriter key,Mixkit,-27.17369252033243,onset,Weishaupt typed
+25.515,fx,typewriter key,Mixkit,-22.53232915656443,onset,Weishaupt typed
+25.542,fx,typewriter key,Mixkit,-25.60681611794516,onset,Weishaupt typed
+25.587,fx,typewriter key,Mixkit,-22.9759170650392,onset,Weishaupt typed
+25.623,fx,typewriter key,Mixkit,-26.035467878077075,onset,Weishaupt typed
+25.648,fx,typewriter key,Mixkit,-24.239520653685016,onset,Weishaupt typed
+25.676,fx,typewriter key,Mixkit,-27.46821022412104,onset,Weishaupt typed
+25.712,fx,typewriter key,Mixkit,-23.013758684649495,onset,Weishaupt typed
+25.751,fx,typewriter key,Mixkit,-25.971080824823073,onset,Weishaupt typed
+25.787,fx,typewriter key,Mixkit,-25.270925764318303,onset,Weishaupt typed
+25.816,fx,typewriter key,Mixkit,-25.708037416747064,onset,Weishaupt typed
+25.856,fx,typewriter key,Mixkit,-24.138438190231234,onset,Weishaupt typed
+25.89,fx,typewriter key,Mixkit,-25.701952662859703,onset,Weishaupt typed
+26.55,fx,quill scratch,synthesised,-12,start,Spartacus written in red ink
+26.72,fx,low impact,Mixkit 1143,-15,peak,Spartacus accent
+27.25,fx,quill scratch,synthesised,-15,start,Spartacus circled
+28.4,fx,deep whoosh,Mixkit 2604,-20,peak,dissolve to ranks
+28.85,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+28.87,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 1
+29.35,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+29.37,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 2
+29.85,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+29.87,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 3
+30.35,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+30.37,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 4
+30.85,fx,rising tone,synthesised,-21,start,recruit climbs the ranks
+31.92,fx,low impact,Mixkit 1143,-10,peak,SECRET RANKS
+33.1,fx,deep whoosh,Mixkit 2604,-19,peak,dip to the Europe map
+33.3,fx,map blip,synthesised,-30,onset,lodge dot appears
+33.646,fx,map blip,synthesised,-30,onset,lodge dot appears
+33.665,fx,map blip,synthesised,-30,onset,lodge dot appears
+33.79,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.14,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.229,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.305,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.361,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.385,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.498,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.518,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.658,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.7,fx,counter tick,synthesised,-24,onset,membership counter
+34.735,fx,counter tick,synthesised,-24,onset,membership counter
+34.771,fx,counter tick,synthesised,-24,onset,membership counter
+34.8,fx,swish,Mixkit 1468,-15,peak,stat card swings in
+34.808,fx,counter tick,synthesised,-24,onset,membership counter
+34.847,fx,counter tick,synthesised,-24,onset,membership counter
+34.888,fx,counter tick,synthesised,-24,onset,membership counter
+34.93,fx,counter tick,synthesised,-24,onset,membership counter
+34.972,fx,map blip,synthesised,-30,onset,lodge dot appears
+34.975,fx,counter tick,synthesised,-24,onset,membership counter
+35.02,fx,map blip,synthesised,-30,onset,lodge dot appears
+35.022,fx,counter tick,synthesised,-24,onset,membership counter
+35.072,fx,counter tick,synthesised,-24,onset,membership counter
+35.126,fx,counter tick,synthesised,-24,onset,membership counter
+35.185,fx,counter tick,synthesised,-24,onset,membership counter
+35.25,fx,counter tick,synthesised,-24,onset,membership counter
+35.324,fx,counter tick,synthesised,-24,onset,membership counter
+35.411,fx,counter tick,synthesised,-24,onset,membership counter
+35.525,fx,counter tick,synthesised,-24,onset,membership counter
+36.95,fx,line/wipe scrape,Mixkit 2380,-21,peak,NOBLES chip
+37.35,fx,line/wipe scrape,Mixkit 2380,-21,peak,OFFICIALS chip
+38.26,fx,paper slap,synthesised,-10,peak,Goethe portrait lands
+38.45,fx,rubber stamp,Mixkit 2182,-8,onset,REPORTEDLY stamp
+39.6,fx,line/wipe scrape,Mixkit 2380,-17,peak,Goethe banner
+40.98,fx,swish,Mixkit 1468,-12,peak,whip to the table
+41.46,fx,paper slap,synthesised,-10,peak,pyramid card lands
+43.0,fx,red brush stroke,synthesised,-10,peak,X stroke 1
+43.0,fx,rubber stamp,Mixkit 2182,-6,onset,MYTH stamp
+43.02,fx,low impact,Mixkit 1143,-15,peak,MYTH accent
+43.2,fx,red brush stroke,synthesised,-10,peak,X stroke 2
+43.9,fx,swish,Mixkit 1468,-16,peak,card swap
+44.35,fx,rubber stamp,Mixkit 2182,-7,onset,FACT stamp
+45.0,fx,low impact (reversed swell),Mixkit 1143,-15,peak,swell into the owl of Minerva
+45.1,fx,map blip,synthesised,-26,onset,glint
+47.92,fx,low impact,Mixkit 1143,-10,peak,'But' — cut to 1785
+48.44,fx,low impact,Mixkit 1143,-7,peak,1785 slam
+50.2,fx,paper slap,synthesised,-10,peak,Karl Theodor portrait lands
+50.55,fx,line/wipe scrape,Mixkit 2380,-17,peak,Elector banner
+51.05,fx,rubber stamp,Mixkit 2182,-4,onset,BANNED stamp
+51.07,fx,low impact,Mixkit 1143,-9,peak,BANNED impact
+51.905,fx,typewriter key,Mixkit,-26.601760391554652,onset,edict dates typed
+51.918,fx,typewriter key,Mixkit,-29.937311724945825,onset,edict dates typed
+51.949,fx,typewriter key,Mixkit,-25.99310088858148,onset,edict dates typed
+51.976,fx,typewriter key,Mixkit,-29.016462050158957,onset,edict dates typed
+51.996,fx,typewriter key,Mixkit,-26.20634153211784,onset,edict dates typed
+52.031,fx,typewriter key,Mixkit,-28.05044325182516,onset,edict dates typed
+52.046,fx,typewriter key,Mixkit,-26.484268480885707,onset,edict dates typed
+52.074,fx,typewriter key,Mixkit,-28.23548681059313,onset,edict dates typed
+52.103,fx,typewriter key,Mixkit,-25.307091666209917,onset,edict dates typed
+52.13,fx,typewriter key,Mixkit,-28.94729543921103,onset,edict dates typed
+52.145,fx,typewriter key,Mixkit,-26.387960069007516,onset,edict dates typed
+52.177,fx,typewriter key,Mixkit,-30.493576151980392,onset,edict dates typed
+52.2,fx,typewriter key,Mixkit,-27.427801591991614,onset,edict dates typed
+52.219,fx,typewriter key,Mixkit,-29.147316742911446,onset,edict dates typed
+52.257,fx,typewriter key,Mixkit,-27.18767673566974,onset,edict dates typed
+52.269,fx,typewriter key,Mixkit,-27.78703625135769,onset,edict dates typed
+52.298,fx,typewriter key,Mixkit,-24.818915479882705,onset,edict dates typed
+52.323,fx,typewriter key,Mixkit,-29.325166178125812,onset,edict dates typed
+52.348,fx,typewriter key,Mixkit,-25.669114324785824,onset,edict dates typed
+52.371,fx,typewriter key,Mixkit,-29.932551420655383,onset,edict dates typed
+52.399,fx,typewriter key,Mixkit,-26.245595612471686,onset,edict dates typed
+52.433,fx,typewriter key,Mixkit,-29.300460498046167,onset,edict dates typed
+52.443,fx,typewriter key,Mixkit,-26.051358363958823,onset,edict dates typed
+52.479,fx,typewriter key,Mixkit,-29.080827567284043,onset,edict dates typed
+52.494,fx,typewriter key,Mixkit,-26.01949286256414,onset,edict dates typed
+52.524,fx,typewriter key,Mixkit,-30.224117354536787,onset,edict dates typed
+52.548,fx,typewriter key,Mixkit,-26.129634759269916,onset,edict dates typed
+52.577,fx,typewriter key,Mixkit,-27.62437719902665,onset,edict dates typed
+52.603,fx,typewriter key,Mixkit,-27.420337581476872,onset,edict dates typed
+52.621,fx,typewriter key,Mixkit,-28.99650305873668,onset,edict dates typed
+52.652,fx,typewriter key,Mixkit,-25.682724421274166,onset,edict dates typed
+52.67,fx,typewriter key,Mixkit,-29.753739089876476,onset,edict dates typed
+52.708,fx,typewriter key,Mixkit,-26.70734375825554,onset,edict dates typed
+52.723,fx,typewriter key,Mixkit,-29.97765407125752,onset,edict dates typed
+52.751,fx,typewriter key,Mixkit,-27.07295195120039,onset,edict dates typed
+52.781,fx,typewriter key,Mixkit,-29.545374392725957,onset,edict dates typed
+55.2,fx,low reversed swell,Mixkit 1143,-16,peak,lights die: the order collapses
+55.3,ambience,smoke whisper,synthesised,-30,start,silence beat before the twist
+58.0,fx,deep whoosh,Mixkit 2604,-12,peak,flight to Paris
+58.02,fx,low impact,Mixkit 1143,-8,peak,1789 slam
+58.1,fx,tape sweep,synthesised,-24,start,route Ingolstadt -> Paris draws
+59.35,fx,map blip,synthesised,-19,onset,Paris pin
+59.55,fx,line/wipe scrape,Mixkit 2380,-17,peak,FRENCH REVOLUTION banner
+60.41,fx,paper slap,synthesised,-10,peak,Bastille painting lands
+60.6,fx,distant cannon,Mixkit 1143 (low-passed),-21,peak,Bastille
+61.2,fx,distant cannon,Mixkit 1143 (low-passed),-23,peak,Bastille
+61.65,fx,ink brush,synthesised,-12,peak,ink reveal to the books
+63.06,fx,paper slap,synthesised,-9,peak,Barruel book lands
+63.08,fx,low impact,Mixkit 1143,-17,peak,TWO BEST-SELLERS
+63.51,fx,paper slap,synthesised,-10,peak,Robison book lands
+66.75,fx,rubber stamp,Mixkit 2182,-4,onset,NO REAL EVIDENCE stamp
+66.77,fx,low impact,Mixkit 1143,-9,peak,NO REAL EVIDENCE impact
+68.2,fx,swish,Mixkit 1468,-12,peak,whip to the world map
+68.4,fx,map blip,synthesised,-31,onset,dots multiply
+68.531,fx,map blip,synthesised,-31,onset,dots multiply
+68.62,fx,map blip,synthesised,-31,onset,dots multiply
+68.71,fx,map blip,synthesised,-31,onset,dots multiply
+68.799,fx,map blip,synthesised,-31,onset,dots multiply
+68.888,fx,map blip,synthesised,-31,onset,dots multiply
+68.977,fx,map blip,synthesised,-31,onset,dots multiply
+69.066,fx,map blip,synthesised,-31,onset,dots multiply
+69.155,fx,map blip,synthesised,-31,onset,dots multiply
+69.376,fx,map blip,synthesised,-31,onset,dots multiply
+69.384,fx,map blip,synthesised,-31,onset,dots multiply
+69.465,fx,map blip,synthesised,-31,onset,dots multiply
+69.473,fx,map blip,synthesised,-31,onset,dots multiply
+69.554,fx,map blip,synthesised,-31,onset,dots multiply
+69.563,fx,map blip,synthesised,-31,onset,dots multiply
+69.643,fx,map blip,synthesised,-31,onset,dots multiply
+69.694,fx,map blip,synthesised,-31,onset,dots multiply
+69.72,fx,low impact,Mixkit 1143,-13,peak,BLAMED FOR
+69.733,fx,map blip,synthesised,-31,onset,dots multiply
+69.783,fx,map blip,synthesised,-31,onset,dots multiply
+69.822,fx,map blip,synthesised,-31,onset,dots multiply
+69.872,fx,map blip,synthesised,-31,onset,dots multiply
+69.911,fx,map blip,synthesised,-31,onset,dots multiply
+69.961,fx,map blip,synthesised,-31,onset,dots multiply
+70.05,fx,map blip,synthesised,-31,onset,dots multiply
+70.14,fx,map blip,synthesised,-31,onset,dots multiply
+70.229,fx,map blip,synthesised,-31,onset,dots multiply
+70.279,fx,map blip,synthesised,-31,onset,dots multiply
+70.318,fx,map blip,synthesised,-31,onset,dots multiply
+70.368,fx,map blip,synthesised,-31,onset,dots multiply
+70.42,fx,low impact,Mixkit 1143,-11,peak,ALMOST EVERYTHING
+70.458,fx,map blip,synthesised,-31,onset,dots multiply
+70.538,fx,map blip,synthesised,-31,onset,dots multiply
+70.547,fx,map blip,synthesised,-31,onset,dots multiply
+70.628,fx,map blip,synthesised,-31,onset,dots multiply
+70.636,fx,map blip,synthesised,-31,onset,dots multiply
+70.717,fx,map blip,synthesised,-31,onset,dots multiply
+70.725,fx,map blip,synthesised,-31,onset,dots multiply
+70.806,fx,map blip,synthesised,-31,onset,dots multiply
+70.895,fx,map blip,synthesised,-31,onset,dots multiply
+70.946,fx,map blip,synthesised,-31,onset,dots multiply
+71.035,fx,map blip,synthesised,-31,onset,dots multiply
+71.124,fx,map blip,synthesised,-31,onset,dots multiply
+71.213,fx,map blip,synthesised,-31,onset,dots multiply
+71.302,fx,map blip,synthesised,-31,onset,dots multiply
+71.391,fx,map blip,synthesised,-31,onset,dots multiply
+71.481,fx,map blip,synthesised,-31,onset,dots multiply
+71.57,fx,map blip,synthesised,-31,onset,dots multiply
+71.701,fx,map blip,synthesised,-31,onset,dots multiply
+71.79,fx,map blip,synthesised,-31,onset,dots multiply
+72.62,fx,reversed swell,Mixkit 1143,-18,peak,into the giant words
+72.64,fx,low impact,Mixkit 1143,-8,peak,REVOLUTIONS
+73.22,fx,low impact,Mixkit 1143,-7,peak,ASSASSINATIONS
+74.7,fx,low impact,Mixkit 1143,-9,peak,THE MUSIC
+74.92,fx,low impact,Mixkit 1143,-9,peak,INDUSTRY
+75.9,fx,ink brush,synthesised,-12,peak,ink reveal to the dollar
+75.95,fx,banknote rustle,synthesised,-20,start,dollar bill
+76.2,fx,push-in riser,synthesised,-21,start,push into the eye
+77.4,fx,line/wipe scrape,Mixkit 2380,-17,peak,Great Seal banner
+79.6,fx,swish,Mixkit 1468,-15,peak,banner slams
+79.64,fx,low impact,Mixkit 1143,-8,peak,NOT ILLUMINATI
+82.092,fx,typewriter key,Mixkit,-18.011935485640205,onset,NO CREDIBLE EVIDENCE typed
+82.151,fx,typewriter key,Mixkit,-20.682864355613933,onset,NO CREDIBLE EVIDENCE typed
+82.183,fx,typewriter key,Mixkit,-19.842363169442226,onset,NO CREDIBLE EVIDENCE typed
+82.234,fx,typewriter key,Mixkit,-21.356947366145988,onset,NO CREDIBLE EVIDENCE typed
+82.282,fx,typewriter key,Mixkit,-18.267690844659633,onset,NO CREDIBLE EVIDENCE typed
+82.327,fx,typewriter key,Mixkit,-21.009355237449007,onset,NO CREDIBLE EVIDENCE typed
+82.372,fx,typewriter key,Mixkit,-18.630877688805125,onset,NO CREDIBLE EVIDENCE typed
+82.421,fx,typewriter key,Mixkit,-21.65513937047342,onset,NO CREDIBLE EVIDENCE typed
+82.462,fx,typewriter key,Mixkit,-19.164609085356588,onset,NO CREDIBLE EVIDENCE typed
+82.515,fx,typewriter key,Mixkit,-23.290246967782135,onset,NO CREDIBLE EVIDENCE typed
+82.556,fx,typewriter key,Mixkit,-20.381032476053534,onset,NO CREDIBLE EVIDENCE typed
+82.601,fx,typewriter key,Mixkit,-21.16116690534247,onset,NO CREDIBLE EVIDENCE typed
+82.649,fx,typewriter key,Mixkit,-19.808913851384993,onset,NO CREDIBLE EVIDENCE typed
+82.694,fx,typewriter key,Mixkit,-23.293635540807237,onset,NO CREDIBLE EVIDENCE typed
+82.732,fx,typewriter key,Mixkit,-18.538567455084824,onset,NO CREDIBLE EVIDENCE typed
+82.789,fx,typewriter key,Mixkit,-20.734464093862776,onset,NO CREDIBLE EVIDENCE typed
+82.822,fx,typewriter key,Mixkit,-19.60903169940886,onset,NO CREDIBLE EVIDENCE typed
+82.872,fx,typewriter key,Mixkit,-20.626350074974944,onset,NO CREDIBLE EVIDENCE typed
+82.919,fx,typewriter key,Mixkit,-18.154050771993667,onset,NO CREDIBLE EVIDENCE typed
+82.956,fx,typewriter key,Mixkit,-20.624774695836756,onset,NO CREDIBLE EVIDENCE typed
+83.447,fx,typewriter key,Mixkit,-22.71626343739809,onset,subline typed
+83.484,fx,typewriter key,Mixkit,-27.525540774715697,onset,subline typed
+83.507,fx,typewriter key,Mixkit,-24.75200278607791,onset,subline typed
+83.54,fx,typewriter key,Mixkit,-26.388742968761164,onset,subline typed
+83.568,fx,typewriter key,Mixkit,-24.34206296826859,onset,subline typed
+83.589,fx,typewriter key,Mixkit,-28.381288183405324,onset,subline typed
+83.634,fx,typewriter key,Mixkit,-24.10732072726867,onset,subline typed
+83.66,fx,typewriter key,Mixkit,-27.2724573203092,onset,subline typed
+83.68,fx,typewriter key,Mixkit,-24.540851917002726,onset,subline typed
+83.722,fx,typewriter key,Mixkit,-28.442424152319493,onset,subline typed
+83.75,fx,typewriter key,Mixkit,-22.654708359421953,onset,subline typed
+83.781,fx,typewriter key,Mixkit,-26.719744322037688,onset,subline typed
+83.807,fx,typewriter key,Mixkit,-25.160297366734568,onset,subline typed
+83.831,fx,typewriter key,Mixkit,-26.31700787533194,onset,subline typed
+83.856,fx,typewriter key,Mixkit,-23.256711612070024,onset,subline typed
+83.889,fx,typewriter key,Mixkit,-28.245255158046596,onset,subline typed
+83.917,fx,typewriter key,Mixkit,-23.39510598168589,onset,subline typed
+83.951,fx,typewriter key,Mixkit,-27.196977466767574,onset,subline typed
+83.986,fx,typewriter key,Mixkit,-24.592445300028352,onset,subline typed
+84.013,fx,typewriter key,Mixkit,-26.117401955161675,onset,subline typed
+84.041,fx,typewriter key,Mixkit,-22.611512451827537,onset,subline typed
+84.066,fx,typewriter key,Mixkit,-26.137814860947664,onset,subline typed
+84.091,fx,typewriter key,Mixkit,-23.406893483651384,onset,subline typed
+84.131,fx,typewriter key,Mixkit,-28.477026706853035,onset,subline typed
+84.163,fx,typewriter key,Mixkit,-24.090954375280795,onset,subline typed
+84.184,fx,typewriter key,Mixkit,-27.059909016026136,onset,subline typed
+84.219,fx,typewriter key,Mixkit,-25.079310746743,onset,subline typed
+84.248,fx,typewriter key,Mixkit,-27.048725221443892,onset,subline typed
+84.267,fx,typewriter key,Mixkit,-23.541277896653593,onset,subline typed
+84.307,fx,typewriter key,Mixkit,-27.963206742193773,onset,subline typed
+84.338,fx,typewriter key,Mixkit,-24.574829967070556,onset,subline typed
+85.82,fx,low impact (reversed swell),Mixkit 1143,-14,peak,swell into THE IDEA
+85.84,fx,low impact,Mixkit 1143,-8,peak,THE IDEA impact
+87.4,ambience,smoke hiss,synthesised,-24,start,owl dissolves
+87.72,fx,low impact,Mixkit 1143,-12,peak,MORE POWERFUL
+89.0,fx,deep whoosh (reversed),Mixkit 2604,-18,peak,owl dissolves into smoke
+90.92,fx,heartbeat,Mixkit 490,-12,peak,red pulse at Ingolstadt
+91.2,fx,deep whoosh,Mixkit 2604,-19,peak,dissolve to the final map
+92.74,fx,heartbeat,Mixkit 490,-12,peak,red pulse at Ingolstadt
+94.56,fx,heartbeat,Mixkit 490,-12,peak,red pulse at Ingolstadt
+96.38,fx,heartbeat,Mixkit 490,-12,peak,red pulse at Ingolstadt

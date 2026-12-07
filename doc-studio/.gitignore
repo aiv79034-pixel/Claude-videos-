@@ -8,3 +8,9 @@ previews/*.mp4
 renders/
 projects/*/narration/takes/
 projects/*/assets/documents/
+projects/*/assets/textures/
+projects/*/audio/*.wav
+projects/*/narration/takes_*/
+projects/*/narration/narration_raw.wav
+projects/*/assets/archival/*.log
+__pycache__/

@@ -7,7 +7,7 @@ import math, os
 
 FPS = 30
 DURATION = 30.0
-FULL_W, FULL_H = 1440, 2560
+FULL_W, FULL_H = int(os.environ.get("FULL_W", 1440)), int(os.environ.get("FULL_H", 2560))
 # RENDER_SCALE=0.5 gives fast 720x1280 previews with identical framing (all geometry is resolution independent).
 SCALE = float(os.environ.get("RENDER_SCALE", "1.0"))
 W, H = int(round(FULL_W * SCALE)), int(round(FULL_H * SCALE))

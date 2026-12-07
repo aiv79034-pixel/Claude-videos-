@@ -143,7 +143,7 @@ def render_base(cam, style=None):
     view = box(x0 / n, y0 / n, (x1 + 1) / n, (y1 + 1) / n)
     land = land_world().intersection(view)
     for poly in (land.geoms if hasattr(land, "geoms") else [land]):
-        if poly.is_empty: continue
+        if poly.is_empty or poly.geom_type != "Polygon": continue
         ext = np.array(poly.exterior.coords); pts = (np.c_[ext, np.ones(len(ext))] @ M_w2m.T)[:, :2]
         cv2.fillPoly(mask, [np.int32(pts)], 255, cv2.LINE_AA)
         for hole in poly.interiors:
