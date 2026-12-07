@@ -338,13 +338,12 @@ def _sheet(pw, ph):
     return np.dstack([p, np.ones((ph, pw), np.float32)]).astype(np.float32)
 
 
-RANKS = [("NOVICE", 28.75), ("MINERVAL", 29.25), ("ILLUMINATUS MINOR", 29.75), ("HIGHER DEGREES", 30.25)]
+RANKS = [("NOVICE", 28.45), ("MINERVAL", 29.0), ("ILLUMINATUS MINOR", 29.6), ("HIGHER DEGREES", 30.2)]
 
 
 def s05b(t):  # 28.3 - 33.0 ranks
     u = prog(t, 28.2, 33.2, lambda u: u)
-    f = table(t, llerp(1.12, 1.0, eo(u)), 0, 0, 1.5, 0.55, tex=PLANKS, ly=0.5)
-    f = f * 0.75
+    f = table(t, llerp(1.12, 1.0, eo(u)), 0, 0, 1.5, 1.0, tex=PLANKS, ly=0.55)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
     base_y, step = H * 0.70, H * 0.105
     climb = prog(t, 30.85, 32.75, lambda u: smooth(u))
@@ -369,7 +368,7 @@ def s05b(t):  # 28.3 - 33.0 ranks
         y = base_y - lvl * step
         dot(f, W * 0.5 + W * (0.43 - 0.085 * lvl), y, 1.0, 11, RED_L, True)
     title(f, "SECRET RANKS", 0.2, t, 31.9, None, 110, "Anton", OFF, False)
-    title(f, "chosen in private", 0.135, t, 28.95, None, 52, "Playfair Display", (0.86, 0.83, 0.78), False, True)
+    title(f, "chosen in private", 0.135, t, 28.4, None, 52, "Playfair Display", (0.86, 0.83, 0.78), False, True)
     return f
 
 
@@ -412,7 +411,7 @@ def s07(t):  # 41.0 - 47.9 myth vs fact
     f = table(t, llerp(1.0, 1.06, u), 0, 0, 1.0, 0.95)
     if t < 44.2:
         out = prog(t, 43.65, 44.15, ei)
-        K.put_card(f, PYR, W * (0.5 - 0.8 * out), H * 0.42, t, 41.25, rot=-3, dur=0.45)
+        K.put_card(f, PYR, W * (0.5 - 0.8 * out), H * 0.42, t, 41.02, rot=-3, dur=0.45)
         if t >= 42.9:  # red X brush strokes
             surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
             c.set_source_rgba(*RED, 0.92); c.set_line_width(30 * U); c.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -733,7 +732,7 @@ def _work(i):
     return i, K.to8(frame(i)).tobytes()
 
 
-def render(out, t0=0.0, t1=DUR, audio=None, workers=4, crf=17):
+def render(out, t0=0.0, t1=DUR, audio=None, workers=4, crf=18):
     import multiprocessing as mp
     frames = list(range(int(round(t0 * FPS)), int(round(t1 * FPS))))
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]

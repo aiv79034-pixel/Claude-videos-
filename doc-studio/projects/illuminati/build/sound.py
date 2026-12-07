@@ -222,7 +222,7 @@ def build():
     I(26.72, -15, "Spartacus accent", 1.1)
     # ranks
     WH(28.4, -20, "dissolve to ranks")
-    for k, t0 in enumerate([28.75, 29.25, 29.75, 30.25]):
+    for k, t0 in enumerate([28.45, 29.0, 29.6, 30.2]):
         put(fx, mk("1143", pitch=1.6 + 0.15 * k, dur=0.6), t0 + 0.12, -17, "peak", "stone thud", "Mixkit 1143 (pitched)", f"rank tier {k + 1}"); LINE(t0 + 0.1, -24, "tier outline")
     put(fx, riser(1.9, 90, 360), 30.85, -21, "start", "rising tone", "synthesised", "recruit climbs the ranks")
     I(31.92, -10, "SECRET RANKS", 0.95)
@@ -237,7 +237,7 @@ def build():
     LINE(36.95, -21, "NOBLES chip"); LINE(37.35, -21, "OFFICIALS chip")
     PAPER(38.26, -10, "Goethe portrait lands"); STAMP(38.45, -8, "REPORTEDLY stamp"); LINE(39.6, -17, "Goethe banner")
     # myth / fact
-    SW(40.98, -12, "whip to the table"); PAPER(41.46, -10, "pyramid card lands")
+    SW(40.98, -12, "whip to the table"); PAPER(41.23, -10, "pyramid card lands")
     put(fx, brush(0.22), 43.0, -10, "peak", "red brush stroke", "synthesised", "X stroke 1"); put(fx, brush(0.22), 43.2, -10, "peak", "red brush stroke", "synthesised", "X stroke 2")
     STAMP(43.0, -6, "MYTH stamp"); I(43.02, -15, "MYTH accent", 1.15)
     SW(43.9, -16, "card swap"); STAMP(44.35, -7, "FACT stamp")

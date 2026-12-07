@@ -127,14 +127,14 @@ time,layer,sound,source,gain_db,align,event
 26.72,fx,low impact,Mixkit 1143,-15,peak,Spartacus accent
 27.25,fx,quill scratch,synthesised,-15,start,Spartacus circled
 28.4,fx,deep whoosh,Mixkit 2604,-20,peak,dissolve to ranks
-28.85,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
-28.87,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 1
-29.35,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
-29.37,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 2
-29.85,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
-29.87,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 3
-30.35,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
-30.37,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 4
+28.55,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+28.57,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 1
+29.1,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+29.12,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 2
+29.7,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+29.72,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 3
+30.3,fx,line/wipe scrape,Mixkit 2380,-24,peak,tier outline
+30.32,fx,stone thud,Mixkit 1143 (pitched),-17,peak,rank tier 4
 30.85,fx,rising tone,synthesised,-21,start,recruit climbs the ranks
 31.92,fx,low impact,Mixkit 1143,-10,peak,SECRET RANKS
 33.1,fx,deep whoosh,Mixkit 2604,-19,peak,dip to the Europe map
@@ -175,7 +175,7 @@ time,layer,sound,source,gain_db,align,event
 38.45,fx,rubber stamp,Mixkit 2182,-8,onset,REPORTEDLY stamp
 39.6,fx,line/wipe scrape,Mixkit 2380,-17,peak,Goethe banner
 40.98,fx,swish,Mixkit 1468,-12,peak,whip to the table
-41.46,fx,paper slap,synthesised,-10,peak,pyramid card lands
+41.23,fx,paper slap,synthesised,-10,peak,pyramid card lands
 43.0,fx,red brush stroke,synthesised,-10,peak,X stroke 1
 43.0,fx,rubber stamp,Mixkit 2182,-6,onset,MYTH stamp
 43.02,fx,low impact,Mixkit 1143,-15,peak,MYTH accent
