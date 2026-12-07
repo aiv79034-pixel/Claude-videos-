@@ -7,3 +7,5 @@ previews/*.mp4
 previews/frames/
 renders/
 __pycache__/
+# AI-upscaled plates are regenerated from assets/generated/original with src/tools/prepare_assets.py
+assets/generated/processed/
