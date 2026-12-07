@@ -1,0 +1,8 @@
+references/*.mp4
+assets/maps/tiles/
+assets/maps/ne/*.shp
+assets/maps/ne/*.dbf
+assets/maps/ne/*.zip
+analysis/frames/
+previews/*.mp4
+renders/
