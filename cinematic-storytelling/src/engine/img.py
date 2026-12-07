@@ -90,9 +90,13 @@ def warp(img, M, size=None, border="constant", interp=cv2.INTER_LINEAR):
     return cv2.warpAffine(img, M, size, flags=interp, borderMode=bm, borderValue=0)
 
 
-def place(img, zoom=1.0, x=0.0, y=0.0, roll=0.0, fit="cover", cx=0.5, cy=0.5, border="constant", size=None):
+def place(img, zoom=1.0, x=0.0, y=0.0, roll=0.0, fit="cover", cx=0.5, cy=0.5, border="constant", size=None, clamp_edges=True):
+    """clamp_edges: for unrotated cover placements, never let the image edge enter the frame (no black bars)."""
     sz = size or (W, H)
     M = affine(zoom, x, y, roll, (img.shape[1], img.shape[0]), sz, fit, cx, cy)
+    if clamp_edges and roll == 0 and fit == "cover":
+        s = M[0, 0]; iw, ih = img.shape[1] * s, img.shape[0] * s
+        M[0, 2] = min(0.0, max(sz[0] - iw, M[0, 2])); M[1, 2] = min(0.0, max(sz[1] - ih, M[1, 2]))
     return warp(img, M, sz, border, cv2.INTER_CUBIC if zoom > 1.5 else cv2.INTER_LINEAR)
 
 

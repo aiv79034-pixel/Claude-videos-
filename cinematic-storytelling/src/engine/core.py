@@ -120,3 +120,10 @@ def handheld(t, amp=0.002, rot=0.15, seed=0.0):
     y = amp * (math.sin(t * 0.7 + 2.1 + s) * 0.6 + math.sin(t * 1.9 + 0.4 * s) * 0.4)
     r = rot * (math.sin(t * 0.5 + 0.8 + s) * 0.7 + math.sin(t * 1.3 + s) * 0.3)
     return x, y, r
+
+
+def roll_cover(roll_deg, w=None, h=None):
+    """Zoom needed so a frame-sized image rotated by roll_deg still covers the whole frame."""
+    w, h = w or W, h or H
+    a = math.radians(roll_deg % 180); c, s = abs(math.cos(a)), abs(math.sin(a))
+    return max(c + (h / w) * s, c + (w / h) * s)

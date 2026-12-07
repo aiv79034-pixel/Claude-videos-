@@ -12,7 +12,7 @@ Shots (see STORYBOARD.md):
   08 two doors -> back into the eye     24.65 - 30.00 (loops to frame 0)
 """
 import json, math, numpy as np, cv2
-from engine.core import W, H, FPS, P, Track, prog, clamp, lerp, ease_out, ease_in_out, smoothstep, handheld
+from engine.core import W, H, FPS, P, Track, prog, clamp, lerp, ease_out, ease_in_out, smoothstep, handheld, roll_cover
 from engine import img as I, procedural as PR
 from engine.parallax import DepthScene
 from engine.clip import Clip
@@ -125,6 +125,8 @@ class S01(Shot):
         self.clip = Clip("assets/footage/original/mixkit_4257_1080.mp4", 2.5, src_in=self.SRC_IN, crop=self.CROP).prepare()
         self.pupil = A.pupil_track()
         self.iris = A.still("A002")
+        ref = self.clip.get(1.0)  # open-eye footage frame: match the generated iris to the real eye's colour
+        self.iris = I.match_color(self.iris, I.place(ref, zoom=1.6), strength=0.85)
         c = cfg("A002_pupil", [0.5, 0.5, 0.11])  # pupil centre (x, y) and radius as fractions of the A002 image width
         self.iris_pupil = c
         CITY.prepare()
@@ -186,6 +188,7 @@ class S01(Shot):
             base = I.mix(base, self.hires_iris(t, sx, sy, sr, dil), hand)
         # reflection of the other world inside the pupil, from "dreams" (0.68)
         refl_k = prog(t, WT("dreams") - 0.06, WT("dreams") + 0.45, "io2") * 0.42
+        if dive > 0: refl_k = 0.0  # the dive layer (b_from=0.42) takes over the reflection
         img, m = self.reflection(t, sx, sy, sr * dil if hand > 0 else sr, prog(t, 1.9, 2.45, "in2"))
         base = base + img * (m * refl_k)[..., None]
         # catchlight sweep across the cornea (sells the curved wet surface)
@@ -199,7 +202,7 @@ class S01(Shot):
         u = ease_in_out(dive, 3) if dive < 1 else 1
         city = CITY.frame(max(t, 2.45))
         out = zoom_through(base, city, u, sx, sy, sr * dil, sr * dil * W / H, kind="circle",
-                           rim=(1.0, 0.70, 0.40), rim_strength=0.9, blur_amt=0.35)
+                           rim=(1.0, 0.70, 0.40), rim_strength=0.5, blur_amt=0.35, b_from=0.42)
         out = out * (1 + 0.5 * math.sin(math.pi * prog(t, 2.15, 2.45)))  # exposure bloom crossing the portal
         return out
 
@@ -242,7 +245,8 @@ class Place:
 
     def frame(self, t, **kw):
         self.prepare()
-        f = self.scene.render(zoom=1.0, roll=self.roll(t) if self.roll else 0.0, dolly=self.dolly(t),
+        rl = self.roll(t) if self.roll else 0.0
+        f = self.scene.render(zoom=roll_cover(rl) * 1.01, roll=rl, dolly=self.dolly(t),
                               y=self.ty(t) if self.ty else 0.0, **kw)
         if self.fogkw: f = PR.apply_fog(f, t, **self.fogkw)
         return look(f, t, **self.grade_kw)
@@ -529,9 +533,10 @@ class S05(Shot):
 
     def brain_frame(self, t):
         orbit = math.sin((t - 12.9) * 0.9) * 0.05
-        z = 1.0 + 0.18 * prog(t, 12.9, 14.6, "io2")
-        f = self.brain.render(zoom=z, tx=orbit, roll=lerp(-2, 2, prog(t, 12.9, 14.7)), dolly=0.08)
-        Mn = I.affine(z, -orbit * 0.5, 0, lerp(-2, 2, prog(t, 12.9, 14.7)), (self.net_src.shape[1], self.net_src.shape[0]), (W, H), "cover")
+        rl = lerp(-2, 2, prog(t, 12.9, 14.7))
+        z = (1.0 + 0.18 * prog(t, 12.9, 14.6, "io2")) * roll_cover(rl)
+        f = self.brain.render(zoom=z, tx=orbit, roll=rl, dolly=0.08)
+        Mn = I.affine(z, -orbit * 0.5, 0, rl, (self.net_src.shape[1], self.net_src.shape[0]), (W, H), "cover")
         net = cv2.warpAffine(self.net_src, Mn, (W, H))
         f += PR.neural_pulses(t, net, self.seeds, 13.35, speed=0.32) * 1.6
         if t > WT("brain") - 0.1:  # global activation on "brain"
@@ -597,8 +602,9 @@ class Void:
     def frame(self, t, dim=None):
         self.prepare()
         dl, rl = self.dolly(t), self.roll(t)
-        f = self.scene.render(dolly=dl, roll=rl, zoom=1.02)
-        Mh = I.affine(1.02, 0, 0, rl, (self.srgb.shape[1], self.srgb.shape[0]), (W, H), "cover")
+        zc = roll_cover(rl) * 1.02
+        f = self.scene.render(dolly=dl, roll=rl, zoom=zc)
+        Mh = I.affine(zc, 0, 0, rl, (self.srgb.shape[1], self.srgb.shape[0]), (W, H), "cover")
         s_far = 1.0 / max(0.05, 1 - dl * 0.35)  # doorways sit at mid depth
         Mh2 = Mh.copy(); Mh2[:, :2] *= s_far; Mh2[:, 2] = (Mh[:, 2] - np.float32([W / 2, H / 2])) * s_far + np.float32([W / 2, H / 2])
         dim = 1 - 0.45 * prog(t, WT("evidence") - 0.2, WT("evidence") + 0.8, "io2") if dim is None else dim
@@ -619,7 +625,7 @@ class Void:
         self.prepare()
         idx = self.world_names.index(name); r = self.regs[idx]
         dl, rl = self.dolly(t), self.roll(t)
-        Mh = I.affine(1.02, 0, 0, rl, (self.srgb.shape[1], self.srgb.shape[0]), (W, H), "cover")
+        Mh = I.affine(roll_cover(rl) * 1.02, 0, 0, rl, (self.srgb.shape[1], self.srgb.shape[0]), (W, H), "cover")
         s_far = 1.0 / max(0.05, 1 - dl * 0.35)
         x, y, w, h = r["bbox"]; pts = np.float32([[x, y], [x + w, y + h]])
         p = cv2.transform(pts[None], Mh)[0]; c = (p[0] + p[1]) / 2; c = (c - [W / 2, H / 2]) * s_far + [W / 2, H / 2]
@@ -707,12 +713,14 @@ class Split:
         frozen = t >= self.freeze_t
         x, rl = self.pan(t), self.arc(t)
         if not frozen:
-            real = I.place(self.clip.get(t - 21.90), zoom=1.0, x=0, roll=rl, cx=0.5 + x * 0.5)
-            dream = self.dream_scene.render(zoom=1.0, roll=rl, cx=0.5 + x * 0.5)
+            zc = roll_cover(rl) * 1.01
+            real = I.place(self.clip.get(t - 21.90), zoom=zc, x=0, roll=rl, cx=0.5 + x * 0.5)
+            dream = self.dream_scene.render(zoom=zc, roll=rl, cx=0.5 + x * 0.5)
         else:  # time freeze: the room stops, the camera keeps moving (2.5D bullet time on the frozen frame)
             k = t - self.freeze_t
-            real = self.real_frozen.render(zoom=1.0 + 0.02 * k, roll=rl, cx=0.5 + x * 0.5, tx=-0.05 * k)
-            dream = self.dream_scene.render(zoom=1.0 + 0.02 * k, roll=rl, cx=0.5 + x * 0.5, tx=-0.05 * k)
+            zc = roll_cover(rl) * (1.03 + 0.02 * k)
+            real = self.real_frozen.render(zoom=zc, roll=rl, cx=0.5 + x * 0.5, tx=-0.05 * k)
+            dream = self.dream_scene.render(zoom=zc, roll=rl, cx=0.5 + x * 0.5, tx=-0.05 * k)
         m, seam = self.split_mask(t)
         real = I.grade(real, sat=0.85, gain=(1.0, 0.99, 0.97))
         dream = dream + self.parts.render(t, cam_x=x * 0.2, intensity=0.55, freeze_at=self.freeze_t)
@@ -838,12 +846,14 @@ def overlay(t):
                                  "evidence", "imagine", "choose"},
                         hidden=[(WT("in", 2, end=True) + 0.05, 30.0)])
     out = [CAPS.layer(t)]
-    out.append(title("BRAIN ACTIVITY", t, WT("brain") - 0.05, 14.55, y=0.205, size=54, color=TEAL, tracking=0.22, glow=0.25))
-    out.append(title("ILLUSTRATION", t, WT("brain") + 0.15, 14.55, y=0.245, size=26, font_path=FONT_MED, tracking=0.3, opacity=0.7))
+    out.append(title("BRAIN ACTIVITY", t, WT("brain") - 0.05, 14.55, y=0.125, size=54, color=TEAL, tracking=0.22, glow=0.25))
+    out.append(title("ILLUSTRATION", t, WT("brain") + 0.15, 14.55, y=0.158, size=26, font_path=FONT_MED, tracking=0.3, opacity=0.7))
     out.append(title("SPECULATIVE IDEA — NOT SCIENTIFICALLY PROVEN", t, WT("theres", 2) + 0.05, 21.55, y=0.135, size=34,
                      font_path=FONT_SEMI, tracking=0.16, opacity=0.92))
     out.append(title("WHICH LIFE WOULD YOU CHOOSE?", t, WT("in", 2, end=True) + 0.1, 29.0, y=0.80, size=60, color=WHITE,
                      tracking=0.14, track_from=0.5, glow=0.15, dur_in=0.9))
+    if A.PENDING:  # never ship a placeholder: every frame says so while any generated asset is missing
+        out.append(title("PLACEHOLDER: " + " ".join(sorted(A.PENDING)), t, -1, None, y=0.04, size=30, color=(255, 80, 80), tracking=0.05))
     return out
 
 

@@ -29,7 +29,7 @@ def scale_about(img, s, cx, cy, border="reflect"):
 
 
 def zoom_through(a, b, u, cx, cy, rw, rh, kind="rect", rim=(1.0, 0.75, 0.45), rim_strength=0.6, blur_amt=0.25,
-                 cover_margin=1.15):
+                 cover_margin=1.15, b_from=1.0):
     """a, b: full frames (linear). u: progress 0..1 (eased by caller). Region of A at (cx, cy) with half-size (rw, rh)
     in frame fractions. At u=0 we see A with B inside the region; at u=1 B fills the frame."""
     h, w = a.shape[:2]
@@ -49,10 +49,12 @@ def zoom_through(a, b, u, cx, cy, rw, rh, kind="rect", rim=(1.0, 0.75, 0.45), ri
     if blur_amt > 0 and u > 0.05:
         amt = blur_amt * math.sin(math.pi * clamp(u)) ** 1.5
         A = I.radial_blur(A, amt * 0.5, px, py, 8); B = I.radial_blur(B, amt * 0.25, px, py, 6)
-    out = I.mix_mask(A, B, m)
-    if rim_strength > 0:
+    # b_from: B's opacity at u=0 (e.g. a dim reflection already visible in the region) ramping to 1
+    bo = b_from + (1 - b_from) * clamp(u * 2.5) ** 0.7
+    out = I.mix_mask(A, B, m * bo)
+    if rim_strength > 0:  # light rim only while crossing (never a static ring)
         edge = np.clip(m * (1 - m) * 4, 0, 1)
-        out += I.blur(edge, 6 * h / 2560)[..., None] * np.float32(rim) * rim_strength * (1 - clamp(u * 1.2))
+        out += I.blur(edge, 10 * h / 2560)[..., None] * np.float32(rim) * rim_strength * math.sin(math.pi * clamp(u)) ** 2
     return out
 
 
