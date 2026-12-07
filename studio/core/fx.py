@@ -265,7 +265,7 @@ class Route(Obj):
         p = skia.Path(); p.moveTo(*P[0])
         for q in P[1:]:
             p.lineTo(*q)
-        dash = skia.PathEffect.MakeDash(list(self.dash), -t * 60)
+        dash = skia.DashPathEffect.Make(list(self.dash), -t * 60)
         sh = paint('#000000', 0.35 * a, stroke=self.w + 2, blur=4)
         cv.drawPath(p, sh)
         st = paint(self.c, a, stroke=self.w); st.setPathEffect(dash)
@@ -465,3 +465,32 @@ class Captions:
                 f = font(INTER_I if c['line'] in self.italic else INTER, self.size)
                 draw_text(ctx.cv, txt, W / 2, CAP_Y, f, a=a, shadow=0.9)
                 break
+
+
+class Backdrop(Obj):
+    """full-screen painted scene (assets/scenes/<name>.png from ChatGPT) for the peg-doll ending.
+    Slow push-in, white flash on entry. Without the PNG: a soft placeholder with the file name."""
+    screen = True; z = 30
+
+    def __init__(self, name, t0, t1, push=0.035, z=None):
+        super().__init__(t0, t1, z); self.name, self.push = name, push
+
+    def draw(self, ctx):
+        t = ctx.t; cv = ctx.cv
+        p = os.path.join(ASSETS, 'scenes', self.name + '.png')
+        s = 1 + self.push * (t - self.t0)
+        cv.save(); cv.translate(W / 2, H / 2); cv.scale(s, s); cv.translate(-W / 2, -H / 2)
+        if os.path.exists(p):
+            img = _png(p)
+            sc = max(W / img.width(), H / img.height())
+            w, h = img.width() * sc, img.height() * sc
+            cv.drawImageRect(img, skia.Rect.MakeXYWH((W - w) / 2, (H - h) / 2, w, h), skia.SamplingOptions(skia.FilterMode.kLinear))
+        else:
+            g = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)],
+                                               [col('#8fc6ea'), col('#cfe8f2'), col('#6f9c4a'), col('#4d7a35')], [0, 0.45, 0.6, 1])
+            cv.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(AntiAlias=True, Shader=g))
+            draw_text(cv, f'[ {self.name}.png from ChatGPT ]', W / 2, H * 0.2, font(INTER_B, 40), color='#ffffff', a=0.8)
+        cv.restore()
+        u = (t - self.t0) / 0.3
+        if 0 <= u < 1:
+            cv.drawRect(skia.Rect.MakeWH(W, H), paint('#ffffff', (1 - u) ** 1.5))

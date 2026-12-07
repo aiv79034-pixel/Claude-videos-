@@ -16,3 +16,5 @@ videos/antipodes/lines/
 videos/*/lines_bak/
 studio/cache/
 studio/projects/*/out/
+studio/projects/*/vo_takes/
+studio/projects/*/*.wav

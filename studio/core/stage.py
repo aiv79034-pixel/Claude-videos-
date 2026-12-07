@@ -54,29 +54,33 @@ class Cam:
             self.keys.append(k)
         self.drift = drift
 
+    def _held(self, k, t):
+        """scale of key k while holding: slow push-in that restarts at every key (refs: 1-8 %/s zoom drift)"""
+        return k['s'] * math.exp(-self.drift * max(0.0, t - k['t']))
+
     def raw(self, t):
         ks = self.keys
         if t <= ks[0]['t']:
             k = ks[0]; return k['x'], k['y'], k['s'], k['rot'], 0.0
         for a, b in zip(ks, ks[1:]):
             if t < b['t'] - b['dur']:
-                return a['x'], a['y'], a['s'], a['rot'], 0.0
+                return a['x'], a['y'], self._held(a, t), a['rot'], 0.0
             if t <= b['t']:
                 u = (t - (b['t'] - b['dur'])) / b['dur']
                 e = ease(u) if b['kind'] != 'whip' else smooth(u) ** 1.15
                 dx = b['x'] - a['x']; dx = (dx + 0.5) % 1 - 0.5
-                ls = lerp(math.log(a['s']), math.log(b['s']), e)
+                sa = self._held(a, b['t'] - b['dur'])
+                ls = lerp(math.log(sa), math.log(b['s']), e)
                 if b['kind'] == 'fly':   # zoom out on the way (classic map 'flight')
                     dist = math.hypot(dx, b['y'] - a['y'])
-                    need = max(dist * 1.25, a['s'], b['s'])
+                    need = max(dist * 1.25, sa, b['s'])
                     ls = max(ls, lerp(ls, math.log(need), math.sin(math.pi * e) ** 0.8))
                 return (a['x'] + dx * e) % 1, lerp(a['y'], b['y'], e), math.exp(ls), lerp(a['rot'], b['rot'], e), u
-        k = ks[-1]; return k['x'], k['y'], k['s'], k['rot'], 0.0
+        k = ks[-1]; return k['x'], k['y'], self._held(k, t), k['rot'], 0.0
 
     def at(self, t):
         x, y, s, r, _ = self.raw(t)
-        # never static: slow push-in + gentle wander between moves (refs: 1-8 %/s zoom drift)
-        s *= math.exp(-self.drift * t)
+        # never static: push-in lives in raw(); plus a gentle wander
         x += s * 0.006 * math.sin(t * 0.37 + 1.0); y += s * 0.006 * math.sin(t * 0.29)
         r += 0.6 * math.sin(t * 0.23)
         return x, y, s, r
@@ -98,6 +102,10 @@ class MapLayers:
         self.layers = []
         for L in layers:
             img = L['img']
+            if not self.layers:   # world layer: pad above/below with a mirrored edge so polar views never show the wrap
+                p = img.shape[0] // 6
+                img = cv2.copyMakeBorder(np.asarray(img), p, p, 0, 0, cv2.BORDER_REFLECT)
+                L = dict(L); L['y0'] = L['y0'] - p / L['N']
             mips = [img]
             while mips[-1].shape[1] > 2048:
                 m = mips[-1]; mips.append(cv2.resize(m, (m.shape[1] // 2, m.shape[0] // 2), interpolation=cv2.INTER_AREA))
@@ -241,9 +249,12 @@ class Ctx:
 
 # ---------------------------------------------------------------- the video
 class Video:
-    def __init__(self, cam, skins, objects, captions=None, dur=60.0, skin_at=None, grade=None):
-        """skins: {'sat': MapLayers, 'parch': MapLayers}; skin_at(t) -> dict(skin->weight)"""
+    def __init__(self, cam, skins, objects, captions=None, dur=60.0, skin_at=None, grade=None, globe=None):
+        """skins: {'sat': MapLayers, 'parch': MapLayers}; skin_at(t) -> dict(skin->weight)
+        globe: dict(cam=GlobeCam, spans=[(t_in, t_out)], world=layer) 'meanwhile' globe hops; objects with
+        .globe=True are drawn on the globe only, others on the map only."""
         self.cam, self.skins, self.objs, self.captions, self.dur = cam, skins, objects, captions, dur
+        self.globe = globe
         self.skin_at = skin_at or (lambda t: {'sat': 1.0})
         self.grain = self._paper_grain()
         self.vign = self._vignette()
@@ -274,7 +285,47 @@ class Video:
             acc = im * w if acc is None else acc + im * w
         return acc
 
+    def globe_w(self, t):
+        """weight of the globe (0..1) and transition progress for the zoom blur"""
+        if not self.globe:
+            return 0.0, 0.0
+        for a, b in self.globe['spans']:
+            if a - 0.01 <= t <= b + 0.01:
+                u = smooth((t - a) / 0.28) * (1 - smooth((t - (b - 0.28)) / 0.28))
+                blur = max(0.0, 1 - abs(t - a) / 0.3) + max(0.0, 1 - abs(t - b) / 0.3)
+                return u, min(1.0, blur)
+        return 0.0, 0.0
+
     def frame(self, t, motion_blur=True):
+        gw, gb = self.globe_w(t)
+        if gw >= 0.999:
+            img = self.globe_frame(t)
+        elif gw > 0.001:
+            img = self.map_frame(t, motion_blur) * (1 - gw) + self.globe_frame(t) * gw
+        else:
+            img = self.map_frame(t, motion_blur)
+        if gb > 0.02:
+            img = zoom_blur(img, 0.22 * gb)
+        img = img * self.vign
+        top = self.screen(t)
+        a = top[..., 3:4] / 255.0
+        img = img * (1 - a) + top[..., :3] * a
+        return np.clip(img, 0, 255).astype(np.uint8)
+
+    def globe_frame(self, t):
+        from . import globe as G
+        lon0, lat0, R = self.globe['cam'].at(t)
+        img = G.render(self.globe['world'], lon0, lat0, R)
+        surf = self._surface(); cv = surf.getCanvas(); cv.clear(skia.Color4f(0, 0, 0, 0))
+        ctx = GlobeCtx(t, cv, (lon0, lat0, R), self)
+        for o in sorted(self.objs, key=lambda o: o.z):
+            if getattr(o, 'globe', False) and not o.screen and o.t0 - 0.001 <= t <= o.t1:
+                o.draw(ctx)
+        top = np.asarray(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)).astype(np.float32)
+        a = top[..., 3:4] / 255.0
+        return img * (1 - a) + top[..., :3] * a
+
+    def map_frame(self, t, motion_blur=True):
         x, y, s, r = self.cam.at(t)
         # motion blur: if the camera moves fast, average sub-frames (only the map, cheap enough)
         x2, y2, s2, r2 = self.cam.at(t + 1 / FPS)
@@ -291,13 +342,7 @@ class Video:
             a = rgba[..., 3:4] / 255.0
             img = img * (1 - a) + rgba[..., :3] * a
             acc = img if acc is None else acc + img
-        img = acc / n
-        img = img * self.vign
-        # screen-space layer (captions, headlines) never blurred
-        top = self.screen(t)
-        a = top[..., 3:4] / 255.0
-        img = img * (1 - a) + top[..., :3] * a
-        return np.clip(img, 0, 255).astype(np.uint8)
+        return acc / n
 
     def _surface(self):
         return skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kUnpremul_AlphaType))
@@ -306,7 +351,7 @@ class Video:
         surf = self._surface(); cv = surf.getCanvas(); cv.clear(skia.Color4f(0, 0, 0, 0))
         ctx = Ctx(t, cv, M, self.cam, self)
         for o in sorted(self.objs, key=lambda o: o.z):
-            if o.screen or not (o.t0 - 0.001 <= t <= o.t1):
+            if o.screen or getattr(o, 'globe', False) or not (o.t0 - 0.001 <= t <= o.t1):
                 continue
             o.draw(ctx)
         return np.asarray(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)).astype(np.float32)
@@ -320,3 +365,26 @@ class Video:
         if self.captions:
             self.captions.draw(ctx)
         return np.asarray(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)).astype(np.float32)
+
+
+class GlobeCtx:
+    """drawing context on the globe: pt() projects lon/lat orthographically (back side -> off screen)"""
+
+    def __init__(self, t, cv, view, video):
+        self.t, self.cv, self.view, self.v = t, cv, view, video
+        self.cam = None
+
+    def pt(self, lon, lat):
+        from . import globe as G
+        x, y, c = G.project(lon, lat, *self.view)
+        return (x, y) if c > 0.05 else (-9999.0, -9999.0)
+
+
+def zoom_blur(img, k, cx=W / 2, cy=H * 0.47, n=7):
+    """radial (zoom) blur: average of copies scaled about (cx, cy) up to 1+k"""
+    acc = img.copy()
+    for i in range(1, n):
+        s = 1 + k * i / (n - 1)
+        M = np.array([[s, 0, cx * (1 - s)], [0, s, cy * (1 - s)]], np.float32)
+        acc += cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return acc / n
