@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from core import basemap, geo
 from core.stage import Cam, MapLayers, Video, W, H
 from core.globe import GlobeCam
-from core.fx import FlagFill, Region, Label, Prop, Route, Stamp, Headline, Captions, Bubble, Backdrop
+from core.fx import Fleet, FlagFill, Region, Label, Prop, Route, Stamp, Headline, Captions, Bubble, Backdrop
 from core.flagchar import FlagChar
 from core.portrait import Portrait
 from core.doll import Doll, DollArt
@@ -84,9 +84,9 @@ def build(with_captions=True):
     O.append(FlagChar('se', (16.5, 62.5), w(2, 'Sweden') - 0.15, E[3] + 1.1, w=156,
                       expr=[(0, 'smug'), (w(3, 'Sweden'), 'excited')], arms=[(0, 'hips'), (w(3, 'Sweden'), 'up')],
                       move=[(w(3, 'belongs'), (60, 60))], grow=(w(3, 'Sweden'), 1.5), z=32))
-    rus = Route([(18.0, 59.4), (24.5, 59.9), (31.3, 58.5), (30.5, 50.4)], w(2, 'Rus'), L[3], draw_dur=1.3,
-                color='#ffffff', width=7, bend=0.12)
-    O += [rus, Prop('⛵', (18, 59.4), w(2, 'Rus'), L[3], size=80, path=rus),
+    rus = Route([(17.2, 59.4), (24.5, 59.8), (30.5, 59.9)], w(2, 'Rus'), E[3] + 0.3, draw_dur=L[3] - w(2, 'Rus') + 0.6,
+                color='#ffffff', width=4, bend=0.06, head=False)
+    O += [rus, Fleet(rus, 'longship.png', w(2, 'Rus') - 0.1, E[3] + 0.3, size=125, span_ref=46),
           Label('THE RUS', (33, 55.5), w(2, 'Rus') + 0.1, L[3], kind='plate', size=40, flag='🪓'),
           Label('Vikings', (33, 53.3), w(2, 'Vikings'), L[3], kind='tag', size=34)]
     # ---------------- 3  Russia turns Swedish (flood from the west)
@@ -169,7 +169,7 @@ def build(with_captions=True):
     # ---------------- ending: peg-doll scene (ChatGPT art)
     pope, farmer = DollArt('pope', {}), DollArt('salvadoran', {})
     t = T_END
-    O.append(Backdrop('salvador_hills', t, DUR))
+    O.append(Backdrop('salvador_hills', t - 0.5, DUR, dissolve=0.55))
     O.append(Doll(pope, t, DUR, ('screen', W * 0.33, H * 0.88), h=760, z=40,
                   expr=[(t, 'happy'), (t + 2.3, 'smug')], pose=[(t, 'present'), (t + 2.3, 'hips')], talk=[(t + 0.3, t + 1.9)]))
     O.append(Doll(farmer, t, DUR, ('screen', W * 0.70, H * 0.88), h=720, z=41, flip=True,
@@ -185,22 +185,23 @@ def build(with_captions=True):
          dict(t=L[2] + 0.9, at=(26, 58), span=46, dur=0.9),
          dict(t=w(3, 'belongs') + 0.4, at=(70, 60), span=120, dur=1.0),
          dict(t=g1[0] + 0.3, at=(80, 48), span=175, dur=0.55, kind='whip'),
-         dict(t=g1[1], at=(122, 12.5), span=42, dur=0.01),
+         dict(t=g1[1] - 0.32, at=(122, 12.5), span=42, dur=0.01),
          dict(t=g1[1] + 1.1, at=(121.5, 12.5), span=24, dur=1.1),
          dict(t=g2[0] + 0.3, at=(115, 20), span=150, dur=0.5, kind='whip'),
-         dict(t=g2[1], at=(12.5, 42.0), span=40, dur=0.01),
+         dict(t=g2[1] - 0.32, at=(12.5, 42.0), span=40, dur=0.01),
          dict(t=g2[1] + 0.9, at=(12.5, 42.5), span=24, dur=0.9),
          dict(t=L[6] + 0.9, at=(-72, 6), span=118, dur=1.2, kind='fly'),
          dict(t=L[7] + 0.7, at=(-73, 3), span=34, dur=0.8),
          dict(t=L[8] + 0.8, at=(-66, -4), span=50, dur=0.9),
          dict(t=g3[0] + 0.3, at=(-66, -4), span=160, dur=0.5, kind='whip'),
-         dict(t=g3[1], at=(57.6, -20.0), span=14, dur=0.01),
+         dict(t=g3[1] - 0.32, at=(57.6, -20.0), span=14, dur=0.01),
          dict(t=g3[1] + 1.2, at=(57.65, -20.0), span=2.6, dur=1.2),
          dict(t=g4[0] + 0.3, at=(57.6, -20.0), span=160, dur=0.5, kind='whip'),
-         dict(t=g4[1], at=(12.453, 41.903), span=3.0, dur=0.01),
+         dict(t=g4[1] - 0.32, at=(12.453, 41.903), span=3.0, dur=0.01),
          dict(t=g4[1] + 1.3, at=(12.4535, 41.9035), span=0.05, dur=1.3),
          dict(t=L[11] + 1.0, at=(-89.0, 13.6), span=4.6, dur=1.1, kind='fly'),
-         dict(t=w(13, '43') + 0.4, at=(-89.0, 13.6), span=6.5, dur=1.0)]
+         dict(t=w(13, '43') + 0.4, at=(-89.0, 13.6), span=6.5, dur=1.0),
+         dict(t=T_END + 0.1, at=(-88.95, 13.7), span=2.2, dur=0.6, kind='whip')]   # dive into the doll scene
     cam = Cam(K)
     gk = []
     for (a, b), frm, to in [(g1, (80, 48), (122, 12.5)), (g2, (115, 20), (12.5, 42)), (g3, (-66, -4), (57.6, -20)),

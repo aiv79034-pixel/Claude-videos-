@@ -469,16 +469,18 @@ class Captions:
 
 class Backdrop(Obj):
     """full-screen painted scene (assets/scenes/<name>.png from ChatGPT) for the peg-doll ending.
-    Slow push-in, white flash on entry. Without the PNG: a soft placeholder with the file name."""
+    Slow push-in; enters with a zoom + blur dissolve (never a hard cut). Without the PNG: a soft placeholder with the file name."""
     screen = True; z = 30
 
-    def __init__(self, name, t0, t1, push=0.035, z=None):
-        super().__init__(t0, t1, z); self.name, self.push = name, push
+    def __init__(self, name, t0, t1, push=0.035, z=None, dissolve=0.5):
+        super().__init__(t0, t1, z); self.name, self.push, self.dissolve = name, push, dissolve
 
     def draw(self, ctx):
         t = ctx.t; cv = ctx.cv
         p = os.path.join(ASSETS, 'scenes', self.name + '.png')
-        s = 1 + self.push * (t - self.t0)
+        k = smooth((t - self.t0) / self.dissolve)              # no hard cut: zoom + blur dissolve in
+        s = (1 + self.push * (t - self.t0)) * (1 + 0.35 * (1 - k))
+        cv.saveLayer(None, skia.Paint(Alphaf=k, ImageFilter=skia.ImageFilters.Blur(1 + 26 * (1 - k), 1 + 26 * (1 - k))) if k < 1 else None)
         cv.save(); cv.translate(W / 2, H / 2); cv.scale(s, s); cv.translate(-W / 2, -H / 2)
         if os.path.exists(p):
             img = _png(p)
@@ -491,9 +493,7 @@ class Backdrop(Obj):
             cv.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(AntiAlias=True, Shader=g))
             draw_text(cv, f'[ {self.name}.png from ChatGPT ]', W / 2, H * 0.2, font(INTER_B, 40), color='#ffffff', a=0.8)
         cv.restore()
-        u = (t - self.t0) / 0.3
-        if 0 <= u < 1:
-            cv.drawRect(skia.Rect.MakeWH(W, H), paint('#ffffff', (1 - u) ** 1.5))
+        cv.restore()
 
 
 class FlagFill(Obj):
@@ -541,3 +541,51 @@ class FlagFill(Obj):
         u = (t - self.t_full) / 0.35
         if 0 <= u < 1:
             cv.save(); cv.clipPath(p, doAntiAlias=True); cv.drawPath(p, paint('#ffffff', (1 - u) ** 1.6 * 0.55)); cv.restore()
+
+
+class Fleet(Obj):
+    """a small fleet (refs: 3 Viking longships) sailing along a Route: staggered, rocking, with a white wake"""
+    z = 26
+
+    def __init__(self, route, src, t0, t1, size=150, n=3, span_ref=None, z=None,
+                 offsets=((0, 0), (-70, 38), (-40, -42)), delays=(0.0, 0.10, 0.18)):
+        super().__init__(t0, t1, z)
+        self.route, self.src, self.size, self.n, self.span_ref = route, src, size, n, span_ref
+        self.offsets, self.delays = offsets, delays
+
+    def draw(self, ctx):
+        t = ctx.t; cv = ctx.cv
+        img = _png(os.path.join(ASSETS, 'props_v3', self.src))
+        sc = 1.0
+        if self.span_ref:
+            sc = max(0.6, min(1.6, self.span_ref / (ctx.cam.at(t)[2] * 360)))
+        out = smooth((t - (self.t1 - 0.25)) / 0.25)
+        for i in range(self.n):
+            tt = max(self.route.t0, t - self.delays[i])
+            k = pop(t - self.t0 - self.delays[i], 0.25) * (1 - out)
+            if k <= 0.01:
+                continue
+            x, y, _ = self.route.point(ctx, tt)
+            x2, y2, _ = self.route.point(ctx, max(self.route.t0, tt - 0.06))
+            ox, oy = self.offsets[i % len(self.offsets)]
+            x += ox * sc; y += oy * sc; x2 += ox * sc; y2 += oy * sc
+            left = x < x2 - 0.5
+            moving = math.hypot(x - x2, y - y2) > 0.6
+            s = self.size * sc * k / img.width()
+            w, h = img.width() * s, img.height() * s
+            # wake: two soft white lines trailing behind the hull
+            if moving:
+                d = -1 if not left else 1
+                for j, dy in enumerate((-0.12, 0.12)):
+                    p = skia.Path(); p.moveTo(x + d * w * 0.35, y + h * 0.35)
+                    p.quadTo(x + d * w * 0.8, y + h * (0.35 + dy * 0.5), x + d * w * 1.25, y + h * (0.35 + dy))
+                    cv.drawPath(p, paint('#ffffff', 0.55 * k, stroke=4 * sc, blur=1.5))
+            rock = 4 * math.sin(t * 3.1 + i * 1.7)
+            bob = 4 * math.sin(t * 2.4 + i * 2.1)
+            cv.save(); cv.translate(x, y + bob); cv.rotate(rock)
+            if left:
+                cv.scale(-1, 1)
+            cv.drawImageRect(img, skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h),
+                             skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear),
+                             skia.Paint(ImageFilter=skia.ImageFilters.DropShadow(4, 8, 5, 5, skia.Color4f(0, 0, 0, 0.4))))
+            cv.restore()
