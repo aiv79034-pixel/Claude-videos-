@@ -51,6 +51,13 @@ class Cam:
             k['x'], k['y'] = x, y
             k['s'] = k['span'] / 360.0
             k.setdefault('rot', 0.0); k.setdefault('dur', 0.9); k.setdefault('kind', 'ease')
+            if self.keys and k['t'] - k['dur'] < self.keys[-1]['t']:
+                # moves must not overlap (an overlap = a visible jump): start this move when the previous one ends
+                prev = self.keys[-1]['t']
+                if k['t'] <= prev + 0.05:
+                    raise ValueError(f"camera key at t={k['t']:.2f} is not after the previous key ({prev:.2f})")
+                print(f"cam: move ending {k['t']:.2f} shortened to start at {prev:.2f}", flush=True)
+                k['dur'] = k['t'] - prev
             self.keys.append(k)
         self.drift = drift
 

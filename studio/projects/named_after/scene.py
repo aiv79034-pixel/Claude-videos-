@@ -74,8 +74,8 @@ def build(with_captions=True):
         O.append(FlagChar(code, at, 0.6 + random.Random(code).random() * 1.4, L[1] + 0.3, w=156,
                           expr=[(0, 'neutral'), (L[0] + 2.0, 'confused')], arms=[(0, 'down'), (L[0] + 2.2, 'shrug')]))
     RU = C('Russia'); SE = C('Sweden')
-    O.append(Region(RU, '#f4a6a6', 0.4, E[3] + 1.25, to=(L[1], '#f08c8c')))
-    O.append(Region(SE, SWE, 0.5, E[3] + 1.2, to=(w(2, 'Sweden'), SWE)))
+    O.append(Region(RU, '#f4a6a6', 0.4, E[3] + 1.25, to=(L[1], '#f08c8c'), flash=False))
+    O.append(Region(SE, SWE, 0.5, E[3] + 1.2, flash=False))
     O.append(FlagChar('ru', (96, 63), 0.7, E[3] + 1.1, w=221,
                       expr=[(0, 'neutral'), (L[1], 'happy'), (L[2], 'neutral'), (w(3, 'Sweden') + 0.1, 'shock')],
                       arms=[(0, 'down'), (L[1], 'hips'), (w(3, 'Sweden') + 0.1, 'up')],
@@ -190,7 +190,7 @@ def build(with_captions=True):
          dict(t=g1[1] + 1.1, at=(121.5, 12.5), span=24, dur=1.1),
          dict(t=g2[0] + 0.3, at=(115, 20), span=150, dur=0.5, kind='whip'),
          dict(t=g2[1] - 0.32, at=(12.5, 42.0), span=40, dur=0.01),
-         dict(t=g2[1] + 0.9, at=(12.5, 42.5), span=24, dur=0.9),
+         dict(t=g2[1] + 0.6, at=(12.5, 42.5), span=24, dur=0.75),
          dict(t=L[6] + 0.9, at=(-72, 6), span=118, dur=1.2, kind='fly'),
          dict(t=L[7] + 0.7, at=(-73, 3), span=34, dur=0.8),
          dict(t=L[8] + 0.8, at=(-66, -4), span=50, dur=0.9),
