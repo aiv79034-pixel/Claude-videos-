@@ -35,7 +35,7 @@ def prop_img(path):
 # fraction of the hat height, x offset as a fraction of the flag width, tilt degrees)
 HAT_FIT = {
     'uruguay': (1.05, 0.22, 0.0, -4), 'argentina': (1.0, 0.20, 0.0, 5), 'brazil': (0.95, 0.16, 0.0, 0),
-    'sweden': (0.92, 0.26, 0.0, 0), 'england': (0.62, 0.10, 0.0, 0), 'germany': (0.98, 0.18, 0.0, -5),
+    'sweden': (0.92, 0.26, 0.0, 0), 'england': (0.92, 0.16, 0.0, -4), 'germany': (0.98, 0.18, 0.0, -5),
     'italy': (0.98, 0.20, 0.0, 4), 'france': (0.85, 0.30, 0.04, -10), 'croatia': (0.78, 0.18, 0.0, 0),
     'spain': (1.05, 0.22, 0.0, 3),
 }
