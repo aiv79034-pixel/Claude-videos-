@@ -186,6 +186,34 @@ def _costume(cv, spec, body):
     cv.restore()
 
 
+def _keyed(path):
+    """load a ChatGPT doll PNG; a green-screen (or white) background is keyed out with soft edges + green despill"""
+    import cv2
+    im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    if im.ndim == 2:
+        im = cv2.cvtColor(im, cv2.COLOR_GRAY2BGRA)
+    if im.shape[2] == 4 and im[..., 3].min() < 250:
+        return skia.Image.open(path)                      # already transparent
+    bgr = im[..., :3].astype(np.float32)
+    b, g, r = bgr[..., 0], bgr[..., 1], bgr[..., 2]
+    corners = np.concatenate([bgr[:8, :8].reshape(-1, 3), bgr[:8, -8:].reshape(-1, 3), bgr[-8:, :8].reshape(-1, 3), bgr[-8:, -8:].reshape(-1, 3)])
+    cb, cg, cr = np.median(corners, 0)
+    if cg > cr + 40 and cg > cb + 40:                   # green screen
+        k = g - np.maximum(r, b)                           # how green a pixel is
+        a = 1 - np.clip((k - 30) / 70, 0, 1)
+        g2 = np.minimum(g, np.maximum(r, b) + 8)          # despill green fringes
+        bgr = np.dstack([b, g2, r])
+    else:                                                  # plain white: flood from the border
+        d = np.abs(bgr - np.array([cb, cg, cr])).max(2)
+        mask = (d < 18).astype(np.uint8)
+        n, lab = cv2.connectedComponents(mask)
+        border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+        a = 1 - np.isin(lab, list(border)).astype(np.float32)
+    a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 0.8)
+    rgba = np.dstack([bgr[..., 2], bgr[..., 1], bgr[..., 0], a * 255]).clip(0, 255).astype(np.uint8)
+    return skia.Image.fromarray(np.ascontiguousarray(rgba), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType)
+
+
 class DollArt:
     """renders the static body + head (no face, no arms) into a cached skia.Image"""
     SIZE = (720, 1180)   # px for local units -360..360 x -1120..60
@@ -196,7 +224,7 @@ class DollArt:
         png = os.path.join(DOLL_DIR, name + '.png')
         self.png = None
         if os.path.exists(png):
-            img = skia.Image.open(png)
+            img = _keyed(png)
             self.png = img
             mp = png[:-4] + '.json'
             if os.path.exists(mp):

@@ -442,7 +442,7 @@ class Bubble(Obj):
 class Captions:
     """1-4 word chunks from timing.json word times; white SemiBold, soft shadow, no box, 70.5 % height"""
 
-    def __init__(self, words, chunk=3, italic_lines=(), size=54):
+    def __init__(self, words, chunk=3, italic_lines=(), size=64):
         """words: list of dicts {w, t0, t1, line}"""
         self.chunks = []
         cur = []

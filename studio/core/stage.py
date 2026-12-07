@@ -152,13 +152,16 @@ def font(name, size):
     return skia.Font(tf, size)
 
 
-INTER = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
-INTER_B = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
-INTER_BL = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
-INTER_I = '/usr/share/fonts/opentype/inter/Inter-SemiBoldItalic.otf'
+# pencil / handwritten look everywhere (user's choice): Kalam Bold for bold text, Patrick Hand for the rest
+PENCIL = 'PatrickHand.ttf'
+PENCIL_B = 'Kalam-Bold.ttf'
+INTER = PENCIL
+INTER_B = PENCIL_B
+INTER_BL = PENCIL_B
+INTER_I = PENCIL
 SERIF = 'OldStandardTT.ttf'
-SERIF_D = 'PlayfairDisplay-Bold.ttf'
-HAND = 'PermanentMarker.ttf'
+SERIF_D = PENCIL_B
+HAND = PENCIL_B
 
 
 def col(h, a=1.0):

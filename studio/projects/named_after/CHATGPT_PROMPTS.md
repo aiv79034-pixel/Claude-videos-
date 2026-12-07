@@ -1,6 +1,7 @@
 # ChatGPT prompts: "Imagine every country belonged to whoever it's named after" (ending scene)
 Send each image as a PNG with the **file name** shown above its prompt. Every prompt below is complete (master prompt included): copy one box at a time.
 Faces stay blank and there are no arms on purpose: the engine draws the eyes, eyebrows, mouth and arms on top and animates them.
+If the background comes out with a gradient or shadow, reply: **Same image, but make the background one flat pure green #00FF00 and remove the shadow.**
 If ChatGPT still draws a face or arms, reply: **Same character, same style, but remove the eyes, eyebrows, mouth and arms completely. Blank face, no arms.**
 
 ## A. Peg dolls (2)
@@ -17,7 +18,7 @@ FACE: completely BLANK and evenly lit. NO eyes, NO eyebrows, NO mouth, NO nose, 
 
 CHARACTER: A cheerful, generic cartoon Pope (not any real person): long plain white cassock with a white shoulder cape and a row of small white buttons, white zucchetto skullcap on the head, a simple gold pectoral cross on a gold chain, short grey hair at the sides, clean-shaven.
 
-OUTPUT: exactly one character, centred, filling about 90% of the image height, on a TRANSPARENT background (if transparency is not possible: plain flat pure white #FFFFFF). No ground shadow, no text, no frame. Portrait 1024x1536 PNG.
+OUTPUT: exactly one character, centred, filling about 90% of the image height, on a solid flat CHROMA-KEY GREEN background (pure green #00FF00, one even colour edge to edge, no gradient, no texture, no vignette). Do NOT use any green colour on the character itself, and no green glow or green reflections on the edges. No ground shadow, no text, no frame. Portrait 1024x1536 PNG.
 ```
 
 ### A2. `salvadoran.png`
@@ -32,7 +33,7 @@ FACE: completely BLANK and evenly lit. NO eyes, NO eyebrows, NO mouth, NO nose, 
 
 CHARACTER: A young farmer from El Salvador today: light-blue cotton shirt with the sleeves painted rolled up onto the body, a white-and-blue woven sash, a wide straw sombrero with a dark-blue band, short black hair, small black moustache (keep the mouth area clear).
 
-OUTPUT: exactly one character, centred, filling about 90% of the image height, on a TRANSPARENT background (if transparency is not possible: plain flat pure white #FFFFFF). No ground shadow, no text, no frame. Portrait 1024x1536 PNG.
+OUTPUT: exactly one character, centred, filling about 90% of the image height, on a solid flat CHROMA-KEY GREEN background (pure green #00FF00, one even colour edge to edge, no gradient, no texture, no vignette). Do NOT use any green colour on the character itself, and no green glow or green reflections on the edges. No ground shadow, no text, no frame. Portrait 1024x1536 PNG.
 ```
 
 ## B. Background scene (1)
