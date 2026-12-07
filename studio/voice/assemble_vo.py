@@ -35,6 +35,13 @@ for i, txt in enumerate(lines):
 out.append(np.zeros(int(cfg.get('tail', 0.4) * SR), np.float32))
 raw = os.path.join(P, 'vo_raw.wav'); sf.write(raw, np.concatenate(out), SR)
 timing['dur'] = round(t + cfg.get('tail', 0.4), 3)
+ws = []
+for x in timing['words']:      # whisper splits numbers like '43' ',000'
+    if ws and x['w'].startswith(',') and x['line'] == ws[-1]['line']:
+        ws[-1]['w'] += x['w']; ws[-1]['t1'] = x['t1']
+    else:
+        ws.append(x)
+timing['words'] = ws
 json.dump(timing, open(os.path.join(P, 'timing.json'), 'w'), indent=1)
 # polish: rumble cut, gentle presence + air, de-ess, 2-stage compression, loudness -14 LUFS / -1.5 dBTP
 af = ('highpass=f=75,equalizer=f=220:t=q:w=1.2:g=-1.5,equalizer=f=3200:t=q:w=1.0:g=2.0,'

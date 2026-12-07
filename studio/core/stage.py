@@ -159,6 +159,9 @@ INTER = PENCIL
 INTER_B = PENCIL_B
 INTER_BL = PENCIL_B
 INTER_I = PENCIL
+# captions stay the reference look: white medium sans (Inter SemiBold), soft shadow, no box
+CAPTION = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
+CAPTION_I = '/usr/share/fonts/opentype/inter/Inter-SemiBoldItalic.otf'
 SERIF = 'OldStandardTT.ttf'
 SERIF_D = PENCIL_B
 HAND = PENCIL_B

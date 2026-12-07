@@ -4,7 +4,7 @@ import numpy as np
 import skia
 from . import geo
 from .stage import (W, H, CAP_Y, paint, col, font, draw_text, text_w, path_from_geom, smooth, ease, pop, out_back,
-                    lerp, INTER, INTER_B, INTER_BL, INTER_I, SERIF, SERIF_D, HAND)
+                    lerp, CAPTION, CAPTION_I, INTER, INTER_B, INTER_BL, INTER_I, SERIF, SERIF_D, HAND)
 
 ASSETS = os.path.join(os.path.dirname(geo.ROOT), 'assets')
 
@@ -442,7 +442,7 @@ class Bubble(Obj):
 class Captions:
     """1-4 word chunks from timing.json word times; white SemiBold, soft shadow, no box, 70.5 % height"""
 
-    def __init__(self, words, chunk=3, italic_lines=(), size=64):
+    def __init__(self, words, chunk=3, italic_lines=(), size=54):
         """words: list of dicts {w, t0, t1, line}"""
         self.chunks = []
         cur = []
@@ -462,7 +462,7 @@ class Captions:
             if c['t0'] <= t < c['t1']:
                 a = smooth((t - c['t0']) / 0.1)
                 txt = c['text'].rstrip(',;:')
-                f = font(INTER_I if c['line'] in self.italic else INTER, self.size)
+                f = font(CAPTION_I if c['line'] in self.italic else CAPTION, self.size)
                 draw_text(ctx.cv, txt, W / 2, CAP_Y, f, a=a, shadow=0.9)
                 break
 

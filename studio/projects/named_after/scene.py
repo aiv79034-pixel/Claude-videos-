@@ -156,10 +156,10 @@ def build(with_captions=True):
     O.append(FlagChar('sv', (-89.3, 13.85), L[11] + 1.0, T_END, w=156,
                       expr=[(0, 'happy'), (w(12, 'Vatican'), 'shock')], arms=[(0, 'down'), (w(12, 'Vatican'), 'up')],
                       move=[(w(12, 'Vatican') + 0.2, (-89.9, 13.4))], shake=(w(12, 'Vatican'),)))
-    O.append(Headline('“THE SAVIOUR”', w(11, 'Saviour') - 0.05, E[11] + 0.15, y=0.24, size=78, glow='#ffd23a', tilt=-4))
+    O.append(Headline('“THE SAVIOUR”', w(11, 'Savio') - 0.05, E[11] + 0.15, y=0.24, size=64, glow='#ffd23a', tilt=-4))
     O.append(FlagChar('va', (-88.6, 13.75), w(12, 'Vatican') - 0.05, T_END, w=169,
-                      expr=[(0, 'excited')], arms=[(0, 'up')], grow=(w(13, 'forty') + 0.3, 1.8), z=34))
-    O.append(Stamp('43,000× BIGGER', w(13, 'forty'), T_END, y=0.25, size=92, rot=-8))
+                      expr=[(0, 'excited')], arms=[(0, 'up')], grow=(w(13, '43') + 0.3, 1.8), z=34))
+    O.append(Stamp('43,000× BIGGER', w(13, '43'), T_END, y=0.25, size=92, rot=-8))
     # ---------------- ending: peg-doll scene (ChatGPT art)
     pope, farmer = DollArt('pope', {}), DollArt('salvadoran', {})
     t = T_END
@@ -194,7 +194,7 @@ def build(with_captions=True):
          dict(t=g4[1], at=(12.453, 41.903), span=3.0, dur=0.01),
          dict(t=g4[1] + 1.3, at=(12.4535, 41.9035), span=0.05, dur=1.3),
          dict(t=L[11] + 1.0, at=(-89.0, 13.6), span=4.6, dur=1.1, kind='fly'),
-         dict(t=w(13, 'forty') + 0.4, at=(-89.0, 13.6), span=6.5, dur=1.0)]
+         dict(t=w(13, '43') + 0.4, at=(-89.0, 13.6), span=6.5, dur=1.0)]
     cam = Cam(K)
     gk = []
     for (a, b), frm, to in [(g1, (80, 48), (122, 12.5)), (g2, (115, 20), (12.5, 42)), (g3, (-66, -4), (57.6, -20)),
