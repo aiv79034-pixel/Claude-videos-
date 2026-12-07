@@ -6,9 +6,10 @@ os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'sti
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'stills')
 ts = [float(x) for x in sys.argv[1:]] or None
 if ts is None:
-    ts = [0.6, L[0] + 2.4, L[2] + 1.6, E[3] + 0.5, L[4] + 0.7, w(4, 'Philip') + 0.6, E[4] + 0.5, L[5] + 0.5, w(5, 'continent') + 0.3,
-          w(6, 'Amerigo') + 0.7, E[7] + 0.6, w(8, 'Venezuela') + 0.6, w(9, 'Dutch') + 0.6, E[10] + 0.55,
-          w(11, 'Savio') + 0.45, w(12, 'Vatican') + 0.6, w(13, '43') + 0.8, E[13] + 2.0, E[13] + 3.6]
+    ts = [1.6, L[0] + 2.6, w(2, 'Vikings') + 0.4, w(3, 'now'), E[3] + 0.45, L[4] + 0.6, w(4, 'back') + 0.6, E[4] + 0.5,
+          L[5] + 0.6, w(5, 'continent') + 0.3, w(6, 'Italian') + 0.4, E[7] + 0.6, w(8, 'Venezuela') + 0.6,
+          w(9, 'Dutch') + 0.6, E[10] + 0.05, w(11, 'Savio') + 0.5, w(12, 'Vatican') + 0.6, w(13, '43') + 0.8,
+          E[13] + 0.1, E[13] + 1.6, E[13] + 3.8]
 ims = []
 for i, t in enumerate(ts):
     t0 = time.time(); im = v.frame(t)
