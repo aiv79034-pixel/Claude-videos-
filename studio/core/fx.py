@@ -494,3 +494,50 @@ class Backdrop(Obj):
         u = (t - self.t0) / 0.3
         if 0 <= u < 1:
             cv.drawRect(skia.Rect.MakeWH(W, H), paint('#ffffff', (1 - u) ** 1.5))
+
+
+class FlagFill(Obj):
+    """a country slowly turns into another country's flag (refs: Russia -> Sweden):
+    a faint soft patch of the flag appears at `seed`, grows, then covers the whole country at full strength.
+    The flag is stretched over the country's bounding box and pinned to the map."""
+    z = 7
+
+    def __init__(self, geom, code, t0, t_full, t1, seed, faint=0.45, z=None, outline='#ffffff'):
+        super().__init__(t0, t1, z)
+        self.g, self.code, self.t_full, self.seed, self.faint, self.outline = geom, code, t_full, seed, faint, outline
+        self.bb = max(geo.polys(geom), key=lambda q: q.area).bounds   # main landmass, world coords
+
+    def draw(self, ctx):
+        from .flagchar import flag_img
+        t = ctx.t; cv = ctx.cv
+        a = self.fade(t, 0.3, 0.3)
+        if a <= 0:
+            return
+        p = path_from_geom(self.g, ctx.M)
+        x0, y0 = ctx.wpt(self.bb[0], self.bb[1])
+        A = ctx.M[:, :2]; dx, dy = A @ np.array([self.bb[2] - self.bb[0], self.bb[3] - self.bb[1]])
+        x1, y1 = x0 + dx, y0 + dy
+        dst = skia.Rect.MakeLTRB(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+        sx, sy = ctx.pt(*self.seed)
+        diag = math.hypot(dst.width(), dst.height())
+        # stage 1 (t0 -> t_full-0.5): faint patch slowly grows; stage 2 (last 0.5 s): floods everything, full colour
+        u1 = smooth((t - self.t0) / max(0.3, self.t_full - 0.5 - self.t0))
+        u2 = smooth((t - (self.t_full - 0.5)) / 0.5)
+        base = min(diag, W * 1.1)
+        r = lerp(0.10, 0.32, u1) * base + u2 * diag * 1.3
+        strength = lerp(self.faint * smooth((t - self.t0) / 0.4), 0.93, u2) * a
+        cv.save(); cv.clipPath(p, doAntiAlias=True)
+        cv.saveLayer(dst.makeOutset(4, 4))
+        cv.drawImageRect(flag_img(self.code), dst, skia.SamplingOptions(skia.FilterMode.kLinear))
+        cv.drawRect(dst, paint('#000000', 0.06))
+        mask = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstIn)
+        mask.setShader(skia.GradientShader.MakeRadial(skia.Point(sx, sy), max(1.0, r),
+                       [skia.Color4f(0, 0, 0, strength), skia.Color4f(0, 0, 0, strength * 0.85), skia.Color4f(0, 0, 0, 0)],
+                       [0.0, 0.35 + 0.4 * u2, 1.0]))
+        cv.drawRect(dst.makeOutset(4, 4), mask)
+        cv.restore(); cv.restore()
+        if u2 > 0:
+            cv.drawPath(p, paint(self.outline, 0.85 * u2 * a, stroke=2.4))
+        u = (t - self.t_full) / 0.35
+        if 0 <= u < 1:
+            cv.save(); cv.clipPath(p, doAntiAlias=True); cv.drawPath(p, paint('#ffffff', (1 - u) ** 1.6 * 0.55)); cv.restore()

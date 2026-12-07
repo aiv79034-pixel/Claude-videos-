@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from core import basemap, geo
 from core.stage import Cam, MapLayers, Video, W, H
 from core.globe import GlobeCam
-from core.fx import Region, Label, Prop, Route, Stamp, Headline, Captions, Bubble, Backdrop
+from core.fx import FlagFill, Region, Label, Prop, Route, Stamp, Headline, Captions, Bubble, Backdrop
 from core.flagchar import FlagChar
 from core.portrait import Portrait
 from core.doll import Doll, DollArt
@@ -74,7 +74,7 @@ def build(with_captions=True):
         O.append(FlagChar(code, at, 0.6 + random.Random(code).random() * 1.4, L[1] + 0.3, w=156,
                           expr=[(0, 'neutral'), (L[0] + 2.0, 'confused')], arms=[(0, 'down'), (L[0] + 2.2, 'shrug')]))
     RU = C('Russia'); SE = C('Sweden')
-    O.append(Region(RU, '#f4a6a6', 0.4, w(3, 'Sweden') + 0.5, to=(L[1], '#f08c8c')))
+    O.append(Region(RU, '#f4a6a6', 0.4, E[3] + 1.25, to=(L[1], '#f08c8c')))
     O.append(Region(SE, SWE, 0.5, E[3] + 1.2, to=(w(2, 'Sweden'), SWE)))
     O.append(FlagChar('ru', (96, 63), 0.7, E[3] + 1.1, w=221,
                       expr=[(0, 'neutral'), (L[1], 'happy'), (L[2], 'neutral'), (w(3, 'Sweden') + 0.1, 'shock')],
@@ -90,11 +90,12 @@ def build(with_captions=True):
           Label('THE RUS', (33, 55.5), w(2, 'Rus') + 0.1, L[3], kind='plate', size=40, flag='🪓'),
           Label('Vikings', (33, 53.3), w(2, 'Vikings'), L[3], kind='tag', size=34)]
     # ---------------- 3  Russia turns Swedish (flood from the west)
-    O.append(Region(RU, SWE, w(3, 'belongs'), E[3] + 1.2, grow=((30, 60), 1.1), flash=True, z=6))
+    O.append(FlagFill(RU, 'se', w(2, 'Sweden') - 0.1, w(3, 'Sweden') + 0.05, E[3] + 1.25, seed=(33, 59)))
     # ---------------- 4  globe hop -> Philippines
     g1 = (L[4] - 0.35, L[4] + 1.45)
     PH = C('Philippines')
-    O.append(Region(PH, '#a8e6b8', g1[1] - 0.1, E[4] + 1.0, to=(w(4, 'back'), ESP)))
+    O.append(Region(PH, '#a8e6b8', g1[1] - 0.1, E[4] + 1.0))
+    O.append(FlagFill(PH, 'es', max(g1[1], w(4, 'Spain')), w(4, 'back') + 0.1, E[4] + 1.0, seed=(121, 15.5)))
     O.append(FlagChar('ph', (125.2, 12.2), g1[1], E[4] + 1.0, w=156,
                       expr=[(0, 'worried'), (E[4], 'sad')], arms=[(0, 'down'), (E[4], 'cover')],
                       lines=[(E[4] + 0.05, E[4] + 0.95, 'Not again...')]))
@@ -109,17 +110,19 @@ def build(with_captions=True):
     O.append(FlagChar('it', (13.0, 43.4), g2[1], L[6] + 0.5, w=195,
                       expr=[(0, 'sleepy'), (w(5, 'continent') - 0.2, 'excited')], arms=[(0, 'down'), (w(5, 'continent'), 'up')]))
     # ---------------- 6  America -> Vespucci (Italy owns the Americas)
-    for n in AMERICAS:
-        g = C(n)
-        if g is not None:
-            O.append(Region(g.simplify(0.00003), ITA, w(6, 'America') + 0.1, L[8] + 0.2, alpha=0.78))
+    SOUTH = {'Colombia', 'Venezuela', 'Guyana', 'Suriname', 'Ecuador', 'Peru', 'Brazil', 'Bolivia', 'Paraguay', 'Chile',
+             'Argentina', 'Uruguay'}
+    na = geo.union(*[C(n).simplify(0.00003) for n in AMERICAS if C(n) is not None and n not in SOUTH and n != 'Greenland'])
+    sa = geo.union(*[C(n).simplify(0.00003) for n in SOUTH if C(n) is not None])
+    O.append(FlagFill(na, 'it', w(6, 'America') - 0.2, w(6, 'named') + 0.3, L[8] + 0.2, seed=(-95, 38)))
+    O.append(FlagFill(sa, 'it', w(6, 'Amerigo'), w(6, 'Italian') + 0.1, L[8] + 0.2, seed=(-62, -10)))
     O.append(Portrait('vespucci', 'AMERIGO VESPUCCI', 'Florence, Italy · 1454–1512', w(6, 'Amerigo') - 0.1, L[7] + 0.1,
                       x=0.70, y=0.24, w=300, tilt=4))
     O.append(FlagChar('it', (-58, -8), w(6, 'Italian') - 0.1, E[7] + 1.2, w=195,
                       expr=[(0, 'excited'), (E[7], 'smug')], arms=[(0, 'up'), (E[7], 'hips')],
                       move=[(L[7] + 0.1, (-70.0, -3.5))], lines=[(E[7] + 0.05, E[7] + 1.15, 'We need a bigger map.')], z=33))
     # ---------------- 7  Colombia -> Columbus
-    O.append(Region(C('Colombia'), '#6fcf7f', w(7, 'Colombia'), L[8] + 0.2, to=(w(7, 'Italian'), ITA), z=6))
+    O.append(Region(C('Colombia'), '#ffffff', w(7, 'Colombia'), L[8] + 0.2, alpha=0.0, outline='#ffe14d', z=8))
     O.append(FlagChar('co', (-75.6, 5.2), w(7, 'Colombia') + 0.05, E[7] + 1.2, w=143,
                       expr=[(0, 'confused'), (w(7, 'Italian'), 'shock')], arms=[(0, 'shrug')]))
     O.append(Portrait('columbus', 'CHRISTOPHER COLUMBUS', 'Genoa, Italy · 1451–1506', w(7, 'Columbus') - 0.1, E[7] + 0.2,
@@ -127,7 +130,8 @@ def build(with_captions=True):
     # ---------------- 8  Bolivia -> Venezuela
     BO, VE = C('Bolivia'), C('Venezuela')
     O.append(Region(VE, VEN, L[8] + 0.2, E[8] + 0.6))
-    O.append(Region(BO, '#f6d37a', L[8] + 0.2, E[8] + 0.6, to=(w(8, 'Venezuela'), VEN)))
+    O.append(Region(BO, '#f6d37a', L[8] + 0.2, E[8] + 0.6))
+    O.append(FlagFill(BO, 've', w(8, 'belongs') - 0.2, w(8, 'Venezuela') + 0.1, E[8] + 0.6, seed=(-63, -16)))
     O.append(Portrait('bolivar', 'SIMÓN BOLÍVAR', 'born in Caracas · 1783–1830', w(8, 'Simon') - 0.1, E[8] + 0.4,
                       x=0.72, y=0.22, w=280, tilt=4, point=(-66.9, 10.5)))
     cb = Route([(-66.9, 10.5), (-63.5, -4.0), (-64.8, -16.5)], w(8, 'belongs'), E[8] + 0.6, draw_dur=1.0, color='#ffffff', width=7)
@@ -139,7 +143,8 @@ def build(with_captions=True):
     # ---------------- 9  globe hop -> Mauritius -> Netherlands
     g3 = (L[9] - 0.3, L[9] + 1.35)
     MU = C('Mauritius')
-    O.append(Region(MU, '#f2a7d0', g3[1] - 0.1, E[9] + 0.5, to=(w(9, 'Netherlands'), NLD)))
+    O.append(Region(MU, '#f2a7d0', g3[1] - 0.1, E[9] + 0.5))
+    O.append(FlagFill(MU, 'nl', max(g3[1] + 0.2, w(9, 'goes') - 0.2), w(9, 'Netherlands') + 0.1, E[9] + 0.5, seed=(57.5, -20.1)))
     O.append(FlagChar('mu', (57.58, -20.12), g3[1] + 0.2, E[9] + 0.5, w=123,
                       expr=[(0, 'neutral'), (w(9, 'Netherlands'), 'shock')], arms=[(0, 'down'), (w(9, 'Netherlands'), 'up')]))
     O.append(FlagChar('nl', (57.85, -19.75), w(9, 'Netherlands'), E[9] + 0.5, w=149, expr=[(0, 'excited')], arms=[(0, 'wave')]))
@@ -152,7 +157,8 @@ def build(with_captions=True):
     O.append(Label('0.49 km²', (12.4525, 41.8985), w(10, 'smallest') + 0.3, L[11] + 0.4, kind='tag', size=36))
     # ---------------- 11-13  El Salvador -> Vatican, 43,000x
     SV = C('El Salvador')
-    O.append(Region(SV, '#9cc7f2', L[11] + 0.9, T_END + 0.05, to=(w(12, 'Vatican'), VAT)))
+    O.append(Region(SV, '#9cc7f2', L[11] + 0.9, T_END + 0.05))
+    O.append(FlagFill(SV, 'va', w(12, 'belongs') - 0.2, w(12, 'Vatican') + 0.1, T_END + 0.05, seed=(-89.6, 13.8)))
     O.append(FlagChar('sv', (-89.3, 13.85), L[11] + 1.0, T_END, w=156,
                       expr=[(0, 'happy'), (w(12, 'Vatican'), 'shock')], arms=[(0, 'down'), (w(12, 'Vatican'), 'up')],
                       move=[(w(12, 'Vatican') + 0.2, (-89.9, 13.4))], shake=(w(12, 'Vatican'),)))
@@ -167,9 +173,9 @@ def build(with_captions=True):
     O.append(Doll(pope, t, DUR, ('screen', W * 0.33, H * 0.88), h=760, z=40,
                   expr=[(t, 'happy'), (t + 2.3, 'smug')], pose=[(t, 'present'), (t + 2.3, 'hips')], talk=[(t + 0.3, t + 1.9)]))
     O.append(Doll(farmer, t, DUR, ('screen', W * 0.70, H * 0.88), h=720, z=41, flip=True,
-                  expr=[(t, 'worried'), (t + 2.2, 'thinking')], pose=[(t, 'rest'), (t + 2.2, 'think')], talk=[(t + 2.3, t + 4.2)]))
+                  expr=[(t, 'worried'), (t + 2.2, 'thinking')], pose=[(t, 'rest'), (t + 2.2, 'shrug')], talk=[(t + 2.3, t + 4.2)]))
     O.append(Bubble('Finally...\nroom for a garden.', ('screen', W * 0.33, H * 0.88), t + 0.3, t + 2.2, dy=-850, size=50))
-    O.append(Bubble('Do I still get\nSundays off?', ('screen', W * 0.70, H * 0.88), t + 2.3, DUR, dy=-810, size=50))
+    O.append(Bubble('Do I still get\nSundays off?', ('screen', W * 0.70, H * 0.88), t + 2.3, DUR, dy=-905, size=50))
     for o in O[-5:]:
         o.screen = True
 
