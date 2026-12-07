@@ -372,7 +372,7 @@ def sE(t):  # 16.6 - 23.0: REF03 split: cracked red portrait + forest window; th
     f = f + K.smoke(t, 3, (8, -10), 0.5)[..., None] * np.float32([0.16, 0.05, 0.05])
     if "pius6" in OPT: church = cover(gray(OPT["pius6"], 1.2), llerp(1.0, 1.06, u), -0.25, 0.12, 0, 0.5, 0.3)
     else: church = cover(CHURCH_C, llerp(1.0, 1.06, u), -0.25, 0.05) * 0.9
-    f = window(f, church, prog(t, WT("challenge") + 0.3, WT("church") + 0.1, lambda u: u), 21, 0.27, 0.55, 0.19, 0.40, angle=-30)
+    f = window(f, church, prog(t, 19.75, WT("church") + 0.1, lambda u: u), 21, 0.27, 0.55, 0.19, 0.40, angle=-30)
     monarch = cover(gray(KARL_IMG, 1.2), llerp(1.0, 1.06, u), 0.25, 0.1, 0, 0.5, 0.25)
     f = window(f, monarch, prog(t, WT("church") + 0.2, WT("monarchy") + 0.15, lambda u: u), 22, 0.73, 0.55, 0.19, 0.40, angle=-20)
     f = X.put_tag(f, "the Church", 0.27, 0.86, t, WT("church"), 40)
@@ -858,7 +858,7 @@ def render(out, t0=0.0, t1=DUR, workers=4, crf=18):
            "-c:v", "libx264", "-preset", "slow" if K.SC >= 1 else "veryfast", "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE); st = time.time()
-    with mp.get_context("fork").Pool(workers) as pool:
+    with mp.get_context("fork").Pool(workers, maxtasksperchild=15) as pool:
         for n, (i, buf) in enumerate(pool.imap(_work, frames, chunksize=2)):
             enc.stdin.write(buf)
             if n % 60 == 0: print(f"{n}/{len(frames)} {time.time() - st:.0f}s", flush=True)
