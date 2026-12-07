@@ -99,8 +99,8 @@ def build():
     # G. ranks
     F("Cinematic whoosh deep impact", 28.3, -11, event="flash to the blueprint")
     for i in range(4): F("Prison metal door close", WT("recruits") + 0.1 + i * 0.55 + 0.25, -17 - i, event=f"rank layer {i + 1} locks in", pitch=1.2 + 0.1 * i, dur=1.2)
-    F("Cinematic trailer riser", WT("ranks") - 0.4, -16, "peak", "riser into SECRET RANKS")
-    F("Dramatic metal explosion impact", WT("ranks") - 0.33, -9, event="SECRET RANKS slam + flash")
+    F("Cinematic trailer riser", WT("ranks") - 0.4, -21, "peak", "riser into SECRET RANKS")
+    F("Dramatic metal explosion impact", WT("ranks") + 0.38, -12, event="SECRET RANKS slam + flash")
     # H. map spread
     F(WH2, 33.1, -14, event="dip to Europe")
     for k, tt in enumerate(np.arange(33.4, 36.0, 0.18)): F("Mechanical typewriter hit", tt, -26, "onset", "lodges appear", pitch=0.8)

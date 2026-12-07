@@ -1,225 +1,163 @@
 {
- "project": "The Illuminati \u2014 9:16, 1080x1920, 30 fps, 98.0 s",
- "voice": "Voice C: Chatterbox + Kokoro bm_lewis reference (exaggeration 0.3, cfg 0.38)",
- "grade": "REF03: warm-desaturated, deep blacks, red accent only, B&W archival inside colour, grain + vignette; maps REF01 desaturated satellite + halftone",
- "captions": "word-synced, Inter Bold, 2 lines max, spoken words full white, accents red, upcoming words 45%",
+ "project": "The Illuminati v3 \u2014 16:9, 1920x1080, 30 fps, 98.0 s",
+ "style": "REF03 documentary grammar + REF02 editing/typography + REF01 maps; no subtitles (as in the references): text is in-scene",
+ "fonts": {
+  "titles/kinetic/chapter": "DM Serif Display",
+  "banners": "DM Serif Display widened 1.3x on red brush",
+  "leader labels": "Poppins SemiBold",
+  "dates": "League Gothic",
+  "straps": "Fjalla One",
+  "giant words": "Anton (texture-filled)",
+  "handwriting": "Covered By Your Grace"
+ },
  "shots": [
   {
-   "shot": "S01",
+   "scene": "A",
    "start": 0.0,
    "end": 3.8,
-   "narration": "L1",
-   "visual": "Owl of Minerva medallion (keyed, candle-lit) over drifting smoke; giant 'ILLUMINATI' behind it; red banner 'ONLY 9 YEARS \u00b7 1776\u20131785' wipes in at 'nine'",
-   "reference_technique": "REF03 word-behind-subject + red banner",
-   "assets": "IL_A01",
-   "camera": "push-in 1.00\u21921.12 (linear-log)",
-   "sound": "impact frame 0, title hit, banner scrape, candle crackle"
+   "visual": "REF03 opening: grey moving sky, 'Illuminati' + '1776 - 1785' (DM Serif, rules); dark-red cracked Bavaria slab with ember fires; the owl medallion rises from behind the slab; dates pulse red on 'nine years'"
   },
   {
-   "shot": "S02/S03a",
+   "scene": "B",
    "start": 3.8,
-   "end": 11.6,
-   "narration": "L2-L3",
-   "visual": "World map (EOX Sentinel-2), red dots appear across continents; 'MILLIONS STILL BELIEVE / IT CONTROLS / THE WORLD'; settle-flight into Bavaria, '1 May' + slammed '1776', Ingolstadt pin + 'Electorate of Bavaria'",
-   "reference_technique": "REF01 continuous flight, settle easing, pins",
-   "assets": "map",
-   "camera": "lon/lat/zoom 2.25\u21926.1, pitch 16\u219244, roll +1\u2192-8",
-   "sound": "whip, blips, two hits, flight whoosh, 1776 slam, arrival thump"
+   "end": 7.85,
+   "visual": "REF01 world map, red dots spread; REF02 League Gothic glowing type-on 'MILLIONS STILL BELIEVE / IT CONTROLS THE WORLD?' (letters red -> white)"
   },
   {
-   "shot": "S03b",
+   "scene": "C",
+   "start": 7.85,
+   "end": 11.6,
+   "visual": "REF01 settle-flight into Bavaria; crossfade to Merian's 1632 Ingolstadt engraving (REF02 engraved city map) with glowing 'MAY 1ST, 1776' + red 'Ingolstadt, Bavaria'"
+  },
+  {
+   "scene": "D",
    "start": 11.6,
    "end": 16.6,
-   "narration": "L3",
-   "visual": "Red ink-brush reveal to walnut table; Weishaupt engraving dropped as a print; red name strap; serif title 'The Order of the Illuminati'",
-   "reference_technique": "REF03 ink reveal + photo drop + strap",
-   "assets": "weishaupt.jpg",
-   "camera": "push-in 1.00\u21921.07",
-   "sound": "ink brush, paper slap, scrape, title hit"
+   "visual": "REF03 ink-brush reveal; B&W cut-out of Weishaupt over Merian's Ingolstadt; red brush painted behind him; tag 'law professor'; banner 'Adam Weishaupt' (widened DM Serif on red brush); kinetic serif line; Illuminati emblem print"
   },
   {
-   "shot": "S04",
+   "scene": "E",
    "start": 16.6,
    "end": 23.0,
-   "narration": "L4",
-   "visual": "2.5D night forest meeting (depth parallax, lantern flicker, mist); 'A secret network / of thinkers', 'AGAINST THE CHURCH / THE MONARCHY'; RECONSTRUCTION label",
-   "reference_technique": "REF03 depth composite",
-   "assets": "IL_A02 + Depth Anything V2",
-   "camera": "dolly 0\u21920.14 + lateral drift",
-   "sound": "ink brush, wind, lantern crackle, 2 hits"
+   "visual": "REF03 split: red-tinted cracked portrait + brush window onto the forest meeting (reconstruction); kinetic 'A secret network of thinkers'; then two brush windows: Ingolstadt church (Merian) 'the Church' / Karl Theodor 'the monarchy'"
   },
   {
-   "shot": "S05a",
+   "scene": "F",
    "start": 23.0,
    "end": 28.3,
-   "narration": "L5",
-   "visual": "Typed code-name sheet: Knigge\u2014PHILO, Zwackh\u2014CATO, Weishaupt\u2014'Spartacus' written and circled in red ink; labelled illustration",
-   "reference_technique": "REF02 handwriting/typing",
-   "assets": "paper texture, fonts",
-   "camera": "slow push 1.0\u21921.1",
-   "sound": "whip, typewriter keys, quill scratches"
+   "visual": "REF02 calendar grammar: ledger sheet in perspective with window-blind shadows; typed code names; 'Spartacus' written in red marker and circled"
   },
   {
-   "shot": "S05b",
+   "scene": "G",
    "start": 28.3,
    "end": 33.0,
-   "narration": "L5",
-   "visual": "Rank pyramid builds tier by tier (Novice, Minerval, Illuminatus Minor, Higher degrees); red recruit dot climbs; 'SECRET RANKS'",
-   "reference_technique": "object animation",
-   "assets": "procedural",
-   "camera": "pull-back 1.12\u21921.0",
-   "sound": "stone thuds, riser, title hit"
+   "visual": "REF02 vault grammar: blueprint background, isometric layers rise (Novice, Minerval, Illuminatus Minor, Higher Degrees) with REF03 leader labels; texture-filled 'SECRET RANKS' slam + flash"
   },
   {
-   "shot": "S06",
+   "scene": "H",
    "start": 33.0,
-   "end": 40.98,
-   "narration": "L6",
-   "visual": "Europe map: red lodge dots spread from Ingolstadt; 3D stat card counts to '2,000+ \u00b7 EST. 2,000\u20134,000'; chips NOBLES / OFFICIALS; Goethe portrait drops + 'REPORTEDLY' stamp + strap",
-   "reference_technique": "REF01 stat card + REF03 portrait",
-   "assets": "map, goethe.jpg",
-   "camera": "slow pull-out 5.15\u21924.55",
-   "sound": "blips, swish, counter ticks, paper, stamp"
+   "end": 38.2,
+   "visual": "REF01 Europe: lodges spread from Ingolstadt; 3D stat card counter '2,000+ \u00b7 est. 2,000-4,000'; NOBLES / OFFICIALS cards"
   },
   {
-   "shot": "S07",
-   "start": 40.98,
-   "end": 47.88,
-   "narration": "L7",
-   "visual": "Myth vs fact: dollar pyramid crossed out with red brush 'MYTH'; authentic 18th-c. owl emblem 'FACT'; hero medallion 'The Owl of Minerva / goddess of wisdom'",
-   "reference_technique": "REF02 stamps + REF03 hero",
-   "assets": "dollar_reverse, owl_emblem, IL_A01",
-   "camera": "drift 1.0\u21921.06",
-   "sound": "whip, paper, brush strokes, stamps, reversed swell"
+   "scene": "I",
+   "start": 38.2,
+   "end": 41.0,
+   "visual": "REF03 orange-lit wooden table: Knigge, Ingolstadt and Goethe prints drop in perspective; red tag 'reportedly'; banner"
   },
   {
-   "shot": "S08",
-   "start": 47.88,
+   "scene": "J",
+   "start": 41.0,
+   "end": 45.0,
+   "visual": "REF03 evidence board: pinned polaroids, red strings, question marks; eye-pyramid censored 'myth' -> authentic owl emblem 'the real symbol'"
+  },
+  {
+   "scene": "K",
+   "start": 45.0,
+   "end": 47.9,
+   "visual": "REF03 FEARED grammar: owl medallion before a giant fire-textured 'MINERVA', embers; kinetic 'the goddess of wisdom'"
+  },
+  {
+   "scene": "L",
+   "start": 47.9,
    "end": 55.4,
-   "narration": "L8",
-   "visual": "'1785' slam; Karl Theodor portrait + strap; 'BANNED' stamp; edict dates typed; lights die",
-   "reference_technique": "REF03 dark chapter turn",
-   "assets": "karl_theodor.jpg",
-   "camera": "pull-back + tilt",
-   "sound": "two hits, paper, stamp+impact, typing, reversed swell"
+   "visual": "'1785' glowing type; Karl Theodor cut-out with red brush; banner; 'BANNED' written in red and circled; edict dates; the frame burns (REF03 burn transition)"
   },
   {
-   "shot": "S09",
+   "scene": "M",
    "start": 55.4,
    "end": 57.85,
-   "narration": "L9",
-   "visual": "Silence beat: darkness and smoke only",
-   "reference_technique": "REF03 dip before revelation",
-   "assets": "procedural",
-   "camera": "\u2014",
-   "sound": "music cut to silence, smoke whisper"
+   "visual": "REF03 torn black paper frame with red splatter; Weishaupt in the dark; smoking question mark"
   },
   {
-   "shot": "S10a",
+   "scene": "N",
    "start": 57.85,
    "end": 61.65,
-   "narration": "L10",
-   "visual": "Map flight Bavaria\u2192Paris, dashed red route, '1789' slam, 'THE FRENCH REVOLUTION' strap, Hou\u00ebl Bastille painting drops",
-   "reference_technique": "REF01 route + REF03 drop",
-   "assets": "map, bastille.jpg",
-   "camera": "settle flight, roll -6\u2192+3",
-   "sound": "whoosh, slam, tape sweep, blip, distant cannon"
+   "visual": "REF01 flight Bavaria -> Paris with dashed route; '1789' glowing type; Hou\u00ebl's Bastille revealed in a red brush window"
   },
   {
-   "shot": "S10b",
+   "scene": "O",
    "start": 61.65,
    "end": 68.2,
-   "narration": "L10",
-   "visual": "Ink reveal: Barruel and Robison books dropped; 'TWO BEST-SELLERS / blamed the Illuminati'; 'NO REAL EVIDENCE' stamp",
-   "reference_technique": "REF03 documents on table",
-   "assets": "barruel.png, robison_p7.jpg",
-   "camera": "push-in 1.0\u21921.06",
-   "sound": "ink brush, paper x2, stamp + hit"
+   "visual": "REF03 table: Barruel and Robison books + Barruel portrait; banners; kinetic line; red brush strike-through + tag 'no real evidence'"
   },
   {
-   "shot": "S11a",
+   "scene": "P",
    "start": 68.2,
    "end": 72.6,
-   "narration": "L11",
-   "visual": "World map: red dots multiply everywhere; 'BLAMED FOR / ALMOST EVERYTHING'",
-   "reference_technique": "REF01",
-   "assets": "map",
-   "camera": "slow pan/zoom-out",
-   "sound": "whip, dense blips, two hits"
+   "visual": "REF01 world: dots multiply; 'BLAMED FOR ALMOST EVERYTHING'"
   },
   {
-   "shot": "S11b",
+   "scene": "Q",
    "start": 72.6,
    "end": 75.9,
-   "narration": "L11",
-   "visual": "Giant words slam behind the medallion: REVOLUTIONS / ASSASSINATIONS / THE MUSIC INDUSTRY",
-   "reference_technique": "REF03 FEARED-style depth type",
-   "assets": "IL_A01",
-   "camera": "push 0.95\u21921.03",
-   "sound": "4 pitched impacts, reversed swell"
+   "visual": "REF03 FEARED->ORDERED: giant texture-filled REVOLUTIONS / ASSASSINATIONS / THE MUSIC INDUSTRY behind the medallion, red leaks, embers"
   },
   {
-   "shot": "S12",
+   "scene": "R",
    "start": 75.9,
    "end": 81.9,
-   "narration": "L12",
-   "visual": "Ink reveal to the dollar bill (B&W, angled); macro push into the eye; strap 'THE GREAT SEAL \u00b7 1782 / on the $1 bill since 1935'; 'NOT ILLUMINATI'",
-   "reference_technique": "REF02 macro object",
-   "assets": "dollar_reverse.jpg",
-   "camera": "push-in \u00d72.7 into the eye",
-   "sound": "ink brush, rustle, riser, scrape, hit"
+   "visual": "REF03 magnifying-glass sweep over the dollar on the table; lens finds the eye; banner 'The Great Seal \u00b7 1782'; red censor bar + 'not the Illuminati'"
   },
   {
-   "shot": "S13a",
+   "scene": "S",
    "start": 81.9,
    "end": 85.25,
-   "narration": "L13",
-   "visual": "Typed 'NO CREDIBLE EVIDENCE / that the original order survived' on dark planks",
-   "reference_technique": "typed statement",
-   "assets": "\u2014",
-   "camera": "push-in 1.0\u21921.08",
-   "sound": "music dip, typewriter"
+   "visual": "REF02 wall: 'NO CREDIBLE EVIDENCE' brush-written inside a red dashed frame"
   },
   {
-   "shot": "S13b",
+   "scene": "T",
    "start": 85.25,
    "end": 90.95,
-   "narration": "L13",
-   "visual": "'THE IDEA' giant above the medallion; owl dissolves into embers and smoke; 'MORE POWERFUL'",
-   "reference_technique": "REF03 + smoke",
-   "assets": "IL_A01",
-   "camera": "slow push",
-   "sound": "reversed swell + hit, smoke whoosh/hiss"
+   "visual": "REF03 FEARED: giant 'THE IDEA'; the medallion burns away into embers; kinetic line"
   },
   {
-   "shot": "S14",
+   "scene": "U",
    "start": 90.95,
    "end": 98.0,
-   "narration": "L14",
-   "visual": "Pull-out over dark Europe, heartbeat red pulse at Ingolstadt; final questions in serif; fade to black",
-   "reference_technique": "REF01 ending pull-back",
-   "assets": "map",
-   "camera": "zoom 6.0\u21923.7, pitch 46\u219226",
-   "sound": "heartbeats, final chord"
+   "visual": "REF03 chapter-card ending: red-tinted map pull-out, pulse at Ingolstadt, glitch DM Serif questions, scanlines, fade to black"
   }
  ],
  "transitions": {
-  "11.6": "red ink-brush 0.55 s",
-  "16.6": "red ink-brush 0.5 s",
-  "23.0": "whip 0.25 s",
-  "28.3": "dissolve 0.35 s",
-  "33.0": "dip 0.5 s",
-  "40.98": "whip",
-  "47.88": "hard cut on 'But'",
-  "55.4": "dissolve to dark",
-  "57.85": "fade up",
+  "3.8": "flash dissolve (REF02)",
+  "11.6": "red ink-brush (REF03)",
+  "16.6": "hard cut",
+  "23.0": "blurred dissolve (REF02)",
+  "28.3": "flash",
+  "33.0": "dip",
+  "38.2": "push-through (REF03)",
+  "41.0": "blurred dissolve",
+  "45.0": "burn",
+  "47.9": "hard cut",
+  "55.4": "slow burn into the torn frame",
+  "57.85": "dip",
   "61.65": "ink-brush",
-  "68.2": "whip",
-  "72.6": "hard cut + impact",
-  "75.9": "ink-brush",
-  "81.9": "dip",
-  "85.25": "dissolve",
-  "90.95": "dissolve 0.6 s"
+  "68.2": "blurred dissolve",
+  "72.6": "flash",
+  "75.9": "burn",
+  "81.9": "flash",
+  "85.25": "blurred dissolve",
+  "90.95": "burn"
  },
- "renderer": "build/film.py (Python compositor + mapcam) ; sound: build/sound.py"
+ "renderer": "build/film3.py + build/fx3.py; sound: build/sound3.py"
 }

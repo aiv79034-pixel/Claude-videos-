@@ -74,8 +74,8 @@ time,layer,sound,source,gain_db,align,event
 29.24,sfx,Prison metal door close,Mixkit 'Prison metal door close',-18,peak,rank layer 2 locks in
 29.79,sfx,Prison metal door close,Mixkit 'Prison metal door close',-19,peak,rank layer 3 locks in
 30.34,sfx,Prison metal door close,Mixkit 'Prison metal door close',-20,peak,rank layer 4 locks in
-32.0,sfx,Cinematic trailer riser,Mixkit 'Cinematic trailer riser',-16,peak,riser into SECRET RANKS
-32.07,sfx,Dramatic metal explosion impact,Mixkit 'Dramatic metal explosion impact',-9,peak,SECRET RANKS slam + flash
+32.0,sfx,Cinematic trailer riser,Mixkit 'Cinematic trailer riser',-21,peak,riser into SECRET RANKS
+32.78,sfx,Dramatic metal explosion impact,Mixkit 'Dramatic metal explosion impact',-12,peak,SECRET RANKS slam + flash
 33.1,sfx,Cinematic tunnel reverb woosh,Mixkit 'Cinematic tunnel reverb woosh',-14,peak,dip to Europe
 33.4,sfx,Mechanical typewriter hit,Mixkit 'Mechanical typewriter hit',-26,onset,lodges appear
 33.58,sfx,Mechanical typewriter hit,Mixkit 'Mechanical typewriter hit',-26,onset,lodges appear

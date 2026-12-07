@@ -460,13 +460,13 @@ def sG(t):  # 28.3 - 33.0: REF02 vault-style isometric layers rising (the ranks)
         if k > 0:
             y = base - i * H * 0.11
             f = X.leader(f, 0.5 + (0.30 - 0.055 * i) * 0.62, y / H, 0.72 if i % 2 == 0 else 0.70, y / H - 0.05, name.title(), t, t_r[i] + 0.25, 34, side="right")
-    if t >= WT("ranks") - 0.35:
+    if t >= WT("ranks") + 0.4:
         tex = cv2.resize(cover(MERIAN, 2.0, 0.2, 0.0), (W, H))
         sp = X.textured_word("SECRET RANKS", W * 0.8, np.clip(tex * 1.25, 0, 1))
-        s_, a = K.slam(t, WT("ranks") - 0.35, 0.18, 1.25)
+        s_, a = K.slam(t, WT("ranks") + 0.4, 0.18, 1.25)
         blit(f, K.shadow_of(sp, 16 * U, 0.9), W / 2, H * 0.17 + 8 * U, s_, 0, a)
         blit(f, sp, W / 2, H * 0.17, s_, 0, a)
-        fl = 1 - prog(t, WT("ranks") - 0.35, WT("ranks") - 0.1)
+        fl = 1 - prog(t, WT("ranks") + 0.4, WT("ranks") + 0.65)
         f = f + fl * 0.5
     return vig(f, 0.5)
 
