@@ -1,9 +1,9 @@
 {
  "title": "Nobody Was Watching \u2014 Jeffrey Epstein (full length, 9:16)",
  "voice": {
-  "ref": "TBD (deep documentary narrator)",
+  "ref": "bm_lewis",
   "exaggeration": 0.45,
-  "cfg_weight": 0.35,
+  "cfg_weight": 0.32,
   "temperature": 0.7
  },
  "factcheck": {

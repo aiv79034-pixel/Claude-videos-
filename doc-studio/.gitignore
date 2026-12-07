@@ -6,3 +6,5 @@ assets/maps/ne/*.zip
 analysis/frames/
 previews/*.mp4
 renders/
+projects/*/narration/takes/
+projects/*/assets/documents/
