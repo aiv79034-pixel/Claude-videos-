@@ -304,6 +304,783 @@
     "notes": "Contains Chatterbox's imperceptible Perth AI watermark"
    },
    "status": "final"
+  },
+  {
+   "id": "SFX1133",
+   "type": "sfx",
+   "title": "Camera shutter click",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1133/1133-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1133.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1137",
+   "type": "sfx",
+   "title": "Old camera shutter click",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1137/1137-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1137.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1143",
+   "type": "sfx",
+   "title": "Cinematic whoosh deep impact",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1143/1143-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1143.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1167",
+   "type": "sfx",
+   "title": "Swoosh wind passing",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1167/1167-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1167.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1172",
+   "type": "sfx",
+   "title": "Wind cold interior",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1172/1172-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1172.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1177",
+   "type": "sfx",
+   "title": "Deep cinematic wind hum",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1177/1177-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1177.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1275",
+   "type": "sfx",
+   "title": "Abstract wind howl interior",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1275/1275-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1275.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1438",
+   "type": "sfx",
+   "title": "Vintage camera shutter",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1438/1438-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1438.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1465",
+   "type": "sfx",
+   "title": "Vacuum swoosh transition",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1465/1465-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1465.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1468",
+   "type": "sfx",
+   "title": "Cinematic transition wind swoosh",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1468/1468-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1468.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1471",
+   "type": "sfx",
+   "title": "Cinematic wind swoosh",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1471/1471-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1471.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1486",
+   "type": "sfx",
+   "title": "Cinematic tunnel reverb woosh",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1486/1486-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1486.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1489",
+   "type": "sfx",
+   "title": "Air woosh",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1489/1489-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1489.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1490",
+   "type": "sfx",
+   "title": "Fast whoosh transition",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1490.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1492",
+   "type": "sfx",
+   "title": "Cinematic whoosh fast transition",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1492/1492-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1492.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX1530",
+   "type": "sfx",
+   "title": "Paper slide",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_1530.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX195",
+   "type": "sfx",
+   "title": "Creaky door open",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/195/195-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_195.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX199",
+   "type": "sfx",
+   "title": "Creaking door open and close",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/199/199-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_199.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2132",
+   "type": "sfx",
+   "title": "Low electricity humming",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2132/2132-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2132.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2296",
+   "type": "sfx",
+   "title": "Synthetic power bass transition",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2296/2296-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2296.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2297",
+   "type": "sfx",
+   "title": "Bass rumble hum",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2297/2297-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2297.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2298",
+   "type": "sfx",
+   "title": "Mystwrious bass pulse",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2298/2298-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2298.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2343",
+   "type": "sfx",
+   "title": "Cinematic whoosh magic gust",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2343/2343-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2343.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2380",
+   "type": "sfx",
+   "title": "Paper quick movement",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2380/2380-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2380.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2510",
+   "type": "sfx",
+   "title": "Cinematic suspense ambience",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2510/2510-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2510.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2583",
+   "type": "sfx",
+   "title": "Magical light transition",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2583/2583-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2583.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2586",
+   "type": "sfx",
+   "title": "Magical light sweep",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2586/2586-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2586.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2589",
+   "type": "sfx",
+   "title": "Shot light energy flowing",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2589/2589-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2589.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2604",
+   "type": "sfx",
+   "title": "Deep air woosh",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2604/2604-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2604.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2615",
+   "type": "sfx",
+   "title": "Mighty mysterious swoosh",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2615/2615-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2615.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2623",
+   "type": "sfx",
+   "title": "Ghostly whoosh passing",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2623/2623-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2623.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2629",
+   "type": "sfx",
+   "title": "Magic astral sweep effect",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2629/2629-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2629.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2632",
+   "type": "sfx",
+   "title": "Whoosh wind sweep",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2632/2632-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2632.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX2917",
+   "type": "sfx",
+   "title": "Suspence cinematic impact",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/2917/2917-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_2917.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX3080",
+   "type": "sfx",
+   "title": "Cinematic room tone",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/3080/3080-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_3080.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX3081",
+   "type": "sfx",
+   "title": "Dark cinematic room tone",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/3081/3081-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_3081.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX3199",
+   "type": "sfx",
+   "title": "Cinematic room tone loop",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/3199/3199-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_3199.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX490",
+   "type": "sfx",
+   "title": "Human single heart beat",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/490/490-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_490.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX494",
+   "type": "sfx",
+   "title": "Slow heartbeat",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/494/494-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_494.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX495",
+   "type": "sfx",
+   "title": "Heartbeat medium speed",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/495/495-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_495.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX498",
+   "type": "sfx",
+   "title": "Deep heartbeat impact",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/498/498-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_498.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX563",
+   "type": "sfx",
+   "title": "Drum deep impact",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/563/563-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_563.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX632",
+   "type": "sfx",
+   "title": "Cinematic drama riser",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/632/632-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_632.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX645",
+   "type": "sfx",
+   "title": "Cinematic synth riser",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/645/645-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_645.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX678",
+   "type": "sfx",
+   "title": "Trailer cinematic suspense swell",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/678/678-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_678.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX682",
+   "type": "sfx",
+   "title": "Cinematic deep drums suspense swell",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/682/682-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_682.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX784",
+   "type": "sfx",
+   "title": "Reverse cinematic impact trailer",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/784/784-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_784.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX786",
+   "type": "sfx",
+   "title": "Cinematic suspense swell",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/786/786-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_786.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX788",
+   "type": "sfx",
+   "title": "Big cinematic impact",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/788/788-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_788.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX794",
+   "type": "sfx",
+   "title": "Tech choir cinematic riser",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/794/794-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_794.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "SFX870",
+   "type": "sfx",
+   "title": "Sparkling fairy glow",
+   "source_page": "https://mixkit.co/free-sound-effects/",
+   "download_url": "https://assets.mixkit.co/active_storage/sfx/870/870-preview.mp3",
+   "file": "assets/sfx/original/mixkit_sfx_870.mp3",
+   "license": {
+    "name": "Mixkit Sound Effects Free License",
+    "url": "https://mixkit.co/license/#sfxFree",
+    "commercial": true,
+    "attribution_required": false
+   },
+   "status": "downloaded"
+  },
+  {
+   "id": "FONT_INTER",
+   "type": "font",
+   "title": "Inter / Inter Display",
+   "file": "assets/fonts/",
+   "source": "https://rsms.me/inter/ (Debian fonts-inter)",
+   "license": {
+    "name": "SIL Open Font License 1.1",
+    "attribution_required": false
+   },
+   "status": "in project"
   }
  ],
  "rejected": [

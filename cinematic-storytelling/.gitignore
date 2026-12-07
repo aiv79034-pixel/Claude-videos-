@@ -1,0 +1,9 @@
+# licensed stock media is re-downloaded with assets/fetch_footage.sh / assets/fetch_sfx.sh (not redistributed)
+assets/footage/original/
+assets/footage/processed/
+assets/sfx/original/
+cache/
+previews/*.mp4
+previews/frames/
+renders/
+__pycache__/
