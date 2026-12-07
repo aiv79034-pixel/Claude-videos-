@@ -1,6 +1,6 @@
 # Cinematic Storytelling Engine
 
-Reusable production system for premium faceless vertical shorts (1440×2560, 30 fps, H.264 Rec.709, AAC 48 kHz).
+Reusable production system for premium faceless vertical shorts (1080×1920 by default, 1440×2560 supported; 30 fps, H.264 Rec.709, AAC 48 kHz).
 First production: `DREAMS_ALTERNATE_REALITIES_TEST_V1.mp4` ("What If Dreams Are Alternate Realities?").
 
 ## Layout

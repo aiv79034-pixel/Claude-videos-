@@ -2,10 +2,12 @@
 
   python3 src/render_film.py dreams --stills 0,40,72,...      # QC stills (previews/frames/)
   RENDER_SCALE=0.5 python3 src/render_film.py dreams --preview # half-res preview mp4 with the mix
-  python3 src/render_film.py dreams --final                    # 1440x2560 master -> output/
+  python3 src/render_film.py dreams --final                    # 1080x1920 master -> output/ (RENDER_SCALE=1 for 1440x2560)
 Options: --frames A-B (subset), --out PATH, --audio PATH, --crf N
 """
 import sys, os, argparse, importlib, time
+if "--final" in sys.argv and "RENDER_SCALE" not in os.environ:
+    os.environ["RENDER_SCALE"] = "0.75"  # creator decision: final master at 1080x1920
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.core import P, FPS, W, H
 from engine.render import render, stills

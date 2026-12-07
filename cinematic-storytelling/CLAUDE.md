@@ -8,6 +8,8 @@
   The final mix = narration + sound design (SFX, ambience, risers, heartbeat) only.
   Do not duck or leave gaps for music; keep the voice dominant and leave the mix clean so platform music sits under it.
 - Captions follow the generated narration's word timings (Whisper word-level alignment).
+- **Output resolution: 1080x1920 (1080p vertical)**, creator's choice (overrides the brief's 1440x2560).
+  Final renders use RENDER_SCALE=0.75; geometry is resolution independent. Half-res previews: RENDER_SCALE=0.5.
 
 ## Locked narration (Dreams test)
 - Voice: #12 "young British" = Kokoro `bm_fable` reference, Chatterbox exaggeration 0.65, cfg_weight 0.4, temperature 0.75.
@@ -33,7 +35,7 @@
 8. Sound: no BGM; cue sheet with an event per cue; −14 LUFS / −1.5 dBTP; Whisper must recover every word from the mix.
 9. QC loop: render stills of every shot + every transition at half res, inspect, fix, repeat; then full preview;
    then final. Write QUALITY_REPORT.md honestly (strongest/weakest shots, limitations, compromises).
-10. Output spec: 1440x2560, 30 fps, 900 frames for 30 s, H.264 High yuv420p CRF 17, Rec.709 tags, AAC 48 kHz,
+10. Output spec: 1080x1920 (creator choice; engine also supports 1440x2560), 30 fps, 900 frames for 30 s, H.264 High yuv420p CRF 17, Rec.709 tags, AAC 48 kHz,
     `+faststart`. Captions within the centre 80% width, at ~65% height; nothing important in the bottom 18% or the right 12%.
 
 ## Machine notes (this cloud container)
