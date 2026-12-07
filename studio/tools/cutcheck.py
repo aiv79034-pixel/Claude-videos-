@@ -16,7 +16,10 @@ for i in range(int(D * fps)):
     prev = f
 ds = np.array([d for _, d in rows]); med = np.median(ds)
 print('median diff', round(med, 2))
-for t, d in rows:
-    if d > max(18, 4 * med):
-        print(f'JUMP t={t:.2f}s diff={d:.1f}')
+# a cut = one frame that changes far more than its neighbours (camera moves change smoothly over many frames)
+for i, (t, d) in enumerate(rows):
+    nb = max(ds[i - 1] if i else 0, ds[i + 1] if i + 1 < len(ds) else 0)
+    if d > 15 and d > 2.2 * nb:
+        print(f'CUT? t={t:.2f}s diff={d:.1f} neighbours={nb:.1f}')
+np.save('cutdiffs.npy', ds)
 print('done')

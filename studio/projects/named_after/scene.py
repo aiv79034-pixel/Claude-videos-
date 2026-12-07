@@ -152,14 +152,15 @@ def build(with_captions=True):
                       x=0.30, y=0.24, w=290, tilt=-4))
     # ---------------- 10  globe hop -> the Vatican
     g4 = (L[10] - 0.3, L[10] + 1.35)
+    g5 = (L[11] + 0.15, L[11] + 1.6)
     O.append(Region(VATICAN, VAT, g4[1], L[11] + 0.4, alpha=0.85))
     O.append(FlagChar('va', (12.4535, 41.9095), w(10, 'smallest'), L[11] + 0.4, w=104, expr=[(0, 'excited')], arms=[(0, 'wave')]))
     O.append(Label('0.49 km²', (12.4525, 41.8985), w(10, 'smallest') + 0.3, L[11] + 0.4, kind='tag', size=36))
     # ---------------- 11-13  El Salvador -> Vatican, 43,000x
     SV = C('El Salvador')
-    O.append(Region(SV, '#9cc7f2', L[11] + 0.9, T_END + 0.05))
+    O.append(Region(SV, '#9cc7f2', g5[1] - 0.15, T_END + 0.05))
     O.append(FlagFill(SV, 'va', w(12, 'belongs') - 0.2, w(12, 'Vatican') + 0.1, T_END + 0.05, seed=(-89.6, 13.8)))
-    O.append(FlagChar('sv', (-89.3, 13.85), L[11] + 1.0, T_END, w=156,
+    O.append(FlagChar('sv', (-89.3, 13.85), g5[1] + 0.05, T_END, w=156,
                       expr=[(0, 'happy'), (w(12, 'Vatican'), 'shock')], arms=[(0, 'down'), (w(12, 'Vatican'), 'up')],
                       move=[(w(12, 'Vatican') + 0.2, (-89.9, 13.4))], shake=(w(12, 'Vatican'),)))
     O.append(Headline('“THE SAVIOUR”', w(11, 'Savio') - 0.05, E[11] + 0.15, y=0.24, size=64, glow='#ffd23a', tilt=-4))
@@ -198,17 +199,20 @@ def build(with_captions=True):
          dict(t=g3[1] + 1.2, at=(57.65, -20.0), span=2.6, dur=1.2),
          dict(t=g4[0] + 0.3, at=(57.6, -20.0), span=160, dur=0.5, kind='whip'),
          dict(t=g4[1] - 0.32, at=(12.453, 41.903), span=3.0, dur=0.01),
-         dict(t=g4[1] + 1.3, at=(12.4535, 41.9035), span=0.05, dur=1.3),
-         dict(t=L[11] + 1.0, at=(-89.0, 13.6), span=4.6, dur=1.1, kind='fly'),
+         dict(t=g4[1] + 1.0, at=(12.4535, 41.9035), span=0.05, dur=1.0),
+         dict(t=L[11] - 0.05, at=(12.45, 41.9), span=12, dur=0.7),
+         dict(t=g5[0] + 0.3, at=(5, 35), span=160, dur=0.45, kind='whip'),
+         dict(t=g5[1] - 0.32, at=(-89.0, 13.6), span=12, dur=0.01),
+         dict(t=g5[1] + 0.9, at=(-89.0, 13.6), span=4.6, dur=0.9),
          dict(t=w(13, '43') + 0.4, at=(-89.0, 13.6), span=6.5, dur=1.0),
          dict(t=T_END + 0.1, at=(-88.95, 13.7), span=2.2, dur=0.6, kind='whip')]   # dive into the doll scene
     cam = Cam(K)
     gk = []
     for (a, b), frm, to in [(g1, (80, 48), (122, 12.5)), (g2, (115, 20), (12.5, 42)), (g3, (-66, -4), (57.6, -20)),
-                            (g4, (57.6, -20), (12.45, 41.9))]:
+                            (g4, (57.6, -20), (12.45, 41.9)), (g5, (5, 35), (-89.0, 13.6))]:
         gk += [dict(t=a, at=frm, r=360, dur=0.01), dict(t=a + 0.25, at=frm, r=400, dur=0.25),
                dict(t=b - 0.4, at=to, r=440, dur=b - a - 0.65), dict(t=b, at=to, r=1700, dur=0.4)]
-    globe = dict(cam=GlobeCam(gk), spans=[g1, g2, g3, g4], world=WORLD)
+    globe = dict(cam=GlobeCam(gk), spans=[g1, g2, g3, g4, g5], world=WORLD)
 
     caps = None
     if with_captions:

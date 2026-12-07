@@ -18,3 +18,4 @@ studio/cache/
 studio/projects/*/out/
 studio/projects/*/vo_takes/
 studio/projects/*/*.wav
+studio/projects/*/cutdiffs.npy
