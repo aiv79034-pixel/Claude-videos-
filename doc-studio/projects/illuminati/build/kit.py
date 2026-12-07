@@ -3,9 +3,12 @@ Resolution independent: everything is sized in fractions of H. PREVIEW=0.5 rende
 import os, math, json, functools, numpy as np, cv2, cairo
 
 SC = float(os.environ.get("PREVIEW", "1.0"))
-W, H = int(round(1080 * SC)), int(round(1920 * SC))
+FMT = os.environ.get("FMT", "16x9")
+if FMT == "16x9":
+    W, H = int(round(1920 * SC)), int(round(1080 * SC)); U = H / 1080  # pixel unit (1 at 1080p)
+else:
+    W, H = int(round(1080 * SC)), int(round(1920 * SC)); U = H / 1920
 FPS = 30
-U = H / 1920  # pixel unit
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 A = lambda *p: os.path.join(ROOT, "assets", *p)
 
@@ -95,7 +98,7 @@ def over(dst, lay, op=1.0):
 
 # ---------------------------------------------------------------- text
 @functools.lru_cache(256)
-def text(txt, family="Playfair Display", px=60.0, color=OFF, bold=False, italic=False, tracking=0.0, alpha=1.0):
+def text(txt, family="Playfair Display", px=60.0, color=OFF, bold=False, italic=False, tracking=0.0, alpha=1.0, vtrim=True):
     """Tight premultiplied RGBA sprite of one line of text (px = font size in pixels)."""
     px = max(4.0, px)
     tmp = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4); c = cairo.Context(tmp)
@@ -115,6 +118,7 @@ def text(txt, family="Playfair Display", px=60.0, color=OFF, bold=False, italic=
     a = np.ndarray((h, w, 4), np.uint8, s.get_data()).astype(np.float32)[..., [2, 1, 0, 3]] / 255
     ys, xs = np.nonzero(a[..., 3] > 0.004)
     if len(ys) == 0: return a
+    if not vtrim: return np.ascontiguousarray(a[:, max(0, xs.min() - 2):xs.max() + 3])
     return np.ascontiguousarray(a[max(0, ys.min() - 2):ys.max() + 3, max(0, xs.min() - 2):xs.max() + 3])
 
 

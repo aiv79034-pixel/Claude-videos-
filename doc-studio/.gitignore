@@ -15,3 +15,8 @@ projects/*/narration/narration_raw.wav
 projects/*/assets/archival/*.log
 __pycache__/
 projects/*/final/*_1080p.mp4
+projects/*/audio3/*.wav
+projects/*/assets/cut/*_prev.jpg
+projects/*/assets/cut/*_s.jpg
+projects/*/assets/cut/goethe_cut.png
+projects/*/assets/cut/karl_theodor_cut.png
