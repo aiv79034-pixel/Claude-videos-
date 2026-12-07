@@ -56,11 +56,14 @@ def eox_tile(z, x, y):
     n = 2 ** z; x %= n
     if not 0 <= y < n: return np.full((TS, TS, 3), (20, 26, 30), np.uint8)
     p = os.path.join(CACHE, "eox", str(z), str(x), f"{y}.jpg")
-    if not os.path.exists(p):
+    for attempt in range(4):
+        if os.path.exists(p):
+            im = cv2.imread(p)
+            if im is not None: return im[..., ::-1]
         os.makedirs(os.path.dirname(p), exist_ok=True)
         data = urllib.request.urlopen(urllib.request.Request(EOX.format(z=z, x=x, y=y), headers={"User-Agent": "doc-studio/1.0"}), timeout=30).read()
-        open(p, "wb").write(data)
-    return cv2.imread(p)[..., ::-1]
+        tmp = f"{p}.{os.getpid()}.tmp"; open(tmp, "wb").write(data); os.replace(tmp, p)  # atomic: parallel workers never see half files
+    return np.full((TS, TS, 3), (20, 26, 30), np.uint8)
 
 
 # ---------------------------------------------------------------- camera
