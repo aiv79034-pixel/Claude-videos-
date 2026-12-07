@@ -4,7 +4,7 @@ Writes <image_stem>.depth.png (16-bit, 1 = near, 0 = far) into cache/depth/. Lar
 long side 1036 px with test-time flip averaging, then upsampled with an edge-aware (guided) filter."""
 import sys, os, numpy as np, cv2, torch
 from transformers import AutoImageProcessor, AutoModelForDepthEstimation
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
+args = [a for a in sys.argv[1:] if not a.startswith("--") and a not in ("base", "small")]
 name = "depth-anything/Depth-Anything-V2-Base-hf" if "--model" in sys.argv and "base" in sys.argv else "depth-anything/Depth-Anything-V2-Small-hf"
 torch.set_num_threads(os.cpu_count())
 proc = AutoImageProcessor.from_pretrained(name); model = AutoModelForDepthEstimation.from_pretrained(name).eval()

@@ -10,6 +10,8 @@
 - Captions follow the generated narration's word timings (Whisper word-level alignment).
 - **Output resolution: 1080x1920 (1080p vertical)**, creator's choice (overrides the brief's 1440x2560).
   Final renders use RENDER_SCALE=0.75; geometry is resolution independent. Half-res previews: RENDER_SCALE=0.5.
+- **No AI upscaling**: generated images are used at their native size (creator's choice). `prepare_assets.py` only
+  converts originals to PNG; `--esrgan` exists but is off by default.
 
 ## Locked narration (Dreams test)
 - Voice: #12 "young British" = Kokoro `bm_fable` reference, Chatterbox exaggeration 0.65, cfg_weight 0.4, temperature 0.75.
@@ -28,7 +30,7 @@
 4. Missing visuals: write consolidated ChatGPT prompts (ASSET_REQUESTS.md format: ID, file, scene, time, purpose,
    prompt, animation plan, dependencies, priority). Ask for green #00FF00 openings / magenta #FF00FF isolation
    when something must be inserted or animated separately. Provide reference frames when continuity matters.
-5. Generated stills: `src/tools/prepare_assets.py` (Real-ESRGAN x2 + registration) then `src/tools/depth.py --model base`.
+5. Generated stills: `src/tools/prepare_assets.py` (native size, no upscaling) then `src/tools/depth.py --model base`.
    Record measured placements (pupil, vanishing points, door targets) in `src/scenes/<name>_config.json`.
 6. Each shot has a motivated camera move and an object-based transition (see STYLE_GUIDE.md §2–3).
 7. Honesty: label speculation and illustrations on screen at the moment of the claim; no invented data.
