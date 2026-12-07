@@ -61,7 +61,10 @@ def eox_tile(z, x, y):
             im = cv2.imread(p)
             if im is not None: return im[..., ::-1]
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        data = urllib.request.urlopen(urllib.request.Request(EOX.format(z=z, x=x, y=y), headers={"User-Agent": "doc-studio/1.0"}), timeout=30).read()
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(EOX.format(z=z, x=x, y=y), headers={"User-Agent": "doc-studio/1.0"}), timeout=30).read()
+        except Exception:
+            import time; time.sleep(2 + 3 * attempt); continue
         tmp = f"{p}.{os.getpid()}.tmp"; open(tmp, "wb").write(data); os.replace(tmp, p)  # atomic: parallel workers never see half files
     return np.full((TS, TS, 3), (20, 26, 30), np.uint8)
 
