@@ -46,8 +46,7 @@ def poly(coords):
 
 
 MED_FLOW = poly([(2.0, 45.5), (24.0, 45.5), (24.0, 31.0), (2.0, 31.0)])  # water mask keeps it in the sea
-INDIAN_FLOW = poly([(66.0, 24.5), (72.5, 21.5), (76.6, 8.0), (80.2, 8.5), (82.0, 16.5), (87.5, 21.5), (92.0, 21.0),
-                    (95.0, 5.0), (90.0, -8.0), (72.0, -10.0), (58.0, 2.0), (56.0, 18.0)])
+INDIAN_FLOW = poly([(45.0, 30.0), (110.0, 30.0), (110.0, -30.0), (45.0, -30.0)])  # water mask keeps it in the sea
 SYRUP = [(-140, 49.5), (-55, 49.5), (-55, 70), (-140, 70)]
 
 
@@ -157,7 +156,7 @@ def build(W, H):
     L.append(FoodLayer(Region.of(["CAN"]), "pancake", tile_deg=9.0, thickness=0.016,
                        reveal=dict(t0=tpa - 0.15, t1=tpa + 0.6, mode="grow", origin=(57.0, -100.0), radius_km=3800, noise_km=200)))
     L.append(FoodLayer(Region.of(["CAN"], clip=SYRUP), "maple_syrup", tile_deg=6.0, gloss=0.6, thickness=0.004, opacity=0.86,
-                       reveal=dict(t0=tsy - 0.3, t1=tsy + 1.4, mode="grow", origin=(56.0, -96.0), radius_km=2600,
+                       reveal=dict(t0=tsy - 0.3, t1=tsy + 1.4, mode="grow", origin=(56.0, -96.0), radius_km=2600, limit=True,
                                    noise_km=700, noise_scale=4.0, ease="out"), z=1))
     A.append(FlagActor("US", [(0, 39.5, -99.0)], tus + 0.3, line_t(7) + 0.2, size=0.065, alt_ref=3.1, zoom_exp=0.3,
                        emotions=[(0, "neutral"), (tbu + 0.2, "celebrate")], poses=[(tbu + 0.2, "up")],
@@ -224,11 +223,11 @@ def build(W, H):
           Key(line_t(12) - 0.05, 11.0, 79.0, 2.8)]
     choc.melt = dict(t0=tme - 0.1, t1=tme + 2.2, length=0.08)
     L.append(FoodLayer(Region("med_flow", [MED_FLOW]), "cheese", tile_deg=2.0, gloss=0.0, thickness=0.004, water_only=True,
-                       reveal=dict(t0=tch - 0.35, t1=tme2 + 0.5, mode="grow", origin=(41.0, 13.8), radius_km=620, noise_km=260, noise_scale=7.0,
+                       reveal=dict(t0=tch - 0.35, t1=tme2 + 0.5, mode="grow", origin=(41.0, 13.8), radius_km=620, noise_km=260, noise_scale=7.0, limit=True,
                                    ease="out"), flash=False, z=-1))
     L.append(FoodLayer(Region("indian_flow", [INDIAN_FLOW]), "curry", tile_deg=5.0, gloss=0.2, thickness=0.004, water_only=True,
-                       bubbles=True, reveal=dict(t0=tfl - 0.2, t1=tfl + 2.0, mode="grow", origin=(8.3, 77.5), radius_km=1300,
-                                                 noise_km=520, noise_scale=6.0, ease="out"), flash=False, z=-1))
+                       bubbles=True, reveal=dict(t0=tfl - 0.2, t1=tfl + 2.0, mode="grow", origin=(8.3, 77.5), radius_km=1100, limit=True,
+                                                 noise_km=380, noise_scale=6.0, ease="out"), flash=False, z=-1))
     A.append(FlagActor("IT", [(0, 42.6, 12.8)], tch - 0.1, line_t(12), size=0.06, alt_ref=1.5, zoom_exp=0.3,
                        emotions=[(0, "shocked")], says=[(tch + 0.3, tme2 + 0.6, "My cheese!")], shakes=[(tch, tch + 0.6)]))
 
@@ -302,7 +301,7 @@ def sound_cues():
     q((at("flow", 11) - 0.5, "whoosh", -8, dict(dur=0.7)))
     q((at("flow", 11), "glug", -7, {}))
     q((line_t(12), "pullout", -7, dict(dur=0.8)))
-    q((at("eventually", 12), "bubbling", -8, dict(dur=max(1.5, DUR - at("eventually", 12)))))
+    q((at("eventually", 12), "bubbling", -5, dict(dur=max(1.5, DUR - at("eventually", 12)))))
     q((at("eventually", 12), "steam", -14, dict(dur=max(1.5, DUR - at("eventually", 12)))))
     q((at("disgusting", 12), "boing", -12, {}))
     q((end("soup", 12) - 0.05, "blub", -2, dict(f0=150, gain=0.9)))
@@ -330,5 +329,5 @@ if __name__ == "__main__":
     W, H = C.PREVIEW if mode == "preview" else C.FINAL
     mixwav = os.path.join(out, "mix.wav")
     mix(os.path.join(HERE, "voice.wav"), sound_cues(), DUR, mixwav,
-        music=os.path.join(C.DATA, "music", "mk_514.mp3"), music_segments=music_segments())
+        music=os.path.join(C.DATA, "music", "mk_514.mp3"), music_segments=music_segments(), music_gain_db=-10.5)
     render(build, os.path.join(out, f"food_{mode}.mp4"), W, H, DUR, audio=mixwav, workers=4)

@@ -47,7 +47,7 @@ class Layer:
         if self.reveal:
             r = self.reveal
             p = ease((t - r["t0"]) / max(1e-3, r["t1"] - r["t0"]), r.get("ease", "inout"))
-            if r.get("mode", "fade") == "grow" and p < 0.999 and a.max() > 0:
+            if r.get("mode", "fade") == "grow" and (p < 0.999 or r.get("limit")) and a.max() > 0:
                 lat0, lon0 = r["origin"]
                 ys, xs = np.nonzero(a > 0.001)
                 y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
@@ -59,7 +59,8 @@ class Layer:
                 g = np.zeros_like(a)
                 g[y0:y1, x0:x1] = np.clip((R - d) / soft, 0, 1)
                 front = np.zeros_like(a)
-                front[y0:y1, x0:x1] = np.clip(1 - np.abs(R - d) / (soft * 1.5), 0, 1)
+                if p < 0.999:
+                    front[y0:y1, x0:x1] = np.clip(1 - np.abs(R - d) / (soft * 1.5), 0, 1)
                 a = a * g
             else:
                 a = a * p

@@ -11,7 +11,7 @@ os.makedirs(CACHE, exist_ok=True)
 
 FPS = 30
 PREVIEW = (1080, 1920)
-FINAL = (1440, 2560)
+FINAL = (1080, 1920)          # director: deliver 1080p (2026-12-08)
 
 # Space background (globe shots): measured corner colours, top -> bottom
 BG_TOP = (0, 79, 61)          # corners read (0,67,52) after the vignette

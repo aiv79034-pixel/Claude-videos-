@@ -3,7 +3,7 @@
 All values live in code in `engine/config.py`; this file explains them.
 
 ## Frame
-- 9:16. Preview 1080x1920, final 1440x2560, 30 fps, H.264 high, yuv420p, AAC 256k.
+- 9:16. Final delivery 1080x1920 (director request), 30 fps, H.264 high, yuv420p, AAC. Deliver a ~40-90 MB file (big files do not download in the Claude app).
 - Safe zones: keep captions at 80 % height (above platform UI), counters in the top 8-20 %, nothing important in
   the right 12 % between 55-85 % height (Shorts buttons).
 

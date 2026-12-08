@@ -28,3 +28,5 @@ re-explain the style**:
    `geostudio/REQUIRED_IMAGE_PROMPTS.md` for the director to generate in ChatGPT. Dolls come without mouth and
    arms; the engine animates mouth, arms and hands.
 7. Never change the art direction without the director's approval. Never invent QC scores.
+8. Delivery: 1080x1920, 30 fps, H.264 + AAC, file size well under 100 MB (send a ~40-80 MB encode; the Claude
+   app fails to download ~125 MB files). The repo is PUBLIC: never push rendered videos or private material.
