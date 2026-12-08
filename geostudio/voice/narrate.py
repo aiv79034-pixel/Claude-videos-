@@ -205,6 +205,8 @@ def main():
             print(f"line {n} try {k}: {info}", flush=True)
             if best is None or score < best[0]:
                 best = (score, w, info)
+            if e == 0 and sim >= 0.92:
+                break  # good enough: skip remaining takes
         w = best[1] / max(1e-6, np.abs(best[1]).max()) * 0.89
         sf.write(os.path.join(a.out, f"{n:03d}.wav"), w, SR)
         report[str(n)] = best[2]
