@@ -1,0 +1,78 @@
+{
+ "total": 98.0,
+ "sr": 48000,
+ "pad": 0.03,
+ "tempo": 1.0,
+ "lines": [
+  {
+   "id": "L1",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L1_t1.wav",
+   "gap_before": 0.25
+  },
+  {
+   "id": "L2",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L2_t2.wav",
+   "gap_before": 0.35
+  },
+  {
+   "id": "L3",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L3_t1.wav",
+   "gap_before": 0.55
+  },
+  {
+   "id": "L4",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L4_t2.wav",
+   "gap_before": 0.35
+  },
+  {
+   "id": "L5",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L5_t1.wav",
+   "gap_before": 0.35
+  },
+  {
+   "id": "L6",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L6_t0.wav",
+   "gap_before": 0.4
+  },
+  {
+   "id": "L7",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L7_t0.wav",
+   "gap_before": 0.5
+  },
+  {
+   "id": "L8",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L8_t2.wav",
+   "gap_before": 0.5
+  },
+  {
+   "id": "L9",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L9_t2.wav",
+   "gap_before": 0.7
+  },
+  {
+   "id": "L10",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L10_t0.wav",
+   "gap_before": 0.6
+  },
+  {
+   "id": "L11",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L11_t0.wav",
+   "gap_before": 0.4
+  },
+  {
+   "id": "L12",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L12_t1.wav",
+   "gap_before": 0.5
+  },
+  {
+   "id": "L13",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L13_t0.wav",
+   "gap_before": 0.6
+  },
+  {
+   "id": "L14",
+   "take": "/home/user/Claude-videos-/doc-studio/projects/illuminati/narration/takes/L14_t1.wav",
+   "gap_before": 0.8
+  }
+ ]
+}
