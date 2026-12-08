@@ -108,7 +108,11 @@ class Region:
 
     def __init__(self, key, polys, min_area_km2=20.0):
         self.key = key
-        cache = os.path.join(C.CACHE, "region_" + hashlib.md5(key.encode()).hexdigest()[:12] + ".pkl")
+        hsh = hashlib.md5(key.encode())
+        for p in polys:  # the shape itself is part of the cache key (renamed/edited polygons never go stale)
+            for r in p:
+                hsh.update(np.ascontiguousarray(np.round(r, 4)).tobytes())
+        cache = os.path.join(C.CACHE, "region_" + hsh.hexdigest()[:16] + ".pkl")
         if os.path.exists(cache):
             self.parts = pickle.load(open(cache, "rb"))
         else:

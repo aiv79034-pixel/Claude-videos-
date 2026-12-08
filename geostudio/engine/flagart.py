@@ -45,6 +45,7 @@ EMOTIONS = {
     "confused":  dict(brow=(-0.2, -0.2), brow_r=(0.25, 0.0), mouth="wavy", eye=1.0, pupil=1.0, look=(0.25, -0.15), extra="?"),
     "nervous":   dict(brow=(-0.35, 0.05), mouth="wobble", eye=1.0, pupil=0.85, look=(-0.35, 0), extra="sweat"),
     "smug":      dict(brow=(0.05, -0.15), mouth="smirk", eye=1.0, pupil=1.0, look=(0.3, 0), lid=0.5),
+    "disgust":   dict(brow=(0.3, -0.1), mouth="tongue", eye=0.9, pupil=0.9, look=(-0.3, 0.1), lid=0.35, tint=(0.88, 1.0, 0.85)),
     "proud":     dict(brow=(-0.1, -0.2), mouth="smile", eye=1.0, pupil=1.0, look=(0, -0.2), lid=0.25),
 }
 
@@ -227,6 +228,17 @@ class FlagSprite:
                 x1 = mx - mw * 0.9 + (i + 1) * 1.8 * mw / n
                 jit = math.sin(t * 20) * 0.05 * mw if kind == "wobble" else 0
                 p.quadTo(x0, my + ((-1) ** i) * mw * 0.22 + jit, x1, my)
+            cv.drawPath(p, ink)
+        elif kind == "tongue":
+            p.moveTo(mx - mw * 0.9, my)
+            p.quadTo(mx - mw * 0.45, my - mw * 0.3, mx, my)
+            p.quadTo(mx + mw * 0.45, my + mw * 0.3, mx + mw * 0.9, my - mw * 0.05)
+            tg = skia.Path()
+            tg.moveTo(mx - mw * 0.25, my + mw * 0.02)
+            tg.quadTo(mx, my + mw * 0.85, mx + mw * 0.3, my + mw * 0.05)
+            tg.close()
+            cv.drawPath(tg, _paint((235, 95, 120)))
+            cv.drawPath(tg, _paint(INK, lw * 0.8, fill=False))
             cv.drawPath(p, ink)
         elif kind == "smirk":
             p.moveTo(mx - mw * 0.7, my + mw * 0.05)

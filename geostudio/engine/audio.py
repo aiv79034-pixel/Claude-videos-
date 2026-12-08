@@ -187,7 +187,61 @@ def stamp(gain=0.7):
     return np.concatenate([boom(0.5, 90, gain * 0.9) + 0])
 
 
-LIB = dict(whoosh=whoosh, dive=dive, pullout=pullout, pop=pop, blip=blip, tick=tick, counter=counter_roll, riser=riser,
+def sizzle(dur=1.2, gain=0.45):
+    """frying / baking: crackles over hissing noise."""
+    n = int(dur * SR)
+    hiss = signal.lfilter(*signal.butter(2, 3500 / (SR / 2), "high"), RNG.standard_normal(n)) * 0.25
+    cr = np.zeros(n)
+    for _ in range(int(dur * 70)):
+        i = RNG.integers(0, n - 300)
+        cr[i:i + 300] += RNG.standard_normal(300) * np.exp(-np.arange(300) / 40) * RNG.uniform(0.3, 1)
+    y = (hiss + cr * 0.6) * _env(n, 0.08, 0.3)
+    return gain * y / (np.abs(y).max() + 1e-9)
+
+
+def blub(f0=180, gain=0.5):
+    t = _t(0.16)
+    f = f0 * (1 + 2.5 * t / 0.16)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.16) ** 1.5
+    return gain * y
+
+
+def bubbling(dur=1.5, gain=0.45):
+    n = int(dur * SR)
+    out = np.zeros(n + SR // 4)
+    t = 0.0
+    while t < dur:
+        b = blub(RNG.uniform(140, 420), RNG.uniform(0.2, 0.6))
+        i = int(t * SR)
+        out[i:i + len(b)] += b
+        t += RNG.uniform(0.04, 0.14)
+    return gain * out[:n] / (np.abs(out).max() + 1e-9)
+
+
+def glug(gain=0.5):
+    out = np.zeros(int(0.8 * SR))
+    for k in range(4):
+        b = blub(120 + 25 * k, 0.8)
+        i = int(k * 0.17 * SR)
+        out[i:i + len(b)] += b
+    return gain * signal.lfilter(*signal.butter(2, 900 / (SR / 2)), out) * 1.5
+
+
+def splat(gain=0.6):
+    t = _t(0.35)
+    y = signal.lfilter(*signal.butter(2, 1200 / (SR / 2)), RNG.standard_normal(len(t))) * np.exp(-t * 14)
+    y += np.sin(2 * np.pi * 90 * t) * np.exp(-t * 18) * 0.6
+    return gain * y / np.abs(y).max()
+
+
+def steam(dur=2.0, gain=0.35):
+    n = int(dur * SR)
+    y = signal.lfilter(*signal.butter(2, [2500 / (SR / 2), 9000 / (SR / 2)], "band"), RNG.standard_normal(n))
+    y *= _env(n, 0.4, 0.6) * (0.7 + 0.3 * np.sin(np.arange(n) / SR * 2 * np.pi * 1.3))
+    return gain * y / np.abs(y).max()
+
+
+LIB = dict(sizzle=sizzle, blub=blub, bubbling=bubbling, glug=glug, splat=splat, steam=steam, whoosh=whoosh, dive=dive, pullout=pullout, pop=pop, blip=blip, tick=tick, counter=counter_roll, riser=riser,
            scratch=scratch, flap=flap, boing=boing, ding=ding, grow=grow, boom=boom, stamp=stamp)
 
 

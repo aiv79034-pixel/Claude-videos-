@@ -53,7 +53,7 @@ class Layer:
                 y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
                 la, lo = frame["lat"][y0:y1, x0:x1], frame["lon"][y0:y1, x0:x1]
                 d = geo.haversine_km(lat0, lon0, la, lo)
-                d = d + geo.fbm(la, lo, 1.0, seed=sum(map(ord, self.region.key)) % 1000) * r.get("noise_km", 120)
+                d = d + geo.fbm(la, lo, r.get("noise_scale", 1.0), seed=sum(map(ord, self.region.key)) % 1000) * r.get("noise_km", 120)
                 R = p * r["radius_km"]
                 soft = r.get("soft_km", 60) + 0.002 * r["radius_km"]
                 g = np.zeros_like(a)

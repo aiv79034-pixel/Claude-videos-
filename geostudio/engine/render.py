@@ -204,13 +204,14 @@ def vignette(img, strength=0.16):
 # ----------------------------------------------------------------------------- scene / render loop
 class Scene:
     def __init__(self, W, H, duration, camera, layers=(), actors=(), labels=(), counters=(), captions=None,
-                 cuts=(), flashes=()):
+                 cuts=(), flashes=(), world_draw=(), post=(), rim_fn=None, want_water=False):
         """cuts: [(t0, t1, fn(img_W_H, t) -> RGB float)] full-frame B-roll scenes (hard cut / zoom-blur in)
         flashes: [(t, dur)] white flash frames (transition accents)"""
         self.W, self.H, self.duration = W, H, duration
         self.camera, self.layers, self.actors, self.labels = camera, list(layers), list(actors), list(labels)
         self.counters, self.captions, self.cuts, self.flashes = list(counters), captions, list(cuts), list(flashes)
         self.earth = None
+        self.world_draw, self.post, self.rim_fn, self.want_water = list(world_draw), list(post), rim_fn, want_water
 
     def frame(self, t):
         W, H = self.W, self.H
@@ -222,16 +223,21 @@ class Scene:
         else:
             view = self.camera.at(t)
             prev = self.camera.at(t - 1.0 / FPS)
-            fr = self.earth.render(view, W, H, prev)
+            fr = self.earth.render(view, W, H, prev, rim_color=self.rim_fn(t) if self.rim_fn else None,
+                                   want_water=self.want_water)
             img = fr["rgb"]
-            for L in sorted(self.layers, key=lambda l: l.z):
+            for L in sorted(self.layers, key=lambda l: getattr(l, 'z', 0)):
                 img = L.composite(fr, t, img, W)
+            for fn in self.world_draw:
+                img = fn(img, view, t, W, H)
             for a in self.actors:
                 img = a.draw(img, view, t, W, H)
             if fr["flow"] is not None:
                 img = motion_blur(img, fr["flow"])
             for lb in self.labels:
                 img = lb.draw(img, view, t, W, H)
+        for fn in self.post:
+            img = fn(img, t)
         img = vignette(img)
         for c in self.counters:
             img = c.draw(img, t, W, H)

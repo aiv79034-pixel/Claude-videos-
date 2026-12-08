@@ -115,6 +115,22 @@ class EarthTexture:
             bbox = tuple(map(float, open(p[:-4] + ".bbox").read().split()))
             self.patches.append(Source(name, p, bbox, False))
 
+    def water(self, lon, lat):
+        """0..1 water mask (from the graded base texture), sampled per pixel."""
+        if not hasattr(self, "_water"):
+            path = os.path.join(C.CACHE, "water_mask.npy")
+            if not os.path.exists(path):
+                b = np.load(os.path.join(C.CACHE, "tex_base_L0.npy")).astype(np.float32)
+                w = np.clip(((b[..., 2] - b[..., 0]) - 25) / 25.0, 0, 1)
+                w = cv2.GaussianBlur(w, (0, 0), 1.0)
+                np.save(path, (w * 255).astype(np.uint8))
+            m = np.load(path)
+            self._water = cv2.copyMakeBorder(m, PAD, PAD, PAD, PAD, cv2.BORDER_WRAP)
+        h, w = self._water.shape[0] - 2 * PAD, self._water.shape[1] - 2 * PAD
+        mx = ((lon + 180) / 360 * w - 0.5 + PAD).astype(np.float32)
+        my = ((90 - lat) / 180 * h - 0.5 + PAD).astype(np.float32)
+        return cv2.remap(self._water, mx, my, cv2.INTER_LINEAR).astype(np.float32) / 255.0
+
     def sample(self, lon, lat, footprint):
         col = self.base.sample(lon, lat, footprint)
         if footprint > self.base.deg_per_px0 * 1.6:
@@ -240,7 +256,7 @@ class EarthRenderer:
     def __init__(self):
         self.tex = EarthTexture()
 
-    def render(self, view, W, H, prev_view=None):
+    def render(self, view, W, H, prev_view=None, rim_color=None, want_water=False):
         """Returns dict with rgb float32 image, lat/lon of every pixel, hit mask,
         per-pixel world points, and per-pixel motion (for motion blur)."""
         pos, d = rays(view, W, H)
@@ -269,7 +285,8 @@ class EarthRenderer:
         shade *= 0.55 + 0.45 * ndv ** 0.35
         col *= shade[..., None]
         rim = (1 - ndv) ** 3.2
-        col += rim[..., None] * np.array(C.ATMO_RIM, np.float32) * 0.55
+        rimc = np.array(rim_color if rim_color is not None else C.ATMO_RIM, np.float32)
+        col += rim[..., None] * rimc * 0.55
 
         bg = space_background(W, H)
         img = np.where(hit[..., None], col, bg)
@@ -278,7 +295,7 @@ class EarthRenderer:
         sph_px = 1.0 / (view.alt + 1) / (2 * math.tan(math.radians(C.VFOV_DEG) / 2)) * H  # ~ globe radius px
         halo_w = max(0.012, 6.0 / max(sph_px, 1))
         halo = np.exp(-np.maximum(perp - 1, 0) / halo_w) * (~hit) * (b < 0)
-        img += halo[..., None] * np.array(C.ATMO_RIM, np.float32) * 0.42
+        img += halo[..., None] * rimc * 0.42
         halo2 = np.exp(-np.maximum(perp - 1, 0) / (halo_w * 5)) * (~hit) * (b < 0)
         img += halo2[..., None] * np.array((40, 140, 140), np.float32) * 0.25
 
@@ -289,5 +306,8 @@ class EarthRenderer:
             fx = np.where(hit, gx - x0, 0).astype(np.float32)
             fy = np.where(hit, gy - y0, 0).astype(np.float32)
             flow = (fx, fy)
-        return dict(rgb=img, lat=lat.astype(np.float32), lon=lon.astype(np.float32), hit=hit, flow=flow,
-                    footprint=foot)
+        out = dict(rgb=img, lat=lat.astype(np.float32), lon=lon.astype(np.float32), hit=hit, flow=flow,
+                   footprint=foot, alt=view.alt)
+        if want_water:
+            out["water"] = self.tex.water(out["lon"], out["lat"]) * hit
+        return out
