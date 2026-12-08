@@ -25,7 +25,7 @@ def trim(w, sr, thresh_db=-45):
     return w[a:b]
 
 
-def assemble(lines_dir, script_path, out_wav, gaps=None, lead=0.05, tail=0.6, default_gap=0.18):
+def assemble(lines_dir, script_path, out_wav, gaps=None, lead=0.05, tail=0.6, comma_gap=0.38, sentence_gap=0.55):
     import librosa
     texts = [l.strip() for l in open(script_path) if l.strip()]
     files = sorted(glob.glob(os.path.join(lines_dir, "[0-9][0-9][0-9].wav")))
@@ -39,7 +39,8 @@ def assemble(lines_dir, script_path, out_wav, gaps=None, lead=0.05, tail=0.6, de
         spans.append([round(t, 3), round(t + len(w) / SR, 3), texts[i]])
         pieces.append(w)
         t += len(w) / SR
-        g = (gaps or {}).get(i + 1, default_gap)
+        # pauses measured on the narrator source clip: comma ~0.38 s, sentence ~0.58 s
+        g = (gaps or {}).get(i + 1, comma_gap if texts[i].rstrip()[-1] in ',;:' else sentence_gap)
         if i < len(files) - 1:
             pieces.append(np.zeros(int(g * SR)))
             t += g

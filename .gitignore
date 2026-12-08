@@ -21,3 +21,4 @@ geostudio/data/
 geostudio/projects/*/lines/
 geostudio/projects/*/out/
 geostudio/projects/*/*.log
+geostudio/voice/lab/
