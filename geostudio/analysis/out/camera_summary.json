@@ -1,0 +1,149 @@
+[
+ {
+  "v": 1,
+  "dur": 49.533,
+  "globe_share": 0.69,
+  "cuts": 2,
+  "cut_times": [
+   32.522,
+   32.722
+  ],
+  "moving_share": 0.54,
+  "zoom_p95": 1.11,
+  "zoom_max": 10.37,
+  "pan_p95": 0.62,
+  "rot_p95": 15.5,
+  "longest_still_s": 9.2,
+  "blur_frames": 1
+ },
+ {
+  "v": 2,
+  "dur": 43.733,
+  "globe_share": 0.37,
+  "cuts": 2,
+  "cut_times": [
+   42.132,
+   42.332
+  ],
+  "moving_share": 0.47,
+  "zoom_p95": 1.48,
+  "zoom_max": 6.01,
+  "pan_p95": 0.34,
+  "rot_p95": 7.57,
+  "longest_still_s": 3.4,
+  "blur_frames": 2
+ },
+ {
+  "v": 3,
+  "dur": 45.533,
+  "globe_share": 0.32,
+  "cuts": 4,
+  "cut_times": [
+   13.51,
+   15.912,
+   18.413,
+   18.514
+  ],
+  "moving_share": 0.47,
+  "zoom_p95": 0.7,
+  "zoom_max": 4.76,
+  "pan_p95": 0.47,
+  "rot_p95": 9.55,
+  "longest_still_s": 3.5,
+  "blur_frames": 0
+ },
+ {
+  "v": 4,
+  "dur": 50.333,
+  "globe_share": 0.11,
+  "cuts": 9,
+  "cut_times": [
+   1.701,
+   1.801,
+   1.901,
+   2.001,
+   2.101,
+   2.201,
+   46.331,
+   46.431,
+   46.531
+  ],
+  "moving_share": 0.41,
+  "zoom_p95": 0.85,
+  "zoom_max": 7.65,
+  "pan_p95": 0.55,
+  "rot_p95": 5.27,
+  "longest_still_s": 3.8,
+  "blur_frames": 4
+ },
+ {
+  "v": 5,
+  "dur": 44.633,
+  "globe_share": 0.38,
+  "cuts": 4,
+  "cut_times": [
+   36.928,
+   38.629,
+   38.829,
+   38.929
+  ],
+  "moving_share": 0.61,
+  "zoom_p95": 0.92,
+  "zoom_max": 7.27,
+  "pan_p95": 0.44,
+  "rot_p95": 16.86,
+  "longest_still_s": 3.1,
+  "blur_frames": 1
+ },
+ {
+  "v": 6,
+  "dur": 41.133,
+  "globe_share": 0.1,
+  "cuts": 19,
+  "cut_times": [
+   1.801,
+   1.902,
+   8.207,
+   8.307,
+   8.807,
+   12.41,
+   17.614,
+   17.714,
+   19.316,
+   19.416,
+   25.921,
+   27.322,
+   27.422,
+   30.325,
+   30.425,
+   31.726,
+   32.426,
+   36.429,
+   36.53
+  ],
+  "moving_share": 0.7,
+  "zoom_p95": 1.77,
+  "zoom_max": 8.12,
+  "pan_p95": 0.79,
+  "rot_p95": 10.76,
+  "longest_still_s": 0.6,
+  "blur_frames": 1
+ },
+ {
+  "v": 7,
+  "dur": 50.833,
+  "globe_share": 0.57,
+  "cuts": 2,
+  "cut_times": [
+   44.529,
+   44.629
+  ],
+  "moving_share": 0.4,
+  "zoom_p95": 0.62,
+  "zoom_max": 6.19,
+  "pan_p95": 0.47,
+  "rot_p95": 22.53,
+  "longest_still_s": 6.6,
+  "blur_frames": 1
+ }
+]
