@@ -22,7 +22,9 @@ MAP_ANIMATION_STYLE.md, TYPOGRAPHY_STYLE.md, SOUND_DESIGN_STYLE.md, VISUAL_PRODU
 ## Per-video deliverables
 SHOT_PLAN.json · CHATGPT_IMAGE_PROMPTS.md · ASSET_LICENSES.csv · SOUND_DESIGN_CUE_SHEET.csv · audio stems ·
 QUALITY_CONTROL_REPORT.md · final MP4 + low-res preview · render instructions.
+Always also send a download-friendly copy (H.264 1080p, target <= ~50 MB, 2-pass bitrate) - the user cannot download very large files.
 
 ## Rules
+Every place the narration names is highlighted on the map on that word (see MAP_ANIMATION_STYLE.md, `mapcam.highlight`).
 User's recorded voiceover = master timeline (never replaced without permission). No fabricated evidence; reconstructions
 labelled. Licences verified per asset. Two QC passes minimum on rendered frames, compared with reference frames.

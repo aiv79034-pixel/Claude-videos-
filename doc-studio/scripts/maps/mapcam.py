@@ -205,9 +205,32 @@ def _paths(ctx, geom, cam):
             ctx.close_path()
 
 
+@functools.lru_cache(None)
+def region_world(name):
+    """World (mercator) geometry for a country name (Natural Earth admin-0) or a GeoJSON file in assets/maps/regions or ne/
+    (e.g. 'bavaria'). Used to highlight every place the narration names (doc-studio rule: named place -> highlighted)."""
+    if name in countries(): return country_world(name)
+    import json as _j
+    for p in (os.path.join(ROOT, "assets", "maps", "regions", f"{name.lower()}.geojson"), os.path.join(ROOT, "assets", "maps", "ne", f"{name.lower()}.geojson")):
+        if os.path.exists(p):
+            g = shape(_j.load(open(p)))
+            return transform(lambda x, y, z=None: merc(np.asarray(x), np.asarray(y)), g)
+    raise KeyError(name)
+
+
+def highlight(frame, cam, name, t, t0, color=(0.71, 0.07, 0.11), label_text=None, label_at=None, dur=0.7, fill=0.82):
+    """Narration-synced REF01 highlight: border draws on from t0 (dur), fill fades in after it, optional label callout."""
+    if t < t0: return frame
+    bk = min(1.0, (t - t0) / dur); fk = min(1.0, max(0.0, (t - t0 - dur * 0.45) / (dur * 0.8)))
+    fk = 1 - (1 - fk) ** 3
+    frame = territory(frame, cam, name, color, fill, bk, fk)
+    if label_text and label_at: frame = label(frame, cam, label_at[0], label_at[1], label_text, min(1.0, max(0.0, (t - t0 - 0.3) / 0.4)), size=30)
+    return frame
+
+
 def territory(frame, cam, name, color=(0.71, 0.07, 0.11), fill=0.82, border_k=1.0, fill_k=1.0, dash=(14, 9), glow=True):
     """Fill (multiply-style so terrain shows through) + white dashed border with glow. border_k/fill_k: 0..1 reveal."""
-    g = country_world(name); h, w = frame.shape[:2]; S = h / 1080
+    g = region_world(name); h, w = frame.shape[:2]; S = h / 1080
     s, c = _ctx(w, h); _paths(c, g, cam); c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgba(1, 1, 1, 1); c.fill()
     m = _arr(s, w, h)[..., 3:4] * fill_k
     tex = frame.mean(2, keepdims=True)

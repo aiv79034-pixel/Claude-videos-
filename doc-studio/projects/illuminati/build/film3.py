@@ -298,13 +298,12 @@ def cam_world(t):
         u = prog(t, 3.8, 7.85, lambda u: u)
         return mcam(lerp(22, 10, u), lerp(32, 36, u), llerp(2.95, 3.1, u), lerp(-3, 1, u), lerp(14, 20, u))
     u = prog(t, 7.85, 10.45, K.settle); v = prog(t, 10.45, 12.0, lambda u: u)
-    return mcam(lerp(10, ING[0], u), lerp(36, ING[1] - 0.06, u), llerp(3.1, 11.2, u) * (1 + 0.03 * v), lerp(1, -6, u) - 1.5 * v, lerp(20, 38, u))
+    return mcam(lerp(10, 11.5, u), lerp(36, 48.55, u), llerp(3.1, 7.45, u) * (1 + 0.04 * v), lerp(1, -5, u) - 1.5 * v, lerp(20, 32, u))
 
 
-def sBC(t):  # 3.8 - 11.6: REF01 world -> flight into Ingolstadt, ending in REF02 B&W city map with the glowing date
+def sBC(t):  # 3.8 - 11.6: REF01 world -> flight into Bavaria; Bavaria highlighted on the word; REF02 glowing date
     cam = cam_world(t)
-    bw = prog(t, 8.9, 10.2)
-    f = map_frame(cam, bw)
+    f = map_frame(cam)
     if t < 8.6:
         fade = 1 - prog(t, 7.9, 8.6)
         for i, (lo, la) in enumerate(WORLD):
@@ -315,16 +314,14 @@ def sBC(t):  # 3.8 - 11.6: REF01 world -> flight into Ingolstadt, ending in REF0
         f = X.glow_type(f, "IT CONTROLS THE WORLD?", 0.5, 0.27, t, WT("controls") - 0.05, 118, cps=22, alpha=1 - prog(t, 7.6, 7.9))
         f = map_credit(f)
     else:
+        bv = WT("bavaria") - 0.08
+        f = M.highlight(f, cam, "bavaria", t, bv, label_text="Bavaria", label_at=(11.6, 48.25))
         x, y = proj(cam, *ING)
-        dot(f, x, y, prog(t, 10.3, 10.7, eo), 9, True, (t - 10.3) * 0.8 if t > 10.3 else None)
-        k = prog(t, 9.2, 10.2)
-        if k > 0:
-            eng = cover(CITY, llerp(1.25, 1.4, prog(t, 9.2, 12.0, lambda u: u)), 0.0, 0.0, -2 + 2 * k) * 0.62
-            f = f * (1 - k) + eng * k
-        f = f * (1 - 0.35 * prog(t, 8.2, 9.0))
-        f = X.glow_type(f, "MAY 1ST, 1776", 0.5, 0.42, t, WT("may") - 0.02, 190, cps=11)
-        if t >= WT("bavaria") - 0.05:
-            f = X.glow_type(f, "Ingolstadt, Bavaria", 0.5, 0.60, t, WT("bavaria") - 0.05, 56, family="Fjalla One", cps=26, glow_k=0.35)
+        dot(f, x, y, prog(t, bv + 0.6, bv + 0.9, eo), 8, True, (t - bv - 0.6) * 0.8 if t > bv + 0.6 else None)
+        yy, _ = _grid(); f = f * (1 - 0.55 * np.exp(-((yy - 0.16) / 0.14) ** 2) * prog(t, 7.9, 8.4))[..., None]
+        f = X.glow_type(f, "MAY 1ST, 1776", 0.5, 0.15, t, WT("may") - 0.02, 150, cps=11)
+        if t >= bv + 0.6:
+            f = M.label(f, cam, ING[0], ING[1] + 0.12, "Ingolstadt", min(1.0, (t - bv - 0.6) / 0.4), size=24)
         f = map_credit(f)
     return vig(f, 0.35)
 
@@ -630,12 +627,13 @@ def sN(t):  # 57.85 - 61.65: map flight to Paris, 1789, Bastille in a brush wind
     f = map_frame(cam) * prog(t, 57.7, 58.2)
     xi, yi = proj(cam, *ING); dot(f, xi, yi, 0.6, 7)
     f = M.route(f, cam, [ING, PARIS], prog(t, 58.1, 59.4, smooth), color=(0.92, 0.22, 0.2), width=4.0, dashed=(14, 10), curve=-0.25)
+    f = M.highlight(f, cam, "France", t, WT("french") - 0.08, label_text="France", label_at=(1.6, 46.4))
     x, y = proj(cam, *PARIS); dot(f, x, y, prog(t, 59.35, 59.7, eo), 10, True, (t - 59.35) * 0.8 if t > 59.35 else None)
     yy, _ = _grid(); f = f * (1 - 0.5 * np.exp(-((yy - 0.18) / 0.15) ** 2))[..., None]
     f = X.glow_type(f, "1789", 0.5, 0.17, t, WT("1789") - 0.05, 170, cps=9)
     f = X.glow_type(f, "THE FRENCH REVOLUTION", 0.5, 0.31, t, WT("french") - 0.05, 60, family="Fjalla One", cps=30, glow_k=0.35)
     bast = red_tint(cover(BAST, 1.05, 0.0, 0.05), 0.55)
-    f = window(f, bast, prog(t, WT("began") - 0.05, WT("began") + 0.9, lambda u: u), 41, 0.52, 0.62, 0.30, 0.30, n=9, angle=-12)
+    f = window(f, bast, prog(t, WT("began") + 0.1, WT("began") + 1.0, lambda u: u), 41, 0.72, 0.62, 0.22, 0.28, n=8, angle=-12)
     f = small_credit(f, "Prise de la Bastille, J.-P. Houel, 1789 (public domain)", prog(t, 60.4, 60.8))
     return vig(map_credit(f, 1 - prog(t, 60.2, 60.6)), 0.35)
 

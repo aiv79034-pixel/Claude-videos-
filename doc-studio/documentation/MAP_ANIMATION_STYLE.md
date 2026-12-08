@@ -49,3 +49,15 @@
 - `scripts/maps/` (new): tile cache + style shader (numpy/OpenCV), GeoJSON → projected polygons, homography/3D plane
   render with depth-aware overlays; built on the repo's existing tile fetchers (`engine/basemap.py`, `engine/geo.py`).
 - Overlays drawn in map space and transformed with the same camera → they stick to the terrain; cards use their own 3D pose.
+
+## RULE: every place the narration names is highlighted on the map (user requirement, applies to every video)
+- When the narrator says a country, state, region or city while a map is on screen, that place is highlighted **on that word**:
+  border draws on (0.7 s, white dashed + glow) starting ~0.08 s before the word, red fill fades in under it, label callout appears.
+  Cities get a pulsing pin + label instead of a fill.
+- Implementation: `mapcam.highlight(frame, cam, name, t, t0, label_text=..., label_at=(lon, lat))` with `t0 = word_start - 0.08`.
+  `name` = Natural Earth country name (e.g. "France") or a GeoJSON in `assets/maps/regions/` or `assets/maps/ne/` (e.g. "bavaria";
+  sub-national shapes come from Natural Earth admin-1, public domain).
+- Frame the camera so the whole highlighted area is visible and clear of titles; keep full-frame overlays (photo windows) off it
+  for at least 0.6 s after the word.
+- If a map is NOT on screen when a place is named, the next map shot must show it highlighted.
+- Historical honesty: modern borders are only used when they match the narrated meaning; otherwise use a pin + label.
