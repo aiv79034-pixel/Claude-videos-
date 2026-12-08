@@ -73,3 +73,45 @@ Scene: two dolls argue at a border line painted across a road (used 3-4 s, zoom-
 > Single white ceramic coffee cup on a saucer, filled with black coffee with a little steam, same cartoon style as
 > the dolls (thick dark-brown outline, soft cel shading, light from upper left), transparent background,
 > 512 x 512, front 3/4 view. Negative: no text, no logo, no hands, no background.
+
+---
+
+## Video: "Food" (projects/food) - every country made of its most famous food (ending A: soup globe)
+Save all files in `assets/food/` with the exact filename. Textures are cut into country shapes by the engine,
+so they must fill the whole square edge to edge.
+
+Shared texture rules (add to every texture prompt):
+> Square image 2048 x 2048. Perfectly top-down (overhead, 90 degrees), the food surface fills the ENTIRE frame
+> edge to edge, seamless and tileable, no plate, no table, no background, no border, no vignette. Premium
+> appetising food photography, slightly stylised and vivid, soft even daylight from the upper left, sharp detail.
+> Negative: no text, no logo, no watermark, no hands, no utensils, no perspective, no empty areas.
+
+| file | subject (paste before the shared rules) | used for |
+|---|---|---|
+| pizza.png | Surface of a giant Italian pizza: bubbling melted mozzarella, bright tomato sauce, round pepperoni slices and fresh basil leaves, evenly spread. | Italy + Sicily slice |
+| croissant.png | Surface of a giant golden croissant: flaky laminated buttery layers, glossy egg-wash shine, crisp brown edges of the layers. | France |
+| sausage.png | Skin of a giant grilled German bratwurst: glossy browned casing with dark diagonal grill marks and small fat sparkles. | Germany |
+| sushi.png | Tightly packed rows of salmon nigiri seen from above: orange salmon slices with white fat stripes, white rice grains between them, a few sesame seeds. | Japan |
+| dumpling.png | Surface of a giant steamed Chinese dumpling: soft slightly translucent white dough with many curved pleats and a soft glossy sheen. | China |
+| curry.png | Surface of a thick orange-red Indian chicken curry: creamy gravy with chunks of chicken, oil sheen, a few green coriander leaves. | India |
+| burger_bun.png | Top of a giant toasted burger bun: golden-brown glossy crust covered in white sesame seeds. | USA top |
+| pancake.png | Surface of a giant fluffy golden-brown pancake: even golden colour with small bubbles and a soft buttery shine. | Canada |
+| maple_syrup.png | Glossy amber maple syrup surface with flowing streaks and bright reflections, like syrup poured over a pancake. | Canada syrup flow |
+| vegemite.png | Thick glossy very dark brown (almost black) yeast spread with knife swirl marks and shiny highlights. | Australia |
+| chocolate.png | A milk chocolate bar seen from above: regular grid of square segments with grooves, smooth glossy chocolate. | Switzerland |
+| soup.png | Surface of a murky brownish-orange vegetable soup: oily droplets, small floating bits of vegetables and herbs, slightly unappetising. | oceans at the end |
+
+Two special images (different rules, use these prompts as they are):
+
+**burger_edge.png** (side wall of the USA burger)
+> Horizontal strip image 2048 x 512, side view of the stacked layers of a giant cheeseburger, from top to bottom:
+> bottom edge of a sesame bun, ruffled bright green lettuce, a melted yellow cheddar slice dripping over,
+> a thick grilled beef patty, and the bottom bun. The layers run straight across the whole width and are seamless
+> left to right. Soft daylight from the upper left, appetising, sharp. Negative: no plate, no background, no text, no perspective.
+
+**food_pieces.png** (pieces floating in the soup)
+> Square image 2048 x 2048 on a transparent background (or flat pure green #00FF00), a 3 x 3 grid of NINE separate
+> small food items seen from directly above, each well separated with empty space around it: a pizza slice,
+> a salmon nigiri, a slice of grilled sausage, a piece of croissant, a steamed dumpling, a chocolate square,
+> a small pancake with syrup, a chunk of curry chicken, a burger bite. Same appetising slightly stylised
+> photographic style, soft light from the upper left. Negative: no plate, no shadow on the background, no text.
