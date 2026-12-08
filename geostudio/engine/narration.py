@@ -25,7 +25,7 @@ def trim(w, sr, thresh_db=-45):
     return w[a:b]
 
 
-def assemble(lines_dir, script_path, out_wav, gaps=None, lead=0.05, tail=0.6, comma_gap=0.30, sentence_gap=0.45):
+def assemble(lines_dir, script_path, out_wav, gaps=None, lead=0.05, tail=0.6, comma_gap=0.30, sentence_gap=0.52):
     import librosa
     texts = [l.strip() for l in open(script_path) if l.strip()]
     files = sorted(glob.glob(os.path.join(lines_dir, "[0-9][0-9][0-9].wav")))

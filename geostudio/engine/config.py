@@ -14,9 +14,9 @@ PREVIEW = (1080, 1920)
 FINAL = (1440, 2560)
 
 # Space background (globe shots): measured corner colours, top -> bottom
-BG_TOP = (0, 67, 52)
-BG_MID = (8, 60, 72)
-BG_BOTTOM = (0, 28, 56)
+BG_TOP = (0, 79, 61)          # corners read (0,67,52) after the vignette
+BG_MID = (9, 70, 85)
+BG_BOTTOM = (0, 36, 70)       # corners read (0,30,58) after the vignette
 ATMO_RIM = (110, 215, 225)          # thin cyan rim
 GLOBE_DIAMETER_FRAC = 0.86          # globe width / frame width on the standard wide shot
 

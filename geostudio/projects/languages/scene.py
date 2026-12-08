@@ -172,7 +172,7 @@ def build(W, H):
                        emotions=[(0, "confused")], says=[(tca + 0.3, taf, "Pardon?")]))
     for i, c in enumerate(FRANCO_AFRICA):
         t0 = taf - 0.05 + 0.7 * i / len(FRANCO_AFRICA)
-        L.append(Layer(Region.of([c]), flag="FR", flag_bbox=AFRICA_BBOX, reveal=dict(t0=t0, t1=t0 + 0.05), border=0.8))
+        L.append(Layer(Region.of([c]), color=(30, 80, 200), reveal=dict(t0=t0, t1=t0 + 0.05), border=0.8))
 
     # ---------------- L7: Arabic-speaking union, Atlantic -> Persian Gulf
     t7 = line_t(7)
@@ -207,7 +207,7 @@ def build(W, H):
     t9 = line_t(9)
     tk = at("Kingdom", 9)
     K += [Key(t9 + 0.7, 54.0, -2.5, 0.9, ease="inout"),
-          Key(line_t(10) - 0.05, 54.2, -2.8, 0.82)]
+          Key(end("Kingdom", 9) + 0.15, 54.2, -2.8, 0.84)]
     sh.append((tk, 0.35, 0.006))
     L.append(Layer(Region.of(["GBR"]), flag="GB", reveal=dict(t0=tk - 0.05, t1=tk), pulse=[tk]))
     A.append(FlagActor("GB", [(0, 53.2, -1.6)], tk - 0.05, line_t(10) + 0.5, size=0.15, alt_ref=0.9, zoom_exp=0.55,
@@ -220,7 +220,7 @@ def build(W, H):
     tau = at("Australia", 10)
     tnz = at("Zealand", 10)
     ten = at("English", 10)
-    K += [Key(tus - 0.1, 45.0, -60.0, GLOBE * 0.7, sy=SY),
+    K += [Key(max(tus - 0.1, end("Kingdom", 9) + 1.05), 45.0, -60.0, GLOBE * 0.7, sy=SY),
           Key(tcn + 0.2, 46.0, -96.0, GLOBE * 0.56, sy=SY),
           Key(tau - 0.15, -5.0, 170.0, GLOBE * 0.8, ease="inout", sy=SY),
           Key(tnz + 0.2, -32.0, 150.0, GLOBE * 0.55, sy=SY),
@@ -314,7 +314,7 @@ def build(W, H):
         labels = [(tcr + 0.05, tbo, "This side is mine!", 0.31, 0.415), (tcr + 0.85, DUR, "Non! Mine!", 0.71, 0.415),
                   (tbo + 0.05, DUR, "Nein!", 0.29, 0.415)]
         cuts.append((t14, DUR + 1, DollScene(os.path.join(ROOT, "assets/scenes/border_checkpoint.png"), [de_d, fr_d],
-                                             t14, DUR, labels=labels)))
+                                             t14, DUR, labels=labels, push=0.08)))
         K.append(Key(t14 - 0.02, 47.6, 6.4, 0.7, ease="in"))  # punch toward the camera right before the cut
     cap = Captions(chunk_captions(WORDS["words"]), W, H)
     return Scene(W, H, DUR, Camera(K, sh), L, A, LB, CN, cap, cuts=cuts)
