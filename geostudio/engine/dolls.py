@@ -79,12 +79,25 @@ def _paint(color, width=None, fill=True, alpha=255):
     return p
 
 
+DOLL_EMOTIONS = {
+    # mouth kind, brow (inner_dy, outer_dy) in eye radii (None = no brows), pupil look (x, y)
+    "neutral": ("smile", None, (0, 0)),
+    "happy": ("smile", (-0.3, -0.1), (0, -0.1)),
+    "talk": ("talk", (-0.2, -0.1), (0, 0)),
+    "angry": ("grit", (0.45, -0.35), (0, 0.05)),
+    "shout": ("o", (0.55, -0.35), (0, 0)),
+    "shocked": ("o", (-0.6, -0.6), (0, 0)),
+    "smug": ("smirk", (0.05, -0.25), (0.3, 0)),
+    "sad": ("frown", (-0.5, 0.15), (0, 0.2)),
+}
+
+
 class Doll:
     """timeline lists are [(t, value)]: mouth in {smile, talk, o, frown, grit, smirk, flat},
     arms in {down, wave, point, hips, shrug, up}; talk=[(t0, t1)] animates the mouth open/close."""
 
     def __init__(self, png, x, height, mouth=((0, "smile"),), arms=((0, "down"),), talk=(), flip=False, t_in=0.0,
-                 bounces=()):
+                 bounces=(), emotions=None, look=((0, (0, 0)),), shakes=(), point_dir=1):
         self.rgba = load_rgba(png)
         if flip:
             self.rgba = self.rgba[:, ::-1].copy()
@@ -94,6 +107,13 @@ class Doll:
             self.anc.update(json.load(open(side)))
         self.x, self.height, self.mouth, self.arms, self.talk = x, height, sorted(mouth), sorted(arms), talk
         self.t_in, self.bounces, self.seed = t_in, bounces, len(png)
+        self.emotions = sorted(emotions) if emotions else None
+        self.look, self.shakes, self.point_dir = sorted(look, key=lambda x: x[0]), shakes, point_dir
+        if flip:
+            W0 = self.rgba.shape[1]
+            for k in ("eyes", "shoulders"):
+                self.anc[k] = [[W0 - p[0], p[1]] for p in self.anc[k]][::-1]
+            self.anc["mouth"] = [W0 - self.anc["mouth"][0], self.anc["mouth"][1]]
 
     @staticmethod
     def _pick(seq, t):
@@ -127,8 +147,8 @@ class Doll:
                 hx, hy, cx_, cy_ = sx + side * 0.12 * hgt, sy - 0.25 * hgt + math.sin(t * 9 + k) * 0.02 * hgt, sx + side * 0.16 * hgt, sy - 0.02 * hgt
             elif pose == "wave" and side == 1:
                 hx, hy, cx_, cy_ = sx + 0.16 * hgt + math.sin(t * 9) * 0.04 * hgt, sy - 0.2 * hgt, sx + 0.18 * hgt, sy
-            elif pose == "point" and side == 1:
-                hx, hy, cx_, cy_ = sx + 0.26 * hgt, sy - 0.04 * hgt, sx + 0.12 * hgt, sy + 0.03 * hgt
+            elif pose == "point" and side == self.point_dir:
+                hx, hy, cx_, cy_ = sx + side * 0.26 * hgt, sy - 0.04 * hgt, sx + side * 0.12 * hgt, sy + 0.03 * hgt
             elif pose == "shrug":
                 hx, hy, cx_, cy_ = sx + side * 0.17 * hgt, sy - 0.08 * hgt, sx + side * 0.12 * hgt, sy + 0.08 * hgt
             elif pose == "hips":
@@ -142,15 +162,43 @@ class Doll:
             cv.drawPath(p, _paint(A["skin"], lw * 0.7, fill=False))
             cv.drawCircle(hx, hy, 0.028 * hgt, _paint(A["skin"]))
             cv.drawCircle(hx, hy, 0.028 * hgt, _paint(INK, lw, fill=False))
-        # blink: skin-coloured lids over the eyes
+        emo = self._pick(self.emotions, t) if self.emotions else None
+        spec = DOLL_EMOTIONS.get(emo, DOLL_EMOTIONS["neutral"])
         bt = (t + self.seed * 0.37) % 3.6
-        if bt < 0.11:
+        blinking = bt < 0.11
+        if A.get("draw_eyes"):
+            er = A["eye_r"]
+            lx, ly = self._pick(self.look, t)
+            lx += spec[2][0]
+            ly += spec[2][1]
+            for k, (ex, ey) in enumerate(A["eyes"]):
+                ex += pad + lx * er * 0.35
+                ey += ly * er * 0.35
+                sc_ = 1.25 if emo == "shocked" else 1.0
+                if blinking:
+                    cv.drawLine(ex - er * 0.8, ey, ex + er * 0.8, ey, _paint(INK, lw * 1.2, fill=False))
+                else:
+                    cv.drawOval(skia.Rect.MakeXYWH(ex - er * 0.78 * sc_, ey - er * 1.1 * sc_, er * 1.56 * sc_, er * 2.2 * sc_), _paint((30, 22, 20)))
+                    cv.drawCircle(ex - er * 0.22, ey - er * 0.45, er * 0.3, _paint((255, 255, 255)))
+                    if emo == "smug":  # half lid
+                        cv.save()
+                        cv.clipRect(skia.Rect.MakeXYWH(ex - er * 1.2, ey - er * 1.4, er * 2.4, er * 1.25))
+                        cv.drawOval(skia.Rect.MakeXYWH(ex - er * 0.95, ey - er * 1.3, er * 1.9, er * 2.6), _paint(A["skin"]))
+                        cv.restore()
+                        cv.drawLine(ex - er * 0.85, ey - er * 0.15, ex + er * 0.85, ey - er * 0.15, _paint(INK, lw, fill=False))
+                b = spec[1]
+                if b is not None:
+                    side = -1 if k == 0 else 1
+                    by = ey - A.get("brow_dy", 2.3 * er)
+                    bx_in, bx_out = ex - side * er * 0.4, ex + side * er * 1.1
+                    cv.drawLine(bx_in, by + b[0] * er, bx_out, by + b[1] * er, _paint(INK, lw * 1.5, fill=False))
+        elif blinking:
             for ex, ey in A["eyes"]:
                 r = A["eye_r"] * 1.25
                 cv.drawOval(skia.Rect.MakeXYWH(ex + pad - r, ey - r, 2 * r, 2 * r), _paint(A["skin"]))
                 cv.drawLine(ex + pad - r * 0.8, ey + r * 0.2, ex + pad + r * 0.8, ey + r * 0.2, _paint(INK, lw, fill=False))
         # mouth
-        kind = self._pick(self.mouth, t)
+        kind = spec[0] if emo else self._pick(self.mouth, t)
         talking = any(a <= t < b for a, b in self.talk)
         mx, my = A["mouth"][0] + pad, A["mouth"][1]
         mw = A["mouth_w"]
@@ -189,14 +237,46 @@ class Doll:
         return out, pad
 
 
-class DollScene:
-    """Full-frame B-roll: background photo (slow push-in) + animated dolls."""
+def radial_blur(img, strength, taps=10):
+    """Zoom blur around the centre (reference punch-in transition)."""
+    if strength < 0.004:
+        return img
+    H, W = img.shape[:2]
+    acc = np.zeros_like(img)
+    for k in range(taps):
+        s = 1 + strength * k / (taps - 1)
+        M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, s)
+        acc += cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    return acc / taps
 
-    def __init__(self, bg, dolls, t0, t1, push=0.04):
+
+class DollScene:
+    """Full-frame B-roll: background photo (slow push-in) + animated dolls; enters with a zoom-blur punch-in."""
+
+    def __init__(self, bg, dolls, t0, t1, push=0.04, punch=0.28, labels=(), foot=0.78):
         self.bg = np.asarray(Image.open(bg).convert("RGB")).astype(np.float32)
-        self.dolls, self.t0, self.t1, self.push = dolls, t0, t1, push
+        self.dolls, self.t0, self.t1, self.push, self.punch = dolls, t0, t1, push, punch
+        self.labels, self.foot = labels, foot  # labels: [(t0, t1, text, x_frac, y_frac)]
 
     def __call__(self, W, H, t):
+        img = self._frame(W, H, t)
+        from .anim import env
+        from .flagart import alpha_blit
+        from .text import speech_label
+        for a, b, text, xf, yf in self.labels:
+            o = env(t, a, b, 0.08)
+            if o > 0:
+                lab = speech_label(text, W * 0.04)
+                img = alpha_blit(img, lab, xf * W, yf * H, pop_scale(t, a, 0.18, 0.1), o)
+        q = (t - self.t0) / self.punch
+        if q < 1:
+            s = 1 + 0.35 * (1 - ease(q, "out"))
+            M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, s)
+            img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+            img = radial_blur(img, 0.25 * (1 - q) ** 1.5)
+        return img
+
+    def _frame(self, W, H, t):
         p = (t - self.t0) / max(1e-3, self.t1 - self.t0)
         bh, bw = self.bg.shape[:2]
         s = max(W / bw, H / bh) * (1 + self.push * ease(p, "linear"))
@@ -216,9 +296,10 @@ class DollScene:
                 if 0 <= t - b < 0.4:
                     bob -= math.sin(math.pi * (t - b) / 0.4) * 0.03 * H
             sq = 1 + 0.012 * math.sin((t + d.seed) * 5.2)
+            jit = sum(math.sin(t * 55 + d.seed) * 0.006 * W for a0, a1 in d.shakes if a0 <= t < a1)
             spr = cv2.resize(spr, (int(spr.shape[1] * sc), int(spr.shape[0] * sc * sq)), interpolation=cv2.INTER_AREA)
-            cx = d.x * W
-            foot = 0.93 * H
+            cx = d.x * W + jit
+            foot = self.foot * H
             # contact shadow
             sw = int(0.5 * hgt * sc)
             shadow = np.zeros((H, W), np.float32)

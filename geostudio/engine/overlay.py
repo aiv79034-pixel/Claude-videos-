@@ -47,14 +47,19 @@ class Layer:
         if self.reveal:
             r = self.reveal
             p = ease((t - r["t0"]) / max(1e-3, r["t1"] - r["t0"]), r.get("ease", "inout"))
-            if r.get("mode", "fade") == "grow":
+            if r.get("mode", "fade") == "grow" and p < 0.999 and a.max() > 0:
                 lat0, lon0 = r["origin"]
-                d = geo.haversine_km(lat0, lon0, frame["lat"], frame["lon"])
-                d = d + geo.fbm(frame["lat"], frame["lon"], 1.0, seed=hash(self.region.key) % 1000) * r.get("noise_km", 120)
+                ys, xs = np.nonzero(a > 0.001)
+                y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+                la, lo = frame["lat"][y0:y1, x0:x1], frame["lon"][y0:y1, x0:x1]
+                d = geo.haversine_km(lat0, lon0, la, lo)
+                d = d + geo.fbm(la, lo, 1.0, seed=sum(map(ord, self.region.key)) % 1000) * r.get("noise_km", 120)
                 R = p * r["radius_km"]
                 soft = r.get("soft_km", 60) + 0.002 * r["radius_km"]
-                g = np.clip((R - d) / soft, 0, 1)
-                front = np.clip(1 - np.abs(R - d) / (soft * 1.5), 0, 1) * (p < 0.999)
+                g = np.zeros_like(a)
+                g[y0:y1, x0:x1] = np.clip((R - d) / soft, 0, 1)
+                front = np.zeros_like(a)
+                front[y0:y1, x0:x1] = np.clip(1 - np.abs(R - d) / (soft * 1.5), 0, 1)
                 a = a * g
             else:
                 a = a * p
@@ -87,6 +92,18 @@ class Layer:
         a, front = self.alpha(frame, t)
         if a.max() < 0.003:
             return img
+        # work only inside the territory's screen bounding box (big speed-up for small countries)
+        ys, xs = np.nonzero(a > 0.002)
+        m = 8
+        y0, y1 = max(0, ys.min() - m), min(a.shape[0], ys.max() + m + 1)
+        x0, x1 = max(0, xs.min() - m), min(a.shape[1], xs.max() + m + 1)
+        sub = {k: (v[y0:y1, x0:x1] if isinstance(v, np.ndarray) and v.ndim >= 2 else v) for k, v in frame.items()}
+        sub["_off"] = (y0, x0)
+        img[y0:y1, x0:x1] = self._composite(sub, t, img[y0:y1, x0:x1], W, a[y0:y1, x0:x1],
+                                            None if front is None else front[y0:y1, x0:x1])
+        return img
+
+    def _composite(self, frame, t, img, W, a, front):
         col = self.fill(frame, t, img)
         # white silhouette flash at reveal
         if self.flash and self.reveal:
@@ -96,6 +113,8 @@ class Layer:
                 col = col * (1 - wf * 0.85) + 255 * wf * 0.85
         if self.hatch and t >= self.hatch["t0"]:
             yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+            oy, ox = frame.get("_off", (0, 0))
+            yy, xx = yy + oy, xx + ox
             k = max(6, W // 60)
             stripes = (((xx + yy + int(t * 40)) // k) % 2).astype(np.float32)
             hp = min(1.0, (t - self.hatch["t0"]) * 4)
@@ -108,7 +127,7 @@ class Layer:
                 col = col + 70 * q
         out = img * (1 - (a * op)[..., None]) + col * (a * op)[..., None]
         if front is not None and self.front_glow:
-            fr = (front * self.region.coverage(frame))[..., None]
+            fr = (front * self.region.coverage(frame) * (a > 0.001))[..., None]
             out = out + fr * 120
         if self.border > 0:
             out = draw_border(out, a, W, self.border)

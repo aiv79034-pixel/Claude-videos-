@@ -266,7 +266,7 @@ def build(W, H):
     tcl = at("claiming", 13)
     K += [Key(t13 + 0.75, 47.8, 6.0, 1.15, ease="inout"),
           Key(tcl, 48.0, 5.6, 1.0),
-          Key(line_t(14) - 0.05, 47.6, 6.4, 0.95)]
+          Key(line_t(14) - 0.38, 47.6, 6.4, 0.95)]
     hat = dict(color=(225, 40, 40))
     for i, c in enumerate(["CHE", "BEL", "LUX"]):
         t0 = tmu + 0.15 * i
@@ -298,8 +298,26 @@ def build(W, H):
                            emotions=[(0, "angry")], shakes=[(tdi - 0.1, DUR)], poses=[(0, "point")]))
     sh.append((tdi, 0.5, 0.008))
 
+    # character punchline scene (ChatGPT artwork, animated here): cut with zoom-blur on line 14
+    cuts = []
+    if os.path.exists(os.path.join(ROOT, "assets", "dolls", "french_doll.png")):
+        from engine.dolls import Doll, DollScene
+        tcr = at("creating", 14)
+        tbo = at("border", 14)
+        de_d = Doll(os.path.join(ROOT, "assets/dolls/german_doll.png"), 0.29, 0.33, t_in=t14 + 0.05,
+                    emotions=[(0, "smug"), (tcr + 0.3, "angry"), (tdi - 0.15, "shout")],
+                    arms=[(0, "hips"), (tcr + 0.3, "point")], look=[(0, (0.5, 0))], shakes=[(tdi - 0.1, DUR)],
+                    bounces=[t14 + 0.6])
+        fr_d = Doll(os.path.join(ROOT, "assets/dolls/french_doll.png"), 0.71, 0.33, t_in=t14 + 0.15, flip=True,
+                    emotions=[(0, "neutral"), (tcr, "angry"), (tbo, "shout")], point_dir=-1,
+                    arms=[(0, "down"), (tcr, "point")], look=[(0, (-0.5, 0))], shakes=[(tdi - 0.1, DUR)])
+        labels = [(tcr + 0.05, tbo, "This side is mine!", 0.31, 0.415), (tcr + 0.85, DUR, "Non! Mine!", 0.71, 0.415),
+                  (tbo + 0.05, DUR, "Nein!", 0.29, 0.415)]
+        cuts.append((t14, DUR + 1, DollScene(os.path.join(ROOT, "assets/scenes/border_checkpoint.png"), [de_d, fr_d],
+                                             t14, DUR, labels=labels)))
+        K.append(Key(t14 - 0.02, 47.6, 6.4, 0.7, ease="in"))  # punch toward the camera right before the cut
     cap = Captions(chunk_captions(WORDS["words"]), W, H)
-    return Scene(W, H, DUR, Camera(K, sh), L, A, LB, CN, cap)
+    return Scene(W, H, DUR, Camera(K, sh), L, A, LB, CN, cap, cuts=cuts)
 
 
 def sound_cues():
