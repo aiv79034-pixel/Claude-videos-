@@ -19,3 +19,10 @@ artwork in ChatGPT from `REQUIRED_IMAGE_PROMPTS.md`; the engine animates it:
 - animation: gentle idle bob (1-2 % height), squash on beats, contact shadow ellipse, look direction,
   mouth shapes (closed smile, open talk, O, frown, grit), arms (down, wave, point, hips, shrug)
 - entry: zoom-blur punch-in from the map; exit: hard stop on the last word or zoom-blur back to the globe
+
+### Lessons from the first delivery (languages video)
+- ChatGPT may return dolls with NO eyes as well as no mouth: set `"draw_eyes": true` in the sidecar JSON; the engine
+  draws reference-style black oval eyes with a highlight, blinks, emotion brows (`DOLL_EMOTIONS`).
+- Layout that matches the references: doll height 0.33 H, feet at 0.78 H (captions stay below the dolls),
+  speech labels at ~0.415 H above each head, dolls at x = 0.29 / 0.71 W facing each other (`flip=True`, `point_dir`).
+- Measure anchors by sampling the face skin mask (see the JSON files) and check with a still before rendering.

@@ -6,8 +6,10 @@
   the same reference (similarity 0.96) -> ffmpeg **atempo** (WSOLA) to the reference pace -> comma pauses
   -> long-term spectrum EQ match to the source clip. Rubberband/PSOLA pitch shifting was tested and rejected
   (similarity drops to 0.75-0.84).
-- Pace targets (measured on the 7 references): 3.2 words/s inside a sentence, 0.45 s between sentences,
-  0.30 s at commas -> ~2.6-2.7 words/s overall. Approved by the director.
+- Pace targets (measured on the 7 references): 3.2 words/s inside a sentence, 0.52 s between sentences,
+  0.30 s at commas -> ~2.6-2.75 words/s overall (refs 2.38-2.77). Approved by the director.
+- Captions and word anchors use the SCRIPT text; Whisper only supplies timing (`narration.align_to_script`),
+  because Whisper sometimes mishears ("of Central and" -> "substantial in").
 - Each line: up to 3 takes, Whisper transcript must match (WER 0), keep the most similar take
   (`lines/report.json`). Write numbers as words, one sentence (or clause ending in a comma) per line.
 

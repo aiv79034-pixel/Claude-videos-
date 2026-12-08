@@ -66,10 +66,49 @@ def word_times(wav, spans):
     return words
 
 
+def _norm(w):
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def align_to_script(heard, spans):
+    """Captions/anchors must use the SCRIPT text (Whisper can mishear). Script words are aligned to the
+    heard words line by line (difflib); matched words take Whisper's times, unmatched ones are interpolated
+    between their neighbours (or spread across the line span)."""
+    import difflib
+    out = []
+    for ln, (a, b, text) in enumerate(spans, 1):
+        sw = text.split()
+        hw = [w for w in heard if w[3] == ln]
+        sm = difflib.SequenceMatcher(a=[_norm(x) for x in sw], b=[_norm(x[2]) for x in hw], autojunk=False)
+        times = [None] * len(sw)
+        for blk in sm.get_matching_blocks():
+            for k in range(blk.size):
+                h = hw[blk.b + k]
+                times[blk.a + k] = (h[0], h[1])
+        # interpolate gaps
+        i = 0
+        while i < len(sw):
+            if times[i] is None:
+                j = i
+                while j < len(sw) and times[j] is None:
+                    j += 1
+                t0 = times[i - 1][1] if i > 0 else a
+                t1 = times[j][0] if j < len(sw) else b
+                n = j - i
+                for k in range(n):
+                    times[i + k] = (t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n)
+                i = j
+            else:
+                i += 1
+        out += [[round(t[0], 3), round(t[1], 3), w, ln] for w, t in zip(sw, times)]
+    return out
+
+
 def build(project_dir, gaps=None):
     spans, dur = assemble(os.path.join(project_dir, "lines"), os.path.join(project_dir, "script.txt"),
                           os.path.join(project_dir, "voice.wav"), gaps=gaps)
-    words = word_times(os.path.join(project_dir, "voice.wav"), spans)
+    heard = word_times(os.path.join(project_dir, "voice.wav"), spans)
+    words = align_to_script(heard, spans)
     data = dict(duration=round(dur, 3), lines=spans, words=words)
     json.dump(data, open(os.path.join(project_dir, "words.json"), "w"), indent=1)
     return data
@@ -78,7 +117,10 @@ def build(project_dir, gaps=None):
 def find_word(data, word, line=None, nth=0):
     """Time of the n-th occurrence of `word` (optionally inside a line). Returns (start, end)."""
     w = re.sub(r"[^a-z0-9]", "", word.lower())
-    hits = [x for x in data["words"] if re.sub(r"[^a-z0-9]", "", x[2].lower()) == w and (line is None or x[3] == line)]
+    def match(tok):
+        parts = [re.sub(r"[^a-z0-9]", "", p.lower()) for p in re.split(r"[-\u2013\u2014]", tok)]
+        return re.sub(r"[^a-z0-9]", "", tok.lower()) == w or w in parts
+    hits = [x for x in data["words"] if match(x[2]) and (line is None or x[3] == line)]
     if not hits:
         raise KeyError(f"word '{word}' not found (line {line})")
     return hits[nth][0], hits[nth][1]
