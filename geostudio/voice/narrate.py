@@ -29,9 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SR = 44100
 SRC_PITCH_HZ = 115.8        # measured on narrator_source.mp3
-SRC_SENT_WPS = 2.85         # words/s from first to last word of a sentence (source median 2.72)
+SRC_SENT_WPS = 3.2          # words/s inside a sentence, median of the 7 reference videos (3.18)
 SRC_F0_ST = 4.43            # pitch expressiveness (std, semitones)
-COMMA_PAUSE = 0.38
+COMMA_PAUSE = 0.30          # reference videos: 0.34 s median comma gap
 
 NUM = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
        "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "twenty": "20", "thirty": "30",
@@ -190,7 +190,7 @@ def main():
             e = wer(text, hyp)
             span = (ws[-1][1] - ws[0][0]) if len(ws) > 1 else len(w) / SR
             artic = len(norm(text)) / max(span, 0.3)
-            tempo = float(np.clip(SRC_SENT_WPS / artic, 0.78, 1.0))
+            tempo = float(np.clip(SRC_SENT_WPS / artic, 0.78, 1.12))
             pitch = 1.0
             w = atempo(w, SR, tempo)
             _, ws2 = transcribe(w, SR)
