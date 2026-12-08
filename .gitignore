@@ -17,3 +17,7 @@ videos/*/lines_bak/
 
 # geostudio: local reference copies, extracted frames/audio
 geostudio/refs/
+geostudio/data/
+geostudio/projects/*/lines/
+geostudio/projects/*/out/
+geostudio/projects/*/*.log
