@@ -65,12 +65,12 @@ def build(W, H):
     t_l1 = 0.0
     K += [Key(0.0, 36, -26, GLOBE * 1.04, sy=SY),
           Key(line_t(2) - 0.05, 42, -2, GLOBE * 0.88, ease="linear", sy=SY)]
-    greet = [("DE", 51, 10.3, "Hallo!"), ("FR", 46.6, 2.4, "Bonjour!"), ("ES", 40.2, -3.7, "¡Hola!"),
-             ("PT", 39.6, -8.0, "Olá!"), ("GB", 53.0, -1.8, "Hello!")]
+    greet = [("DE", 52.0, 13.0, "Hallo!"), ("FR", 46.0, 2.0, "Bonjour!"), ("ES", 39.5, -3.0, "¡Hola!"),
+             ("PT", 39.0, -11.5, "Olá!"), ("GB", 55.0, -3.5, "Hello!")]
     t_country = at("country", 1)
     t_lang = at("language", 1)
     for i, (c, la, lo, word) in enumerate(greet):
-        A.append(FlagActor(c, [(0, la, lo)], t_country + i * 0.1, line_t(2) + 0.05, size=0.06, alt_ref=GLOBE,
+        A.append(FlagActor(c, [(0, la, lo)], t_country + i * 0.1, line_t(2) + 0.05, size=0.048, alt_ref=GLOBE,
                            zoom_exp=0.0, emotions=[(0, "happy")],
                            says=[(t_lang + i * 0.12, line_t(2) - 0.1, word)] if c in ("DE", "ES", "GB") else []))
 
@@ -158,7 +158,8 @@ def build(W, H):
     tca = at("Canada", 6)
     taf = at("Africa", 6)
     K += [Key(tf + 0.25, 40.0, -30.0, GLOBE * 0.7, sy=SY),
-          Key(tca + 0.2, 50.0, -66.0, GLOBE * 0.5, sy=SY),
+          Key(tca - 0.1, 50.0, -68.0, GLOBE * 0.5, sy=SY),
+          Key(taf - 0.35, 49.0, -66.0, GLOBE * 0.52, sy=SY),
           Key(taf - 0.1, 25.0, -20.0, GLOBE * 0.66, sy=SY),
           Key(taf + 0.5, 6.0, 8.0, GLOBE * 0.52, sy=SY),
           Key(line_t(7) - 0.05, 9.0, 10.0, GLOBE * 0.5, sy=SY)]
@@ -166,7 +167,7 @@ def build(W, H):
     A.append(FlagActor("FR", [(0, 46.6, 2.4)], tf - 0.05, line_t(7), size=0.07, alt_ref=GLOBE * 0.6, zoom_exp=0.25,
                        emotions=[(0, "happy"), (taf, "celebrate")], poses=[(0, "wave"), (taf, "up")]))
     L.append(Layer(Region.of(["CAN"], clip=QUEBEC), flag="FR",
-                   reveal=dict(t0=tca - 0.05, t1=tca + 0.7, mode="grow", origin=(46.8, -71.2), radius_km=1900, noise_km=120)))
+                   reveal=dict(t0=tca - 0.35, t1=tca + 0.35, mode="grow", origin=(46.8, -71.2), radius_km=1900, noise_km=120)))
     A.append(FlagActor("CA", [(0, 56.0, -100.0)], tca + 0.1, line_t(7), size=0.06, alt_ref=GLOBE * 0.5, zoom_exp=0.2,
                        emotions=[(0, "confused")], says=[(tca + 0.3, taf, "Pardon?")]))
     for i, c in enumerate(FRANCO_AFRICA):
@@ -192,7 +193,7 @@ def build(W, H):
     arab = Region.of(ARABIC)
     L.append(Layer(arab, color=(18, 150, 82), reveal=dict(t0=tun + 0.1, t1=tpg + 0.2, mode="grow", origin=(30.5, -9.8),
                                                          radius_km=7400, noise_km=260, ease="linear"), border=1.0))
-    LB.append(PlaceLabel("Atlantic Ocean", 27.0, -19.5, tatl - 0.1, line_t(8) - 0.1))
+    LB.append(PlaceLabel("Atlantic Ocean", 31.5, -12.5, tatl - 0.1, tpg + 0.3))
     LB.append(PlaceLabel("Persian Gulf", 27.2, 51.5, tpg - 0.15, line_t(8) + 0.2))
 
     # ---------------- L8: suspense - globe spins, 'one country'

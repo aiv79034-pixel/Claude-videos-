@@ -247,7 +247,7 @@ def mix(voice_wav, cues, duration, out_wav, music=None, music_gain_db=-17.0, mus
         fx = fx[:n]
         mixm = voice + mus + fx * 0.5
         # subtle width: tiny decorrelated side from music/fx only (references are near-mono)
-        side = signal.lfilter([1, 0, 0, 0, 0, -1], [1], (mus + fx * 0.5)) * 0.06
+        side = signal.lfilter([1, 0, 0, 0, 0, -1], [1], (mus + fx * 0.5)) * 0.32
         st = np.stack([mixm + side, mixm - side], 1)
         raw = os.path.join(d, "raw.wav")
         sf.write(raw, st.astype(np.float32), SR)
