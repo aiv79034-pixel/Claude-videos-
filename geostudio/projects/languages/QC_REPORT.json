@@ -1,0 +1,43 @@
+{
+ "loudness_lufs": -14.6,
+ "true_peak_dbtp": -1.0,
+ "score_loudness": 100.0,
+ "camera_moving_share": 0.51,
+ "longest_still_s": 5.6,
+ "hard_cuts": [
+  63.1
+ ],
+ "globe_share": 0.61,
+ "score_camera_activity": 100,
+ "water_median": [
+  35.0,
+  98.0,
+  122.0
+ ],
+ "land_median_incl_overlays": [
+  128.0,
+  124.0,
+  88.0
+ ],
+ "bg_top": [
+  0.0,
+  67.0,
+  53.0
+ ],
+ "bg_bottom": [
+  0.0,
+  31.0,
+  59.0
+ ],
+ "score_water_colour": 84.6,
+ "score_background": 98.5,
+ "narration_wps": 2.73,
+ "score_pace": 100.0,
+ "needs_human_review": [
+  "globe realism",
+  "flag readability",
+  "transition feel",
+  "sound design taste",
+  "character consistency"
+ ]
+}

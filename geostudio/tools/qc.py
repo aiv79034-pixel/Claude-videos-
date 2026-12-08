@@ -16,7 +16,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "analysis"))
 
-REF = dict(lufs=-14.6, tp=-1.0, water=(34, 103, 135)  # same-method median of refs r2 (36,111,131) & r7 (24,80,145), land=(95, 104, 57), bg_top=(0, 67, 52), bg_bot=(0, 28, 56),
+# water: same-method median of refs r2 (36,111,131) & r7 (24,80,145); bg: r7 corners (0,67,52)/(0,30,58)
+REF = dict(lufs=-14.6, tp=-1.0, water=(34, 103, 135), land=(95, 104, 57), bg_top=(0, 67, 52), bg_bot=(0, 30, 58),
            wps=(2.38, 2.77), moving=(0.40, 0.70), still_max=4.0, cap_y=0.803)
 
 
