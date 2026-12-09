@@ -1,0 +1,393 @@
+// GeoShorts WebGL2 renderer: photoreal Earth + map in ONE continuous 3D space.
+// Each pixel casts a ray from the perspective camera into the unit sphere -> lon/lat -> the finest baked
+// texture that is not minified (LOD), then the country overlay (fills, borders, shrink fronts, growth
+// masks, flag fills, white flash) is applied on the ground, so everything stays attached during rotation,
+// dives and zooms. Outside the sphere: reference backdrop (teal -> navy) + halo + thin cyan rim.
+import { pose } from './camera.js';
+
+const MAXREG = 4, PAL_W = 2048, PAL_ROWS = 8, MAXFLAGS = 24;
+
+const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
+
+const FS = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2DArray;
+in vec2 uv; out vec4 o;
+uniform vec2 res; uniform vec3 camP, camF, camR, camU; uniform float fpx, camC, time;
+uniform sampler2D gTex; uniform highp usampler2D gOv;
+uniform sampler2D rTex0, rTex1, rTex2, rTex3; uniform highp usampler2D rOv0, rOv1, rOv2, rOv3;
+uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; uniform vec2 gSize;
+uniform highp sampler2D pal; uniform sampler2DArray flags;
+uniform float baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
+uniform vec3 bgTop, bgMid, bgBot, haloCol, rimCol;
+const float PI = 3.14159265358979;
+
+vec4 P(int id, int row){ return texelFetch(pal, ivec2(id, row), 0); }
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float a=0.5, s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p*=2.03; a*=0.5; } return s; }
+
+// overlay sample: id (16 bit) + distance km
+void ovAt(highp usampler2D t, vec2 sz, vec2 tc, out int id, out float dkm){
+  ivec2 q = ivec2(clamp(tc*sz, vec2(0.), sz-1.));
+  uvec4 v = texelFetch(t, q, 0);
+  id = int(v.r) | (int(v.g) << 8);
+  dkm = float(v.b | (v.a << 8)) * 0.1;
+}
+// bilinear distance (smooth fronts) - manual since integer textures cannot be filtered
+float distLin(highp usampler2D t, vec2 sz, vec2 tc){
+  vec2 f = tc*sz - 0.5; vec2 i = floor(f); vec2 w = f - i;
+  ivec2 a = ivec2(clamp(i, vec2(0.), sz-1.)), b = ivec2(clamp(i+1., vec2(0.), sz-1.));
+  uvec4 v00=texelFetch(t,a,0), v10=texelFetch(t,ivec2(b.x,a.y),0), v01=texelFetch(t,ivec2(a.x,b.y),0), v11=texelFetch(t,b,0);
+  float d00=float(v00.b|(v00.a<<8)), d10=float(v10.b|(v10.a<<8)), d01=float(v01.b|(v01.a<<8)), d11=float(v11.b|(v11.a<<8));
+  return mix(mix(d00,d10,w.x), mix(d01,d11,w.x), w.y)*0.1;
+}
+int ownerOf(int id){ return id==0 ? 0 : int(P(id,1).w); }
+
+vec3 background(vec2 fc, float rayMiss, float halo){
+  float y = fc.y / res.y;                          // 0 bottom .. 1 top
+  vec3 c = y > 0.5 ? mix(bgMid, bgTop, smoothstep(0.5, 1.0, y)) : mix(bgBot, bgMid, smoothstep(0.0, 0.5, y));
+  c = mix(c, haloCol, halo);
+  // faint stars
+  vec2 g = floor(fc / 3.0); float h = hash(g);
+  if (h > 0.9965) c += vec3(0.25) * (h - 0.9965) / 0.0035 * (0.4 + 0.6 * hash(g + 7.));
+  return c;
+}
+
+void main(){
+  vec2 fc = uv * res;
+  vec3 d = normalize(camF * fpx + camR * (fc.x - res.x*0.5) + camU * (fc.y - res.y*0.5));
+  float b = dot(camP, d);
+  float disc = b*b - camC;
+  // closest approach of ray to centre -> halo/rim outside the sphere
+  float tc = -b; vec3 cpt = camP + d * max(tc, 0.); float rc = length(cpt);
+  float pixAng = 1.0 / fpx;
+  if (disc < 0. || -b < 0.) {
+    float camDist = length(camP);
+    float e = (rc - 1.0) / max(camDist * pixAng, 1e-6);          // pixels outside the limb
+    float rPx = 1.0 / (camDist * pixAng);                          // globe radius in px (approx)
+    float halo = exp(-max(rc - 1.0, 0.) / 0.085) * 0.75 + exp(-max(rc-1.,0.)/0.022)*0.35;
+    vec3 c = background(fc, 1., clamp(halo, 0., 1.));
+    c += rimCol * exp(-e / max(rPx*0.010, 1.2)) * 0.85;            // thin cyan rim
+    o = vec4(c, 1.); return;
+  }
+  float t = camC / (-b + sqrt(disc));                               // stable near-surface root
+  vec3 p = normalize(camP + d * t);
+  float lon = atan(p.x, p.z), lat = asin(clamp(p.y, -1., 1.));
+  float lonD = degrees(lon), latD = degrees(lat);
+  // pixel footprint on ground (radians of arc) for LOD
+  float mu = max(dot(p, -d), 1e-3);
+  float foot = t * pixAng / mu;
+  // ---------------- base texture (finest non-minified region, feathered) ----------------
+  vec2 gtc = vec2((lonD + 180.) / 360., (90. - latD) / 180.);
+  vec3 col = texture(gTex, vec2(gtc.x, gtc.y)).rgb;
+  int ovSrc = -1; vec2 ovTc = gtc; vec2 ovSz = gSize;
+  float gTexel = radians(360.) / gSize.x;
+  float bestTexel = gTexel;
+  for (int i = 0; i < ${MAXREG}; i++) {
+    if (i >= nReg) break;
+    vec4 bx = rBox[i];
+    vec2 rtc = vec2((lonD - bx.x) / (bx.y - bx.x), (bx.w - latD) / (bx.w - bx.z));
+    if (rtc.x < 0. || rtc.x > 1. || rtc.y < 0. || rtc.y > 1.) continue;
+    float texel = radians(bx.y - bx.x) / rSize[i].x;
+    if (texel > bestTexel) continue;
+    // LOD weight: use region when its texel is not much smaller than the pixel footprint
+    float lod = smoothstep(0.12, 0.35, texel / foot);
+    vec2 ed = min(rtc, 1. - rtc) * rSize[i];
+    float feather = smoothstep(0., 40., min(ed.x, ed.y));
+    float w = lod * feather;
+    if (w <= 0.) continue;
+    vec3 rc3 = i==0 ? texture(rTex0, rtc).rgb : i==1 ? texture(rTex1, rtc).rgb : i==2 ? texture(rTex2, rtc).rgb : texture(rTex3, rtc).rgb;
+    col = mix(col, rc3, w);
+    if (w > 0.5) { ovSrc = i; ovTc = rtc; ovSz = rSize[i]; bestTexel = texel; }
+  }
+  // ---------------- overlay ----------------
+  int id; float dk;
+  if (ovSrc == 0) ovAt(rOv0, ovSz, ovTc, id, dk); else if (ovSrc == 1) ovAt(rOv1, ovSz, ovTc, id, dk);
+  else if (ovSrc == 2) ovAt(rOv2, ovSz, ovTc, id, dk); else if (ovSrc == 3) ovAt(rOv3, ovSz, ovTc, id, dk);
+  else ovAt(gOv, ovSz, ovTc, id, dk);
+  float dl = ovSrc == 0 ? distLin(rOv0, ovSz, ovTc) : ovSrc == 1 ? distLin(rOv1, ovSz, ovTc) : ovSrc == 2 ? distLin(rOv2, ovSz, ovTc) : ovSrc == 3 ? distLin(rOv3, ovSz, ovTc) : distLin(gOv, ovSz, ovTc);
+  float kmPerPx = foot * 6371.0;
+  vec3 base = col;
+  float baseL = dot(base, vec3(0.299, 0.587, 0.114));
+  if (id > 0) {
+    vec4 fill = P(id, 0), p1 = P(id, 1), grow = P(id, 2), take = P(id, 3), fl = P(id, 4), fb = P(id, 5), fx = P(id, 6);
+    float shrinkKm = p1.x;
+    // effective edge distance (km). Interior distance shrinks the region from every border/coast.
+    float edge = dl - shrinkKm;
+    float aa = kmPerPx * 0.9;
+    float inside = smoothstep(-aa, aa, edge);
+    // region growth mask (seeded, noisy front)
+    float gm = 1.0;
+    if (grow.z >= 0.) {
+      vec3 sp = vec3(cos(radians(grow.y))*sin(radians(grow.x)), sin(radians(grow.y)), cos(radians(grow.y))*cos(radians(grow.x)));
+      float gd = acos(clamp(dot(sp, p), -1., 1.)) * 6371.0;
+      float n = (fbm(vec2(lonD, latD) * fx.x + 3.7) - 0.5) * grow.w;
+      gm = smoothstep(grow.z + aa*1.5, grow.z - aa*1.5, gd + n);
+    }
+    vec4 c4 = fill;                    // c4.a = fill opacity
+    // takeover colour inside growth mask (territory changes hands progressively)
+    if (take.a > 0.) { c4.rgb = mix(c4.rgb, take.rgb, gm * step(0.0, grow.z)); c4.a = mix(c4.a, take.a, gm); }
+    else c4.a *= gm;
+    // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
+    vec3 tint = c4.rgb * (0.30 + 0.80 * baseL / 0.36);   // calibrated: median output ~= palette colour
+    float a = c4.a * inside * fillMix;
+    // flag fill (cloth ripple shading)
+    if (fl.x >= 0. && fl.y > 0.) {
+      vec2 ftc = vec2((lonD - fb.x) / (fb.y - fb.x), (fb.w - latD) / (fb.w - fb.z));
+      float wave = sin(ftc.x * 9.0 - time * 3.2 + ftc.y * 2.0) * fl.z;
+      ftc.y += wave * 0.012;
+      vec3 fcol = texture(flags, vec3(clamp(ftc, 0., 1.), fl.x)).rgb;
+      fcol *= 0.90 + 0.10 * (0.5 + 0.5 * sin(ftc.x * 9.0 - time * 3.2 + ftc.y * 2.0 + 1.2)) ;
+      fcol = mix(fcol, fcol * (0.75 + 0.5 * baseL / 0.42), 0.25);
+      tint = mix(tint, fcol, fl.y); a = max(a, fl.y * inside * gm);
+    }
+    col = mix(col, tint, clamp(a, 0., 1.));
+    // white silhouette flash (polygon appearance)
+    col = mix(col, vec3(0.96, 0.97, 0.98), p1.y * inside * max(gm, 0.0));
+    // borders: thin white line at the (shrunk) edge if this feature has a visible owner border
+    float bA = max(p1.z, baseBorder * step(float(id), 999.5));
+    if (bA > 0.) {
+      float wPx = borderPx;
+      float lineD = abs(edge) / max(kmPerPx, 1e-6);
+      float line = 1.0 - smoothstep(wPx * 0.5, wPx * 0.5 + 1.0, lineD);
+      // merged features (same owner on both sides) hide their shared border: check neighbours
+      if (line > 0. && shrinkKm <= 0.) {
+        float off = max(wPx + 1.5, 1.5) * kmPerPx / 6371.0;   // radians
+        int own = ownerOf(id); bool real = false;
+        for (int k = 0; k < 4; k++) {
+          vec2 dd = k==0 ? vec2(1,0) : k==1 ? vec2(-1,0) : k==2 ? vec2(0,1) : vec2(0,-1);
+          float lo2 = lonD + degrees(dd.x * off / max(cos(lat), 0.05)), la2 = latD + degrees(dd.y * off);
+          vec2 tc2 = ovSrc >= 0 ? vec2((lo2 - rBox[ovSrc].x) / (rBox[ovSrc].y - rBox[ovSrc].x), (rBox[ovSrc].w - la2) / (rBox[ovSrc].w - rBox[ovSrc].z))
+                                : vec2((lo2 + 180.) / 360., (90. - la2) / 180.);
+          int id2; float d2;
+          if (ovSrc == 0) ovAt(rOv0, ovSz, tc2, id2, d2); else if (ovSrc == 1) ovAt(rOv1, ovSz, tc2, id2, d2);
+          else if (ovSrc == 2) ovAt(rOv2, ovSz, tc2, id2, d2); else if (ovSrc == 3) ovAt(rOv3, ovSz, tc2, id2, d2);
+          else ovAt(gOv, ovSz, tc2, id2, d2);
+          if (ownerOf(id2) != own) real = true;
+        }
+        if (!real) line = 0.;
+      }
+      col = mix(col, vec3(0.97), line * bA * 0.92);
+    }
+  }
+  // ---------------- globe shading: limb darkening, haze, soft key light ----------------
+  vec3 L = normalize(camR * -0.45 + camU * 0.55 - camF * 0.75);
+  float diff = clamp(dot(p, L), 0., 1.);
+  float limb = pow(mu, 0.45);
+  float globeness = smoothstep(0.02, 0.6, length(camP) - 1.0);    // shading only when the globe is visible
+  vec3 lit = col * mix(1.0, (0.62 + 0.48 * diff) * mix(0.55, 1.0, limb), globeness);
+  vec3 haze = vec3(0.30, 0.62, 0.78);
+  lit = mix(lit, haze, globeness * pow(1. - mu, 3.0) * 0.55);
+  lit *= exposure;
+  // map vignette (very light)
+  vec2 q = uv - 0.5; lit *= 1.0 - vignette * dot(q, q) * 1.6;
+  o = vec4(lit, 1.);
+}`;
+
+// composite: accumulate subframes (scene + world canvas), then present
+const FS_ACC = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o;
+uniform sampler2D scene, layer; uniform float w; uniform float useScene;
+void main(){ vec4 l = texture(layer, vec2(uv.x, 1.-uv.y));
+  vec3 s = useScene > 0.5 ? texture(scene, uv).rgb : vec3(0.);
+  vec3 c = s * (1. - l.a) + l.rgb;  // layer is premultiplied
+  o = vec4(c * w, w); }`;
+const FS_OUT = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D acc, hud;
+uniform float radial; uniform vec2 rc;
+void main(){
+  vec3 c = texture(acc, uv).rgb;
+  if (radial > 0.) {               // extra radial zoom blur (zoom-through punches)
+    vec3 s = vec3(0.); for (int i = 0; i < 16; i++) { float k = 1. - radial * float(i) / 15.; s += texture(acc, rc + (uv - rc) * k).rgb; }
+    c = s / 16.;
+  }
+  vec4 h = texture(hud, vec2(uv.x, 1.-uv.y));
+  o = vec4(c * (1. - h.a) + h.rgb, 1.); }`;
+
+function sh(gl, type, src) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src.split('\n').map((l, i) => (i + 1) + ': ' + l).join('\n'));
+  return s;
+}
+function prog(gl, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl, gl.FRAGMENT_SHADER, fs));
+  gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); const nm = info.name.replace('[0]', ''); u[nm] = gl.getUniformLocation(p, info.name); }
+  return { p, u };
+}
+async function loadImage(url) {
+  const r = await fetch(url); const b = await r.blob(); return await createImageBitmap(b, { imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+}
+const hex = (h) => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+
+export class GlobeRenderer {
+  constructor(canvas, W, H) {
+    this.W = W; this.H = H;
+    canvas.width = W; canvas.height = H;
+    const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, alpha: false });
+    if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('no float fbo');
+    this.floatLinear = !!gl.getExtension('OES_texture_float_linear'); gl.getExtension('EXT_float_blend');
+    this.gl = gl;
+    this.main = prog(gl, FS); this.acc = prog(gl, FS_ACC); this.out = prog(gl, FS_OUT);
+    const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    this.palData = new Float32Array(PAL_W * PAL_ROWS * 4);
+    this.palTex = this.tex2d(PAL_W, PAL_ROWS, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST);
+    this.sceneFbo = this.fbo(gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE);
+    this.accFbo = this.fbo(gl.RGBA32F, gl.RGBA, gl.FLOAT);
+    this.layerTex = this.tex2d(W, H, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.LINEAR);
+    this.hudTex = this.tex2d(W, H, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.LINEAR);
+    this.regions = [];
+    this.params = {
+      baseBorder: 0, borderPx: 1.6, fillMix: 1, exposure: 1.0, vignette: 0.10,
+      bgTop: '#004133', bgMid: '#0d4f55', bgBot: '#001d39', halo: '#1a6a78', rim: '#8fe6f2'
+    };
+    this.resetPalette();
+  }
+  tex2d(w, h, ifmt, fmt, type, data, filt) {
+    const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+  fbo(ifmt, fmt, type) {
+    const gl = this.gl; const lin = type !== gl.FLOAT || this.floatLinear;
+    const t = this.tex2d(this.W, this.H, ifmt, fmt, type, null, lin ? gl.LINEAR : gl.NEAREST);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { f, t };
+  }
+  async loadRGB(url, wrapS) {
+    const gl = this.gl, img = await loadImage(url);
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS || gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return { t, w: img.width, h: img.height };
+  }
+  async loadOv(url) {
+    // RGBA8 overlay -> integer texture. Bytes must stay exact (alpha carries distance bits), so the
+    // ImageBitmap is decoded without premultiplication / colour conversion and uploaded directly.
+    const gl = this.gl, img = await loadImage(url);
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8UI, img.width, img.height, 0, gl.RGBA_INTEGER, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    return { t, w: img.width, h: img.height };
+  }
+  async load(base, manifest) {
+    const gl = this.gl;
+    this.manifest = manifest;
+    this.g = await this.loadRGB(base + 'globe.jpg', gl.REPEAT);
+    this.gov = await this.loadOv(base + 'globe_ov.png');
+    // finest first
+    const regs = manifest.regions.slice().sort((a, b) => ((a.bbox[1] - a.bbox[0]) / a.size[0]) - ((b.bbox[1] - b.bbox[0]) / b.size[0]));
+    for (const r of regs.slice(0, MAXREG)) {
+      this.regions.push({ r, tex: await this.loadRGB(base + r.name + '.jpg'), ov: await this.loadOv(base + r.name + '_ov.png') });
+    }
+  }
+  async loadFlags(urls) {
+    // texture array of flags (index = position in urls), each resampled to 600x400
+    const gl = this.gl, FW = 600, FH = 400;
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t);
+    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, FW, FH, Math.max(urls.length, 1), 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const c = new OffscreenCanvas(FW, FH), x = c.getContext('2d');
+    for (let i = 0; i < urls.length; i++) {
+      const img = await loadImage(urls[i]); x.clearRect(0, 0, FW, FH); x.drawImage(img, 0, 0, FW, FH);
+      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, FW, FH, 1, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    }
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    this.flagTex = t;
+  }
+  // ---------------- palette ----------------
+  resetPalette() {
+    this.palData.fill(0);
+    for (let id = 0; id < PAL_W; id++) {
+      this.setPal(id, 1, [0, 0, 0, id]);        // owner = self
+      this.setPal(id, 2, [0, 0, -1, 0]);        // no growth mask
+      this.setPal(id, 4, [-1, 0, 0, 0]);        // no flag
+      this.setPal(id, 6, [0.6, 0, 0, 0]);       // growth noise frequency
+    }
+  }
+  setPal(id, row, v) { const o = (row * PAL_W + id) * 4; this.palData[o] = v[0]; this.palData[o + 1] = v[1]; this.palData[o + 2] = v[2]; this.palData[o + 3] = v[3]; }
+  uploadPalette() {
+    const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, this.palTex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, PAL_W, PAL_ROWS, gl.RGBA, gl.FLOAT, this.palData);
+  }
+  // ---------------- drawing ----------------
+  bindTex(unit, target, t, loc) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(target, t); gl.uniform1i(loc, unit); }
+  drawScene(cam, time) {
+    const gl = this.gl, u = this.main.u, P = this.params;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.sceneFbo.f); gl.viewport(0, 0, this.W, this.H);
+    gl.useProgram(this.main.p);
+    gl.uniform2f(u.res, this.W, this.H);
+    gl.uniform3fv(u.camP, cam.P); gl.uniform3fv(u.camF, cam.f); gl.uniform3fv(u.camR, cam.r); gl.uniform3fv(u.camU, cam.u);
+    gl.uniform1f(u.fpx, cam.fpx); gl.uniform1f(u.camC, cam.c); gl.uniform1f(u.time, time);
+    this.bindTex(0, gl.TEXTURE_2D, this.g.t, u.gTex); this.bindTex(1, gl.TEXTURE_2D, this.gov.t, u.gOv);
+    gl.uniform2f(u.gSize, this.gov.w, this.gov.h);
+    const boxes = new Float32Array(16), sizes = new Float32Array(8);
+    for (let i = 0; i < MAXREG; i++) {
+      const R = this.regions[i] || this.regions[0];
+      if (R) {
+        this.bindTex(2 + i, gl.TEXTURE_2D, R.tex.t, u['rTex' + i]); this.bindTex(6 + i, gl.TEXTURE_2D, R.ov.t, u['rOv' + i]);
+        boxes.set([R.r.bbox[0], R.r.bbox[1], R.r.bbox[2], R.r.bbox[3]], i * 4); sizes.set([R.ov.w, R.ov.h], i * 2);
+      } else {
+        this.bindTex(2 + i, gl.TEXTURE_2D, this.g.t, u['rTex' + i]); this.bindTex(6 + i, gl.TEXTURE_2D, this.gov.t, u['rOv' + i]);
+      }
+    }
+    gl.uniform4fv(u.rBox, boxes); gl.uniform2fv(u.rSize, sizes); gl.uniform1i(u.nReg, this.regions.length);
+    this.bindTex(10, gl.TEXTURE_2D, this.palTex, u.pal);
+    if (!this.flagTex) { this.flagTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.flagTex);
+      gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, 1, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
+    this.bindTex(11, gl.TEXTURE_2D_ARRAY, this.flagTex, u.flags);
+    gl.uniform1f(u.baseBorder, P.baseBorder); gl.uniform1f(u.borderPx, P.borderPx * this.W / 1080);
+    gl.uniform1f(u.fillMix, P.fillMix); gl.uniform1f(u.exposure, P.exposure); gl.uniform1f(u.vignette, P.vignette);
+    gl.uniform3fv(u.bgTop, hex(P.bgTop)); gl.uniform3fv(u.bgMid, hex(P.bgMid)); gl.uniform3fv(u.bgBot, hex(P.bgBot));
+    gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  beginFrame() {
+    const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.accFbo.f); gl.viewport(0, 0, this.W, this.H);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+  // add one subframe: scene (if drawn) + world layer canvas, weight w
+  accumulate(layerCanvas, w, useScene) {
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, this.layerTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layerCanvas);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.accFbo.f); gl.viewport(0, 0, this.W, this.H);
+    gl.useProgram(this.acc.p);
+    this.bindTex(0, gl.TEXTURE_2D, this.sceneFbo.t, this.acc.u.scene); this.bindTex(1, gl.TEXTURE_2D, this.layerTex, this.acc.u.layer);
+    gl.uniform1f(this.acc.u.w, w); gl.uniform1f(this.acc.u.useScene, useScene ? 1 : 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND);
+  }
+  present(hudCanvas, radial = 0, rc = [0.5, 0.5]) {
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, this.hudTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, hudCanvas);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.W, this.H);
+    gl.useProgram(this.out.p);
+    this.bindTex(0, gl.TEXTURE_2D, this.accFbo.t, this.out.u.acc); this.bindTex(1, gl.TEXTURE_2D, this.hudTex, this.out.u.hud);
+    gl.uniform1f(this.out.u.radial, radial); gl.uniform2f(this.out.u.rc, rc[0], 1 - rc[1]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+}
+export { pose };

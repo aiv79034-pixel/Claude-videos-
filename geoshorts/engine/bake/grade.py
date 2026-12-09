@@ -1,0 +1,52 @@
+"""Reference colour grade for satellite textures (calibrated on R1 0.0 s, R3 7.4 s, R2 2.6 s).
+
+Ocean: deep blue NASA bathymetry -> teal-cyan ramp, keeping the underwater relief (references show shelves,
+trenches and ridges clearly). Land: +saturation, warmer greens, lifted mids, crisper local contrast.
+Ice stays white-blue. All parameters are in GRADE so a look can be tuned in one place.
+"""
+import numpy as np
+from scipy import ndimage
+
+GRADE = dict(
+    ocean_deep=(8, 48, 68), ocean_mid=(20, 92, 116), ocean_shallow=(50, 140, 166),
+    ocean_gamma=0.85, ocean_detail=1.35,
+    land_sat=1.10, land_gain=1.30, land_gamma=0.72, land_warm=(1.0, 1.0, 1.16),
+    land_local_contrast=0.30, land_local_sigma=6.0,
+)
+
+
+def _lum(a):
+    return a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
+
+
+def grade(rgb, land, g=GRADE, px_scale=1.0):
+    """rgb uint8 HxWx3, land float HxW (1 = land, AA edges). px_scale: texels per ~1 km/px ref (sigma scaling)."""
+    a = rgb.astype(np.float32) / 255.0
+    L = _lum(a)
+    # ---------------- ocean ----------------
+    # normalise ocean luminance robustly over ocean pixels
+    om = land < 0.5
+    if om.any():
+        lo, hi = np.percentile(L[om], [2, 99.5])
+    else:
+        lo, hi = 0.05, 0.4
+    t = np.clip((L - lo) / max(hi - lo, 1e-3), 0, 1)
+    # boost bathymetric detail around a blurred mean
+    tb = ndimage.gaussian_filter(t, 3 * px_scale)
+    t = np.clip(tb + (t - tb) * g['ocean_detail'], 0, 1) ** g['ocean_gamma']
+    d, m, s = (np.array(c, np.float32) / 255 for c in (g['ocean_deep'], g['ocean_mid'], g['ocean_shallow']))
+    t3 = t[..., None]
+    ocean = np.where(t3 < 0.5, d + (m - d) * (t3 / 0.5), m + (s - m) * ((t3 - 0.5) / 0.5))
+    # ---------------- land ----------------
+    mean = L[..., None]
+    la = mean + (a - mean) * g['land_sat']
+    la = np.clip(la * g['land_gain'], 0, 1) ** g['land_gamma']
+    la = la * np.array(g['land_warm'], np.float32)
+    Lb = ndimage.gaussian_filter(_lum(la), g['land_local_sigma'] * px_scale)
+    la = la + ((_lum(la) - Lb) * g['land_local_contrast'])[..., None]
+    # keep ice / snow white-blue (high lum, low sat)
+    ice = np.clip((L - 0.78) / 0.12, 0, 1)[..., None]
+    la = la * (1 - ice) + (a * np.array([0.97, 0.99, 1.03])) * ice
+    w = np.clip(land, 0, 1)[..., None]
+    out = ocean * (1 - w) + la * w
+    return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
