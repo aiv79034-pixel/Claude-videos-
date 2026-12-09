@@ -172,7 +172,7 @@ def build(W, H):
     tli = at("Liechtenstein", 5)
     tfr = at("franc", 5)
     t6 = line_t(6)
-    K += [Key(tsw + 0.2, 46.9, 8.6, 0.45, ease="inout"), Key(tli, 47.1, 9.4, 0.2), Key(t6 - 0.05, 47.12, 9.5, 0.19)]
+    K += [Key(tsw + 0.2, 46.9, 8.6, 0.45, ease="inout"), Key(tli, 47.1, 9.4, 0.2), Key(end("franc", 5) - 0.2, 47.12, 9.5, 0.19)]
     L.append(Layer(Region.of(["CHE"]), flag="CH", reveal=dict(t0=tsw, t1=tsw + 0.05)))
     L.append(Layer(Region.of(["LIE"]), flag="CH", reveal=dict(t0=tli + 0.2, t1=tli + 0.25), pulse=[tli + 0.2]))
     A.append(FlagActor("CH", [(0, 46.9, 9.0)], tsw + 0.1, t6 + 0.3, size=0.08, alt_ref=0.3, zoom_exp=0.3,
@@ -187,7 +187,7 @@ def build(W, H):
     ttv = at("Tuvalu", 6)
     tsc = at("scattered", 6)
     t7 = line_t(7)
-    K += [Key(tau + 0.2, -15.0, 150.0, GLOBE * 0.72, sy=SY), Key(tsc, -6.0, 165.0, GLOBE * 0.66, sy=SY),
+    K += [Key(tau + 0.55, -15.0, 150.0, GLOBE * 0.72, sy=SY), Key(tsc, -6.0, 165.0, GLOBE * 0.66, sy=SY),
           Key(t7 - 0.05, -8.0, 168.0, GLOBE * 0.66, sy=SY)]
     L.append(Layer(Region.of(["AUS"]), flag="AU", reveal=dict(t0=tau - 0.05, t1=tau)))
     L.append(Layer(Region.of(["KIR", "NRU", "TUV"]), flag="AU", reveal=dict(t0=tki - 0.05, t1=tki)))
@@ -235,7 +235,7 @@ def build(W, H):
     t10 = line_t(10)
     ttw = at("twenty-one", 10) if any("twenty" in w[2].lower() for w in WORDS["words"]) else t10 + 1.5
     t11 = line_t(11)
-    K += [Key(teu + 0.4, 47.0, 12.0, 2.4, ease="inout"), Key(t11 - 0.05, 48.0, 13.0, 2.2)]
+    K += [Key(teu + 0.4, 47.0, 10.0, 2.6, ease="inout"), Key(ttw, 47.5, 13.0, 2.25), Key(t11 - 0.05, 48.5, 16.0, 1.95)]
     euro_layers = []
     for i, c in enumerate(EURO):
         t0 = ttw - 0.6 + 1.0 * i / len(EURO)
@@ -249,7 +249,7 @@ def build(W, H):
     tfr2 = at("France", 11)
     tit = at("Italy", 11)
     t12 = line_t(12)
-    K += [Key(tit + 0.3, 47.5, 9.0, 1.7)]
+    K += [Key(tde + 0.1, 48.5, 11.0, 1.8), Key(tit + 0.3, 46.5, 8.5, 1.6)]
     for iso, la, lo, tt in [("DE", 51.2, 10.4, tde), ("FR", 46.8, 2.5, tfr2), ("IT", 42.9, 12.6, tit)]:
         A.append(FlagActor(iso, [(0, la, lo)], tt, line_t(14), size=0.08, alt_ref=1.7, zoom_exp=0.3,
                            emotions=[(0, "angry"), (line_t(13) + 0.5, "happy")], poses=[(0, "point"), (line_t(13) + 0.5, "none")],
@@ -259,7 +259,7 @@ def build(W, H):
     tks = at("Kosovo", 12)
     tme = at("Montenegro", 12)
     t13 = line_t(13)
-    K += [Key(tks + 0.2, 43.0, 19.5, 1.1, ease="inout"), Key(t13 - 0.05, 43.2, 19.0, 1.05)]
+    K += [Key(tks + 0.2, 43.0, 19.5, 1.15, ease="inout"), Key(t13 - 0.05, 43.4, 18.2, 0.85)]
     others = []
     for c, tt in [("KOS", tks), ("MNE", tme), ("AND", tme + 0.3), ("MCO", tme + 0.3), ("SMR", tme + 0.3), ("VAT", tme + 0.3)]:
         lay = Layer(Region.of([c]), flag="EU", flag_bbox=EU_BBOX, reveal=dict(t0=tt, t1=tt + 0.05), border=0.9)
@@ -273,7 +273,7 @@ def build(W, H):
     tme_ = at("merge", 13)
     tgi = at("giant", 13)
     t14 = line_t(14)
-    K += [Key(tme_ + 0.3, 48.0, 12.0, 2.6, ease="inout"), Key(t14 - 0.05, 48.5, 13.0, 2.9)]
+    K += [Key(tme_ + 0.3, 48.0, 12.0, 2.6, ease="inout"), Key(t14 - 0.05, 49.0, 16.0, 3.3)]
     for lay in euro_layers + others:
         lay.hide = dict(t0=tme_ + 0.1, t1=tme_ + 0.9)
     union = Region.of(EURO + EURO_OTHERS)
@@ -286,7 +286,7 @@ def build(W, H):
 
     # ---------------- L14 punchline: pull out to the globe, Europe as one blue country
     tse = at("seventy", 14) if any("seventy" in w[2].lower() for w in WORDS["words"]) else t14 + 2.0
-    K += [Key(t14 + 0.9, 42.0, 15.0, GLOBE * 0.8, sy=SY), Key(DUR, 40.0, 10.0, GLOBE * 0.86, sy=SY)]
+    K += [Key(t14 + 0.9, 42.0, 18.0, GLOBE * 0.78, sy=SY), Key(DUR, 36.0, -8.0, GLOBE * 0.9, ease="linear", sy=SY)]
     A.append(FlagActor("GB", [(0, 53.5, -1.8)], tse - 0.4, DUR + 1, size=0.05, alt_ref=GLOBE * 0.8, zoom_exp=0.2,
                        emotions=[(0, "smug")], says=[(tse - 0.2, DUR + 1, "Told you.")]))
     sh.append((tgi, 0.35, 0.005))
@@ -359,5 +359,5 @@ if __name__ == "__main__":
     W, H = C.PREVIEW if mode == "preview" else C.FINAL
     mixwav = os.path.join(out, "mix.wav")
     mix(os.path.join(HERE, "voice.wav"), sound_cues(), DUR, mixwav, music=os.path.join(C.DATA, "music", "mk_514.mp3"),
-        music_segments=music_segments(), music_gain_db=-12.0)
+        music_segments=music_segments(), music_gain_db=-13.0)
     render(build, os.path.join(out, f"currency_{mode}.mp4"), W, H, DUR, audio=mixwav, workers=4)
