@@ -30,3 +30,8 @@ re-explain the style**:
 7. Never change the art direction without the director's approval. Never invent QC scores.
 8. Delivery: 1080x1920, 30 fps, H.264 + AAC, file size well under 100 MB (send a ~40-80 MB encode; the Claude
    app fails to download ~125 MB files). The repo is PUBLIC: never push rendered videos or private material.
+9. With EVERY delivered video, also give the director an SEO package (in chat, and saved as
+   `geostudio/projects/<name>/SEO.md`): 3-4 title options + a recommended one (<= 70 chars, hook first, 1 emoji),
+   YouTube description (hook, 2-3 line summary, verified facts used, question for comments, credits:
+   NASA imagery + music, hashtags), comma-separated tags, a pinned-comment line, and the best thumbnail frame
+   time. Facts in the SEO must match the (corrected) narration.
