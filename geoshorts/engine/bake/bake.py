@@ -37,6 +37,32 @@ def registry():
     return reg
 
 
+def custom_polys(c):
+    """polygons of a custom territory: inline 'poly' ring or a GeoJSON file ('geojson', path relative to geoshorts/)."""
+    if 'poly' in c:
+        return [[c['poly']]]
+    d = json.load(open(os.path.join(ROOT, c['geojson'])))
+    out = []
+    for f in d.get('features', [d]):
+        out += geo._rings(f['geometry'])
+    return out
+
+
+def export_borders(pairs, tol=0.02):
+    """shared boundary lines between two countries ([[lon,lat]...] lists) for 2D line components (walls, fronts)."""
+    from shapely.geometry import shape
+    from shapely.ops import unary_union, linemerge
+    cs = geo.countries(); out = {}
+    for a, b in pairs:
+        ga = unary_union([shape({'type': 'Polygon', 'coordinates': p}) for p in cs[a]['polys']]).buffer(0)
+        gb = unary_union([shape({'type': 'Polygon', 'coordinates': p}) for p in cs[b]['polys']]).buffer(0)
+        line = ga.buffer(0.01).intersection(gb.boundary)
+        line = linemerge(line) if line.geom_type == 'MultiLineString' else line
+        geoms = list(getattr(line, 'geoms', [line]))
+        out[a + '|' + b] = [[[round(x, 4), round(y, 4)] for x, y in g.simplify(tol).coords] for g in geoms if g.geom_type == 'LineString' and g.length > 0.2]
+    return out
+
+
 def _overlay(grid, land):
     reg = registry()
     cs, ss = geo.countries(), geo.seas()
@@ -50,7 +76,7 @@ def _overlay(grid, land):
     # custom territories (corridors, historical borders...) painted inside their host feature only
     for c in CUSTOM:
         cid = reg['custom'][c['code']]['id']
-        m = grid.raster([[[c['poly']]]], [1]) > 0
+        m = grid.raster([custom_polys(c)], [1]) > 0
         if c.get('within'):
             m &= ids == reg['countries'][c['within']]['id']
         ids[m] = cid
@@ -86,9 +112,9 @@ def area_table(codes, step=0.5, maxkm=400):
     return out
 
 
-def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192):
+def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs'):
     os.makedirs(outdir, exist_ok=True)
-    rgb = tiles.equirect(lon0, lon1, lat0, lat1, z)
+    rgb = tiles.equirect_eox(lon0, lon1, lat0, lat1, z) if source == 'eox' else tiles.equirect(lon0, lon1, lat0, lat1, z)
     h, w = rgb.shape[:2]
     s = min(1.0, maxpx / max(w, h))
     W, H = int(round(w * s)), int(round(h * s))
@@ -98,12 +124,12 @@ def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192):
     lakes = [r for f in geo._load('ne_10m_lakes') for r in geo._rings(f['geometry'])]
     land = np.clip(grid.mask(geo.land_polys()) - grid.mask(lakes), 0, 1)
     kx, _ = grid.km_per_px()
-    g = grade.grade(rgb, land, px_scale=max(0.5, min(2.0, 1.0 / max(kx, 0.25))))
+    g = grade.grade_natural(rgb) if source == 'eox' else grade.grade(rgb, land, px_scale=max(0.5, min(2.0, 1.0 / max(kx, 0.25))))
     Image.fromarray(g).save(os.path.join(outdir, name + '.jpg'), quality=94)
     ov = _overlay(grid, land)
     Image.fromarray(ov, 'RGBA').save(os.path.join(outdir, name + '_ov.png'), compress_level=3)
     print('baked', name, W, H, 'km/px %.2f' % kx)
-    return {'name': name, 'bbox': [lon0, lon1, lat0, lat1], 'size': [W, H]}
+    return {'name': name, 'bbox': [lon0, lon1, lat0, lat1], 'size': [W, H], 'source': source}
 
 
 def export_shapes(codes, tol=0.01):
@@ -119,7 +145,7 @@ def export_shapes(codes, tol=0.01):
     return out
 
 
-def bake_project(project, regions, custom=(), areas=(), shapes=()):
+def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=()):
     """regions: list of (name, lon0, lon1, lat0, lat1, z[, area_codes]). 'globe' is always baked."""
     CUSTOM[:] = list(custom); registry.cache_clear()
     outdir = os.path.join(ROOT, 'build', project, 'tex')
@@ -130,14 +156,22 @@ def bake_project(project, regions, custom=(), areas=(), shapes=()):
     else:
         man['globe'] = {'name': 'globe', 'bbox': [-180, 180, -90, 90], 'size': [8192, 4096]}
     for r in regions:
-        r = list(r); codes = r[6] if len(r) > 6 else []
-        man['regions'].append(bake(outdir, *r[:6]))
+        if isinstance(r, dict):   # {"name","bbox":[lon0,lon1,lat0,lat1],"z","source":"gibs|eox","areas":[...]}
+            codes = r.get('areas', [])
+            man['regions'].append(bake(outdir, r['name'], *r['bbox'], r['z'], source=r.get('source', 'gibs')))
+        else:
+            r = list(r); codes = r[6] if len(r) > 6 else []
+            man['regions'].append(bake(outdir, *r[:6]))
         if codes: man['areas'].update(area_table(codes))
     man['shapes'] = export_shapes(shapes)
+    man['borders'] = export_borders(borders)
+    for c in custom:
+        if c.get('export'):
+            man['shapes'][c['code']] = [[[round(x, 5), round(y, 5)] for x, y in p[0]] for p in custom_polys(c)]
     json.dump(man, open(os.path.join(outdir, 'manifest.json'), 'w'))
     return man
 
 
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1]))
-    bake_project(spec['project'], [tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []))
+    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []))

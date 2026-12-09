@@ -18,6 +18,15 @@ Bake a project: `python3 -m engine.bake.bake projects/<p>/bake.json`
  "custom":  [{"code":"CHE_CORRIDOR","within":"ITA","poly":[[7.95,46.25], ...]}],
  "shapes":  ["CHE"]}
 ```
+- Regions may also be objects: `{"name","bbox":[lon0,lon1,lat0,lat1],"z","source":"gibs|eox","areas":[...]}`.
+  `source: "eox"` = Sentinel-2 cloudless 2016 (10 m, CC BY 4.0) via Web-Mercator tiles reprojected to equirect,
+  graded with `grade_natural` (colour-based water detection) — use z15–16 for micro-states, z12–13 as an
+  intermediate step. Any number of regions can be baked; the renderer binds the best 4 per frame
+  (`pickRegions`: intersecting the view, not minified, finest first).
+- Ocean normalisation is GLOBAL and fixed (ice-free GIBS percentiles 0.021–0.256) so neighbouring regions grade
+  identically — per-region percentiles caused visible rectangles.
+- `custom` entries can point to GeoJSON (`"geojson": "projects/<p>/geo/x.geojson"`); `"export": true` adds the
+  outline to `manifest.shapes`. `"borders": [["USA","MEX"]]` exports shared boundary lines (`manifest.borders`).
 - `globe` (8192×4096, ~4.9 km/px) is always baked. Regions: `[name, lon0, lon1, lat0, lat1, z]`, z = GIBS level
   (6 ≈ 0.98 km/px, 7 ≈ 0.49 km/px, max 8192 px per side). Bake a region for every place the camera gets closer
   than ~2× the globe texel. The shader picks, per pixel, the finest region whose texel is not minified (LOD

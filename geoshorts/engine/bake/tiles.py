@@ -56,3 +56,52 @@ def equirect(lon0, lon1, lat0, lat1, z, layer=LAYER):
     x0 = int(round((lon0 + 180 - c0 * d) * px)); x1 = int(round((lon1 + 180 - c0 * d) * px))
     y0 = int(round((90 - lat1 - r0 * d) * px)); y1 = int(round((90 - lat0 - r0 * d) * px))
     return out[y0:y1, x0:x1]
+
+
+# ---------------- EOX Sentinel-2 cloudless 2016 (CC BY 4.0) for micro-scale close-ups ----------------
+# Attribution: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus
+# Sentinel data 2016)". Only the 2016 layer (s2cloudless_3857) is CC BY 4.0; later years are non-commercial.
+EOX = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'
+ETS = 256
+
+
+def fetch_eox(z, y, x):
+    p = os.path.join(CACHE, '..', 'eox', str(z), f'{y}_{x}.jpg')
+    if not os.path.exists(p):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        for k in range(5):
+            try:
+                data = urllib.request.urlopen(EOX.format(z=z, y=y, x=x), timeout=60).read(); break
+            except Exception:
+                time.sleep(1.5 * (k + 1))
+        else:
+            raise RuntimeError(f'EOX tile failed {z}/{y}/{x}')
+        open(p, 'wb').write(data)
+    return np.asarray(Image.open(p).convert('RGB'))
+
+
+def _merc_y(lat):
+    return (1 - np.arcsinh(np.tan(np.radians(lat))) / math.pi) / 2
+
+
+def equirect_eox(lon0, lon1, lat0, lat1, z):
+    """Web-Mercator tiles -> equirectangular crop (rows resampled by latitude)."""
+    n = 2 ** z
+    x0, x1 = int((lon0 + 180) / 360 * n), int((lon1 + 180) / 360 * n)
+    y0, y1 = int(_merc_y(lat1) * n), int(_merc_y(lat0) * n)
+    jobs = [(y, x) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
+    merc = np.zeros(((y1 - y0 + 1) * ETS, (x1 - x0 + 1) * ETS, 3), np.uint8)
+    with cf.ThreadPoolExecutor(12) as ex:
+        futs = {ex.submit(fetch_eox, z, y, x): (y, x) for y, x in jobs}
+        for f in cf.as_completed(futs):
+            y, x = futs[f]; t = f.result()
+            merc[(y - y0) * ETS:(y - y0 + 1) * ETS, (x - x0) * ETS:(x - x0 + 1) * ETS] = t
+    W = int(round((lon1 - lon0) / 360 * n * ETS))
+    H = int(round(W * (lat1 - lat0) / (lon1 - lon0) / math.cos(math.radians((lat0 + lat1) / 2))))
+    cols = ((lon0 + 180) / 360 * n - x0) * ETS + (np.arange(W) + 0.5) * (lon1 - lon0) / 360 * n * ETS / W
+    lats = lat1 - (np.arange(H) + 0.5) / H * (lat1 - lat0)
+    rows = (_merc_y(lats) * n - y0) * ETS
+    from scipy import ndimage
+    R, C = np.meshgrid(rows, cols, indexing='ij')
+    out = np.stack([ndimage.map_coordinates(merc[..., k].astype(np.float32), [R, C], order=1, mode='nearest') for k in range(3)], -1)
+    return np.clip(out, 0, 255).astype(np.uint8)

@@ -25,11 +25,8 @@ def grade(rgb, land, g=GRADE, px_scale=1.0):
     L = _lum(a)
     # ---------------- ocean ----------------
     # normalise ocean luminance robustly over ocean pixels
-    om = land < 0.5
-    if om.any():
-        lo, hi = np.percentile(L[om], [2, 99.5])
-    else:
-        lo, hi = 0.05, 0.4
+    # FIXED normalisation (global GIBS ocean percentiles) so every region grades identically -> no seams
+    lo, hi = 0.0210, 0.2560
     t = np.clip((L - lo) / max(hi - lo, 1e-3), 0, 1)
     # boost bathymetric detail around a blurred mean
     tb = ndimage.gaussian_filter(t, 3 * px_scale)
@@ -49,4 +46,24 @@ def grade(rgb, land, g=GRADE, px_scale=1.0):
     la = la * (1 - ice) + (a * np.array([0.97, 0.99, 1.03])) * ice
     w = np.clip(land, 0, 1)[..., None]
     out = ocean * (1 - w) + la * w
+    return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def grade_natural(rgb, g=GRADE):
+    """Grade for high-resolution natural imagery (EOX Sentinel-2) where vector land masks are too coarse:
+    water is detected by colour (dark, blue-dominant) and pulled onto the reference teal ramp; land gets the
+    same saturation / gain treatment as the satellite grade so the LOD cross-fade from NASA imagery is smooth."""
+    a = rgb.astype(np.float32) / 255.0
+    L = _lum(a)
+    blue = a[..., 2] - np.maximum(a[..., 0], a[..., 1] * 0.9)
+    water = np.clip((blue + 0.01) / 0.05, 0, 1) * np.clip((0.30 - L) / 0.10, 0, 1)
+    water = ndimage.gaussian_filter(water, 1.5)[..., None]
+    lo, hi = 0.04, 0.22
+    t = np.clip((L - lo) / (hi - lo), 0, 1)[..., None]
+    d, m, s = (np.array(c, np.float32) / 255 for c in (g['ocean_deep'], g['ocean_mid'], g['ocean_shallow']))
+    ocean = np.where(t < 0.5, d + (m - d) * (t / 0.5), m + (s - m) * ((t - 0.5) / 0.5))
+    mean = L[..., None]
+    la = mean + (a - mean) * 1.18
+    la = np.clip(la * 1.12, 0, 1) ** 0.85
+    out = ocean * water + la * (1 - water)
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)

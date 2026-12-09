@@ -21,8 +21,10 @@ visuals. Do not change the artistic direction without approval.
 
 ## Workflow for a new video
 1. Script: hook "Imagine that every country on Earth …", 4–6 beats with travel connectors, 2.4–2.8 words/s,
-   punchline ending; one clause per line in `projects/<p>/script.txt`. (If the user supplies a voice-over,
-   put it at `projects/<p>/audio/voice_raw.wav` and run only the `--align` step.)
+   punchline ending; one clause per line in `projects/<p>/script.txt`. **User-supplied voice-over** (the
+   normal case): convert to `projects/<p>/audio/voice_raw.wav` (`ffmpeg -i vo.mp3 -ac 1 -ar 24000 ...`), put
+   the user's script in `script.txt` one clause per line, run `python3 tools/align_voice.py projects/<p>`
+   (Whisper words + script line spans, reports matched words) then `tools/captions.py`. Never re-voice it.
 2. `projects/<p>/SCENE_PLAN.md`: per narration segment — times, location, camera start/end/trajectory, map
    assets/regions, overlays, flags + expressions, characters, effects, text, music, SFX, transition out.
 3. `projects/<p>/bake.json`: regions for every close-up (z6 country, z7 close-up), custom territories,
@@ -48,6 +50,16 @@ assets/        fonts (OFL) · flags (flagcdn / Wikimedia PD) · sfx (Mixkit) · 
 analysis/      reference measurements, contact sheets, detail crops (refs/*.mp4 are local only)
 data/, build/, refs/   git-ignored; `tools/fetch_data.sh` restores data/
 ```
+Lessons (keep):
+- `wt('to', n)` counts every occurrence of the word from the start — check the index against
+  `script_words.json`; a wrong index silently shifts whole beats.
+- Micro-states (Vatican, Monaco, San Marino…) need accurate outlines (geoBoundaries via GitHub raw — Overpass is
+  unreachable from the sandbox) as `custom` territories, plus EOX Sentinel-2 regions at z15–16 and an
+  intermediate EOX region (z12–13) so pull-outs never magnify a coarse texture.
+- "X inherits Y" = growth front from X's border/seed; on pull-outs pass `follow` (0.3–0.42) so the front
+  tracks the view, zoom out ON the seed first, then glide; drive counters from the same front radius.
+- Every FlagChar needs `t1` at the end of its beat or it clutters later globe shots.
+
 Environment notes: WebGL2 runs on SwiftShader (`--use-angle=swiftshader --enable-unsafe-swiftshader`), max texture
 8192. Float accumulation textures must use NEAREST unless OES_texture_float_linear exists; integer overlay
 textures must be uploaded without premultiplication (both bugs were hit and fixed — keep it that way).

@@ -97,3 +97,29 @@ Used: demo scene 7, right character (the Swiss "beach owner").
 2. Save to the exact path above (relative to `geoshorts/`).
 3. If you used the green background, run `python3 tools/chroma_key.py assets/characters/<file>.png`.
 4. Re-run the render; `CharacterScene` switches from fallback to the painted scene automatically.
+
+---
+
+## Assets for `projects/smallest` (optional ending scene, 51.3 s → end)
+Used: "the Italians would suddenly have a country smaller than a football stadium complex." The map zooms
+through the Italian flag (standing in the old Vatican) into this scene. Until the three files exist the video
+ends on the map (tiny green Italy), so nothing home-made is shown.
+
+### `assets/backgrounds/vatican_square.png`
+> Photo-realistic view of a grand Roman baroque square at golden hour in the style of St Peter's Square:
+> curved stone colonnade on both sides, a domed basilica facade in the upper background, an Egyptian-style
+> obelisk in the middle distance, warm late-afternoon sunlight from the left, clear pale-blue sky with a few
+> soft clouds. Vertical 9:16, 1440x2560, eye-level camera; the lower 45 % is an empty, evenly lit cobblestone
+> pavement where characters will stand. [background anchor]
+> Negative: no people, no crowds, no tourists, no text, no signs, no watermark.
+
+### `assets/characters/va_pope.png`
+> [style anchor] A cheerful elderly Pope character: white papal cassock with a short white shoulder cape
+> (pellegrina), white zucchetto skullcap, gold pectoral cross on a chain, small Vatican City flag patch on the
+> chest, kind smile, rosy cheeks, neutral closed mouth. Transparent background PNG 1024x1536. [negative]
+
+### `assets/characters/it_italian_sad.png`
+> [style anchor] An Italian man character: green football (soccer) jersey with white collar and a small
+> Italian flag patch, dark curly hair, neat moustache, slightly worried expression with neutral closed mouth
+> (the engine animates the reaction), holding a tiny espresso cup painted close to the body (no arms sticking
+> out). Transparent background PNG 1024x1536. [negative]

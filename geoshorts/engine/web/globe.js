@@ -294,7 +294,7 @@ export class GlobeRenderer {
     this.gov = await this.loadOv(base + 'globe_ov.png');
     // finest first
     const regs = manifest.regions.slice().sort((a, b) => ((a.bbox[1] - a.bbox[0]) / a.size[0]) - ((b.bbox[1] - b.bbox[0]) / b.size[0]));
-    for (const r of regs.slice(0, MAXREG)) {
+    for (const r of regs) {
       this.regions.push({ r, tex: await this.loadRGB(base + r.name + '.jpg'), ov: await this.loadOv(base + r.name + '_ov.png') });
     }
   }
@@ -339,8 +339,9 @@ export class GlobeRenderer {
     this.bindTex(0, gl.TEXTURE_2D, this.g.t, u.gTex); this.bindTex(1, gl.TEXTURE_2D, this.gov.t, u.gOv);
     gl.uniform2f(u.gSize, this.gov.w, this.gov.h);
     const boxes = new Float32Array(16), sizes = new Float32Array(8);
+    const active = this.pickRegions(cam);
     for (let i = 0; i < MAXREG; i++) {
-      const R = this.regions[i] || this.regions[0];
+      const R = active[i] || active[0];
       if (R) {
         this.bindTex(2 + i, gl.TEXTURE_2D, R.tex.t, u['rTex' + i]); this.bindTex(6 + i, gl.TEXTURE_2D, R.ov.t, u['rOv' + i]);
         boxes.set([R.r.bbox[0], R.r.bbox[1], R.r.bbox[2], R.r.bbox[3]], i * 4); sizes.set([R.ov.w, R.ov.h], i * 2);
@@ -348,7 +349,7 @@ export class GlobeRenderer {
         this.bindTex(2 + i, gl.TEXTURE_2D, this.g.t, u['rTex' + i]); this.bindTex(6 + i, gl.TEXTURE_2D, this.gov.t, u['rOv' + i]);
       }
     }
-    gl.uniform4fv(u.rBox, boxes); gl.uniform2fv(u.rSize, sizes); gl.uniform1i(u.nReg, this.regions.length);
+    gl.uniform4fv(u.rBox, boxes); gl.uniform2fv(u.rSize, sizes); gl.uniform1i(u.nReg, active.length);
     this.bindTex(10, gl.TEXTURE_2D, this.palTex, u.pal);
     if (!this.flagTex) { this.flagTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.flagTex);
       gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, 1, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
@@ -358,6 +359,24 @@ export class GlobeRenderer {
     gl.uniform3fv(u.bgTop, hex(P.bgTop)); gl.uniform3fv(u.bgMid, hex(P.bgMid)); gl.uniform3fv(u.bgBot, hex(P.bgBot));
     gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // choose up to MAXREG regions for this view: intersecting the visible ground area and not hopelessly
+  // minified (texel >= 0.12 x pixel footprint at the centre), finest first. Regions stay loaded; only binding changes.
+  pickRegions(cam) {
+    const st = cam.state, kmPx = st.span / this.W;
+    const halfDeg = Math.min(180, st.span / 111.32 * 1.2 * (this.H / this.W));
+    const lon0 = st.lon - halfDeg / Math.max(Math.cos(st.lat * Math.PI / 180), 0.2), lon1 = st.lon + halfDeg / Math.max(Math.cos(st.lat * Math.PI / 180), 0.2);
+    const lat0 = st.lat - halfDeg, lat1 = st.lat + halfDeg;
+    const out = [];
+    for (const R of this.regions) {
+      const [a, b, c, d] = R.r.bbox;
+      if (b < lon0 || a > lon1 || d < lat0 || c > lat1) continue;
+      const texKm = (b - a) / R.ov.w * 111.32 * Math.cos(((c + d) / 2) * Math.PI / 180);
+      if (texKm < 0.12 * kmPx) continue;
+      out.push(R);
+      if (out.length === MAXREG) break;
+    }
+    return out;
   }
   beginFrame() {
     const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.accFbo.f); gl.viewport(0, 0, this.W, this.H);
