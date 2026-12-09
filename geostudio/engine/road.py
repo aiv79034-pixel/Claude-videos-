@@ -120,7 +120,7 @@ class RoadNet:
 
     def draw(self, img, view, t, W, H):
         alt = view.alt
-        w = float(np.clip(0.020 * W * (0.55 / max(alt, 0.05)) ** 0.6, 1.6, 0.045 * W))
+        w = float(np.clip(0.020 * W * (0.55 / max(alt, 0.05)) ** 0.6, 0.0035 * W, 0.045 * W))
         arr = np.zeros((H, W, 4), np.uint8)
         surf = skia.Surface(arr, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType)
         cv = surf.getCanvas()
@@ -135,8 +135,10 @@ class RoadNet:
                 continue
             for run in _runs(*sc[:2]):
                 path = _path(run)
-                cv.drawPath(path, _paint((255, 214, 90), max(3, w * 1.6), int(110 * fade), blur=w * 1.2))
-                cv.drawPath(path, _paint((255, 245, 200), max(1.5, w * 0.45), int(255 * fade)))
+                gw = max(0.009 * W, w * 1.6)
+                cv.drawPath(path, _paint((255, 200, 70), gw * 2.2, int(120 * fade), blur=gw * 0.9))
+                cv.drawPath(path, _paint((255, 214, 90), gw, int(200 * fade)))
+                cv.drawPath(path, _paint((255, 250, 220), max(2.0, gw * 0.35), int(255 * fade)))
                 drew = True
         for route, sched in self.routes:
             s = self.built_km(sched, t)
@@ -147,6 +149,9 @@ class RoadNet:
                 continue
             pts, vis, br = sc
             runs = _runs(pts, vis, br)
+            if w < 9:  # far away: add a soft warm halo so the road reads like the references' highlighted routes
+                for run, is_br in runs:
+                    cv.drawPath(_path(run), _paint((255, 214, 120), max(0.007 * W, w * 2.6), 150, blur=max(2.0, w)))
             # pass 1: shadows
             for run, is_br in runs:
                 off = w * (0.9 if is_br else 0.25)

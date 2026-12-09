@@ -55,7 +55,7 @@ def main(proj, spec_path):
                     sf.write(a, w, SR)
                     r = 2 ** (ln["pitch"] / 12)
                     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af",
-                                    f"rubberband=pitch={r:.4f}:formant=preserved:pitchq=quality", b], check=True)
+                                    f"rubberband=pitch={r:.4f}:formant={ln.get('formant', 'preserved')}:pitchq=quality", b], check=True)
                     w, _ = sf.read(b)
             # trim silence
             e = np.abs(w)

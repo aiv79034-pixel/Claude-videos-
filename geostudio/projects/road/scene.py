@@ -249,8 +249,12 @@ def build(W, H):
     A.append(FlagActor("BR", [(0, -10.5, -50.0)], tbz, taus, size=0.06, alt_ref=GLOBE * 0.5, zoom_exp=0.2, emotions=[(0, "celebrate")], poses=[(0, "up")]))
     A.append(FlagActor("AU", [(0, -25.0, 134.0)], taus, line_t(14), size=0.065, alt_ref=GLOBE * 0.55, zoom_exp=0.2, emotions=[(0, "celebrate")], poses=[(0, "up")]))
     total = JOURNEY_KM
-    CN.append(Counter(tlo, line_t(14) - 0.1, [(tlo, 0), (taus + 0.3, total)], fmt="{:,.0f}", unit="km driven",
-                      title="London to Sydney"))
+    k = 1.15  # real-road factor, same as JOURNEY_KM
+    km_asia = (R["uk"].length + R["eu"].length * 0.75 + R["ru"].length * 0.35) * k
+    km_amer = (R["uk"].length + R["eu"].length * 0.75 + R["ru"].length + R["bering"].length) * k
+    km_braz = km_amer + (R["na"].length + R["darien"].length + R["sa"].length * 0.7) * k
+    CN.append(Counter(tlo, line_t(14) - 0.1, [(tlo, 0), (tas + 0.3, km_asia), (tam + 0.3, km_amer), (tbz + 0.3, km_braz),
+                                             (taus + 0.4, total)], fmt="{:,.0f}", unit="km driven", title="London to Sydney"))
 
     # cars: one that follows the building road head during L2-L9, journey cars in L12
     cars = []
@@ -345,7 +349,7 @@ def _doll_scene(t14):
         labels.append((att["t0"], att["t1"] + 0.3, att["label"], 0.40, 0.448))
     if drv:
         labels.append((drv["t0"], DUR, drv["label"], 0.64, 0.448))
-    cost = JOURNEY_KM * 0.075 * 1.40  # 7.5 L/100 km, $1.40 per litre
+    cost = JOURNEY_KM * 0.075 * 1.37  # 7.5 L/100 km, $1.37 per litre (global average range)
     litres = JOURNEY_KM * 0.075
     t_meter0, t_meter1 = t14 + 0.4, (att["t0"] - 0.2) if att else NARR_END
 

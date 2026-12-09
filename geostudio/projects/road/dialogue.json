@@ -1,0 +1,20 @@
+[
+ {
+  "who": "attendant",
+  "text": "That'll be eight thousand dollars, please.",
+  "label": "That'll be $8,000, please.",
+  "file": "dialogue/00_attendant.wav",
+  "t0": 64.61,
+  "t1": 66.148,
+  "wer": 0.5
+ },
+ {
+  "who": "driver",
+  "text": "I should've taken the plane.",
+  "label": "I should've taken the plane...",
+  "file": "dialogue/01_driver.wav",
+  "t0": 66.498,
+  "t1": 67.843,
+  "wer": 0.4
+ }
+]

@@ -1,5 +1,22 @@
-{"start_after": 0.45,
+{
+ "start_after": 0.45,
  "lines": [
-  {"who": "attendant", "voice": "std", "exaggeration": 0.75, "pitch": 1.5, "text": "That'll be eight thousand dollars, please.", "label": "That'll be $8,000, please."},
-  {"who": "driver", "voice": "turbo", "pitch": -1.0, "text": "I should've taken the plane.", "label": "I should've taken the plane...", "gap_before": 0.35}
- ]}
+  {
+   "who": "attendant",
+   "voice": "std",
+   "exaggeration": 0.75,
+   "pitch": 1.5,
+   "text": "That'll be eight thousand dollars, please.",
+   "label": "That'll be $8,000, please."
+  },
+  {
+   "who": "driver",
+   "voice": "turbo",
+   "pitch": -6.0,
+   "text": "I should've taken the plane.",
+   "label": "I should've taken the plane...",
+   "gap_before": 0.35,
+   "formant": "shifted"
+  }
+ ]
+}
