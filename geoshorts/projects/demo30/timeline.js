@@ -95,7 +95,7 @@ export async function build(api) {
 
   // ---------------- palette (ref-measured) ----------------
   const COL = { CHE: '#5f80b4', FRA: '#896ba1', DEU: '#b78c0f', ITA: '#438b40', AUT: '#be6962', LIE: '#c8a25a', JPN: '#c94f4f', SVN: '#4a8f8c' };
-  const appear = (st, code, t, t0, col, alpha = 0.78) => {     // white silhouette flash (3 f) -> colour (12 f)
+  const appear = (st, code, t, t0, col, alpha = 0.82) => {     // white silhouette flash (3 f) -> colour (12 f)
     if (t < t0) return;
     const k = (t - t0) / 0.10;
     st.fill(code, col, alpha * smooth(clamp((t - t0 - 0.06) / 0.36))).border(code, clamp(k));

@@ -67,6 +67,7 @@ export async function boot(projectName, W, H, FPS) {
   }
 
   function camAt(t) { return pose(tl.camera.at(t), W, H); }
+  let lastZoomDominant = false;
   function subframes(t) {
     const dt = 1 / FPS;
     const a = tl.camera.at(t - dt * 0.5), b = tl.camera.at(t + dt * 0.5);
@@ -74,19 +75,21 @@ export async function boot(projectName, W, H, FPS) {
     const pan = gcDistKm([a.lon, a.lat], [b.lon, b.lat]) * pxPerKm(ca);
     const zoom = Math.abs(Math.log(b.span / a.span)) * Math.hypot(W, H) * 0.5;
     const rot = Math.abs((b.heading - a.heading) + (b.roll - a.roll)) * Math.PI / 180 * H * 0.5;
-    const px = Math.max(pan, zoom, rot) * 0.5;      // 180 deg shutter
-    return Math.max(1, Math.min(16, Math.ceil(px / (W / 360))));
+    const px = Math.max(pan * 0.5, zoom * 0.9, rot * 0.5);   // 180 deg shutter for pans, ~320 deg for zooms (ref dives streak hard)
+    lastZoomDominant = zoom * 0.9 > pan * 0.5;
+    return Math.max(1, Math.min(20, Math.ceil(px / (W / 360))));
   }
 
   window.GS = {
     duration: tl.duration,
     frame(t) {
-      let n = subframes(t);
+      let n = subframes(t); const zoomDominant = lastZoomDominant;
       const probe = makeState(); tl.update(t, probe, api);
       if (probe.blur) n = Math.max(n, probe.blur);
       R.beginFrame();
       for (let i = 0; i < n; i++) {
-        const ts = n === 1 ? t : t + ((i + 0.5) / n - 0.5) * 0.5 / FPS;
+        const sh = (zoomDominant ? 0.9 : 0.5);
+        const ts = n === 1 ? t : t + ((i + 0.5) / n - 0.5) * sh / FPS;
         const st = makeState(); tl.update(ts, st, api); R.uploadPalette();
         const cam = camAt(ts);
         if (st.scene) R.drawScene(cam, ts);

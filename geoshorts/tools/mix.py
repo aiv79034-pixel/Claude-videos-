@@ -97,6 +97,10 @@ def main():
     mu *= db(a.duck_db * act)[:, None]
     # ---------------- sum + master ----------------
     mix = voice + sfx + mu
+    # near-mono master like the references (side ~ -24 dB under mid)
+    mid, side = (mix[:, 0] + mix[:, 1]) / 2, (mix[:, 0] - mix[:, 1]) / 2
+    side *= 0.22
+    mix = np.stack([mid + side, mid - side], 1).astype(np.float32)
     mix = ffilter(mix, 'alimiter=limit=0.89:attack=3:release=50:level=disabled')
     L = m.integrated_loudness(mix); mix *= db(-14.6 - L)
     mix = ffilter(mix, 'alimiter=limit=0.87:attack=2:release=40:level=disabled')    # ~ -1.2 dBTP ceiling

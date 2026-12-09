@@ -131,7 +131,7 @@ void main(){
     if (take.a > 0.) { c4.rgb = mix(c4.rgb, take.rgb, gm * step(0.0, grow.z)); c4.a = mix(c4.a, take.a, gm); }
     else c4.a *= gm;
     // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
-    vec3 tint = c4.rgb * (0.30 + 0.80 * baseL / 0.36);   // calibrated: median output ~= palette colour
+    vec3 tint = c4.rgb * (0.50 + 0.48 * baseL / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
     float a = c4.a * inside * fillMix;
     // flag fill (cloth ripple shading)
     if (fl.x >= 0. && fl.y > 0.) {
@@ -176,10 +176,10 @@ void main(){
   vec3 L = normalize(camR * -0.45 + camU * 0.55 - camF * 0.75);
   float diff = clamp(dot(p, L), 0., 1.);
   float limb = pow(mu, 0.45);
-  float globeness = smoothstep(0.02, 0.6, length(camP) - 1.0);    // shading only when the globe is visible
-  vec3 lit = col * mix(1.0, (0.62 + 0.48 * diff) * mix(0.55, 1.0, limb), globeness);
+  float globeness = smoothstep(1.4, 4.5, length(camP) - 1.0);    // globe lighting only at globe framings (maps are flat-lit like the refs)
+  vec3 lit = col * mix(1.0, (0.80 + 0.32 * diff) * mix(0.62, 1.04, limb), globeness);
   vec3 haze = vec3(0.30, 0.62, 0.78);
-  lit = mix(lit, haze, globeness * pow(1. - mu, 3.0) * 0.55);
+  lit = mix(lit, haze, globeness * pow(1. - mu, 3.0) * 0.45);
   lit *= exposure;
   // map vignette (very light)
   vec2 q = uv - 0.5; lit *= 1.0 - vignette * dot(q, q) * 1.6;

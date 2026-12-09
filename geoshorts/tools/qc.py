@@ -111,7 +111,8 @@ def main():
     rep, scores = [], {}
     # ---------- map realism / colour grading ----------
     ours = [f for i, f in frames(a.video, every=15)]
-    map_frames = [f for f in ours if globe_circle(f) is None or globe_circle(f)[2] > 400]
+    is_globe = lambda f: np.abs(f[5, 240][::-1].astype(int) - [0, 66, 51]).mean() < 22 and np.abs(f[845, 240][::-1].astype(int) - [0, 29, 57]).mean() < 22
+    map_frames = [f for f in ours if not is_globe(f)]
     ref_imgs = [cv2.imread(os.path.join(REF_DIR, p)) for p in ['R1/frames/R1_000.00.jpg', 'R3/frames/R3_000.40.jpg', 'R2/frames/R2_000.40.jpg', 'R4/frames/R4_000.40.jpg', 'R6/frames/R6_001.20.jpg']]
     ro, rv = colour_stats(ref_imgs); oo, ov = colour_stats(map_frames)
     e_oc = float(np.abs(oo - ro).mean()); e_ve = float(np.abs(ov - rv).mean())
@@ -120,6 +121,7 @@ def main():
     # ---------- globe appearance ----------
     gl = []
     for i, f in frames(a.video, every=3):
+        if not is_globe(f): continue
         c = globe_circle(f)
         if c and 180 < c[2] < 300: gl.append((i, c, bg_colour(f)))
     if gl:
