@@ -241,7 +241,59 @@ def steam(dur=2.0, gain=0.35):
     return gain * y / np.abs(y).max()
 
 
-LIB = dict(sizzle=sizzle, blub=blub, bubbling=bubbling, glug=glug, splat=splat, steam=steam, whoosh=whoosh, dive=dive, pullout=pullout, pop=pop, blip=blip, tick=tick, counter=counter_roll, riser=riser,
+def engine(dur=3.0, gain=0.4):
+    """small car engine: low harmonic hum with rpm wobble + filtered rumble."""
+    t = _t(dur)
+    rpm = 1 + 0.06 * np.sin(2 * np.pi * 0.7 * t) + 0.03 * np.sin(2 * np.pi * 2.3 * t)
+    f = 62 * rpm
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(np.sin(k * ph) / k ** 1.2 for k in range(1, 7)) * (0.7 + 0.3 * np.sin(ph * 0.5) ** 2)
+    y += signal.lfilter(*signal.butter(2, 300 / (SR / 2)), RNG.standard_normal(len(t))) * 0.6
+    y *= _env(len(t), 0.4, 0.6)
+    return gain * y / np.abs(y).max()
+
+
+def horn(gain=0.5):
+    t = _t(0.22)
+    y = np.sign(np.sin(2 * np.pi * 415 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 523 * t)) * 0.5
+    y = signal.lfilter(*signal.butter(2, 2500 / (SR / 2)), y) * _env(len(t), 0.01, 0.04)
+    return gain * y / np.abs(y).max()
+
+
+def construct(dur=2.0, gain=0.4):
+    """bridge / road building: metallic hammer clanks."""
+    n = int(dur * SR)
+    out = np.zeros(n + SR // 2)
+    tt = 0.0
+    while tt < dur:
+        k = _t(0.18)
+        f = RNG.uniform(900, 1600)
+        hit = (np.sin(2 * np.pi * f * k) * 0.6 + np.sin(2 * np.pi * f * 2.7 * k) * 0.3) * np.exp(-k * 28)
+        hit[:200] += RNG.standard_normal(200) * np.linspace(0.8, 0, 200)
+        i = int(tt * SR)
+        out[i:i + len(hit)] += hit * RNG.uniform(0.5, 1)
+        tt += RNG.uniform(0.14, 0.3)
+    return gain * out[:n] / (np.abs(out).max() + 1e-9)
+
+
+def jungle(dur=4.0, gain=0.35):
+    """crickets + a few bird chirps."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    cr = signal.lfilter(*signal.butter(2, [4200 / (SR / 2), 6200 / (SR / 2)], "band"), RNG.standard_normal(n))
+    cr *= (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t))) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.8 * t))
+    out = cr * 0.4
+    for _ in range(int(dur * 1.5)):
+        k = _t(0.25)
+        f0 = RNG.uniform(2200, 3400)
+        ch = np.sin(2 * np.pi * np.cumsum(f0 + 900 * np.sin(2 * np.pi * 9 * k)) / SR) * np.sin(np.pi * k / 0.25)
+        i = RNG.integers(0, max(1, n - len(k)))
+        out[i:i + len(k)] += ch * 0.5
+    out *= _env(n, 0.5, 0.8)
+    return gain * out / (np.abs(out).max() + 1e-9)
+
+
+LIB = dict(engine=engine, horn=horn, construct=construct, jungle=jungle, sizzle=sizzle, blub=blub, bubbling=bubbling, glug=glug, splat=splat, steam=steam, whoosh=whoosh, dive=dive, pullout=pullout, pop=pop, blip=blip, tick=tick, counter=counter_roll, riser=riser,
            scratch=scratch, flap=flap, boing=boing, ding=ding, grow=grow, boom=boom, stamp=stamp)
 
 

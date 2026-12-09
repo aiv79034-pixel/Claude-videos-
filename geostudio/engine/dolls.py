@@ -253,8 +253,9 @@ def radial_blur(img, strength, taps=10):
 class DollScene:
     """Full-frame B-roll: background photo (slow push-in) + animated dolls; enters with a zoom-blur punch-in."""
 
-    def __init__(self, bg, dolls, t0, t1, push=0.04, punch=0.28, labels=(), foot=0.78):
+    def __init__(self, bg, dolls, t0, t1, push=0.04, punch=0.28, labels=(), foot=0.78, bg_draw=None):
         self.bg = np.asarray(Image.open(bg).convert("RGB")).astype(np.float32)
+        self.bg_draw = bg_draw  # fn(bg_rgb_float, t) -> bg  (draw on the photo in its own pixel coords)
         self.dolls, self.t0, self.t1, self.push, self.punch = dolls, t0, t1, push, punch
         self.labels, self.foot = labels, foot  # labels: [(t0, t1, text, x_frac, y_frac)]
 
@@ -280,7 +281,8 @@ class DollScene:
         p = (t - self.t0) / max(1e-3, self.t1 - self.t0)
         bh, bw = self.bg.shape[:2]
         s = max(W / bw, H / bh) * (1 + self.push * ease(p, "linear"))
-        img = cv2.resize(self.bg, (int(bw * s), int(bh * s)), interpolation=cv2.INTER_AREA)
+        bg = self.bg_draw(self.bg.copy(), t) if self.bg_draw else self.bg
+        img = cv2.resize(bg, (int(bw * s), int(bh * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
         y0 = (img.shape[0] - H) // 2
         x0 = (img.shape[1] - W) // 2
         img = img[y0:y0 + H, x0:x0 + W].copy()

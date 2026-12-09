@@ -115,3 +115,25 @@ Two special images (different rules, use these prompts as they are):
 > a salmon nigiri, a slice of grilled sausage, a piece of croissant, a steamed dumpling, a chocolate square,
 > a small pancake with syrup, a chunk of curry chicken, a burger bite. Same appetising slightly stylised
 > photographic style, soft light from the upper left. Negative: no plate, no shadow on the background, no text.
+
+---
+
+## Video: "Road" (projects/road) - one giant road connecting every country
+### `assets/props/car.png`
+> A single cute cartoon car seen from DIRECTLY ABOVE (top-down view, 90 degrees), pointing UP (front of the car at the
+> top of the image). Small rounded compact hatchback, bright red body, light-blue windshield and rear window, white roof
+> highlight, four small black tyres just visible at the sides, tiny yellow headlights at the front. 2D hand-painted
+> cartoon style with a clean dark-brown outline and soft cel shading, light from the upper left, polished sticker look.
+> Transparent background PNG (or flat pure green #00FF00), 1024 x 1024, the car centred and filling about 70% of the
+> height. No shadow on the background, no road, no text, no logo, no driver visible, no perspective.
+
+### Ending B (petrol station punchline, line 14 + doll dialogue)
+- `assets/scenes/gas_station.png`: vertical 9:16 photo-style petrol station, pump with blank display on the left,
+  red-and-white canopy, empty forecourt in the lower 45 %, no people/cars/text/logos/prices.
+- `assets/dolls/driver_doll.png`: British road-trip traveller doll (tweed flat cap, sunglasses on the cap, beige
+  travel jacket, Union Jack badge, striped scarf). NO eyes, NO mouth, NO arms (engine draws them).
+- `assets/dolls/attendant_doll.png`: petrol-station attendant doll (red cap, red-and-white uniform, blank name tag,
+  pen in pocket). NO eyes, NO mouth, NO arms.
+(full prompt texts: see the chat of 2026-12-09; same shared doll style block as above.)
+Dialogue (doll voices = Chatterbox built-in voices, not the narrator): attendant "That'll be eight thousand dollars,
+please." / driver "...I should've taken the plane." Fuel estimate: ~78,000 km x 7.5 L/100 km x $1.40/L = ~$8,200.
