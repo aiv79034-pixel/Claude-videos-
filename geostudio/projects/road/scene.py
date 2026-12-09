@@ -205,7 +205,9 @@ def build(W, H):
     asia = R["asia"]
     k_sing = asia.dist[np.argmin(np.hypot(asia.lat - 1.35, asia.lon - 103.82))]
     sched["asia"] += [(t9 + 0.3, tau, 0.0, k_sing), (tau, t10 - 0.1, k_sing, asia.length)]
-    CN.append(Counter(tbri - 0.3, t10 + 0.2, [(tbri - 0.3, 0), (t10 - 0.2, asia.bridge_km)], fmt="{:,.0f}",
+    # honest figure: measured on the un-bent route (the bends are cosmetic and would add fake sea crossings)
+    bridge_km = Route(ASIA_AUS, EarthRenderer().tex.water).bridge_km
+    CN.append(Counter(tbri - 0.3, t10 + 0.2, [(tbri - 0.3, 0), (t10 - 0.2, bridge_km)], fmt="{:,.0f}",
                       unit="km of bridges", title="Southeast Asia to Australia"))
     A.append(FlagActor("ID", [(0, -7.5, 110.5)], tau, t10 + 0.3, size=0.06, alt_ref=2.5, zoom_exp=0.3, emotions=[(0, "shocked")]))
     A.append(FlagActor("AU", [(0, -22.0, 133.0)], tbri, t10 + 0.3, size=0.07, alt_ref=2.6, zoom_exp=0.3,

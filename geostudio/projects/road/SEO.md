@@ -19,7 +19,7 @@ Would you take this road trip? Tell me in the comments! 👇
 
 📊 Numbers used in this video (estimates):
 • Bering Strait at its narrowest: ~82 km
-• Bridges from Southeast Asia to Australia along our route: ~950 km
+• Bridges from Southeast Asia to Australia along our route: ~955 km (island hops + Timor–Australia)
 • London → Sydney by road (via the Americas): ~78,000 km
 • Fuel: ~5,800 litres (7.5 L/100 km) ≈ $8,000 at ~$1.37/L, vs a London–Sydney flight of roughly $800–1,500
 
