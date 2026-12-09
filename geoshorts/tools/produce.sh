@@ -19,5 +19,5 @@ node engine/render.mjs $P --w $W --h $H --out $OUT
 python3 tools/mix.py projects/$P build/$P/cues.json build/$P/mix.wav
 ffmpeg -v error -y -i $OUT.video.mp4 -i build/$P/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 \
   -shortest -movflags +faststart $OUT.mp4
-python3 tools/qc.py $OUT.mp4 projects/$P --pairs "${QC_PAIRS:-}"
+python3 tools/qc.py $OUT.mp4 projects/$P --pairs "${QC_PAIRS:-}" --colour-pairs "${QC_COLOUR_PAIRS:-}"
 echo "DONE $OUT.mp4"

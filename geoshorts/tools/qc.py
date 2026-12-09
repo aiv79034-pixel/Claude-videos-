@@ -105,19 +105,35 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('video'); ap.add_argument('project')
     ap.add_argument('--pairs', default='')
+    ap.add_argument('--colour-pairs', default='', help='t_ours:R:t_ref of UNFILLED map views of comparable geography')
     a = ap.parse_args()
     out = os.path.join(os.path.dirname(a.video), 'qc'); os.makedirs(out, exist_ok=True)
     cues = json.load(open(os.path.join(os.path.dirname(a.video), 'cues.json')))
     rep, scores = [], {}
     # ---------- map realism / colour grading ----------
+    # content-matched: compare our unfilled map frames with reference frames of comparable geography
+    # (deep Pacific vs shallow Mediterranean differ by ~25 levels, so unmatched comparisons are meaningless)
     ours = [f for i, f in frames(a.video, every=15)]
     is_globe = lambda f: np.abs(f[5, 240][::-1].astype(int) - [0, 66, 51]).mean() < 22 and np.abs(f[845, 240][::-1].astype(int) - [0, 29, 57]).mean() < 22
-    map_frames = [f for f in ours if not is_globe(f)]
-    ref_imgs = [cv2.imread(os.path.join(REF_DIR, p)) for p in ['R1/frames/R1_000.00.jpg', 'R3/frames/R3_000.40.jpg', 'R2/frames/R2_000.40.jpg', 'R4/frames/R4_000.40.jpg', 'R6/frames/R6_001.20.jpg']]
-    ro, rv = colour_stats(ref_imgs); oo, ov = colour_stats(map_frames)
-    e_oc = float(np.abs(oo - ro).mean()); e_ve = float(np.abs(ov - rv).mean())
-    scores['Map realism / colour grade'] = sc((e_oc + e_ve) / 2, 30)
-    rep.append(f'| Map colour | ocean {oo.round()} vs ref {ro.round()} (Δ {e_oc:.1f}); vegetation {ov.round()} vs ref {rv.round()} (Δ {e_ve:.1f}) | tol 30 |')
+    def grab(path, t):
+        c = cv2.VideoCapture(path); c.set(cv2.CAP_PROP_POS_FRAMES, int(float(t) * 30)); ok, f = c.read()
+        return cv2.resize(f, (480, 854), interpolation=cv2.INTER_AREA)
+    cps = [p.split(':') for p in a.colour_pairs.split(',') if p]
+    if cps:
+        errs = []
+        for t, r, tr in cps:
+            oo, ov = colour_stats([grab(a.video, t)]); ro, rv = colour_stats([grab(os.path.join(ROOT, 'refs', r + '.mp4'), tr)])
+            e_oc = float(np.abs(oo - ro).mean()); e_ve = float(np.abs(ov - rv).mean()) if len(ov) and len(rv) else e_oc
+            errs.append((e_oc + e_ve) / 2)
+            rep.append(f'| Map colour {t}s vs {r} {tr}s | ocean {oo.round()} vs {ro.round()} (Δ {e_oc:.1f}); vegetation {ov.round()} vs {rv.round()} (Δ {e_ve:.1f}) | tol 30 |')
+        scores['Map realism / colour grade'] = sc(float(np.mean(errs)), 30)
+    else:
+        map_frames = [f for f in ours if not is_globe(f)]
+        ref_imgs = [cv2.imread(os.path.join(REF_DIR, p)) for p in ['R1/frames/R1_000.00.jpg', 'R3/frames/R3_000.40.jpg', 'R2/frames/R2_000.40.jpg', 'R4/frames/R4_000.40.jpg', 'R6/frames/R6_001.20.jpg']]
+        ro, rv = colour_stats(ref_imgs); oo, ov = colour_stats(map_frames)
+        e_oc = float(np.abs(oo - ro).mean()); e_ve = float(np.abs(ov - rv).mean())
+        scores['Map realism / colour grade (unmatched content)'] = sc((e_oc + e_ve) / 2, 30)
+        rep.append(f'| Map colour (unmatched) | ocean {oo.round()} vs ref {ro.round()} (Δ {e_oc:.1f}); vegetation {ov.round()} vs ref {rv.round()} (Δ {e_ve:.1f}) | tol 30 |')
     # ---------- globe appearance ----------
     gl = []
     for i, f in frames(a.video, every=3):

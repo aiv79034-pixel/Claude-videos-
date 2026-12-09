@@ -8,7 +8,7 @@ import numpy as np
 from scipy import ndimage
 
 GRADE = dict(
-    ocean_deep=(8, 48, 68), ocean_mid=(20, 92, 116), ocean_shallow=(50, 140, 166),
+    ocean_deep=(12, 60, 82), ocean_mid=(27, 108, 134), ocean_shallow=(58, 156, 182),
     ocean_gamma=0.85, ocean_detail=1.35,
     land_sat=1.10, land_gain=1.30, land_gamma=0.72, land_warm=(1.0, 1.0, 1.16),
     land_local_contrast=0.30, land_local_sigma=6.0,

@@ -245,7 +245,7 @@ export class GlobeRenderer {
     this.hudTex = this.tex2d(W, H, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.LINEAR);
     this.regions = [];
     this.params = {
-      baseBorder: 0, borderPx: 1.6, fillMix: 1, exposure: 1.0, vignette: 0.10,
+      baseBorder: 0, borderPx: 1.6, fillMix: 1, exposure: 1.04, vignette: 0.08,
       bgTop: '#004133', bgMid: '#0d4f55', bgBot: '#001d39', halo: '#1a6a78', rim: '#8fe6f2'
     };
     this.resetPalette();
