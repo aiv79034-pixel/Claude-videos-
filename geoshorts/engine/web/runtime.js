@@ -51,11 +51,11 @@ export async function boot(projectName, W, H, FPS) {
       shrink(code, km) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o] = km; return st; },
       border(code, a = 1) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o + 2] = a; return st; },
       owner(code, ownerCode) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o + 3] = api.id(ownerCode); return st; },
-      grow(code, { seed, radius, noise = 60, color, alpha = 0.72, freq = 0.6 }) {
+      grow(code, { seed, radius, noise = 60, color, alpha = 0.72, freq = 0.6, feather = 0 }) {
         const id = api.id(code);
         R.setPal(id, 2, [seed[0], seed[1], radius, noise]);
         R.setPal(id, 3, color ? [...hexRGB(color), alpha] : [0, 0, 0, 0]);
-        const o = (6 * 4096 + id) * 4; R.palData[o] = freq; return st;
+        const o = (6 * 4096 + id) * 4; R.palData[o] = freq; R.palData[o + 1] = feather; return st;
       },
       flagFill(code, index, alpha = 1, ripple = 1, bbox) {
         const id = api.id(code); R.setPal(id, 4, [index, alpha, ripple, 0]);

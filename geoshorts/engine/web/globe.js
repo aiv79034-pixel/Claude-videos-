@@ -82,7 +82,11 @@ void main(){
   float foot = t * pixAng / mu;
   // ---------------- base texture (finest non-minified region, feathered) ----------------
   vec2 gtc = vec2((lonD + 180.) / 360., (90. - latD) / 180.);
-  vec3 col = texture(gTex, vec2(gtc.x, gtc.y)).rgb;
+  // seam-safe mip selection at the antimeridian: take derivatives of a coordinate that is continuous there
+  vec2 gtc2 = vec2(fract(gtc.x + 0.5), gtc.y);
+  vec2 dx1 = dFdx(gtc), dy1 = dFdy(gtc), dx2 = dFdx(gtc2), dy2 = dFdy(gtc2);
+  vec2 ddx = abs(dx1.x) < abs(dx2.x) ? dx1 : dx2, ddy = abs(dy1.x) < abs(dy2.x) ? dy1 : dy2;
+  vec3 col = textureGrad(gTex, gtc, ddx, ddy).rgb;
   int ovSrc = -1; vec2 ovTc = gtc; vec2 ovSz = gSize;
   float gTexel = radians(360.) / gSize.x;
   float bestTexel = gTexel;
@@ -125,7 +129,8 @@ void main(){
       vec3 sp = vec3(cos(radians(grow.y))*sin(radians(grow.x)), sin(radians(grow.y)), cos(radians(grow.y))*cos(radians(grow.x)));
       float gd = acos(clamp(dot(sp, p), -1., 1.)) * 6371.0;
       float n = (fbm(vec2(lonD, latD) * fx.x + 3.7) - 0.5) * grow.w;
-      gm = smoothstep(grow.z + aa*1.5, grow.z - aa*1.5, gd + n);
+      float fe = max(aa * 1.5, fx.y);                 // fx.y = feather (km): soft wipe edge (R5 flag flow-in)
+      gm = smoothstep(grow.z + fe, grow.z - fe, gd + n);
     }
     vec4 c4 = fill;                    // c4.a = fill opacity
     // takeover colour inside growth mask (territory changes hands progressively)
@@ -134,15 +139,22 @@ void main(){
     // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
     vec3 tint = c4.rgb * (0.50 + 0.48 * baseL / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
     float a = c4.a * inside * fillMix;
-    // flag fill (cloth ripple shading)
+    // flag fill (reference R5/R7 look): opaque, crisp flag cut to the country, slow cloth folds (wide light/dark bands
+    // drifting across + small displacement), soft inner shadow along the border for depth.
     if (fl.x >= 0. && fl.y > 0.) {
       vec2 ftc = vec2((lonD - fb.x) / (fb.y - fb.x), (fb.w - latD) / (fb.w - fb.z));
-      float wave = sin(ftc.x * 9.0 - time * 3.2 + ftc.y * 2.0) * fl.z;
-      ftc.y += wave * 0.012;
-      vec3 fcol = texture(flags, vec3(clamp(ftc, 0., 1.), fl.x)).rgb;
-      fcol *= 0.90 + 0.10 * (0.5 + 0.5 * sin(ftc.x * 9.0 - time * 3.2 + ftc.y * 2.0 + 1.2)) ;
-      fcol = mix(fcol, fcol * (0.75 + 0.5 * baseL / 0.42), 0.25);
+      float ph = ftc.x * 6.2 - time * 2.2 + ftc.y * 1.6;
+      float ph2 = ftc.x * 11.0 - time * 3.1 - ftc.y * 2.3;
+      vec2 dsp = vec2(0.006 * sin(ftc.y * 5.0 + time * 1.4), 0.016 * sin(ph) + 0.005 * sin(ph2)) * fl.z;
+      vec3 fcol = texture(flags, vec3(clamp(ftc + dsp, 0.001, 0.999), fl.x)).rgb;
+      float fold = 0.5 + 0.5 * sin(ph + 1.1);
+      float shade = 0.90 + 0.14 * fold + 0.04 * sin(ph2 + 0.7);
+      fcol *= mix(1.0, shade, fl.z);
+      fcol += vec3(1.0) * pow(fold, 8.0) * 0.07 * fl.z;            // soft sheen on the fold crests
+      float edgePx = edge / max(kmPerPx, 1e-6);
+      fcol *= 0.86 + 0.14 * smoothstep(0.0, 5.0, edgePx);          // inner shadow at the border
       tint = mix(tint, fcol, fl.y); a = max(a, fl.y * inside * gm);
+      if (fl.y > 0.5) a = mix(a, 1.0, (fl.y - 0.5) * 2.0 * inside * gm);   // fully opaque like the references
     }
     col = mix(col, tint, clamp(a, 0., 1.));
     // white silhouette flash (polygon appearance)
@@ -310,7 +322,7 @@ export class GlobeRenderer {
   }
   async loadFlags(urls) {
     // texture array of flags (index = position in urls), each resampled to 600x400
-    const gl = this.gl, FW = 600, FH = 400;
+    const gl = this.gl, FW = 1200, FH = 800;
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t);
     gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, FW, FH, Math.max(urls.length, 1), 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     const c = new OffscreenCanvas(FW, FH), x = c.getContext('2d');

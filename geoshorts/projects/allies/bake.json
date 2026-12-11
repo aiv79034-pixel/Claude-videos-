@@ -1,0 +1,7 @@
+{"project": "allies",
+ "regions": [
+  {"name": "weu",     "bbox": [-12, 12, 34, 60],    "z": 6},
+  {"name": "na",      "bbox": [-128, -64, 22, 52],  "z": 6},
+  {"name": "asia",    "bbox": [58, 128, 18, 50],    "z": 6},
+  {"name": "oceania", "bbox": [110, 180, -50, -8],  "z": 5}
+ ]}
