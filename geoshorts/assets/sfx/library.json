@@ -1,5 +1,5 @@
 {
- "_doc": "Role -> licensed file map (files in assets/sfx/mixkit, Mixkit Sound Effects Free License; catalog.json has title/id/source). Every cue in a timeline uses a ROLE, never a file, so the library can be upgraded centrally. lead = seconds to shift the file so its peak lands on the cue (whooshes peak late). gain = role trim in dB. Narrator-only rule: no vocal SFX (gasps, laughs, voices).",
+ "_doc": "Role -> licensed file map (files in assets/sfx/mixkit, Mixkit Sound Effects Free License; catalog.json has title/id/source). Every cue in a timeline uses a ROLE, never a file, so the library can be upgraded centrally. lead = seconds to shift the file so its peak lands on the cue (whooshes peak late). gain = role trim in dB. Narrator-only rule: no vocal SFX (gasps, laughs, voices). USER FEEDBACK (borders500): cartoon/comedy SFX and loud hits sounded bad. Default palette = whoosh_soft, whoosh_light, pop_soft, boom_soft only; few cues (camera moves, first flag of a beat, real battles).",
  "roles": {
   "globe_air": {
    "file": "air_woosh_1489.mp3",
@@ -135,6 +135,29 @@
    "gain": -2,
    "max": 1.3,
    "use": "missile / rocket launch arc"
+  },
+  "whoosh_soft": {
+   "file": "deep_air_woosh_2604.mp3",
+   "gain": 0,
+   "lead": -0.35,
+   "use": "camera dive / long move (dark, smooth) - DEFAULT"
+  },
+  "whoosh_light": {
+   "file": "cinematic_wind_swoosh_1471.mp3",
+   "gain": -2,
+   "lead": -0.15,
+   "use": "short camera move / pan - DEFAULT"
+  },
+  "pop_soft": {
+   "file": "water_bubble_1317.mp3",
+   "gain": 0,
+   "use": "flag appears (soft) - DEFAULT"
+  },
+  "boom_soft": {
+   "file": "fast_impact_blow_2655.mp3",
+   "gain": 0,
+   "max": 1.2,
+   "use": "battle / big event (soft thud) - DEFAULT"
   }
  }
 }

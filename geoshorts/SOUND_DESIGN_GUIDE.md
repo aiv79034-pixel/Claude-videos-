@@ -17,6 +17,12 @@ anchored to scene windows (`voice.json` → `starts`). Chain: HPF 85 Hz → −2
 +1.5 dB shelf 9 kHz → de-esser → compressor −21 dB 3.2:1 (4/70 ms, +4 dB) → peak compressor −10 dB 6:1.
 Only the narrator speaks (character lines are on-screen text) unless the user asks for character voices.
 
+## SFX — user preference (overrides the table below)
+SFX must be subtle and few. Default palette only: `whoosh_soft` (dives / long moves), `whoosh_light` (short moves),
+`pop_soft` (first flag of a beat), `boom_soft` (real battles / big events). No cartoon, comedy, tick, riser or trailer-hit
+sounds unless the user asks. Mixer: SFX bus low-passed at 7 kHz, dipped 4 dB under the voice, bus loudness −31 LUFS
+(voice −17) — `tools/mix.py --sfx-lufs`. About one cue per camera move, ~20–25 cues per minute.
+
 ## Music
 **User preference (overrides the reference measurement): background music must be quiet — default bed level
 `--music-db -35.5` (15 dB lower than the first delivery, music stem ≈ −41 LUFS under a −17 LUFS voice).**

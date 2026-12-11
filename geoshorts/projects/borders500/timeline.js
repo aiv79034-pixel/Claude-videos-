@@ -111,25 +111,24 @@ export async function build(api) {
   };
 
   // ---------------- SFX ----------------
+  // SFX (soft palette, user feedback): whoosh only on camera moves, a soft pop on the first flag of a beat,
+  // a soft thud on the two battles. No cartoon effects, no ticks, no risers.
   const sfx = [
-    { t: 0.0, s: 'globe_air', g: -14 }, ...Array.from({ length: 8 }, (_, i) => ({ t: T.y500 + i * 0.18, s: 'tick', g: -17 })),
-    { t: T.united - 0.8, s: 'dive', g: -6 }, { t: T.united, s: 'fill', g: -10 }, { t: T.united + 0.05, s: 'pop', g: -13 }, { t: T.disappear, s: 'fall', g: -12 },
-    { t: T.spain - 0.1, s: 'arrive', g: -11 }, { t: T.spain, s: 'pop', g: -13 }, { t: T.spain + 0.05, s: 'fill', g: -11 }, { t: T.conquered, s: 'impact', g: -13 },
-    { t: T.aztecs - 0.4, s: 'travel', g: -7 }, { t: T.inca, s: 'fill', g: -10 }, { t: T.stretching, s: 'riser', g: -16 },
-    { t: T.meanwhile - 0.3, s: 'zoomout', g: -7 }, { t: T.portugal, s: 'fill', g: -10 }, { t: T.portugal + 0.05, s: 'pop', g: -13 }, { t: T.florida - 0.1, s: 'ghost', g: -11 },
-    { t: T.half - 0.2, s: 'zoomout', g: -8 }, { t: T.half, s: 'sparkle', g: -13 }, { t: T.treaty, s: 'land', g: -10 },
-    { t: T.europe - 0.6, s: 'dive', g: -6 }, { t: T.germany, s: 'fill', g: -10 }, { t: T.shatter, s: 'impact', g: -11 },
-    ...Array.from({ length: 10 }, (_, i) => ({ t: T.shatter + 0.08 + i * 0.12, s: 'pop', g: -18 })),
-    { t: T.italy - 0.2, s: 'arrive', g: -12 }, ...Array.from({ length: 6 }, (_, i) => ({ t: T.kingdoms - 0.3 + i * 0.27, s: 'bubble', g: -16 })),
-    { t: T.ottoman - 0.3, s: 'arrive', g: -11 }, { t: T.ottoman, s: 'fill', g: -9 }, { t: T.continents, s: 'pop', g: -14 },
-    { t: T.summer - 0.1, s: 'travel', g: -9 }, { t: T.crush, s: 'impact', g: -7 }, { t: T.mohacs, s: 'shock', g: -10 },
-    { t: T.russia - 0.4, s: 'travel', g: -7 }, { t: T.russia, s: 'fill', g: -10 }, { t: T.shrink, s: 'fall', g: -11 }, { t: T.siberia, s: 'meh', g: -14 },
-    { t: T.india - 0.4, s: 'travel', g: -8 }, { t: T.babur, s: 'impact', g: -11 }, { t: T.mughal, s: 'sparkle', g: -14 },
-    { t: T.china - 0.3, s: 'arrive', g: -11 }, { t: T.ming, s: 'fill', g: -10 }, { t: T.tearing, s: 'fire', g: -12 }, { t: T.war, s: 'impact', g: -14 },
-    { t: T.but - 0.2, s: 'travel', g: -7 }, { t: T.scotland, s: 'fill', g: -10 }, { t: T.king, s: 'cheer', g: -13 }, { t: T.englands, s: 'fill', g: -10 },
-    { t: T.ireland, s: 'fill', g: -11 }, { t: T.dublin, s: 'shock', g: -12 },
-    { t: T.australia - 0.5, s: 'zoomout', g: -7 }, { t: T.australia, s: 'fill', g: -11 }, { t: T.not, s: 'meh', g: -13 },
-    { t: T.fifty - 0.3, s: 'riser', g: -14 }, { t: T.years + 0.2, s: 'final', g: -11 },
+    { t: E(0) + 0.35, s: 'whoosh_soft', g: -8 },
+    { t: T.united + 0.1, s: 'pop_soft', g: -14 },
+    { t: E(1) + 0.05, s: 'whoosh_light', g: -10 }, { t: T.spain, s: 'pop_soft', g: -14 },
+    { t: E(2) + 0.05, s: 'whoosh_soft', g: -9 },
+    { t: E(3) + 0.05, s: 'whoosh_soft', g: -9 }, { t: T.portugal + 0.05, s: 'pop_soft', g: -14 },
+    { t: T.half - 0.25, s: 'whoosh_light', g: -10 },
+    { t: E(4) + 0.05, s: 'whoosh_soft', g: -8 }, { t: T.germany + 0.05, s: 'pop_soft', g: -14 },
+    { t: E(5) + 0.02, s: 'whoosh_light', g: -11 },
+    { t: E(6) + 0.05, s: 'whoosh_light', g: -10 }, { t: T.ottoman + 0.1, s: 'pop_soft', g: -14 },
+    { t: T.crush, s: 'boom_soft', g: -6 },
+    { t: E(7) + 0.45, s: 'whoosh_soft', g: -9 }, { t: T.russia, s: 'pop_soft', g: -14 },
+    { t: E(8) + 0.05, s: 'whoosh_soft', g: -9 }, { t: T.babur, s: 'boom_soft', g: -8 },
+    { t: E(9) + 0.05, s: 'whoosh_light', g: -10 }, { t: T.japan - 0.2, s: 'whoosh_light', g: -12 },
+    { t: E(10) + 0.05, s: 'whoosh_soft', g: -9 }, { t: T.scotland, s: 'pop_soft', g: -14 },
+    { t: E(13) + 0.05, s: 'whoosh_soft', g: -8 },
   ];
 
   return {

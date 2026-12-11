@@ -51,6 +51,7 @@ def main():
     ap.add_argument('--music-offset', type=float, default=12.0)
     ap.add_argument('--music-db', type=float, default=-35.5)   # user preference (2026-12): bed 15 dB below the old -20.5 default
     ap.add_argument('--duck-db', type=float, default=-6.5)
+    ap.add_argument('--sfx-lufs', type=float, default=-31.0)   # SFX bus loudness (voice is -17): user feedback, SFX must stay in the background
     a = ap.parse_args()
     cues = json.load(open(a.cues)); dur = cues['duration'] + 0.35
     N = int(dur * SR)
@@ -83,6 +84,14 @@ def main():
         L, R = np.cos((pan + 1) * np.pi / 4) * np.sqrt(2), np.sin((pan + 1) * np.pi / 4) * np.sqrt(2)
         sfx[st0:st0 + n, 0] += x[:n, 0] * g * L
         sfx[st0:st0 + n, 1] += x[:n, 1] * g * R
+    # SFX bus: gentle treble cut (no harsh highs), dip under the voice, fixed bus loudness well below the narrator
+    if np.abs(sfx).max() > 0:
+        sfx = ffilter(sfx, 'lowpass=f=7000:p=1,highpass=f=60')
+        env_v = envelope(voice.mean(1))
+        act_v = np.clip(env_v / (np.percentile(env_v[env_v > 1e-4], 60) + 1e-9), 0, 1)
+        sfx *= db(-4.0 * act_v)[:, None]
+        sl = m.integrated_loudness(sfx)
+        if np.isfinite(sl): sfx *= db(a.sfx_lufs - sl)
     # ---------------- music bed + ducking ----------------
     mu = decode(a.music)[int(a.music_offset * SR):][:N]
     if len(mu) < N: mu = np.pad(mu, ((0, N - len(mu)), (0, 0)))
