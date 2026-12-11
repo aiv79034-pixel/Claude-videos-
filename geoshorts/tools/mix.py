@@ -49,7 +49,7 @@ def main():
     ap.add_argument('project'); ap.add_argument('cues'); ap.add_argument('out')
     ap.add_argument('--music', default=os.path.join(ROOT, 'assets', 'music', 'Local_Forecast_-_Elevator.mp3'))
     ap.add_argument('--music-offset', type=float, default=12.0)
-    ap.add_argument('--music-db', type=float, default=-20.5)   # bed level relative to voice-normalised mix
+    ap.add_argument('--music-db', type=float, default=-35.5)   # user preference (2026-12): bed 15 dB below the old -20.5 default
     ap.add_argument('--duck-db', type=float, default=-6.5)
     a = ap.parse_args()
     cues = json.load(open(a.cues)); dur = cues['duration'] + 0.35

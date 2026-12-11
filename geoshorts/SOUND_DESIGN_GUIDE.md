@@ -18,6 +18,9 @@ anchored to scene windows (`voice.json` → `starts`). Chain: HPF 85 Hz → −2
 Only the narrator speaks (character lines are on-screen text) unless the user asks for character voices.
 
 ## Music
+**User preference (overrides the reference measurement): background music must be quiet — default bed level
+`--music-db -35.5` (15 dB lower than the first delivery, music stem ≈ −41 LUFS under a −17 LUFS voice).**
+
 Licensed alternative chosen by measurement (the reference tracks are not identified): **"Local Forecast –
 Elevator", Kevin MacLeod (incompetech.com), CC BY 4.0** — chroma correlation 0.98 with the reference bed,
 centroid 2584 Hz (ref 2593), 4.7 onsets/s (ref 4.9), 108 BPM. Bed level −23.5 dB re. voice-normalised mix,
