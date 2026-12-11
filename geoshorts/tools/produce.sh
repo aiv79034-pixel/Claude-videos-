@@ -3,7 +3,9 @@
 # usage: tools/produce.sh <project> [preview|final] [--skip-bake] [--skip-voice]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-P=$1; MODE=${2:-final}; shift || true; shift || true
+P=$1; shift || true
+MODE=final
+if [ $# -gt 0 ] && [ "${1#--}" = "$1" ]; then MODE=$1; shift; fi   # optional mode (final|hires); flags may follow directly
 SKIP_BAKE=0; SKIP_VOICE=0
 for a in "$@"; do [ "$a" = --skip-bake ] && SKIP_BAKE=1; [ "$a" = --skip-voice ] && SKIP_VOICE=1; done
 # USER PREFERENCE: deliver 1080x1920 only. 1440x2560 only when explicitly asked (mode "hires").
