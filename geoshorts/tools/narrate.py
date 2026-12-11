@@ -34,7 +34,7 @@ NV = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json')))
 SPEAKERS = {'Narrator': 0.0, 'USA': 3.0, 'England': 2.0, 'Ireland': 4.0, 'Spain': 1.5, 'Portugal': -1.5,
             'Germany': -2.5, 'Scotland': -3.0, 'Russia': -4.0, 'France': 2.5, 'Italy': 1.0, 'China': -2.0, 'Japan': 3.5}
 SPEAKERS.update(cfg.get('speakers', {}))
-MAIN_TAGS = {'calm': -0.15, 'neutral': 0.0, 'curious': 0.08, 'excited': 0.28, 'confused': 0.15, 'nervously': -0.12,
+MAIN_TAGS = {'amused': 0.12, 'calm': -0.15, 'neutral': 0.0, 'curious': 0.08, 'excited': 0.28, 'confused': 0.15, 'nervously': -0.12,
              'nervous': -0.12, 'question': 0.12, 'punchline': 0.15, 'whisper-ish': -0.25}
 TURBO_TAGS = {'gasps': '[gasp]', 'gasp': '[gasp]', 'chuckles': '[chuckle]', 'chuckle': '[chuckle]', 'laughs': '[laugh]',
               'laugh': '[laugh]', 'awkward laugh': '[chuckle]', 'sighs': '[sigh]', 'sigh': '[sigh]', 'sarcastic': '[sarcastic]',
