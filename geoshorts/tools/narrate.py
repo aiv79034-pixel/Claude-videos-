@@ -1,50 +1,103 @@
-"""Narration builder: script.txt (one clause per line) -> audio/voice_raw.wav + audio/lines.json.
+"""Narration builder: script.txt -> audio/voice_raw.wav + audio/lines.json (+ audio/lines_raw/ cache).
 
-DEFAULT ENGINE = the user's own narrator voice, cloned with Chatterbox (MIT) from assets/voice/narrator_ref.wav
-(14 s of the user's real narration). Settings calibrated on held-out lines (tools/voice_clone_eval.py) live in
-assets/voice/narrator.json. Run with the Chatterbox venv:
-    /home/user/cbenv/bin/python tools/narrate.py projects/<p>
-then  python3 tools/narrate.py projects/<p> --align   (or tools/align_voice.py for word timings)
+VOICE = the user's own narrator voice, cloned with Chatterbox (MIT) from assets/voice/narrator_ref.wav; calibrated
+settings in assets/voice/narrator.json (similarity 0.916 on unseen lines vs 0.901 between the user's own lines).
+Run with the Chatterbox venv:   /home/user/cbenv/bin/python tools/narrate.py projects/<p> [--post-only]
+Then word timings:              python3 tools/align_voice.py projects/<p>   (reads audio/script_clean.txt)
 
-Natural delivery (measured on the user's recording: F0 variation 5.3 semitones, 3.6 words/s inside a line,
-0.34 s median pause between sentences):
-  * per-line emotion: base exaggeration from narrator.json, automatically +0.12 for '?' / '!' lines and for the
-    final punchline, -0.08 for connector lines ("Meanwhile", "But", "Well", "So"); override with a tag at the start
-    of a line: [calm] [neutral] [excited] [shocked] [punchline] [question] [whisper-ish]
-  * pauses: 0.14 s after a line ending with ',', 0.34 s after '.', 0.40 s after '?'/'!', 0.55 s before a new topic
-    (line starting with "Meanwhile"/"But"/"Now")
-  * every line is checked with Whisper; if fewer than 85 % of its words come back, it is regenerated with a new seed
-    (up to 4 takes, best take kept).
-Engine "kokoro" (old TTS) is still available via projects/<p>/voice.json {"engine": "kokoro"} using ttsenv.
+SCRIPT FORMAT (one utterance per line, blank lines ignored):
+    Narrator: [curious] What if every country ...         (speaker prefix optional; default Narrator)
+    USA: [gasps] Wait... WHERE'S MY COUNTRY?!
+    Ireland: [hesitates] Uhhh... [awkward laugh]           (inline sound tags allowed)
+  Lines may also be given in blocks:  "Narrator:" on its own line, then several utterance lines.
+CHARACTERS = the same cloned voice with a per-speaker pitch offset (formant-preserving rubberband), so they sound
+like different characters but clearly the same narrator. Offsets in voice.json "speakers" (defaults below).
+DELIVERY TAGS -> engine:
+  main model (calibrated, emotion via exaggeration): curious, excited, confused, nervously/nervous, calm, neutral,
+    question, punchline, shocked*, whisper-ish
+  Chatterbox-Turbo (same cloned voice, native sound tokens): gasps/gasp, chuckles/chuckle, laughs/laugh,
+    awkward laugh, sighs/sigh, sarcastic, surprised/shocked, angry, scared/fear, crying, whispering, groan, cough,
+    sniff, clear throat, happy
+  * "shocked" uses Turbo [surprised] when the line is a character, main model +0.25 when narrator.
+Pauses follow the narrator's measured rhythm (0.34 s after a sentence, 0.14 s after a comma line, 0.55 s before a
+new topic), dialogue exchanges are tighter (0.26 s between different speakers). Every line is Whisper-checked and
+re-generated (up to 4 takes) when < 85 % of the words come back. (The old Kokoro voice is retired.)
 """
-import sys, os, json, re
+import sys, os, json, re, subprocess, tempfile
 import numpy as np
 
 P = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(P, 'voice.json'))) if os.path.exists(os.path.join(P, 'voice.json')) else {}
 POST_ONLY = '--post-only' in sys.argv
-NV = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json'))) if os.path.exists(os.path.join(ROOT, 'assets/voice/narrator.json')) else {}
-TAGS = {'calm': -0.15, 'neutral': 0.0, 'excited': 0.18, 'shocked': 0.25, 'punchline': 0.15, 'question': 0.12, 'whisper-ish': -0.25}
+NV = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json')))
+SPEAKERS = {'Narrator': 0.0, 'USA': 3.0, 'England': 2.0, 'Ireland': 4.0, 'Spain': 1.5, 'Portugal': -1.5,
+            'Germany': -2.5, 'Scotland': -3.0, 'Russia': -4.0, 'France': 2.5, 'Italy': 1.0, 'China': -2.0, 'Japan': 3.5}
+SPEAKERS.update(cfg.get('speakers', {}))
+MAIN_TAGS = {'calm': -0.15, 'neutral': 0.0, 'curious': 0.08, 'excited': 0.28, 'confused': 0.15, 'nervously': -0.12,
+             'nervous': -0.12, 'question': 0.12, 'punchline': 0.15, 'whisper-ish': -0.25}
+TURBO_TAGS = {'gasps': '[gasp]', 'gasp': '[gasp]', 'chuckles': '[chuckle]', 'chuckle': '[chuckle]', 'laughs': '[laugh]',
+              'laugh': '[laugh]', 'awkward laugh': '[chuckle]', 'sighs': '[sigh]', 'sigh': '[sigh]', 'sarcastic': '[sarcastic]',
+              'surprised': '[surprised]', 'angry': '[angry]', 'scared': '[fear]', 'fear': '[fear]', 'crying': '[crying]',
+              'whispering': '[whispering]', 'groan': '[groan]', 'groans': '[groan]', 'cough': '[cough]', 'sniff': '[sniff]',
+              'clear throat': '[clear throat]', 'happy': '[happy]', 'hesitates': ''}
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower())
+TAG_RE = re.compile(r'\[([a-z \-]+)\]', re.I)
 
 
-def parse(line):
-    m = re.match(r'^\[([a-z\-]+)\]\s*', line)
-    return (m.group(1), line[m.end():]) if m else (None, line)
+def read_script():
+    out, spk = [], 'Narrator'
+    for raw in open(os.path.join(P, 'script.txt')):
+        l = raw.strip()
+        if not l: continue
+        m = re.match(r'^([A-Z][A-Za-z .\'-]{0,30}):\s*(.*)$', l)
+        if m:
+            spk = m.group(1).strip()
+            l = m.group(2).strip()
+            if not l: continue          # block header line
+        out.append((spk, l))
+    return out
 
 
-def pause_after(text, nxt):
-    if nxt and re.match(r'^(Meanwhile|But|Now)\b', nxt): return 0.55
-    if text.endswith(','): return 0.14
-    if text.endswith(('?', '!')): return 0.40
+def plan(spk, line, i, n):
+    """-> dict(engine, exaggeration, text_for_tts, clean_text, tags)"""
+    tags = [t.lower() for t in TAG_RE.findall(line)]
+    clean = re.sub(r'\s+', ' ', TAG_RE.sub('', line)).strip()
+    lead = TAG_RE.match(line)
+    lead_tag = lead.group(1).lower() if lead else None
+    is_char = spk != 'Narrator'
+    turbo = any(t in TURBO_TAGS for t in tags if t != 'hesitates') or (is_char and lead_tag == 'shocked')
+    if turbo:
+        def rep(m):
+            t = m.group(1).lower()
+            if t == 'shocked': return '[surprised]'
+            return TURBO_TAGS.get(t, '')
+        text = re.sub(r'\s+', ' ', TAG_RE.sub(rep, line)).strip()
+        return dict(engine='turbo', exaggeration=None, text=text, clean=clean, tags=tags)
+    ex = NV['exaggeration']
+    if lead_tag in MAIN_TAGS: ex += MAIN_TAGS[lead_tag]
+    elif lead_tag == 'shocked': ex += 0.25
+    else:
+        if clean.endswith(('?', '!')): ex += 0.12
+        if i == n - 1: ex += 0.12
+        if re.match(r'^(Meanwhile|But|Well|So)\b', clean): ex -= 0.08
+    if is_char: ex += 0.08                      # characters are a little more animated than the narrator
+    return dict(engine='main', exaggeration=float(np.clip(ex, 0.25, 1.2)), text=clean, clean=clean, tags=tags)
+
+
+def pause_after(cur, nxt):
+    (s1, t1), nx = cur, nxt
+    if nx is None: return 0.0
+    s2, t2 = nx
+    if s1 != s2: return 0.26 if (s1 != 'Narrator' and s2 != 'Narrator') else 0.32
+    if re.match(r'^(Meanwhile|But|Now)\b', t2): return 0.55
+    if t1.endswith(','): return 0.14
+    if t1.endswith(('?', '!')): return 0.40
     return 0.34
 
 
 def squeeze_pauses(a, sr, max_gap):
-    """shorten silences inside a line (the clone lingers at commas; the narrator does not) to max_gap seconds."""
-    hop = int(0.01 * sr)
-    n = len(a) // hop
+    hop = int(0.01 * sr); n = len(a) // hop
     rms = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
     quiet = 20 * np.log10(rms) < -40
     keep = np.ones(len(a), bool); i = 0
@@ -53,116 +106,104 @@ def squeeze_pauses(a, sr, max_gap):
             j = i
             while j < n and quiet[j]: j += 1
             if i > 0 and j < n and (j - i) * 0.01 > max_gap:
-                cut0 = (i + int(max_gap / 2 / 0.01)) * hop; cut1 = (j - int(max_gap / 2 / 0.01)) * hop
-                keep[cut0:cut1] = False
+                keep[(i + int(max_gap / 2 / 0.01)) * hop:(j - int(max_gap / 2 / 0.01)) * hop] = False
             i = j
         else:
             i += 1
     return a[keep]
 
 
+def ffx(a, sr, af):
+    import soundfile as sf
+    with tempfile.TemporaryDirectory() as td:
+        sf.write(td + '/i.wav', a, sr)
+        subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', td + '/i.wav', '-af', af, td + '/o.wav'])
+        return sf.read(td + '/o.wav', dtype='float32')[0]
+
+
 def word_match(a, b):
     import difflib
-    A, B = norm(a).split(), norm(b).split()
-    return difflib.SequenceMatcher(None, A, B).ratio()
+    A = [w for w in norm(a).split() if not re.fullmatch(r'u+h+|u+m+|h+m+|a+h+', w)]
+    B = [w for w in norm(b).split() if not re.fullmatch(r'u+h+|u+m+|h+m+|a+h+', w)]
+    return difflib.SequenceMatcher(None, A, B).ratio() if A else 1.0
 
 
 def main():
     import soundfile as sf
-    raw = [l.strip() for l in open(os.path.join(P, 'script.txt')) if l.strip()]
-    lines = [parse(l) for l in raw]
-    os.makedirs(os.path.join(P, 'audio'), exist_ok=True)
-    engine = cfg.get('engine', 'chatterbox')
-    if engine == 'kokoro':
-        from kokoro_onnx import Kokoro
-        k = Kokoro(os.path.join(ROOT, 'data/tts/kokoro-v1.0.onnx'), os.path.join(ROOT, 'data/tts/voices-v1.0.bin'))
-        voice = 0.7 * k.get_voice_style('am_eric') + 0.3 * k.get_voice_style('am_fenrir')
-        synth = lambda text, ex, seed: k.create(text, voice=voice, speed=cfg.get('speed', 1.0), lang='en-us')
-        SR = 24000
-    else:
-        nv = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json')))
-        ref = os.path.join(ROOT, cfg.get('ref', nv['ref']))
-        SR = 24000
-        synth = None
-        if not POST_ONLY:
+    script = read_script()
+    n = len(script)
+    plans = [plan(s, l, i, n) for i, (s, l) in enumerate(script)]
+    os.makedirs(os.path.join(P, 'audio', 'lines_raw'), exist_ok=True)
+    ref = os.path.join(ROOT, cfg.get('ref', NV['ref']))
+    models = {}
+
+    def get(kind):
+        if kind not in models:
             import torch
-            from chatterbox.tts import ChatterboxTTS
-            from faster_whisper import WhisperModel
-            model = ChatterboxTTS.from_pretrained(device='cpu'); SR = model.sr
-            model.prepare_conditionals(ref, exaggeration=nv['exaggeration'])
-            wm = WhisperModel('small.en', device='cpu', compute_type='int8')
+            if kind == 'main':
+                from chatterbox.tts import ChatterboxTTS
+                m = ChatterboxTTS.from_pretrained(device='cpu'); m.prepare_conditionals(ref, exaggeration=NV['exaggeration'])
+            elif kind == 'turbo':
+                from chatterbox.tts_turbo import ChatterboxTurboTTS
+                m = ChatterboxTurboTTS.from_pretrained(device='cpu'); m.prepare_conditionals(ref)
+            else:
+                from faster_whisper import WhisperModel
+                m = WhisperModel('small.en', device='cpu', compute_type='int8')
+            models[kind] = m
+        return models[kind]
 
-            def synth(text, ex, seed):
-                best = None
-                for take in range(4):
-                    torch.manual_seed(seed + 97 * take)
-                    wav = model.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=nv['cfg_weight'],
-                                         temperature=nv.get('temperature', 0.8)).squeeze(0).numpy()
-                    import librosa
-                    y16 = librosa.resample(wav, orig_sr=SR, target_sr=16000)
-                    heard = ' '.join(s.text for s in wm.transcribe(y16, vad_filter=False)[0])
-                    m = word_match(text, heard)
-                    print(f'    take {take}: match {m:.2f}  "{heard.strip()}"', flush=True)
-                    if best is None or m > best[0]: best = (m, wav)
-                    if m >= 0.85: break
-                return best[1], SR
+    def synth(pl, seed):
+        import torch, librosa
+        best = None
+        for take in range(4):
+            torch.manual_seed(seed + 97 * take)
+            if pl['engine'] == 'main':
+                m = get('main')
+                wav = m.generate(pl['text'], exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
+            else:
+                m = get('turbo')
+                wav = m.generate(pl['text'], temperature=0.8)
+            wav = wav.squeeze(0).numpy(); sr = m.sr
+            heard = ' '.join(s.text for s in get('whisper').transcribe(librosa.resample(wav, orig_sr=sr, target_sr=16000), vad_filter=False)[0])
+            sc = word_match(pl['clean'], heard)
+            print(f'    take {take} [{pl["engine"]}]: match {sc:.2f}  "{heard.strip()}"', flush=True)
+            if best is None or sc > best[0]: best = (sc, wav, sr)
+            if sc >= 0.85: break
+        return best[1], best[2]
 
-    base = cfg.get('exaggeration') if engine != 'kokoro' else 0
-    if engine != 'kokoro' and base is None:
-        base = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json')))['exaggeration']
+    SR = 24000
     out, spans, t = [np.zeros(int(0.08 * SR), np.float32)], [], 0.08
-    for i, (tag, text) in enumerate(lines):
-        ex = base
-        if tag in TAGS: ex += TAGS[tag]
-        else:
-            if text.endswith(('?', '!')): ex += 0.12
-            if i == len(lines) - 1: ex += 0.12
-            if re.match(r'^(Meanwhile|But|Well|So)\b', text): ex -= 0.08
-        ex = float(np.clip(ex, 0.25, 1.2))
-        print(f'[{i}] ex={ex:.2f} {text}', flush=True)
+    for i, ((spk, line), pl) in enumerate(zip(script, plans)):
+        print(f'[{i}] {spk:9s} {pl["engine"]:5s} ex={pl["exaggeration"]} | {pl["text"]}', flush=True)
         rawp = os.path.join(P, 'audio', 'lines_raw', f'line_{i:02d}.wav')
         if POST_ONLY and os.path.exists(rawp):
             a, sr = sf.read(rawp, dtype='float32')
         else:
-            a, sr = synth(text, ex, 1000 + i)
-            os.makedirs(os.path.dirname(rawp), exist_ok=True); sf.write(rawp, np.asarray(a, np.float32), sr)
+            a, sr = synth(pl, 1000 + i); sf.write(rawp, np.asarray(a, np.float32), sr)
         a = np.asarray(a, np.float32)
-        if engine != 'kokoro':
-            a = squeeze_pauses(a, sr, cfg.get('max_inner_pause', NV.get('max_inner_pause', 0.14)))
-        tempo = cfg.get('tempo', json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json'))).get('tempo', 1.0) if engine != 'kokoro' else 1.0)
-        if abs(tempo - 1.0) > 1e-3:      # pitch-preserving tempo match to the narrator's measured pace
-            import subprocess, tempfile
-            with tempfile.TemporaryDirectory() as td:
-                sf.write(td + '/i.wav', a, sr)
-                subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', td + '/i.wav', '-af', f'atempo={tempo}', td + '/o.wav'])
-                a = sf.read(td + '/o.wav', dtype='float32')[0]
+        if sr != SR:
+            import librosa; a = librosa.resample(a, orig_sr=sr, target_sr=SR)
+        a = squeeze_pauses(a, SR, cfg.get('max_inner_pause', NV.get('max_inner_pause', 0.12)))
+        tempo = cfg.get('tempo', NV.get('tempo', 1.0)) if pl['engine'] == 'main' else cfg.get('turbo_tempo', NV.get('turbo_tempo', 1.0))
+        st = SPEAKERS.get(spk, 0.0)
+        af = []
+        if abs(st) > 1e-3: af.append(f'rubberband=pitch={2 ** (st / 12):.5f}:formant=preserved')
+        if abs(tempo - 1) > 1e-3: af.append(f'atempo={tempo}')
+        if af: a = ffx(a, SR, ','.join(af))
         idx = np.nonzero(np.abs(a) > 0.01)[0]
-        a = a[max(idx[0] - int(0.02 * sr), 0): idx[-1] + int(0.08 * sr)]
-        if cfg.get('starts'):
-            st = cfg['starts'][i]
-            if st > t: out.append(np.zeros(int((st - t) * sr), np.float32)); t = st
-        spans.append({'line': i, 'text': text, 't0': round(t, 3), 't1': round(t + len(a) / sr, 3), 'exaggeration': round(ex, 2)})
-        out.append(a); t += len(a) / sr
-        if not cfg.get('starts'):
-            g = pause_after(text, lines[i + 1][1] if i + 1 < len(lines) else None)
-            out.append(np.zeros(int(g * sr), np.float32)); t += g
-    y = np.concatenate(out)
+        a = a[max(idx[0] - int(0.02 * SR), 0): idx[-1] + int(0.08 * SR)]
+        a = a / max(np.abs(a).max(), 1e-6) * 0.9
+        spans.append({'line': i, 'speaker': spk, 'text': pl['clean'], 'tags': pl['tags'], 'engine': pl['engine'],
+                      'pitch_st': st, 't0': round(t, 3), 't1': round(t + len(a) / SR, 3)})
+        out.append(a); t += len(a) / SR
+        g = pause_after((spk, pl['clean']), (script[i + 1][0], plans[i + 1]['clean']) if i + 1 < n else None)
+        out.append(np.zeros(int(g * SR), np.float32)); t += g
+    y = np.concatenate(out + [np.zeros(int(0.3 * SR), np.float32)])
     sf.write(os.path.join(P, 'audio', 'voice_raw.wav'), y, SR)
-    # keep the clean text (tags removed) for alignment / captions
-    open(os.path.join(P, 'audio', 'script_clean.txt'), 'w').write('\n'.join(t for _, t in lines) + '\n')
+    open(os.path.join(P, 'audio', 'script_clean.txt'), 'w').write('\n'.join(p['clean'] for p in plans) + '\n')
     json.dump(spans, open(os.path.join(P, 'audio', 'lines.json'), 'w'), indent=1)
     print('voice %.2f s' % (len(y) / SR))
 
 
 if __name__ == '__main__':
-    if '--align' in sys.argv:
-        from faster_whisper import WhisperModel
-        import librosa
-        y, _ = librosa.load(os.path.join(P, 'audio', 'voice_raw.wav'), sr=16000)
-        m = WhisperModel('small.en', device='cpu', compute_type='int8')
-        segs, _ = m.transcribe(y, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
-        words = [{'w': w.word.strip(), 't0': round(w.start, 3), 't1': round(w.end, 3)} for s in segs for w in s.words]
-        json.dump(words, open(os.path.join(P, 'audio', 'words.json'), 'w'), indent=1)
-        print('n words', len(words), 'end %.2f' % words[-1]['t1'])
-    else:
-        main()
+    main()
