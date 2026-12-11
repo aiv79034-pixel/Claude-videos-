@@ -34,3 +34,4 @@ assets/music/*.mp3
 !assets/sfx/mixkit/boing_hit_sound_2894.mp3
 !assets/music/Local_Forecast_-_Elevator.mp3
 !projects/*/audio/voice_raw.wav
+projects/*/audio/lines_raw/

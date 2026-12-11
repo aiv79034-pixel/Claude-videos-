@@ -23,6 +23,8 @@ import numpy as np
 P = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(P, 'voice.json'))) if os.path.exists(os.path.join(P, 'voice.json')) else {}
+POST_ONLY = '--post-only' in sys.argv
+NV = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json'))) if os.path.exists(os.path.join(ROOT, 'assets/voice/narrator.json')) else {}
 TAGS = {'calm': -0.15, 'neutral': 0.0, 'excited': 0.18, 'shocked': 0.25, 'punchline': 0.15, 'question': 0.12, 'whisper-ish': -0.25}
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower())
 
@@ -37,6 +39,26 @@ def pause_after(text, nxt):
     if text.endswith(','): return 0.14
     if text.endswith(('?', '!')): return 0.40
     return 0.34
+
+
+def squeeze_pauses(a, sr, max_gap):
+    """shorten silences inside a line (the clone lingers at commas; the narrator does not) to max_gap seconds."""
+    hop = int(0.01 * sr)
+    n = len(a) // hop
+    rms = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    quiet = 20 * np.log10(rms) < -40
+    keep = np.ones(len(a), bool); i = 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]: j += 1
+            if i > 0 and j < n and (j - i) * 0.01 > max_gap:
+                cut0 = (i + int(max_gap / 2 / 0.01)) * hop; cut1 = (j - int(max_gap / 2 / 0.01)) * hop
+                keep[cut0:cut1] = False
+            i = j
+        else:
+            i += 1
+    return a[keep]
 
 
 def word_match(a, b):
@@ -58,29 +80,32 @@ def main():
         synth = lambda text, ex, seed: k.create(text, voice=voice, speed=cfg.get('speed', 1.0), lang='en-us')
         SR = 24000
     else:
-        import torch
-        from chatterbox.tts import ChatterboxTTS
-        from faster_whisper import WhisperModel
         nv = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json')))
         ref = os.path.join(ROOT, cfg.get('ref', nv['ref']))
-        model = ChatterboxTTS.from_pretrained(device='cpu'); SR = model.sr
-        model.prepare_conditionals(ref, exaggeration=nv['exaggeration'])
-        wm = WhisperModel('small.en', device='cpu', compute_type='int8')
+        SR = 24000
+        synth = None
+        if not POST_ONLY:
+            import torch
+            from chatterbox.tts import ChatterboxTTS
+            from faster_whisper import WhisperModel
+            model = ChatterboxTTS.from_pretrained(device='cpu'); SR = model.sr
+            model.prepare_conditionals(ref, exaggeration=nv['exaggeration'])
+            wm = WhisperModel('small.en', device='cpu', compute_type='int8')
 
-        def synth(text, ex, seed):
-            best = None
-            for take in range(4):
-                torch.manual_seed(seed + 97 * take)
-                wav = model.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=nv['cfg_weight'],
-                                     temperature=nv.get('temperature', 0.8)).squeeze(0).numpy()
-                import librosa
-                y16 = librosa.resample(wav, orig_sr=SR, target_sr=16000)
-                heard = ' '.join(s.text for s in wm.transcribe(y16, vad_filter=False)[0])
-                m = word_match(text, heard)
-                print(f'    take {take}: match {m:.2f}  "{heard.strip()}"', flush=True)
-                if best is None or m > best[0]: best = (m, wav)
-                if m >= 0.85: break
-            return best[1], SR
+            def synth(text, ex, seed):
+                best = None
+                for take in range(4):
+                    torch.manual_seed(seed + 97 * take)
+                    wav = model.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=nv['cfg_weight'],
+                                         temperature=nv.get('temperature', 0.8)).squeeze(0).numpy()
+                    import librosa
+                    y16 = librosa.resample(wav, orig_sr=SR, target_sr=16000)
+                    heard = ' '.join(s.text for s in wm.transcribe(y16, vad_filter=False)[0])
+                    m = word_match(text, heard)
+                    print(f'    take {take}: match {m:.2f}  "{heard.strip()}"', flush=True)
+                    if best is None or m > best[0]: best = (m, wav)
+                    if m >= 0.85: break
+                return best[1], SR
 
     base = cfg.get('exaggeration') if engine != 'kokoro' else 0
     if engine != 'kokoro' and base is None:
@@ -95,8 +120,15 @@ def main():
             if re.match(r'^(Meanwhile|But|Well|So)\b', text): ex -= 0.08
         ex = float(np.clip(ex, 0.25, 1.2))
         print(f'[{i}] ex={ex:.2f} {text}', flush=True)
-        a, sr = synth(text, ex, 1000 + i)
+        rawp = os.path.join(P, 'audio', 'lines_raw', f'line_{i:02d}.wav')
+        if POST_ONLY and os.path.exists(rawp):
+            a, sr = sf.read(rawp, dtype='float32')
+        else:
+            a, sr = synth(text, ex, 1000 + i)
+            os.makedirs(os.path.dirname(rawp), exist_ok=True); sf.write(rawp, np.asarray(a, np.float32), sr)
         a = np.asarray(a, np.float32)
+        if engine != 'kokoro':
+            a = squeeze_pauses(a, sr, cfg.get('max_inner_pause', NV.get('max_inner_pause', 0.14)))
         tempo = cfg.get('tempo', json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json'))).get('tempo', 1.0) if engine != 'kokoro' else 1.0)
         if abs(tempo - 1.0) > 1e-3:      # pitch-preserving tempo match to the narrator's measured pace
             import subprocess, tempfile

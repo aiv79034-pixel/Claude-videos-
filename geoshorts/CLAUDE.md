@@ -19,6 +19,16 @@ visuals. Do not change the artistic direction without approval.
 8. QC after every render (QUALITY_CHECKLIST.md, `tools/qc.py`); fix weak categories and re-render before
    delivering. Never invent scores.
 
+## Narrator voice (default)
+The user's OWN voice, cloned with Chatterbox (MIT) from `assets/voice/narrator_ref.wav` (14 s of their real
+narration), settings in `assets/voice/narrator.json` (calibrated: speaker similarity 0.916 on unseen lines vs
+0.901 between the user's own lines; old Kokoro voice 0.671). When the user gives only a script, voice it with
+`/home/user/cbenv/bin/python tools/narrate.py projects/<p>` — per-line natural emotion (auto + optional tags
+`[calm] [excited] [shocked] [punchline] [question]`), the narrator's pause rhythm, Whisper check + auto-retake,
+pitch-preserving tempo 1.19 to match their pace. `--post-only` re-runs pacing without re-voicing. Then
+`python3 tools/align_voice.py projects/<p>` and `tools/captions.py`. If the user supplies a recording, use that
+instead. Never use the clone to voice anyone but this narrator.
+
 ## Workflow for a new video
 1. Script: hook "Imagine that every country on Earth …", 4–6 beats with travel connectors, 2.4–2.8 words/s,
    punchline ending; one clause per line in `projects/<p>/script.txt`. **User-supplied voice-over** (the
