@@ -33,27 +33,31 @@ export async function build(api) {
   const OTTOMAN = ['TUR', 'GRC', 'BGR', 'ALB', 'MKD', 'SRB', 'KOS', 'BIH', 'MNE', 'SYR', 'LBN', 'ISR', 'PSX', 'JOR', 'EGY'];
 
   // ---------------- camera ----------------
+  // Camera rule: arrive on a place just after its name is spoken, STAY until that sentence ends (lines.json t1),
+  // and only then travel (`from` = end of the previous place's line).
+  const lines = await (await fetch('/projects/borders500/audio/lines.json')).json();
+  const E = (i) => lines[i].t1;
   const cam = api.camera([
     { t: 0, lon: -42, lat: 24, globe: 0.40 },
-    { t: T.united - 0.75, lon: -55, lat: 30, globe: 0.50, ease: 'soft', path: 'direct', hold: 0.05 },
-    { t: T.united + 0.25, lon: -98, lat: 38, span: 5200, ease: 'dive', hold: 0.6, drift: { zoom: 1.5 } },
-    { t: T.spain + 0.25, lon: -99, lat: 19.6, span: 2300, ease: 'ref', drift: { zoom: 2.0 } },
-    { t: T.inca, lon: -77.5, lat: -3.0, span: 2000, ease: 'ref', rho: 1.3 },
-    { t: T.andes + 0.5, lon: -69.0, lat: -27.0, span: 2600, ease: 'soft', path: 'direct' },
-    { t: T.portugal + 0.1, lon: -12.0, lat: 39.4, span: 2600, ease: 'ref', rho: 1.4, hold: T.half - T.portugal - 0.25, drift: { zoom: 1.5 } },
-    { t: T.treaty - 0.1, lon: -36, lat: 8, globe: 0.48, ease: 'dive', drift: { pan: [-2.5, 0] } },
-    { t: T.germany - 0.05, lon: 10.4, lat: 50.6, span: 1600, ease: 'dive', hold: T.italy - T.germany - 0.55, drift: { zoom: 1.5 } },
-    { t: T.italy + 0.2, lon: 12.6, lat: 42.6, span: 1500, ease: 'ref', drift: { zoom: 1.5 } },
-    { t: T.ottoman + 0.1, lon: 30, lat: 35.5, span: 4300, ease: 'ref', hold: T.summer - T.ottoman - 0.2 },
-    { t: T.crush + 0.1, lon: 19.6, lat: 45.6, span: 1400, ease: 'ref', drift: { zoom: 2.5 } },
-    { t: T.russia + 0.2, lon: 62, lat: 58, span: 7800, ease: 'ref', rho: 1.3, hold: T.moscow - T.russia - 0.8 },
-    { t: T.moscow + 0.6, lon: 48, lat: 58, span: 6200, ease: 'soft', path: 'direct', drift: { zoom: 1.0 } },
-    { t: T.babur - 0.1, lon: 76.5, lat: 28.0, span: 2800, ease: 'ref', rho: 1.3, drift: { zoom: 2.0 } },
-    { t: T.china + 0.15, lon: 117, lat: 33, span: 4700, ease: 'ref', hold: T.japan - T.china - 0.6 },
-    { t: T.war + 0.2, lon: 128, lat: 34.5, span: 4300, ease: 'soft', path: 'direct' },
-    { t: T.britain - 0.05, lon: -4.6, lat: 54.8, span: 1300, ease: 'ref', rho: 1.45, hold: T.englands - T.britain - 0.05, drift: { zoom: 1.5 } },
-    { t: T.dublin + 0.2, lon: -6.8, lat: 53.6, span: 650, ease: 'ref', path: 'direct' },
-    { t: T.australia + 0.45, lon: 134, lat: -25.5, globe: 0.50, ease: 'ref', rho: 1.3, drift: { pan: [1.5, 0] } },
+    { from: 0.3, t: E(0) + 0.3, lon: -55, lat: 30, globe: 0.50, ease: 'soft', path: 'direct' },
+    { from: E(0) + 0.35, t: T.united + 0.5, lon: -98, lat: 38, span: 5200, ease: 'dive', drift: { zoom: 1.5 } },
+    { from: E(1) + 0.05, t: T.spain + 0.35, lon: -99, lat: 19.6, span: 2300, ease: 'ref', drift: { zoom: 2.0 } },
+    { from: E(2) + 0.05, t: T.inca - 0.1, lon: -77.5, lat: -3.0, span: 2000, ease: 'ref', rho: 1.3 },
+    { from: T.inca + 0.2, t: E(3), lon: -69.0, lat: -27.0, span: 2600, ease: 'soft', path: 'direct' },
+    { from: E(3) + 0.05, t: T.portugal + 0.05, lon: -12.0, lat: 39.4, span: 2600, ease: 'ref', rho: 1.4, drift: { zoom: 1.5 } },
+    { from: T.half - 0.25, t: T.treaty - 0.1, lon: -36, lat: 8, globe: 0.48, ease: 'dive', drift: { pan: [-2.5, 0] } },
+    { from: E(4) + 0.05, t: T.germany + 0.1, lon: 10.4, lat: 50.6, span: 1600, ease: 'dive', drift: { zoom: 1.5 } },
+    { from: E(5) + 0.02, t: T.italy + 0.4, lon: 12.6, lat: 42.6, span: 1500, ease: 'ref', drift: { zoom: 1.5 } },
+    { from: E(6) + 0.05, t: T.ottoman + 0.35, lon: 30, lat: 35.5, span: 4300, ease: 'ref' },
+    { from: T.summer, t: T.crush + 0.2, lon: 19.6, lat: 45.6, span: 1400, ease: 'ref', drift: { zoom: 2.5 } },
+    { from: E(7) + 0.45, t: T.russia + 0.45, lon: 62, lat: 58, span: 7800, ease: 'ref', rho: 1.3 },
+    { from: T.moscow - 0.2, t: T.moscow + 0.7, lon: 48, lat: 58, span: 6200, ease: 'soft', path: 'direct', drift: { zoom: 1.0 } },
+    { from: E(8) + 0.05, t: T.india + 0.45, lon: 74.5, lat: 29.8, span: 2000, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: E(9) + 0.05, t: T.china + 0.5, lon: 113, lat: 33, span: 4700, ease: 'ref' },
+    { from: T.japan - 0.2, t: T.japan + 0.7, lon: 130, lat: 35, span: 3600, ease: 'soft', path: 'direct', drift: { zoom: 1.0 } },
+    { from: E(10) + 0.05, t: T.britain - 0.05, lon: -4.6, lat: 54.8, span: 1300, ease: 'ref', rho: 1.45, drift: { zoom: 1.5 } },
+    { from: T.ireland, t: T.dublin + 0.2, lon: -6.8, lat: 53.6, span: 650, ease: 'ref', path: 'direct' },
+    { from: E(13) + 0.05, t: T.australia + 0.5, lon: 134, lat: -25.5, globe: 0.50, ease: 'ref', rho: 1.3, drift: { pan: [1.5, 0] } },
   ]);
 
   // ---------------- flags ----------------
@@ -68,7 +72,7 @@ export async function build(api) {
     fl({ img: F.tr, lon: 35.0, lat: 39.0, size: 0.12, t0: T.ottoman + 0.1, t1: T.russia - 0.2, refSpan: 4300, expr: [[0, 'smug'], [T.crush, 'angry']], moves: [{ t0: T.summer, t1: T.crush, lon: 21.0, lat: 44.2 }] }),
     fl({ img: F.hu, lon: 19.3, lat: 47.3, size: 0.12, t0: T.hungary - 0.1, t1: T.russia - 0.2, refSpan: 1400, expr: [[0, 'nervous'], [T.mohacs, 'shocked']] }),
     fl({ img: F.ru, lon: 90, lat: 61, size: 0.12, t0: T.russia, t1: T.india - 0.2, refSpan: 7800, zoomGain: 0.2, expr: [[0, 'neutral'], [T.shrink, 'shocked'], [T.siberia, 'sad']], moves: [{ t0: T.shrink, t1: T.moscow, lon: 40.5, lat: 57.0 }] }),
-    fl({ img: F.in, lon: 79.5, lat: 22.5, size: 0.12, t0: T.india, t1: T.china - 0.2, refSpan: 2800, expr: [[0, 'neutral'], [T.mughal, 'happy']] }),
+    fl({ img: F.in, lon: 79.0, lat: 24.5, size: 0.13, t0: T.india, t1: E(9) + 0.3, refSpan: 2000, expr: [[0, 'neutral'], [T.mughal, 'happy']] }),
     fl({ img: F.cn, lon: 113, lat: 30.5, size: 0.12, t0: T.ming - 0.05, t1: T.but, refSpan: 4700, zoomGain: 0.15, expr: [[0, 'smug']] }),
     fl({ img: F.jp, lon: 138.4, lat: 36.4, size: 0.10, t0: T.japan, t1: T.but, refSpan: 4700, zoomGain: 0.15, expr: [[0, 'nervous'], [T.tearing, 'angry']] }),
     fl({ img: F['gb-sct'], lon: -4.2, lat: 56.9, size: 0.13, t0: T.scotland + 0.05, t1: T.australia - 0.3, refSpan: 1300, expr: [[0, 'happy'], [T.king, 'celebrating']] }),
@@ -168,7 +172,7 @@ export async function build(api) {
       }
       // Mughal Empire born at Panipat
       if (t >= T.babur) for (const code of ['IND', 'PAK', 'AFG']) {
-        st.fill(code, C.MUGHAL, 0); growMask(st, code, t, T.babur + 0.05, T.mughal + 0.5, [76.97, 29.39], 0, 720, C.MUGHAL, 0.82, 90, 0.7); st.owner(code, 'IND');
+        st.fill(code, C.MUGHAL, 0); growMask(st, code, t, T.babur, T.mughal + 0.3, [76.97, 29.39], 0, 920, C.MUGHAL, 0.84, 90, 0.7); st.owner(code, 'IND');
       }
       // Ming China + Japan in civil war (fragments flickering between rival colours)
       appear(st, 'MING', t, T.ming - 0.1, C.MING);
@@ -202,7 +206,8 @@ export async function build(api) {
       L(18.68, 45.99, 'MOHÁCS 1526', T.mohacs, T.russia - 0.3, { size: 0.04, dy: 0.07 });
       L(37.6, 55.75, 'MUSCOVY', T.moscow, T.india - 0.4, { size: 0.044, dy: -0.07 });
       L(98, 62, 'SIBERIA', T.siberia - 0.1, T.india - 0.4, { size: 0.046, color: '#e6eef2' });
-      L(72, 31.5, 'MUGHAL EMPIRE', T.mughal, T.china - 0.3, { size: 0.032 });
+      L(72.5, 31.8, 'MUGHAL EMPIRE', T.mughal - 0.1, E(9) + 0.3, { size: 0.048 });
+      L(76.97, 29.39, 'PANIPAT 1526', T.babur + 0.1, T.mughal - 0.2, { size: 0.034, dy: 0.06, font: 'Lexend' });
       L(112, 28.5, 'MING DYNASTY', T.ming, T.but - 0.1, { size: 0.032 });
       L(-6.26, 53.35, 'THE PALE', T.dublin + 0.2, T.australia - 0.3, { size: 0.04, dy: 0.06 });
       L(134, -31, '50,000+ YEARS', T.fifty, END + 1, { size: 0.06 });

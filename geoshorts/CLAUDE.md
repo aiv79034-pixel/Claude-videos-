@@ -8,6 +8,8 @@ visuals. Do not change the artistic direction without approval.
 - Deliver ONLY 1080x1920 (`tools/produce.sh <p>` renders 1080p; 1440p only if the user asks: mode `hires`).
 - Background music quiet: mix default `--music-db -35.5`.
 - Narrator = the user's cloned voice, narrator only (no character voices / dialogue) unless asked.
+- Pacing: show each subject completely while it is narrated; the camera moves only after that sentence ends
+  (camera key `from: lineEnd`). Never rush to the next place.
 - Let the user hear the narration before building the video when they ask for it.
 
 ## Hard rules

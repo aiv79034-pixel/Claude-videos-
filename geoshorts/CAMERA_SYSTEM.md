@@ -64,5 +64,9 @@ therefore get true radial streaks, pans directional blur — exactly the referen
 5. **Zoom-through** a flag/prop → character scene with radial blur (≈ 0.5 s), and back.
 
 ## Rules
+- **NEVER leave a place while its sentence is still being spoken** (user feedback, borders500 v1: the camera drifted
+  to China during the India line and the Mughal Empire was never shown properly). Give every key a `from` = end of
+  the previous place's line (`lines.json` t1) and arrive just after the new place's name. Every transformation must
+  finish on screen before the camera moves on.
 - Subject at frame centre ±10 % (captions occupy 76–85 % height, counter 8–20 %: keep subjects in 25–72 %).
 - No random zooms. No camera stops longer than one sentence on a map. Camera always arrives on the noun.

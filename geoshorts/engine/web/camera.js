@@ -210,7 +210,9 @@ export class CameraTrack {
     if (t <= K[0].t) return this.held(K[0], 0);
     for (let i = 1; i < K.length; i++) {
       const a = K[i - 1], b = K[i];
-      const start = a.t + (a.hold || 0);
+      // `from` = earliest start of this move (absolute time). Use it to keep the camera on a subject until the
+      // narrator has FINISHED talking about it (rule: never leave a place while its sentence is still running).
+      const start = b.from !== undefined ? Math.max(b.from, a.t) : a.t + (a.hold || 0);
       if (t < start) return this.held(a, t - a.t);
       if (t < b.t) {
         const x = (t - start) / (b.t - start);
