@@ -97,6 +97,13 @@ def main():
         print(f'[{i}] ex={ex:.2f} {text}', flush=True)
         a, sr = synth(text, ex, 1000 + i)
         a = np.asarray(a, np.float32)
+        tempo = cfg.get('tempo', json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json'))).get('tempo', 1.0) if engine != 'kokoro' else 1.0)
+        if abs(tempo - 1.0) > 1e-3:      # pitch-preserving tempo match to the narrator's measured pace
+            import subprocess, tempfile
+            with tempfile.TemporaryDirectory() as td:
+                sf.write(td + '/i.wav', a, sr)
+                subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', td + '/i.wav', '-af', f'atempo={tempo}', td + '/o.wav'])
+                a = sf.read(td + '/o.wav', dtype='float32')[0]
         idx = np.nonzero(np.abs(a) > 0.01)[0]
         a = a[max(idx[0] - int(0.02 * sr), 0): idx[-1] + int(0.08 * sr)]
         if cfg.get('starts'):
