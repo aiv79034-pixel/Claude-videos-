@@ -2,222 +2,161 @@
  {
   "line": 0,
   "speaker": "Narrator",
-  "text": "What if every country went back to its borders from 500 years ago?",
-  "tags": [
-   "curious"
-  ],
+  "text": "What if every country on Earth went back to its borders from exactly 500 years ago?",
+  "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 0.08,
-  "t1": 3.069
+  "t0": 0.0,
+  "t1": 4.14
  },
  {
   "line": 1,
   "speaker": "Narrator",
-  "text": "Well, the first thing you'd notice is that the United States would completely disappear.",
+  "text": "Well, the United States would instantly disappear.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 3.469,
-  "t1": 7.213
+  "t0": 4.66,
+  "t1": 6.68
  },
  {
   "line": 2,
-  "speaker": "USA",
-  "text": "Wait... WHERE'S MY COUNTRY?!",
-  "tags": [
-   "gasps"
-  ],
-  "engine": "turbo",
-  "pitch_st": 3.0,
-  "t0": 7.533,
-  "t1": 9.605
+  "speaker": "Narrator",
+  "text": "Spain would have just conquered the Aztecs,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 7.4,
+  "t1": 8.8
  },
  {
   "line": 3,
   "speaker": "Narrator",
-  "text": "You see, America wouldn't gain independence for another 250 years.",
+  "text": "and the biggest country in the Americas would be the Inca Empire, stretching along the entire Andes.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 9.925,
-  "t1": 13.295
+  "t0": 9.1,
+  "t1": 13.24
  },
  {
   "line": 4,
   "speaker": "Narrator",
-  "text": "Meanwhile, Spain and Portugal would be expanding their territories across the Americas.",
+  "text": "Meanwhile, tiny Portugal, smaller than Florida, would claim half the planet, thanks to one treaty with Spain.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 13.845,
-  "t1": 17.486
+  "t0": 14.0,
+  "t1": 18.52
  },
  {
   "line": 5,
-  "speaker": "Spain",
-  "text": "So... we're doing this again?",
-  "tags": [
-   "excited"
-  ],
+  "speaker": "Narrator",
+  "text": "In Europe, Germany would shatter into hundreds of tiny states,",
+  "tags": [],
   "engine": "main",
-  "pitch_st": 1.5,
-  "t0": 17.806,
-  "t1": 19.534
+  "pitch_st": 0.0,
+  "t0": 18.98,
+  "t1": 22.0
  },
  {
   "line": 6,
-  "speaker": "Portugal",
-  "text": "Looks like it!",
-  "tags": [
-   "chuckles"
-  ],
-  "engine": "turbo",
-  "pitch_st": -1.5,
-  "t0": 19.794,
-  "t1": 21.065
+  "speaker": "Narrator",
+  "text": "and Italy would break into kingdoms, duchies and city republics.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 22.34,
+  "t1": 25.36
  },
  {
   "line": 7,
   "speaker": "Narrator",
-  "text": "But things would get even more interesting in Europe.",
+  "text": "The Ottoman Empire would rule three continents, and that very summer, it would crush Hungary at Moh\u00e1cs.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 21.385,
-  "t1": 23.435
+  "t0": 25.7,
+  "t1": 29.4
  },
  {
   "line": 8,
   "speaker": "Narrator",
-  "text": "Germany would be divided into hundreds of smaller territories, while Italy would be split into several independent states.",
+  "text": "Russia would shrink to a grand duchy around Moscow, with no Siberia at all.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 23.775,
-  "t1": 28.963
+  "t0": 30.42,
+  "t1": 33.96
  },
  {
   "line": 9,
-  "speaker": "Germany",
-  "text": "Wait... how many of me are there?!",
-  "tags": [
-   "confused"
-  ],
+  "speaker": "Narrator",
+  "text": "In India, Babur would be founding the brand-new Mughal Empire,",
+  "tags": [],
   "engine": "main",
-  "pitch_st": -2.5,
-  "t0": 29.283,
-  "t1": 30.442
+  "pitch_st": 0.0,
+  "t0": 34.38,
+  "t1": 37.06
  },
  {
   "line": 10,
   "speaker": "Narrator",
-  "text": "Meanwhile, the Ottoman Empire would stretch across three continents, and Russia would lose almost all of Siberia.",
+  "text": "China would belong to the Ming dynasty, and Japan would be tearing itself apart in civil war.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 30.762,
-  "t1": 35.806
+  "t0": 37.46,
+  "t1": 41.1
  },
  {
   "line": 11,
-  "speaker": "Russia",
-  "text": "Well... at least it's a little warmer now.",
-  "tags": [
-   "sighs"
-  ],
-  "engine": "turbo",
-  "pitch_st": -4.0,
-  "t0": 36.126,
-  "t1": 38.233
+  "speaker": "Narrator",
+  "text": "But the strangest map would be in Britain.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 41.72,
+  "t1": 43.32
  },
  {
   "line": 12,
   "speaker": "Narrator",
-  "text": "India would be divided into several kingdoms, China would be ruled by the Ming dynasty, and the entire Korean Peninsula would be united.",
+  "text": "Scotland would be a separate country with its own king,",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 38.553,
-  "t1": 44.611
+  "t0": 44.04,
+  "t1": 45.9
  },
  {
   "line": 13,
   "speaker": "Narrator",
-  "text": "But perhaps the most interesting transformation would happen in Britain.",
+  "text": "and England's control over Ireland would barely reach beyond Dublin.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 45.161,
-  "t1": 48.052
+  "t0": 46.2,
+  "t1": 48.9
  },
  {
   "line": 14,
   "speaker": "Narrator",
-  "text": "You see, 500 years ago, the British Empire didn't even exist.",
+  "text": "And Australia? Not a single country on the entire continent,",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 48.392,
-  "t1": 51.299
+  "t0": 49.36,
+  "t1": 52.08
  },
  {
   "line": 15,
   "speaker": "Narrator",
-  "text": "In fact, England wouldn't even control Scotland.",
+  "text": "just the people who had already lived there for over fifty thousand years.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0.0,
-  "t0": 51.639,
-  "t1": 54.01
- },
- {
-  "line": 16,
-  "speaker": "England",
-  "text": "Wait, you're independent?!",
-  "tags": [
-   "shocked"
-  ],
-  "engine": "turbo",
-  "pitch_st": 2.0,
-  "t0": 54.33,
-  "t1": 55.504
- },
- {
-  "line": 17,
-  "speaker": "Scotland",
-  "text": "Always have been, mate.",
-  "tags": [
-   "sarcastic"
-  ],
-  "engine": "turbo",
-  "pitch_st": -3.0,
-  "t0": 55.764,
-  "t1": 57.155
- },
- {
-  "line": 18,
-  "speaker": "England",
-  "text": "At least I still have Ireland... right?",
-  "tags": [
-   "nervously"
-  ],
-  "engine": "main",
-  "pitch_st": 2.0,
-  "t0": 57.415,
-  "t1": 58.767
- },
- {
-  "line": 19,
-  "speaker": "Ireland",
-  "text": "Uhhh...",
-  "tags": [
-   "hesitates",
-   "awkward laugh"
-  ],
-  "engine": "turbo",
-  "pitch_st": 4.0,
-  "t0": 59.027,
-  "t1": 61.079
+  "t0": 52.48,
+  "t1": 55.26
  }
 ]

@@ -5,7 +5,7 @@
 // dives and zooms. Outside the sphere: reference backdrop (teal -> navy) + halo + thin cyan rim.
 import { pose } from './camera.js';
 
-const MAXREG = 4, PAL_W = 2048, PAL_ROWS = 8, MAXFLAGS = 24;
+const MAXREG = 4, PAL_W = 4096, PAL_ROWS = 8, MAXFLAGS = 24;
 
 const VS = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
@@ -20,6 +20,7 @@ uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; u
 uniform highp sampler2D pal; uniform sampler2DArray flags;
 uniform float baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
 uniform vec3 bgTop, bgMid, bgBot, haloCol, rimCol;
+uniform vec4 band; uniform vec3 bandE, bandW;   // band: lon of dividing meridian, fill alpha, line alpha, line px
 const float PI = 3.14159265358979;
 
 vec4 P(int id, int row){ return texelFetch(pal, ivec2(id, row), 0); }
@@ -171,6 +172,15 @@ void main(){
       }
       col = mix(col, vec3(0.97), line * bA * 0.92);
     }
+  }
+  // ---------------- meridian band (e.g. Treaty of Tordesillas): two half-world tints + glowing line ----------------
+  if (band.y > 0. || band.z > 0.) {
+    float dlon = mod(lonD - band.x + 540., 360.) - 180.;
+    float bL = dot(col, vec3(0.299, 0.587, 0.114));
+    vec3 bc = dlon > 0. ? bandE : bandW;
+    col = mix(col, bc * (0.45 + 0.95 * bL / 0.36), band.y * 0.55);
+    float distPx = abs(dlon) * 111.32 * max(cos(lat), 0.02) / max(kmPerPx, 1e-6);
+    col = mix(col, vec3(1.0, 0.97, 0.85), band.z * (exp(-distPx / max(band.w, 0.5)) * 0.9 + exp(-distPx / (band.w * 6.)) * 0.25));
   }
   // ---------------- globe shading: limb darkening, haze, soft key light ----------------
   vec3 L = normalize(camR * -0.45 + camU * 0.55 - camF * 0.75);
@@ -358,6 +368,9 @@ export class GlobeRenderer {
     gl.uniform1f(u.fillMix, P.fillMix); gl.uniform1f(u.exposure, P.exposure); gl.uniform1f(u.vignette, P.vignette);
     gl.uniform3fv(u.bgTop, hex(P.bgTop)); gl.uniform3fv(u.bgMid, hex(P.bgMid)); gl.uniform3fv(u.bgBot, hex(P.bgBot));
     gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
+    const B = P.band || { lon: 0, fill: 0, line: 0, px: 2, east: '#2e8b57', west: '#d4a017' };
+    gl.uniform4f(u.band, B.lon, B.fill, B.line, (B.px || 2) * this.W / 1080);
+    gl.uniform3fv(u.bandE, hex(B.east || '#2e8b57')); gl.uniform3fv(u.bandW, hex(B.west || '#d4a017'));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   // choose up to MAXREG regions for this view: intersecting the visible ground area and not hopelessly

@@ -43,19 +43,19 @@ export async function boot(projectName, W, H, FPS) {
   // overlay state helper handed to timeline.update each sub-frame
   const hexRGB = (h) => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   function makeState() {
-    R.resetPalette();
+    R.resetPalette(); R.params.band = null;
     const st = {
       scene: true, radial: 0, radialC: [0.5, 0.5], blur: 0,
       fill(code, color, alpha = 0.72) { const id = api.id(code); R.setPal(id, 0, [...hexRGB(color), alpha]); return st; },
-      flash(code, a) { const id = api.id(code); const o = (1 * 2048 + id) * 4; R.palData[o + 1] = a; return st; },
-      shrink(code, km) { const id = api.id(code); const o = (1 * 2048 + id) * 4; R.palData[o] = km; return st; },
-      border(code, a = 1) { const id = api.id(code); const o = (1 * 2048 + id) * 4; R.palData[o + 2] = a; return st; },
-      owner(code, ownerCode) { const id = api.id(code); const o = (1 * 2048 + id) * 4; R.palData[o + 3] = api.id(ownerCode); return st; },
+      flash(code, a) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o + 1] = a; return st; },
+      shrink(code, km) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o] = km; return st; },
+      border(code, a = 1) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o + 2] = a; return st; },
+      owner(code, ownerCode) { const id = api.id(code); const o = (1 * 4096 + id) * 4; R.palData[o + 3] = api.id(ownerCode); return st; },
       grow(code, { seed, radius, noise = 60, color, alpha = 0.72, freq = 0.6 }) {
         const id = api.id(code);
         R.setPal(id, 2, [seed[0], seed[1], radius, noise]);
         R.setPal(id, 3, color ? [...hexRGB(color), alpha] : [0, 0, 0, 0]);
-        const o = (6 * 2048 + id) * 4; R.palData[o] = freq; return st;
+        const o = (6 * 4096 + id) * 4; R.palData[o] = freq; return st;
       },
       flagFill(code, index, alpha = 1, ripple = 1, bbox) {
         const id = api.id(code); R.setPal(id, 4, [index, alpha, ripple, 0]);

@@ -37,10 +37,23 @@ def registry():
     return reg
 
 
+@functools.lru_cache(None)
+def _admin1():
+    return geo._load('ne_10m_admin_1_states_provinces')
+
+
 def custom_polys(c):
-    """polygons of a custom territory: inline 'poly' ring or a GeoJSON file ('geojson', path relative to geoshorts/)."""
+    """polygons of a custom territory: inline 'poly' ring, a GeoJSON file ('geojson', path relative to geoshorts/),
+    an admin-1 union ('admin1': {"adm0": "ITA", "field": "region", "values": [...]}) or a precomputed
+    '_polys' (procedural fragments)."""
+    if '_polys' in c:
+        return c['_polys']
     if 'poly' in c:
         return [[c['poly']]]
+    if 'admin1' in c:
+        a = c['admin1']
+        return [r for f in _admin1() if f['properties'].get('adm0_a3') == a['adm0'] and f['properties'].get(a['field']) in a['values']
+                for r in geo._rings(f['geometry'])]
     d = json.load(open(os.path.join(ROOT, c['geojson'])))
     out = []
     for f in d.get('features', [d]):
@@ -79,6 +92,8 @@ def _overlay(grid, land):
         m = grid.raster([custom_polys(c)], [1]) > 0
         if c.get('within'):
             m &= ids == reg['countries'][c['within']]['id']
+        if c.get('land_only'):
+            m &= land > 0.5
         ids[m] = cid
     # boundaries: id differs from a 4-neighbour
     b = np.zeros(ids.shape, bool)
@@ -145,8 +160,51 @@ def export_shapes(codes, tol=0.01):
     return out
 
 
-def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=()):
+def expand_custom(custom):
+    """'voronoi' entries -> n fragment territories (code_0..code_n-1) clipped to the host country: the
+    'shatter into hundreds of states' device. Deterministic (seeded) so re-bakes are identical."""
+    from shapely.geometry import shape, MultiPoint, Polygon, mapping
+    from shapely.ops import voronoi_diagram, unary_union
+    out = []
+    for c in custom:
+        if 'voronoi' not in c:
+            out.append(c); continue
+        v = c['voronoi']
+        host = unary_union([shape({'type': 'Polygon', 'coordinates': p}) for p in geo.countries()[v['within']]['polys']]).buffer(0)
+        rng = np.random.default_rng(v.get('seed', 1))
+        x0, y0, x1, y1 = host.bounds; pts = []
+        from shapely.geometry import Point
+        while len(pts) < v['n']:
+            q = Point(rng.uniform(x0, x1), rng.uniform(y0, y1))
+            if host.contains(q): pts.append(q)
+        cells = voronoi_diagram(MultiPoint(pts), envelope=host.envelope.buffer(1))
+        for i, cell in enumerate(cells.geoms):
+            g = cell.intersection(host)
+            if g.is_empty: continue
+            polys = [g] if g.geom_type == 'Polygon' else [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon']
+            rings = [[[list(map(float, xy)) for xy in p.exterior.coords]] for p in polys]
+            out.append({'code': f"{c['code']}_{i}", 'within': v['within'], '_polys': rings, 'fragment_of': c['code']})
+    return out
+
+
+def export_admin1_shapes(specs, tol=0.01):
+    from shapely.geometry import shape
+    out = {}
+    for adm0, field, value in specs:
+        rings = []
+        for f in _admin1():
+            p = f['properties']
+            if p.get('adm0_a3') == adm0 and p.get(field) == value:
+                for poly in geo._rings(f['geometry']):
+                    g = shape({'type': 'Polygon', 'coordinates': [poly[0]]}).simplify(tol, preserve_topology=True)
+                    if g.area > 0.002: rings.append([[round(x, 4), round(y, 4)] for x, y in g.exterior.coords])
+        out[value] = rings
+    return out
+
+
+def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), admin1_shapes=()):
     """regions: list of (name, lon0, lon1, lat0, lat1, z[, area_codes]). 'globe' is always baked."""
+    custom = expand_custom(custom)
     CUSTOM[:] = list(custom); registry.cache_clear()
     outdir = os.path.join(ROOT, 'build', project, 'tex')
     man = {'registry': registry(), 'regions': [], 'areas': {}}
@@ -165,6 +223,10 @@ def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=()):
         if codes: man['areas'].update(area_table(codes))
     man['shapes'] = export_shapes(shapes)
     man['borders'] = export_borders(borders)
+    man['shapes'].update(export_admin1_shapes(admin1_shapes))
+    man['fragments'] = {}
+    for c in custom:
+        if c.get('fragment_of'): man['fragments'].setdefault(c['fragment_of'], []).append(c['code'])
     for c in custom:
         if c.get('export'):
             man['shapes'][c['code']] = [[[round(x, 5), round(y, 5)] for x, y in p[0]] for p in custom_polys(c)]
@@ -174,4 +236,4 @@ def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=()):
 
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1]))
-    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []))
+    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []), spec.get('admin1_shapes', []))
