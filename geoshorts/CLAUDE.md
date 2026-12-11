@@ -4,6 +4,12 @@ When the user gives a new topic, script or voice-over: produce with THIS system 
 the 7 reference Shorts (REFERENCE_ANALYSIS.md). Do not ask the user to re-explain the style. Do not simplify the
 visuals. Do not change the artistic direction without approval.
 
+## User preferences (override anything below)
+- Deliver ONLY 1080x1920 (`tools/produce.sh <p>` renders 1080p; 1440p only if the user asks: mode `hires`).
+- Background music quiet: mix default `--music-db -35.5`.
+- Narrator = the user's cloned voice, narrator only (no character voices / dialogue) unless asked.
+- Let the user hear the narration before building the video when they ask for it.
+
 ## Hard rules
 1. Narration is the master timeline; every place name, number, comparison and reveal gets a visual action.
 2. One continuous camera (CAMERA_SYSTEM.md): dives, pull-outs, van Wijk flights, whip pans, zoom-throughs —

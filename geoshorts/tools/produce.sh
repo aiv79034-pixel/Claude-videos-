@@ -3,10 +3,11 @@
 # usage: tools/produce.sh <project> [preview|final] [--skip-bake] [--skip-voice]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-P=$1; MODE=${2:-preview}; shift || true; shift || true
+P=$1; MODE=${2:-final}; shift || true; shift || true
 SKIP_BAKE=0; SKIP_VOICE=0
 for a in "$@"; do [ "$a" = --skip-bake ] && SKIP_BAKE=1; [ "$a" = --skip-voice ] && SKIP_VOICE=1; done
-if [ "$MODE" = final ]; then W=1440; H=2560; else W=1080; H=1920; fi
+# USER PREFERENCE: deliver 1080x1920 only. 1440x2560 only when explicitly asked (mode "hires").
+if [ "$MODE" = hires ]; then W=1440; H=2560; else W=1080; H=1920; fi
 OUT=build/$P/${P}_${W}x${H}
 [ -f data/ne/ne_10m_admin_0_countries.geojson ] || tools/fetch_data.sh
 [ $SKIP_BAKE = 1 ] || python3 -m engine.bake.bake projects/$P/bake.json
