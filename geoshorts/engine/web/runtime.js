@@ -57,8 +57,8 @@ export async function boot(projectName, W, H, FPS) {
         R.setPal(id, 3, color ? [...hexRGB(color), alpha] : [0, 0, 0, 0]);
         const o = (6 * 4096 + id) * 4; R.palData[o] = freq; R.palData[o + 1] = feather; return st;
       },
-      flagFill(code, index, alpha = 1, ripple = 1, bbox) {
-        const id = api.id(code); R.setPal(id, 4, [index, alpha, ripple, 0]);
+      flagFill(code, index, alpha = 1, ripple = 1, bbox, terrain = 0) {
+        const id = api.id(code); R.setPal(id, 4, [index, alpha, ripple, terrain]);
         R.setPal(id, 5, bbox); return st;
       },
       params: R.params,

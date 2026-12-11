@@ -10,12 +10,14 @@ export async function build(api) {
     { t: 6.6, lon: 88, lat: 34, globe: 0.50, ease: 'ref', hold: 2.6, drift: { pan: [0.6, 0] } },
     { t: 9.8, lon: 150, lat: -30, globe: 0.50, ease: 'ref', hold: 3.0, drift: { pan: [0.6, 0] } },
   ]);
+  // house look (user): waving + slightly transparent flag
+  const LOOK = { alpha: 0.80, wave: 2.4, terrain: 0.35 };
   // R5 flow-in: the flag pours into the country from one side with a soft feathered edge (~0.55 s), then waves.
   const flow = (st, t, codes, flagIdx, bbox, t0, seed, r0, r1, dur = 0.55, feather = 260) => {
     if (t < t0) return;
     const r = r0 + (r1 - r0) * EASE.soft(clamp((t - t0) / dur));
     for (const c of codes) {
-      st.flagFill(c, flagIdx, 1, 1, bbox);
+      st.flagFill(c, flagIdx, LOOK.alpha, LOOK.wave, bbox, LOOK.terrain);
       st.grow(c, { seed, radius: r, noise: 0, feather });
       st.border(c, 1);
     }

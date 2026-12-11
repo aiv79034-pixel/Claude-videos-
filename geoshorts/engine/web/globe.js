@@ -139,22 +139,27 @@ void main(){
     // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
     vec3 tint = c4.rgb * (0.50 + 0.48 * baseL / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
     float a = c4.a * inside * fillMix;
-    // flag fill (reference R5/R7 look): opaque, crisp flag cut to the country, slow cloth folds (wide light/dark bands
-    // drifting across + small displacement), soft inner shadow along the border for depth.
+    // flag fill: flag cut to the country, flowing in via the growth mask, waving like cloth.
+    //   fl = (flagIndex, opacity, wave strength (1 = subtle R5, 2-3 = clearly waving), terrain show-through 0..1)
     if (fl.x >= 0. && fl.y > 0.) {
       vec2 ftc = vec2((lonD - fb.x) / (fb.y - fb.x), (fb.w - latD) / (fb.w - fb.z));
-      float ph = ftc.x * 6.2 - time * 2.2 + ftc.y * 1.6;
-      float ph2 = ftc.x * 11.0 - time * 3.1 - ftc.y * 2.3;
-      vec2 dsp = vec2(0.006 * sin(ftc.y * 5.0 + time * 1.4), 0.016 * sin(ph) + 0.005 * sin(ph2)) * fl.z;
+      float w = fl.z;
+      float ph = ftc.x * 5.0 - time * 2.6 + ftc.y * 1.4;           // main travelling wave (left -> right)
+      float ph2 = ftc.x * 9.5 - time * 3.7 - ftc.y * 2.1;          // secondary ripple
+      float ph3 = ftc.y * 4.0 + time * 1.3;                        // slow vertical breathing
+      vec2 dsp = vec2(0.004 * sin(ph3), 0.010 * sin(ph) + 0.004 * sin(ph2)) * w;
       vec3 fcol = texture(flags, vec3(clamp(ftc + dsp, 0.001, 0.999), fl.x)).rgb;
-      float fold = 0.5 + 0.5 * sin(ph + 1.1);
-      float shade = 0.90 + 0.14 * fold + 0.04 * sin(ph2 + 0.7);
-      fcol *= mix(1.0, shade, fl.z);
-      fcol += vec3(1.0) * pow(fold, 8.0) * 0.07 * fl.z;            // soft sheen on the fold crests
+      // cloth shading from the slope of the wave: folds facing the light are brighter, the others darker
+      float slope = cos(ph) + 0.45 * cos(ph2);
+      float shade = 1.0 + 0.085 * w * slope;
+      fcol *= shade;
+      fcol += vec3(1.0) * pow(max(slope, 0.0) / 1.45, 6.0) * 0.06 * w;   // soft sheen on crests
+      // terrain show-through (relief visible under the cloth)
+      fcol = mix(fcol, fcol * (0.62 + 0.75 * baseL / 0.36), fl.w);
       float edgePx = edge / max(kmPerPx, 1e-6);
       fcol *= 0.86 + 0.14 * smoothstep(0.0, 5.0, edgePx);          // inner shadow at the border
-      tint = mix(tint, fcol, fl.y); a = max(a, fl.y * inside * gm);
-      if (fl.y > 0.5) a = mix(a, 1.0, (fl.y - 0.5) * 2.0 * inside * gm);   // fully opaque like the references
+      tint = mix(tint, fcol, 1.0);
+      a = max(a, fl.y * inside * gm);
     }
     col = mix(col, tint, clamp(a, 0., 1.));
     // white silhouette flash (polygon appearance)
