@@ -42,7 +42,7 @@ export async function build(api) {
     { from: E(4) + 0.05, t: T.pakistan + 0.1, lon: 79, lat: 31.5, span: 4300, ease: 'ref', rho: 1.35, drift: { zoom: 1.5 } },
     { from: T.arabian - 0.65, t: T.sea + 0.35, lon: 64.5, lat: 26.0, span: 2300, ease: 'soft', path: 'direct', drift: { zoom: 2.0 } },
     { from: E(5) + 0.05, t: T.australia + 0.25, lon: 152, lat: -32, globe: 0.50, ease: 'ref', rho: 1.3, drift: { pan: [1.0, 0] } },
-    { from: E(6) + 0.05, t: T.complicated, lon: -32, lat: 42, globe: 0.46, ease: 'ref', rho: 1.3, drift: { pan: [0.8, 0] } },
+    { from: E(6) + 0.05, t: T.complicated, lon: -32, lat: 42, globe: 0.48, ease: 'soft', path: 'direct', drift: { pan: [0.8, 0] } },
     { from: E(7) + 0.05, t: T.scotland + 0.2, lon: -2.4, lat: 51.4, span: 1900, ease: 'dive', drift: { zoom: 1.5 } },
     { from: E(8) + 0.05, t: T.scotland2 + 0.3, lon: -3.6, lat: 55.9, span: 950, ease: 'ref', drift: { zoom: 1.5 } },
     { from: E(9) + 0.05, t: T.britain5 + 0.3, lon: -2.6, lat: 55.25, span: 640, ease: 'ref', drift: { zoom: 2.5 } },
