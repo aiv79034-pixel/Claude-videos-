@@ -143,6 +143,9 @@ def main():
             if kind == 'main':
                 from chatterbox.tts import ChatterboxTTS
                 m = ChatterboxTTS.from_pretrained(device='cpu'); m.prepare_conditionals(ref, exaggeration=NV['exaggeration'])
+            elif kind == 'vc':
+                from chatterbox.vc import ChatterboxVC
+                m = ChatterboxVC.from_pretrained('cpu')
             elif kind == 'turbo':
                 from chatterbox.tts_turbo import ChatterboxTurboTTS
                 m = ChatterboxTurboTTS.from_pretrained(device='cpu'); m.prepare_conditionals(ref)
@@ -162,8 +165,13 @@ def main():
                 wav = m.generate(pl['text'], exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
             else:
                 m = get('turbo')
-                wav = m.generate(pl['text'], temperature=0.8)
-            wav = wav.squeeze(0).numpy(); sr = m.sr
+                wav = m.generate(pl['text'], temperature=0.8).squeeze(0).numpy()
+                # pull the Turbo timbre back onto the narrator (voice conversion keeps the gasp/laugh/sigh delivery)
+                import soundfile as _sf
+                with tempfile.TemporaryDirectory() as td:
+                    _sf.write(td + '/t.wav', wav, m.sr)
+                    v = get('vc'); wav = v.generate(td + '/t.wav', target_voice_path=ref); m = v
+            wav = wav.squeeze(0).numpy() if hasattr(wav, 'squeeze') and not isinstance(wav, np.ndarray) else np.asarray(wav).squeeze(); sr = m.sr
             heard = ' '.join(s.text for s in get('whisper').transcribe(librosa.resample(wav, orig_sr=sr, target_sr=16000), vad_filter=False)[0])
             sc = word_match(pl['clean'], heard)
             print(f'    take {take} [{pl["engine"]}]: match {sc:.2f}  "{heard.strip()}"', flush=True)
@@ -183,7 +191,8 @@ def main():
         a = np.asarray(a, np.float32)
         if sr != SR:
             import librosa; a = librosa.resample(a, orig_sr=sr, target_sr=SR)
-        a = squeeze_pauses(a, SR, cfg.get('max_inner_pause', NV.get('max_inner_pause', 0.12)))
+        # narrator lines are tightened to the narrator's pace; character lines keep their dramatic "..." pauses
+        a = squeeze_pauses(a, SR, cfg.get('max_inner_pause', NV.get('max_inner_pause', 0.12)) if spk == 'Narrator' else 0.45)
         tempo = cfg.get('tempo', NV.get('tempo', 1.0)) if pl['engine'] == 'main' else cfg.get('turbo_tempo', NV.get('turbo_tempo', 1.0))
         st = SPEAKERS.get(spk, 0.0)
         af = []

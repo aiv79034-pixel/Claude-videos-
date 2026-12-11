@@ -1,0 +1,223 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "What if every country went back to its borders from 500 years ago?",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 0.08,
+  "t1": 3.069
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Well, the first thing you'd notice is that the United States would completely disappear.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 3.469,
+  "t1": 7.213
+ },
+ {
+  "line": 2,
+  "speaker": "USA",
+  "text": "Wait... WHERE'S MY COUNTRY?!",
+  "tags": [
+   "gasps"
+  ],
+  "engine": "turbo",
+  "pitch_st": 3.0,
+  "t0": 7.533,
+  "t1": 9.605
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "You see, America wouldn't gain independence for another 250 years.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 9.925,
+  "t1": 13.295
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Meanwhile, Spain and Portugal would be expanding their territories across the Americas.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 13.845,
+  "t1": 17.486
+ },
+ {
+  "line": 5,
+  "speaker": "Spain",
+  "text": "So... we're doing this again?",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 1.5,
+  "t0": 17.806,
+  "t1": 19.534
+ },
+ {
+  "line": 6,
+  "speaker": "Portugal",
+  "text": "Looks like it!",
+  "tags": [
+   "chuckles"
+  ],
+  "engine": "turbo",
+  "pitch_st": -1.5,
+  "t0": 19.794,
+  "t1": 21.065
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But things would get even more interesting in Europe.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 21.385,
+  "t1": 23.435
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Germany would be divided into hundreds of smaller territories, while Italy would be split into several independent states.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 23.775,
+  "t1": 28.963
+ },
+ {
+  "line": 9,
+  "speaker": "Germany",
+  "text": "Wait... how many of me are there?!",
+  "tags": [
+   "confused"
+  ],
+  "engine": "main",
+  "pitch_st": -2.5,
+  "t0": 29.283,
+  "t1": 30.442
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "Meanwhile, the Ottoman Empire would stretch across three continents, and Russia would lose almost all of Siberia.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 30.762,
+  "t1": 35.806
+ },
+ {
+  "line": 11,
+  "speaker": "Russia",
+  "text": "Well... at least it's a little warmer now.",
+  "tags": [
+   "sighs"
+  ],
+  "engine": "turbo",
+  "pitch_st": -4.0,
+  "t0": 36.126,
+  "t1": 38.233
+ },
+ {
+  "line": 12,
+  "speaker": "Narrator",
+  "text": "India would be divided into several kingdoms, China would be ruled by the Ming dynasty, and the entire Korean Peninsula would be united.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 38.553,
+  "t1": 44.611
+ },
+ {
+  "line": 13,
+  "speaker": "Narrator",
+  "text": "But perhaps the most interesting transformation would happen in Britain.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 45.161,
+  "t1": 48.052
+ },
+ {
+  "line": 14,
+  "speaker": "Narrator",
+  "text": "You see, 500 years ago, the British Empire didn't even exist.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 48.392,
+  "t1": 51.299
+ },
+ {
+  "line": 15,
+  "speaker": "Narrator",
+  "text": "In fact, England wouldn't even control Scotland.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 51.639,
+  "t1": 54.01
+ },
+ {
+  "line": 16,
+  "speaker": "England",
+  "text": "Wait, you're independent?!",
+  "tags": [
+   "shocked"
+  ],
+  "engine": "turbo",
+  "pitch_st": 2.0,
+  "t0": 54.33,
+  "t1": 55.504
+ },
+ {
+  "line": 17,
+  "speaker": "Scotland",
+  "text": "Always have been, mate.",
+  "tags": [
+   "sarcastic"
+  ],
+  "engine": "turbo",
+  "pitch_st": -3.0,
+  "t0": 55.764,
+  "t1": 57.155
+ },
+ {
+  "line": 18,
+  "speaker": "England",
+  "text": "At least I still have Ireland... right?",
+  "tags": [
+   "nervously"
+  ],
+  "engine": "main",
+  "pitch_st": 2.0,
+  "t0": 57.415,
+  "t1": 58.767
+ },
+ {
+  "line": 19,
+  "speaker": "Ireland",
+  "text": "Uhhh...",
+  "tags": [
+   "hesitates",
+   "awkward laugh"
+  ],
+  "engine": "turbo",
+  "pitch_st": 4.0,
+  "t0": 59.027,
+  "t1": 61.079
+ }
+]

@@ -12,7 +12,9 @@ segs, _ = m.transcribe(y, word_timestamps=True, vad_filter=False, condition_on_p
 wh = [{'w': w.word.strip(), 't0': round(w.start, 3), 't1': round(w.end, 3)} for s in segs for w in s.words]
 json.dump(wh, open(os.path.join(P, 'audio', 'words.json'), 'w'), indent=1)
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
-lines = [l.strip() for l in open(os.path.join(P, 'script.txt')) if l.strip()]
+clean = os.path.join(P, 'audio', 'script_clean.txt')
+lines = [l.strip() for l in open(clean if os.path.exists(clean) else os.path.join(P, 'script.txt')) if l.strip()]
+prev = {s['line']: s for s in json.load(open(os.path.join(P, 'audio', 'lines.json')))} if os.path.exists(os.path.join(P, 'audio', 'lines.json')) else {}
 toks = [(i, t) for i, l in enumerate(lines) for t in l.split()]
 sm = difflib.SequenceMatcher(None, [norm(t) for _, t in toks], [norm(w['w']) for w in wh], autojunk=False)
 tmap = {}
@@ -22,8 +24,12 @@ spans = []
 for i, l in enumerate(lines):
     idx = [k for k, (li, _) in enumerate(toks) if li == i]
     hit = [tmap[k] for k in idx if k in tmap]
-    if not hit: raise SystemExit(f'line {i} not found in audio: {l}')
-    spans.append({'line': i, 'text': l, 't0': hit[0]['t0'], 't1': hit[-1]['t1']})
+    if not hit:
+        if i in prev:      # filler-only lines ("Uhhh... [laugh]") -> keep the narration tool's own span
+            spans.append(dict(prev[i])); continue
+        raise SystemExit(f'line {i} not found in audio: {l}')
+    sp = dict(prev.get(i, {})); sp.update({'line': i, 'text': l, 't0': hit[0]['t0'], 't1': hit[-1]['t1']})
+    spans.append(sp)
 json.dump(spans, open(os.path.join(P, 'audio', 'lines.json'), 'w'), indent=1)
 print(' '.join(w['w'] for w in wh))
 for s in spans: print('%6.2f %6.2f  %s' % (s['t0'], s['t1'], s['text']))
