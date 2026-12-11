@@ -11,7 +11,8 @@ OUT=build/$P/${P}_${W}x${H}
 [ -f data/ne/ne_10m_admin_0_countries.geojson ] || tools/fetch_data.sh
 [ $SKIP_BAKE = 1 ] || python3 -m engine.bake.bake projects/$P/bake.json
 if [ $SKIP_VOICE = 0 ]; then
-  /home/user/ttsenv/bin/python tools/narrate.py projects/$P
+  ENGINE=$(python3 -c "import json,os;f='projects/$P/voice.json';print(json.load(open(f)).get('engine','chatterbox') if os.path.exists(f) else 'chatterbox')")
+  if [ "$ENGINE" = kokoro ]; then /home/user/ttsenv/bin/python tools/narrate.py projects/$P; else /home/user/cbenv/bin/python tools/narrate.py projects/$P; fi
   python3 tools/narrate.py projects/$P --align
   python3 tools/captions.py projects/$P
 fi

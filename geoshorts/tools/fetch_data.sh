@@ -12,5 +12,7 @@ done
 python3 -c "import cv2, skia, shapely, scipy, pyloudnorm, librosa, faster_whisper" 2>/dev/null || \
   pip install -q opencv-python-headless shapely scipy pyloudnorm librosa soundfile faster-whisper
 [ -x /home/user/ttsenv/bin/python ] || { python3 -m venv /home/user/ttsenv && /home/user/ttsenv/bin/pip install -q kokoro-onnx soundfile; }
+# Chatterbox (narrator voice clone) needs Python 3.11
+[ -x /home/user/cbenv/bin/python ] || { /usr/bin/python3.11 -m venv /home/user/cbenv && /home/user/cbenv/bin/pip install -q "setuptools<81" && /home/user/cbenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 && /home/user/cbenv/bin/pip install -q chatterbox-tts faster-whisper resemblyzer; }
 command -v espeak-ng >/dev/null || apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
 echo "data ready (GIBS tiles are fetched on demand into data/cache/gibs)"
