@@ -128,102 +128,103 @@ ends on the map (tiny green Italy), so nothing home-made is shown.
 
 ## Assets for `projects/swap` (leaders swap countries)
 
-Funny, friendly peg-doll caricatures. **The face must be recognisably the real leader** (user request).
-How to get the likeness in ChatGPT:
-1. Open a new chat. Upload one clear front-facing photo of the leader (official portrait). Paste that
-   leader's prompt below. The photo sets the face, and the prompt sets the doll body and style.
-2. Generate all 9 dolls in the **same chat**, one after another. From the 2nd doll on, the prompt starts with
-   "Same style, size and framing as the previous doll", so the whole set matches.
-3. If the face does not look like the leader, reply: *"Make the face look more like the photo: same eye
-   shape, eyebrows, nose, mouth, face shape and hairline — keep the cute doll style."*
-4. Save each doll as a transparent PNG at 1024×1536, named as below, in `assets/characters/`.
+Funny, friendly peg-doll caricatures. **The face must look like the real leader** (user request). No photo is
+uploaded: each prompt names the leader and describes his or her face, so ChatGPT draws the likeness itself.
+Background: **solid pure green #00FF00** (chroma key). The engine removes the green.
 
-Every doll prompt below is complete and ready to paste. The style text is already inside each one.
+How to use:
+1. Generate all dolls in the **same ChatGPT chat**, one after another (prompt 1 first). From the 2nd doll on,
+   the prompt says "same style as the previous doll", so the whole set matches.
+2. If a face does not look like the leader, reply: *"Make the face look more like the real <name>: same eye
+   shape, eyebrows, nose, mouth, face shape and hairstyle — keep the cute doll style and the green background."*
+3. Save each image as PNG with the file name given below, in `assets/characters/`.
 
 ### 1. `swap_trump.png`
-> Using the uploaded photo as the face reference, create a cute, funny caricature peg doll of Donald Trump.
-> The face must be clearly recognisable as him: his exact face shape, squinting eyes, eyebrows, nose,
-> pursed pouting lips, orange-tan skin and his famous swoopy golden-blond hair, slightly exaggerated for
-> comedy. Body: chibi peg doll — big head (about 45 % of the height), no neck, rounded bell/gumdrop body that
-> widens to a flat base, no legs, no feet, no arms sticking out. Clothes painted on the body: navy suit,
-> white shirt, extra-long red tie, small US flag pin. Style: hand-painted 2D cartoon, thick clean dark-brown
-> outline, soft painterly cel shading, warm light from the upper left, rosy cheeks, small closed neutral
-> mouth. Front-facing, standing straight, centred, filling 85 % of the height, flat base on the bottom edge.
-> Transparent background PNG, 1024x1536 (2:3). No legs, no feet, no realistic body, no 3D render, no anime,
-> no flat vector icon, no text, no watermark, no background, no shadow, no extra characters.
+> Create a cute, funny caricature peg doll that looks exactly like Donald Trump. Make the face clearly
+> recognisable as him: his face shape, squinting eyes, eyebrows, nose, pursed pouting lips, orange-tan skin
+> and his famous swoopy golden-blond hair, slightly exaggerated for comedy. Body: chibi peg doll — big head
+> (about 45 % of the height), no neck, rounded bell/gumdrop body that widens to a flat base, no legs, no feet,
+> no arms sticking out. Clothes painted on the body: navy suit, white shirt, extra-long red tie, small US flag
+> pin. Style: hand-painted 2D cartoon, thick clean dark-brown outline, soft painterly cel shading, warm light
+> from the upper left, rosy cheeks, small closed mouth. Front-facing, standing straight, centred, filling 85 %
+> of the height, flat base near the bottom edge. Background: solid flat pure chroma green #00FF00, no
+> gradient, no shadow, no green anywhere on the doll, clean sharp edges. Vertical 2:3 image, 1024x1536.
+> No legs, no feet, no realistic body, no 3D render, no anime, no flat vector icon, no text, no watermark,
+> no scenery, no extra characters.
 
 ### 2. `swap_putin.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Vladimir Putin. The face must be clearly recognisable as him: his face
-> shape, narrow pale-blue eyes, high cheekbones, thin lips, receding thin light hair, calm poker face. Body:
-> the same chibi peg doll (big head, no neck, bell body, flat base, no legs, no arms). Clothes: dark charcoal
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Vladimir Putin. Make the face clearly recognisable as him: his face shape,
+> narrow pale-blue eyes, high cheekbones, thin lips, receding thin light hair, calm poker face. Body: the
+> same chibi peg doll (big head, no neck, bell body, flat base, no legs, no arms). Clothes: dark charcoal
 > suit, white shirt, burgundy tie, small Russian flag pin. Same hand-painted cartoon style, thick dark
-> outline, soft cel shading, rosy cheeks, closed neutral mouth. Transparent background PNG, 1024x1536.
-> No legs, no feet, no 3D, no text, no background, no shadow.
+> outline, soft cel shading, rosy cheeks, closed mouth. Solid flat pure green #00FF00 background, no green on
+> the doll. 1024x1536. No legs, no feet, no 3D, no text, no scenery.
 
 ### 3. `swap_modi.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Narendra Modi. The face must be clearly recognisable as him: his face
-> shape, neat white beard and moustache, white hair, rimless glasses, warm gentle smile lines. Body: the same
-> chibi peg doll. Clothes: cream kurta with a sleeveless navy-blue Modi (Nehru) jacket, small Indian flag
-> pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral
-> mouth. Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Narendra Modi. Make the face clearly recognisable as him: his face shape, neat
+> white beard and moustache, white hair, rimless glasses, warm gentle smile lines. Body: the same chibi peg
+> doll. Clothes: cream kurta with a sleeveless navy-blue Modi (Nehru) jacket, small Indian flag pin. Same
+> hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed mouth. Solid flat pure
+> green #00FF00 background, no green on the doll (make the flag pin's green a darker India green). 1024x1536.
+> No legs, no feet, no 3D, no text, no scenery.
 
 ### 4. `swap_xi.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Xi Jinping. The face must be clearly recognisable as him: his round broad
-> face, neatly side-combed black hair, small eyes, calm polite smile. Body: the same chibi peg doll. Clothes:
-> dark suit, white shirt, red tie, small Chinese flag pin. Same hand-painted cartoon style, thick dark
-> outline, soft cel shading, rosy cheeks, closed neutral mouth. Transparent background PNG, 1024x1536.
-> No legs, no feet, no 3D, no text, no background, no shadow.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Xi Jinping. Make the face clearly recognisable as him: his round broad face,
+> neatly side-combed black hair, small eyes, calm polite smile. Body: the same chibi peg doll. Clothes: dark
+> suit, white shirt, red tie, small Chinese flag pin. Same hand-painted cartoon style, thick dark outline,
+> soft cel shading, rosy cheeks, closed mouth. Solid flat pure green #00FF00 background, no green on the doll.
+> 1024x1536. No legs, no feet, no 3D, no text, no scenery.
 
 ### 5. `swap_kim.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Kim Jong Un. The face must be clearly recognisable as him: very round
-> chubby face, small eyes, his signature black hair shaved short on the sides with a high flat top. Body: the
-> same chibi peg doll (slightly rounder). Clothes: black Mao-style tunic suit buttoned to the top, small North
-> Korean flag pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed
-> neutral mouth. Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Kim Jong Un. Make the face clearly recognisable as him: very round chubby face,
+> small eyes, his signature black hair shaved short on the sides with a high flat top. Body: the same chibi
+> peg doll (slightly rounder). Clothes: black Mao-style tunic suit buttoned to the top, small North Korean
+> flag pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed mouth.
+> Solid flat pure green #00FF00 background, no green on the doll. 1024x1536. No legs, no feet, no 3D, no text.
 
-### 5b. `swap_kim_shocked.png`
-> The exact same Kim Jong Un doll, same pose, size and framing, but shocked: eyes wide open, eyebrows raised
-> very high, mouth a small open "O", a tiny sweat drop on the forehead. Transparent background PNG, 1024x1536.
+### 5b. `swap_kim_shocked.png` (right after Kim, same chat)
+> The exact same Kim Jong Un doll, same pose, size, framing and green background, but shocked: eyes wide open,
+> eyebrows raised very high, mouth a small open "O", a tiny blue sweat drop on the forehead. 1024x1536.
 
 ### 6. `swap_lee.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of South Korean president Lee Jae-myung. The face must be clearly
-> recognisable as him: his face shape, short neat greying black hair with a side part, glasses, friendly
-> smile lines. Body: the same chibi peg doll. Clothes: dark navy suit, white shirt, light-blue tie, small
-> South Korean flag pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks,
-> closed neutral mouth. Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like South Korean president Lee Jae-myung. Make the face clearly recognisable as
+> him: his face shape, short neat greying black hair with a side part, glasses, friendly smile lines. Body:
+> the same chibi peg doll. Clothes: dark navy suit, white shirt, light-blue tie, small South Korean flag pin.
+> Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed mouth. Solid
+> flat pure green #00FF00 background, no green on the doll. 1024x1536. No legs, no feet, no 3D, no text.
 
 ### 7. `swap_meloni.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Giorgia Meloni. The face must be clearly recognisable as her: her face
-> shape, shoulder-length straight blonde hair, bright blue eyes, confident expression. Body: the same chibi
-> peg doll. Clothes: elegant dark navy blazer over a white top, small Italian flag pin. Same hand-painted
-> cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral mouth. Transparent
-> background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Giorgia Meloni. Make the face clearly recognisable as her: her face shape,
+> shoulder-length straight blonde hair, bright blue eyes, confident expression. Body: the same chibi peg
+> doll. Clothes: elegant dark navy blazer over a white top, small Italian flag pin. Same hand-painted cartoon
+> style, thick dark outline, soft cel shading, rosy cheeks, closed mouth. Solid flat pure green #00FF00
+> background, no green on the doll (make the flag pin's green a darker Italian green). 1024x1536. No legs,
+> no feet, no 3D, no text.
 
 ### 8. `swap_macron.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Emmanuel Macron. The face must be clearly recognisable as him: his face
-> shape, short brown hair with a side part, big blue eyes, slightly raised eyebrows, small smirk lines.
-> Body: the same chibi peg doll. Clothes: slim dark navy suit, white shirt, dark tie, small French flag pin.
-> Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral mouth.
-> Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Emmanuel Macron. Make the face clearly recognisable as him: his face shape,
+> short brown hair with a side part, big blue eyes, slightly raised eyebrows, small smirk lines. Body: the
+> same chibi peg doll. Clothes: slim dark navy suit, white shirt, dark tie, small French flag pin. Same
+> hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed mouth. Solid flat pure
+> green #00FF00 background, no green on the doll. 1024x1536. No legs, no feet, no 3D, no text.
 
 ### 9. `swap_pope.png`
-> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
-> cute, funny caricature peg doll of Pope Leo XIV. The face must be clearly recognisable as him: his face
-> shape, short grey hair, rimless glasses, kind gentle smile lines. Body: the same chibi peg doll. Clothes:
-> white papal cassock, white zucchetto skullcap, short red mozzetta cape, golden pectoral cross on a chain.
-> Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral mouth.
-> Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
+> Same style, size, framing and green background as the previous doll. Create a cute, funny caricature peg
+> doll that looks exactly like Pope Leo XIV. Make the face clearly recognisable as him: his face shape, short
+> grey hair, rimless glasses, kind gentle smile lines. Body: the same chibi peg doll. Clothes: white papal
+> cassock, white zucchetto skullcap, short red mozzetta cape, golden pectoral cross on a chain. Same
+> hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed mouth. Solid flat pure
+> green #00FF00 background, no green on the doll. 1024x1536. No legs, no feet, no 3D, no text.
 
-If ChatGPT refuses a real name: keep the uploaded photo, remove the name and write "this man/woman from the
-photo as a cartoon world leader". If it still refuses, describe the look without a photo (hair, glasses,
-clothes, flag pin, as above).
+If ChatGPT refuses a real name: replace "looks exactly like <name>" with "a cartoon world leader" and keep the
+face description (hair, glasses, clothes, flag pin), which still makes the doll recognisable.
 
 ### Backgrounds (`assets/backgrounds/`, 1440x2560 vertical, no people, no text)
 
