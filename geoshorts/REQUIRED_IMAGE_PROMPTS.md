@@ -128,94 +128,128 @@ ends on the map (tiny green Italy), so nothing home-made is shown.
 
 ## Assets for `projects/swap` (leaders swap countries)
 
-Funny, friendly peg-doll caricatures of the leaders (satire, never mean). Each prompt = **[style anchor] +
-description + negative**. Each prompt comes in two versions. Use the **named** version first. If ChatGPT
-refuses to draw a real person, use the **fallback**, which only describes the look. The dolls speak their lines
-as on-screen speech bubbles plus the narrator's voice (same voice, no pitch change), so paint each doll with a
-neutral closed mouth. Make every file a transparent PNG at 1024×1536.
+Funny, friendly peg-doll caricatures. **The face must be recognisably the real leader** (user request).
+How to get the likeness in ChatGPT:
+1. Open a new chat. Upload one clear front-facing photo of the leader (official portrait). Paste that
+   leader's prompt below. The photo sets the face, and the prompt sets the doll body and style.
+2. Generate all 9 dolls in the **same chat**, one after another. From the 2nd doll on, the prompt starts with
+   "Same style, size and framing as the previous doll", so the whole set matches.
+3. If the face does not look like the leader, reply: *"Make the face look more like the photo: same eye
+   shape, eyebrows, nose, mouth, face shape and hairline — keep the cute doll style."*
+4. Save each doll as a transparent PNG at 1024×1536, named as below, in `assets/characters/`.
 
-Extra style for this video: comedic caricature, slightly exaggerated signature features (hair, eyebrows,
-smile) but still the cute chibi peg-doll body of the style anchor.
+Every doll prompt below is complete and ready to paste. The style text is already inside each one.
 
-### `assets/characters/swap_trump.png`
-Named: *Cute chibi peg-doll caricature of Donald Trump: big swoopy golden-blond hair, orange-tan face,
-squinting eyes, pouting lips, navy suit body with white shirt and an extra-long red tie, small US flag pin.
-Holding a golf club under one stubby arm.* [style anchor] [negative]
-Fallback: *Cute chibi peg-doll of a cartoon American businessman-president: huge swoopy golden-blond
-comb-over, orange-tan skin, pouting lips, navy suit, very long red tie, US flag pin, golf club under his arm.*
+### 1. `swap_trump.png`
+> Using the uploaded photo as the face reference, create a cute, funny caricature peg doll of Donald Trump.
+> The face must be clearly recognisable as him: his exact face shape, squinting eyes, eyebrows, nose,
+> pursed pouting lips, orange-tan skin and his famous swoopy golden-blond hair, slightly exaggerated for
+> comedy. Body: chibi peg doll — big head (about 45 % of the height), no neck, rounded bell/gumdrop body that
+> widens to a flat base, no legs, no feet, no arms sticking out. Clothes painted on the body: navy suit,
+> white shirt, extra-long red tie, small US flag pin. Style: hand-painted 2D cartoon, thick clean dark-brown
+> outline, soft painterly cel shading, warm light from the upper left, rosy cheeks, small closed neutral
+> mouth. Front-facing, standing straight, centred, filling 85 % of the height, flat base on the bottom edge.
+> Transparent background PNG, 1024x1536 (2:3). No legs, no feet, no realistic body, no 3D render, no anime,
+> no flat vector icon, no text, no watermark, no background, no shadow, no extra characters.
 
-### `assets/characters/swap_putin.png`
-Named: *Cute chibi peg-doll caricature of Vladimir Putin: balding head with thin light hair, calm
-poker-face, small cold eyes, dark charcoal suit body, burgundy tie, small Russian flag pin.*
-Fallback: *Cute chibi peg-doll of a stern cartoon Russian president: balding head with thin fair hair,
-blank poker face, dark charcoal suit, burgundy tie, Russian tricolour pin.*
+### 2. `swap_putin.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Vladimir Putin. The face must be clearly recognisable as him: his face
+> shape, narrow pale-blue eyes, high cheekbones, thin lips, receding thin light hair, calm poker face. Body:
+> the same chibi peg doll (big head, no neck, bell body, flat base, no legs, no arms). Clothes: dark charcoal
+> suit, white shirt, burgundy tie, small Russian flag pin. Same hand-painted cartoon style, thick dark
+> outline, soft cel shading, rosy cheeks, closed neutral mouth. Transparent background PNG, 1024x1536.
+> No legs, no feet, no 3D, no text, no background, no shadow.
 
-### `assets/characters/swap_modi.png`
-Named: *Cute chibi peg-doll caricature of Narendra Modi: white neat beard and white hair, rimless glasses,
-warm smile, saffron/white kurta with a sleeveless blue Nehru (Modi) jacket, small Indian flag pin.*
-Fallback: *Cute chibi peg-doll of a cartoon Indian prime minister: neat white beard and hair, rimless
-glasses, cream kurta with a sleeveless navy Nehru jacket, Indian flag pin.*
+### 3. `swap_modi.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Narendra Modi. The face must be clearly recognisable as him: his face
+> shape, neat white beard and moustache, white hair, rimless glasses, warm gentle smile lines. Body: the same
+> chibi peg doll. Clothes: cream kurta with a sleeveless navy-blue Modi (Nehru) jacket, small Indian flag
+> pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral
+> mouth. Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
 
-### `assets/characters/swap_xi.png`
-Named: *Cute chibi peg-doll caricature of Xi Jinping: round face, neatly combed black hair, gentle polite
-smile, dark suit body, red tie, small Chinese flag pin.*
-Fallback: *Cute chibi peg-doll of a cartoon Chinese president: round face, neat side-combed black hair,
-polite smile, dark suit, red tie, Chinese flag pin.*
+### 4. `swap_xi.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Xi Jinping. The face must be clearly recognisable as him: his round broad
+> face, neatly side-combed black hair, small eyes, calm polite smile. Body: the same chibi peg doll. Clothes:
+> dark suit, white shirt, red tie, small Chinese flag pin. Same hand-painted cartoon style, thick dark
+> outline, soft cel shading, rosy cheeks, closed neutral mouth. Transparent background PNG, 1024x1536.
+> No legs, no feet, no 3D, no text, no background, no shadow.
 
-### `assets/characters/swap_kim.png`  (+ `swap_kim_shocked.png`)
-Named: *Cute chibi peg-doll caricature of Kim Jong Un: very round chubby face, the famous short black
-hair shaved on the sides with a high flat top, black Mao-style tunic suit buttoned up, small North Korean
-flag pin.* Second file: same doll, same pose, **eyes wide open, eyebrows raised high, mouth a small open O**
-(shocked).
-Fallback: *Cute chibi peg-doll of a cartoon dictator: very round chubby face, black hair shaved on the
-sides with a high flat top, black buttoned-up tunic suit, North Korean flag pin.*
+### 5. `swap_kim.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Kim Jong Un. The face must be clearly recognisable as him: very round
+> chubby face, small eyes, his signature black hair shaved short on the sides with a high flat top. Body: the
+> same chibi peg doll (slightly rounder). Clothes: black Mao-style tunic suit buttoned to the top, small North
+> Korean flag pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed
+> neutral mouth. Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background.
 
-### `assets/characters/swap_lee.png`
-Named: *Cute chibi peg-doll caricature of South Korean president Lee Jae-myung: short neat greying black
-hair, glasses, friendly smile, dark blue suit, light blue tie, small South Korean flag pin.*
-Fallback: *Cute chibi peg-doll of a cartoon South Korean president: short neat greying hair, glasses,
-friendly smile, dark blue suit, light blue tie, South Korean flag pin.*
+### 5b. `swap_kim_shocked.png`
+> The exact same Kim Jong Un doll, same pose, size and framing, but shocked: eyes wide open, eyebrows raised
+> very high, mouth a small open "O", a tiny sweat drop on the forehead. Transparent background PNG, 1024x1536.
 
-### `assets/characters/swap_meloni.png`
-Named: *Cute chibi peg-doll caricature of Giorgia Meloni: shoulder-length straight blonde hair, bright
-blue eyes, confident smile, elegant dark navy blazer, small Italian flag pin.*
-Fallback: *Cute chibi peg-doll of a cartoon Italian female prime minister: shoulder-length straight blonde
-hair, blue eyes, confident smile, navy blazer, Italian flag pin.*
+### 6. `swap_lee.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of South Korean president Lee Jae-myung. The face must be clearly
+> recognisable as him: his face shape, short neat greying black hair with a side part, glasses, friendly
+> smile lines. Body: the same chibi peg doll. Clothes: dark navy suit, white shirt, light-blue tie, small
+> South Korean flag pin. Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks,
+> closed neutral mouth. Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background.
 
-### `assets/characters/swap_macron.png`
-Named: *Cute chibi peg-doll caricature of Emmanuel Macron: short brown hair with a side part, big blue
-eyes, slightly raised eyebrows, slim dark navy suit, small French flag pin.*
-Fallback: *Cute chibi peg-doll of a cartoon young French president: short side-parted brown hair, big blue
-eyes, slim navy suit, French flag pin.*
+### 7. `swap_meloni.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Giorgia Meloni. The face must be clearly recognisable as her: her face
+> shape, shoulder-length straight blonde hair, bright blue eyes, confident expression. Body: the same chibi
+> peg doll. Clothes: elegant dark navy blazer over a white top, small Italian flag pin. Same hand-painted
+> cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral mouth. Transparent
+> background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
 
-### `assets/characters/swap_pope.png`
-Named: *Cute chibi peg-doll caricature of Pope Leo XIV: kind smile, short grey hair, rimless glasses,
-white papal cassock with a white zucchetta cap, short red mozzetta cape and a golden pectoral cross.*
-Fallback: *Cute chibi peg-doll of a cartoon friendly Pope: kind smile, short grey hair, rimless glasses,
-white cassock, white skullcap, short red cape, golden cross.*
+### 8. `swap_macron.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Emmanuel Macron. The face must be clearly recognisable as him: his face
+> shape, short brown hair with a side part, big blue eyes, slightly raised eyebrows, small smirk lines.
+> Body: the same chibi peg doll. Clothes: slim dark navy suit, white shirt, dark tie, small French flag pin.
+> Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral mouth.
+> Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
 
-### `assets/backgrounds/swap_white_house_office.png`
-(Trump hands over the keys / Putin in Washington.) *Photo-realistic oval presidential office interior in
-Washington style: navy oval carpet, golden curtains, tall windows with sunlight, a large dark wooden desk
-far behind; a clean empty carpet floor fills the lower 45 %.* [background anchor] Negative: no people, no
-text, no seal with readable words, no flags with readable text.
+### 9. `swap_pope.png`
+> Same style, size and framing as the previous doll. Using the uploaded photo as the face reference, create a
+> cute, funny caricature peg doll of Pope Leo XIV. The face must be clearly recognisable as him: his face
+> shape, short grey hair, rimless glasses, kind gentle smile lines. Body: the same chibi peg doll. Clothes:
+> white papal cassock, white zucchetto skullcap, short red mozzetta cape, golden pectoral cross on a chain.
+> Same hand-painted cartoon style, thick dark outline, soft cel shading, rosy cheeks, closed neutral mouth.
+> Transparent background PNG, 1024x1536. No legs, no feet, no 3D, no text, no background, no shadow.
 
-### `assets/backgrounds/swap_tarmac.png`  (optional alternative for the key handover)
-*Photo-realistic airport tarmac on a sunny day, a large white government jet with a blue belly parked
-behind (no text, no markings), a red carpet on the clean concrete in the lower 45 %.* [background anchor]
+If ChatGPT refuses a real name: keep the uploaded photo, remove the name and write "this man/woman from the
+photo as a cartoon world leader". If it still refuses, describe the look without a photo (hair, glasses,
+clothes, flag pin, as above).
 
-### `assets/backgrounds/swap_paris_rome_office.png`
-(Macron and Meloni confused about language.) *Photo-realistic elegant European government office: gilded
-mouldings, cream walls, a crystal chandelier, tall windows, a polished parquet floor empty in the lower 45 %.*
-[background anchor] Negative: no people, no text.
+### Backgrounds (`assets/backgrounds/`, 1440x2560 vertical, no people, no text)
 
-### `assets/backgrounds/swap_pyongyang_plaza.png`
-(Pope: "Good morning, Pyongyang!") *Photo-realistic huge empty grey granite plaza in a monumental
-communist-style capital at early morning: massive symmetrical stone buildings, a tall tower far behind,
-red banners without any writing, no portraits, no statues of people; empty granite floor fills the lower
-45 %.* [background anchor] Negative: no people, no text, no portraits, no real-person images.
+**`swap_white_house_office.png`**
+> Photo-realistic oval presidential office interior in Washington style, vertical 9:16, 1440x2560, eye-level
+> camera: navy oval carpet, golden curtains, tall sunny windows, a large dark wooden desk far behind; clean
+> empty carpet fills the lower 45 % of the image. Warm rich light, soft depth of field on the far wall.
+> No people, no text, no readable seals or logos, no watermark.
 
-Already requested (reuse): `assets/backgrounds/vatican_square.png` — Kim: "This is the WHOLE country?!"
+**`swap_tarmac.png`** (optional)
+> Photo-realistic airport tarmac on a sunny day, vertical 9:16, 1440x2560, eye-level: a large white government
+> jet with a blue belly parked behind (no text, no markings), a red carpet on clean concrete across the lower
+> 45 %. No people, no text, no logos, no watermark.
 
-**Fallback until the files exist:** the engine shows each line as a speech bubble from a flag character
-over the capital on the globe, so the video still renders without them.
+**`swap_paris_rome_office.png`**
+> Photo-realistic elegant European government office, vertical 9:16, 1440x2560, eye-level: gilded mouldings,
+> cream walls, crystal chandelier, tall windows, polished parquet floor empty in the lower 45 %. Warm light.
+> No people, no text, no watermark.
+
+**`swap_pyongyang_plaza.png`**
+> Photo-realistic huge empty grey granite plaza in a monumental communist-style capital at early morning,
+> vertical 9:16, 1440x2560, eye-level: massive symmetrical stone buildings, a tall stone tower far behind, red
+> banners with no writing; empty granite floor fills the lower 45 %. No people, no portraits, no statues of
+> people, no text, no watermark.
+
+Already requested (reuse): `vatican_square.png` (Kim: "This is the whole country?!").
+
+**Fallback until the files exist:** each line appears as a speech bubble from a flag character over the
+capital on the globe, so the video renders without the images.
