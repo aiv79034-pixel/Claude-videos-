@@ -11,6 +11,7 @@ visuals. Do not change the artistic direction without approval.
 - Pacing: show each subject completely while it is narrated; the camera moves only after that sentence ends
   (camera key `from: lineEnd`). Never rush to the next place.
 - Let the user hear the narration before building the video when they ask for it.
+- Before rendering the full video, send the user a stills contact sheet (`deliver/<p>_stills.jpg`) and wait for OK.
 
 ## Hard rules
 1. Narration is the master timeline; every place name, number, comparison and reveal gets a visual action.
