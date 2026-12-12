@@ -1,0 +1,194 @@
+{
+ "L1": {
+  "text": "What if your dreams aren't just dreams... but glimpses into another version of your life?",
+  "takes": [
+   {
+    "file": "voiceover/takes/L1_t0.wav",
+    "dur": 5.1,
+    "err": 0,
+    "asr": "What if your dreams aren't just dreams, but glimpses into another version of your life?"
+   },
+   {
+    "file": "voiceover/takes/L1_t1.wav",
+    "dur": 4.14,
+    "err": 0,
+    "asr": "What if your dreams aren't just dreams, but glimpses into another version of your life?"
+   },
+   {
+    "file": "voiceover/takes/L1_t2.wav",
+    "dur": 4.38,
+    "err": 0,
+    "asr": "What if your dreams aren't just dreams, but glimpses into another version of your life?"
+   }
+  ],
+  "best": "voiceover/takes/L1_t2.wav"
+ },
+ "L2": {
+  "text": "Think about it.",
+  "takes": [
+   {
+    "file": "voiceover/takes/L2_t0.wav",
+    "dur": 1.14,
+    "err": 0,
+    "asr": "Think about it."
+   },
+   {
+    "file": "voiceover/takes/L2_t1.wav",
+    "dur": 1.06,
+    "err": 0,
+    "asr": "Think about it."
+   },
+   {
+    "file": "voiceover/takes/L2_t2.wav",
+    "dur": 0.98,
+    "err": 0,
+    "asr": "Think about it."
+   }
+  ],
+  "best": "voiceover/takes/L2_t1.wav"
+ },
+ "L3": {
+  "text": "You've probably visited places in your dreams that you've never seen before, or met people you've never known.",
+  "takes": [
+   {
+    "file": "voiceover/takes/L3_t0.wav",
+    "dur": 4.98,
+    "err": 0,
+    "asr": "You've probably visited places in your dreams that you've never seen before, or met people you've never known."
+   },
+   {
+    "file": "voiceover/takes/L3_t1.wav",
+    "dur": 5.42,
+    "err": 0,
+    "asr": "You've probably visited places in your dreams that you've never seen before or met people you've never known."
+   },
+   {
+    "file": "voiceover/takes/L3_t2.wav",
+    "dur": 4.74,
+    "err": 0,
+    "asr": "You've probably visited places in your dreams that you've never seen before or met people you've never known."
+   }
+  ],
+  "best": "voiceover/takes/L3_t0.wav"
+ },
+ "L4": {
+  "text": "Scientists believe dreams are created by the brain.",
+  "takes": [
+   {
+    "file": "voiceover/takes/L4_t0.wav",
+    "dur": 3.3,
+    "err": 0,
+    "asr": "Scientists believe dreams are created by the brain."
+   },
+   {
+    "file": "voiceover/takes/L4_t1.wav",
+    "dur": 2.86,
+    "err": 0,
+    "asr": "Scientists believe dreams are created by the brain."
+   },
+   {
+    "file": "voiceover/takes/L4_t2.wav",
+    "dur": 3.14,
+    "err": 0,
+    "asr": "Scientists believe dreams are created by the brain."
+   }
+  ],
+  "best": "voiceover/takes/L4_t2.wav"
+ },
+ "L5": {
+  "text": "But there's a fascinating idea that they could be windows into alternate realities.",
+  "takes": [
+   {
+    "file": "voiceover/takes/L5_t0.wav",
+    "dur": 4.18,
+    "err": 0,
+    "asr": "But there's a fascinating idea that they could be windows into alternate realities."
+   },
+   {
+    "file": "voiceover/takes/L5_t1.wav",
+    "dur": 5.22,
+    "err": 0,
+    "asr": "But there's a fascinating idea that they could be windows into alternate realities."
+   },
+   {
+    "file": "voiceover/takes/L5_t2.wav",
+    "dur": 4.74,
+    "err": 0,
+    "asr": "But there's a fascinating idea that they could be windows into alternate realities."
+   }
+  ],
+  "best": "voiceover/takes/L5_t2.wav"
+ },
+ "L6": {
+  "text": "There's no scientific evidence for it.",
+  "takes": [
+   {
+    "file": "voiceover/takes/L6_t0.wav",
+    "dur": 2.94,
+    "err": 1,
+    "asr": "There's no scientific evidence for it. You're-"
+   },
+   {
+    "file": "voiceover/takes/L6_t1.wav",
+    "dur": 1.86,
+    "err": 0,
+    "asr": "There's no scientific evidence for it."
+   },
+   {
+    "file": "voiceover/takes/L6_t2.wav",
+    "dur": 2.26,
+    "err": 0,
+    "asr": "There's no scientific evidence for it."
+   }
+  ],
+  "best": "voiceover/takes/L6_t2.wav"
+ },
+ "L7": {
+  "text": "But imagine if it were true.",
+  "takes": [
+   {
+    "file": "voiceover/takes/L7_t0.wav",
+    "dur": 2.1,
+    "err": 0,
+    "asr": "But imagine if it were true."
+   },
+   {
+    "file": "voiceover/takes/L7_t1.wav",
+    "dur": 1.9,
+    "err": 0,
+    "asr": "But imagine if it were true."
+   },
+   {
+    "file": "voiceover/takes/L7_t2.wav",
+    "dur": 1.3,
+    "err": 0,
+    "asr": "But imagine if it were true."
+   }
+  ],
+  "best": "voiceover/takes/L7_t1.wav"
+ },
+ "L8": {
+  "text": "Which version of your life would you choose to wake up in?",
+  "takes": [
+   {
+    "file": "voiceover/takes/L8_t0.wav",
+    "dur": 2.42,
+    "err": 0,
+    "asr": "Which version of your life would you choose to wake up in?"
+   },
+   {
+    "file": "voiceover/takes/L8_t1.wav",
+    "dur": 2.5,
+    "err": 0,
+    "asr": "Which version of your life would you choose to wake up in?"
+   },
+   {
+    "file": "voiceover/takes/L8_t2.wav",
+    "dur": 3.02,
+    "err": 0,
+    "asr": "Which version of your life would you choose to wake up in?"
+   }
+  ],
+  "best": "voiceover/takes/L8_t1.wav"
+ }
+}

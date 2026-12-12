@@ -1,0 +1,9 @@
+{
+ "_doc": "User's own narrator voice, cloned with Chatterbox (MIT). Calibrated on held-out lines of the user's real recording (tools/voice_clone_eval.py): speaker similarity 0.915 vs 0.901 between the user's own lines; pitch variation 5.46 vs 5.00 semitones; pace 3.09 vs 3.30 words/s before tempo correction. Tempo 1.19 (pitch-preserving) + inner pauses <=0.12 s matched the narrator pace (speech duration ratio 1.00).",
+ "ref": "assets/voice/narrator_ref.wav",
+ "exaggeration": 0.7,
+ "cfg_weight": 0.5,
+ "temperature": 0.8,
+ "tempo": 1.19,
+ "max_inner_pause": 0.12
+}

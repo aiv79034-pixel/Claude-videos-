@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  canvas{display:block}
+  #world,#hud{position:absolute;left:-99999px;top:0}
+</style>
+</head><body>
+<canvas id="gl"></canvas><canvas id="world"></canvas><canvas id="hud"></canvas>
+<script type="module">
+  import { boot } from './runtime.js';
+  window.GS_BOOT = boot;
+</script>
+</body></html>

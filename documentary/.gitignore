@@ -1,0 +1,8 @@
+# archival media is re-downloadable from the URLs in ASSET_MANIFEST.json (not redistributed in git)
+assets/archival/video/
+assets/archival/images/
+assets/sfx/original/
+voice/takes/
+previews/frames/
+*.wav
+research/scan_eagle/

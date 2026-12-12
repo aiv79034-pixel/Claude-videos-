@@ -1,0 +1,66 @@
+{
+ "episode": "UNSEALED CASE 001 \u2014 The Moon Landing",
+ "assets": [
+  {
+   "file": "video/apollo11_restored_tv_720p.mov",
+   "source": "https://archive.org/details/PartiallyRestoredVideoEventsFromTheApollo11Mission",
+   "credit": "NASA",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "file": "video/hd/*.mp4 (tower_clear, crowd_b, flag_planting, training_earth)",
+   "source": "https://archive.org/details/MercuryGeminiApolloHdResourceReel",
+   "credit": "NASA",
+   "license": "Public Domain Mark 1.0"
+  },
+  {
+   "file": "images/lm_shadows.jpg",
+   "source": "https://archive.org/details/AS11-40-5961",
+   "credit": "NASA, AS11-40-5961",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "file": "images/laser_reflector.jpg",
+   "source": "https://archive.org/details/AS11-40-5952",
+   "credit": "NASA, AS11-40-5952",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "file": "images/moon_rock_10075.jpg",
+   "source": "https://archive.org/details/S76-20321",
+   "credit": "NASA JSC, S76-20321 (sample 10075)",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "file": "images/aldrin_visor.jpg",
+   "source": "https://archive.org/details/HSF-photo-as11_40_5903",
+   "credit": "NASA, AS11-40-5903",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "file": "images/flag_salute.jpg",
+   "source": "https://archive.org/details/AS11-40-5875",
+   "credit": "NASA, AS11-40-5875",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "file": "fonts/BebasNeue, CourierPrime, InterDisplay",
+   "source": "Google Fonts / rsms.me",
+   "license": "SIL Open Font License 1.1"
+  },
+  {
+   "file": "sfx/mixkit_sfx_*.mp3",
+   "source": "https://mixkit.co/free-sound-effects/",
+   "license": "Mixkit Sound Effects Free License (commercial OK, no attribution)"
+  },
+  {
+   "file": "voice/narration.wav",
+   "source": "Chatterbox TTS + Kokoro bm_lewis reference",
+   "license": "MIT / Apache-2.0 (contains Perth watermark)"
+  }
+ ],
+ "notes": [
+  "NASA material is not copyrighted; NASA asks not to imply endorsement. Suggested description credit: 'Archival footage and photos: NASA (public domain), via the Internet Archive.'",
+  "Downloaded but NOT used: CC BY-SA crowd photo (Archives NZ) and network TV anchor footage (rights unclear)."
+ ]
+}
