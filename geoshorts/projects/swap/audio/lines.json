@@ -1,0 +1,212 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "What if every country suddenly swapped its leader with another country?",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 2.76
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Well, let's start with America and Russia.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 3.34,
+  "t1": 5.42
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Donald Trump would move into the Kremlin, while Vladimir Putin would move into the White House.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 5.94,
+  "t1": 9.38
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "That's certainly one unusual way to exchange diplomatic relations.",
+  "tags": [
+   "amused"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 9.92,
+  "t1": 12.52
+ },
+ {
+  "line": 4,
+  "speaker": "Trump",
+  "text": "Here are the keys. Don't touch my golf clubs.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 13.06,
+  "t1": 14.98
+ },
+ {
+  "line": 5,
+  "speaker": "Putin",
+  "text": "Is it always this warm in Washington?",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 15.44,
+  "t1": 16.7
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Meanwhile, India and China would swap their leaders, sending Narendra Modi to Beijing and Xi Jinping to New Delhi.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 17.36,
+  "t1": 23.0
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But things would get even more interesting on the Korean Peninsula.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 23.74,
+  "t1": 26.28
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "North and South Korea would exchange their leaders, without changing their political systems.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 26.28,
+  "t1": 30.72
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "And Kim Jong Un would suddenly find himself in a country where presidents have to compete in elections.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 31.3,
+  "t1": 34.98
+ },
+ {
+  "line": 10,
+  "speaker": "Kim",
+  "text": "Wait... people can vote me out?!",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 35.7,
+  "t1": 36.82
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "Meanwhile, Italy and France could exchange their leaders.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 37.4,
+  "t1": 39.66
+ },
+ {
+  "line": 12,
+  "speaker": "Narrator",
+  "text": "Although they'd probably spend the first week trying to figure out which language everyone was speaking.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 40.2,
+  "t1": 44.06
+ },
+ {
+  "line": 13,
+  "speaker": "Macron",
+  "text": "Bonjour?",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 44.44,
+  "t1": 44.72
+ },
+ {
+  "line": 14,
+  "speaker": "Meloni",
+  "text": "Ciao... ciao?",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 45.24,
+  "t1": 46.12
+ },
+ {
+  "line": 15,
+  "speaker": "Narrator",
+  "text": "But the strangest exchange would happen between North Korea and Vatican City.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 46.64,
+  "t1": 49.94
+ },
+ {
+  "line": 16,
+  "speaker": "Narrator",
+  "text": "Imagine Kim Jong Un running the smallest country on Earth, while the Pope finds himself running North Korea.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 50.56,
+  "t1": 54.74
+ },
+ {
+  "line": 17,
+  "speaker": "Kim",
+  "text": "This is the whole country?!",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 54.74,
+  "t1": 56.18
+ },
+ {
+  "line": 18,
+  "speaker": "Narrator",
+  "text": "That would be a very different kind of Sunday service.",
+  "tags": [
+   "amused"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 56.74,
+  "t1": 58.66
+ },
+ {
+  "line": 19,
+  "speaker": "Pope",
+  "text": "Good morning, Pyongyang! Mass starts at ten.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 59.22,
+  "t1": 60.92
+ }
+]

@@ -35,3 +35,5 @@ assets/music/*.mp3
 !assets/music/Local_Forecast_-_Elevator.mp3
 !projects/*/audio/voice_raw.wav
 projects/*/audio/lines_raw/
+deliver/
+projects/*/audio/lines_raw/
