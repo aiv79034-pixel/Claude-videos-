@@ -9,6 +9,8 @@ visuals. Do not change the artistic direction without approval.
 - Background music quiet: mix default `--music-db -35.5`.
 - Narrator = the user's cloned voice. Character quips (SCRIPT_STYLE_GUIDE.md §4) are voiced in the SAME narrator
   voice with no pitch change (user rule); text-only if the user asks.
+- Every voiced quip is ALSO written above its flag character (FlagChar `label`, typed-in speech style) while
+  it is spoken — see `quip(i)` in projects/oldest/timeline.js.
 - Pacing: show each subject completely while it is narrated; the camera moves only after that sentence ends
   (camera key `from: lineEnd`). Never rush to the next place.
 - Let the user hear the narration before building the video when they ask for it.
