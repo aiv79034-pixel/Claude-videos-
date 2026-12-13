@@ -6,8 +6,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 0.0,
-  "t1": 3.9
+  "t0": 0.08,
+  "t1": 4.084
  },
  {
   "line": 1,
@@ -16,42 +16,44 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 4.58,
-  "t1": 8.66
+  "t0": 4.424,
+  "t1": 9.043
  },
  {
   "line": 2,
   "speaker": "Bangladesh",
   "text": "Wait... again?",
   "tags": [
-   "confused"
+   "sigh"
   ],
-  "engine": "main",
+  "engine": "turbo",
   "pitch_st": 0,
-  "t0": 9.4,
-  "t1": 9.9
+  "t0": 9.363,
+  "t1": 11.105
  },
  {
   "line": 3,
   "speaker": "Narrator",
   "text": "And the capital isn't Delhi anymore. It's Patna.",
-  "tags": [],
-  "engine": "main",
+  "tags": [
+   "chuckle"
+  ],
+  "engine": "turbo",
   "pitch_st": 0,
-  "t0": 10.4,
-  "t1": 12.42
+  "t0": 11.425,
+  "t1": 14.598
  },
  {
   "line": 4,
   "speaker": "India",
   "text": "Not Delhi? Patna?!",
   "tags": [
-   "excited"
+   "gasp"
   ],
-  "engine": "main",
+  "engine": "turbo",
   "pitch_st": 0,
-  "t0": 12.84,
-  "t1": 13.88
+  "t0": 14.918,
+  "t1": 16.797
  },
  {
   "line": 5,
@@ -60,8 +62,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 14.38,
-  "t1": 19.3
+  "t0": 17.117,
+  "t1": 22.24
  },
  {
   "line": 6,
@@ -72,8 +74,8 @@
   ],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 19.82,
-  "t1": 20.5
+  "t0": 22.56,
+  "t1": 23.459
  },
  {
   "line": 7,
@@ -82,8 +84,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 21.04,
-  "t1": 26.04
+  "t0": 23.779,
+  "t1": 28.977
  },
  {
   "line": 8,
@@ -94,8 +96,8 @@
   ],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 26.54,
-  "t1": 27.6
+  "t0": 29.297,
+  "t1": 30.597
  },
  {
   "line": 9,
@@ -104,8 +106,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 28.14,
-  "t1": 33.18
+  "t0": 30.917,
+  "t1": 36.08
  },
  {
   "line": 10,
@@ -116,8 +118,8 @@
   ],
   "engine": "mtl",
   "pitch_st": 0,
-  "t0": 33.76,
-  "t1": 34.16
+  "t0": 36.4,
+  "t1": 37.362
  },
  {
   "line": 11,
@@ -126,8 +128,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 34.92,
-  "t1": 38.04
+  "t0": 37.682,
+  "t1": 40.935
  },
  {
   "line": 12,
@@ -136,8 +138,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 38.5,
-  "t1": 41.48
+  "t0": 41.275,
+  "t1": 44.389
  },
  {
   "line": 13,
@@ -146,31 +148,31 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 41.96,
-  "t1": 44.16
+  "t0": 44.729,
+  "t1": 47.148
  },
  {
   "line": 14,
   "speaker": "China",
   "text": "Oh, come on! Seriously?!",
   "tags": [
-   "excited"
+   "sarcastic"
   ],
-  "engine": "main",
+  "engine": "turbo",
   "pitch_st": 0,
-  "t0": 44.7,
-  "t1": 45.62
+  "t0": 47.468,
+  "t1": 49.58
  },
  {
   "line": 15,
   "speaker": "Mongolia",
-  "text": "Giddy up.",
+  "text": "Giddy up!",
   "tags": [
-   "amused"
+   "laugh"
   ],
-  "engine": "main",
+  "engine": "turbo",
   "pitch_st": 0,
-  "t0": 46.34,
-  "t1": 46.76
+  "t0": 49.84,
+  "t1": 51.228
  }
 ]
