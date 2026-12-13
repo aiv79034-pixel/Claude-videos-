@@ -8,6 +8,8 @@ const fontsReady = (async () => {
   const faces = [
     ['Lexend', '/assets/fonts/Lexend.ttf', { weight: '100 900' }],
     ['Playfair', '/assets/fonts/PlayfairDisplay.ttf', { weight: '400 900' }],
+    ['Caveat', '/assets/fonts/Caveat.ttf', { weight: '400 700' }],
+    ['Fell', '/assets/fonts/IMFellEnglishSC.ttf', {}],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
 })();

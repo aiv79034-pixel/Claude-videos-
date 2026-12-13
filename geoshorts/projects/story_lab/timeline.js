@@ -31,16 +31,20 @@ export async function build(api) {
     new Character({ x: W * 0.8, y: g, size: D * 0.8, seed: 42, beard: { style: 'goatee', color: '#e3c597' }, tunic: { color: '#55524f', pattern: 'mail', belt: '#2c2b2a' },
       props: { R: 'spear', L: 'shield-round' }, pose: [[0, 'guard']], expr: [[0, 'angry']], propTilt: 1.3 }),
   ];
+  const EXN = ['neutral', 'bored', 'annoyed', 'angry', 'furious', 'happy', 'smug', 'sad', 'worried', 'shocked', 'confused', 'laughing'];
+  const exprs = EXN.map((e, i) => new Character({ x: W * (0.085 + (i % 6) * 0.166), y: H * (0.47 + Math.floor(i / 6) * 0.5), size: H * 0.17, seed: 60 + i,
+    beard: i % 3 === 0 ? { style: 'full', color: '#8a6a4a' } : null, mustache: i % 3 === 1 ? true : null, hat: i % 4 === 2 ? 'nasal' : null,
+    tunic: { color: ['#b8442f', '#4f6d8f', '#7d7f84'][i % 3], pattern: 'plain', belt: '#4a3a2a' }, expr: [[0, e]], pose: [[0, e === 'shocked' ? 'cheer' : e === 'angry' ? 'hips' : 'idle']] }));
   function bgSimple(ctx) {
     const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#6fa3e0'); sky.addColorStop(0.55, '#b9d3ef'); sky.addColorStop(1, '#cfe2f5'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#9ccf6e'; ctx.beginPath(); ctx.moveTo(0, H * 0.62); ctx.quadraticCurveTo(W * 0.5, H * 0.52, W, H * 0.6); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
   }
   return {
-    duration: 9, camera: api.camera([{ t: 0, lon: 0, lat: 0, globe: 0.4 }]), sfx: [], T: {},
+    duration: 12, camera: api.camera([{ t: 0, lon: 0, lat: 0, globe: 0.4 }]), sfx: [], T: {},
     update(t, st) { st.scene = false; },
     drawWorld(t, ctx) {
       bgSimple(ctx);
-      const set = t < 3 ? lineup1 : t < 6 ? [...army, king] : vik;
+      const set = t < 3 ? lineup1 : t < 6 ? [...army, king] : t < 9 ? vik : exprs;
       for (const c of set) c.draw(ctx, t);
     },
     drawHud() {},
