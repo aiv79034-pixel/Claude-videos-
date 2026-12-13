@@ -36,13 +36,20 @@ export async function build(api) {
     { t: 0, lon: 66, lat: 30, globe: 0.42 },
     { from: 0.15, t: E(0) + 0.2, lon: 74, lat: 27, globe: 0.50, ease: 'soft', path: 'direct' },
     { from: E(0) + 0.05, t: T.india + 0.4, lon: 77.0, lat: 24.0, span: 4300, ease: 'dive', drift: { zoom: 1.5 } },
+    { from: T.afghanistan - 0.1, t: T.bangladesh + 0.3, lon: 82.5, lat: 23.6, span: 3900, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
     { from: E(2) + 0.05, t: T.delhi + 0.2, lon: 81.3, lat: 26.6, span: 2100, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
     { from: E(4) + 0.05, t: T.china + 0.35, lon: 104, lat: 35.5, span: 5600, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.qin, t: T.tibet + 0.3, lon: 100, lat: 36.5, span: 6500, ease: 'soft', path: 'direct', drift: { zoom: 1.2 } },
+    { from: T.manchuria - 0.2, t: E(6), lon: 107, lat: 35.5, span: 5200, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
     { from: E(6) + 0.05, t: T.america + 0.3, lon: -98, lat: 38.0, span: 5300, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.texas - 0.2, t: T.hollywood + 0.3, lon: -104, lat: 37.5, span: 4800, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
     { from: E(8) + 0.05, t: T.roman + 0.25, lon: 16, lat: 41.5, span: 5600, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.london - 0.2, t: T.istanbul + 0.3, lon: 13, lat: 45, span: 5000, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
     { from: E(10) + 0.05, t: T.mongolia + 0.3, lon: 103, lat: 46.5, span: 2700, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.horses - 0.3, t: E(11), lon: 103.5, lat: 46.4, span: 2000, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
     { from: E(11) + 0.05, t: T.genghis + 0.7, lon: 82, lat: 42, globe: 0.62, ease: 'soft', path: 'direct', drift: { pan: [0.6, 0] } },
     { from: E(12) + 0.05, t: T.china3 + 0.35, lon: 106, lat: 38, span: 6400, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
+    { from: E(13) + 0.05, t: END - 0.1, lon: 104, lat: 40, span: 5600, ease: 'soft', path: 'direct' },
   ]);
 
   // ---------------- flag characters (voiced quips: talk = their line) ----------------
