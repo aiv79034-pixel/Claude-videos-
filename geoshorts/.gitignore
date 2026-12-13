@@ -39,3 +39,5 @@ deliver/
 projects/*/audio/lines_raw/
 projects/oldest_quips/
 projects/fx_test/
+refs/
+analysis/tmb/stems/
