@@ -181,6 +181,20 @@
    "license": "Public domain",
    "author": "Nozomi Kariyasu",
    "note": "Reconstruction (not a reliable historical source); emblem placed on a 3:2 field with serrated edges"
+  },
+  {
+   "file": "assets/flags/hist-qin.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Qin_Dynasty.png",
+   "license": "CC0",
+   "author": "jdjej164",
+   "note": "Black field with seal-script 秦; widened to 3:2"
+  },
+  {
+   "file": "assets/flags/hist-maurya.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Maurya_Empire_Flag_Reconstruction.png",
+   "license": "CC0",
+   "author": "TheK00lK1dUtk4r5h",
+   "note": "Reconstruction after the Arthashastra; re-laid to 3:2. (Avoided File:Flag_of_Maurya_Empire.svg: swastika is misread outside India)"
   }
  ]
 }

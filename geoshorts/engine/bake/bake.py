@@ -94,6 +94,8 @@ def _overlay(grid, land):
             m &= ids == reg['countries'][c['within']]['id']
         if c.get('land_only'):
             m &= land > 0.5
+        for ex in c.get('except', []):          # leave these countries to their own id
+            m &= ids != reg['countries'][ex]['id']
         ids[m] = cid
     # boundaries: id differs from a 4-neighbour
     b = np.zeros(ids.shape, bool)
