@@ -7,7 +7,8 @@ visuals. Do not change the artistic direction without approval.
 ## User preferences (override anything below)
 - Deliver ONLY 1080x1920 (`tools/produce.sh <p>` renders 1080p; 1440p only if the user asks: mode `hires`).
 - Background music quiet: mix default `--music-db -35.5`.
-- Narrator = the user's cloned voice, narrator only (no character voices / dialogue) unless asked.
+- Narrator = the user's cloned voice. Character quips (SCRIPT_STYLE_GUIDE.md §4) are voiced in the SAME narrator
+  voice with no pitch change (user rule); text-only if the user asks.
 - Pacing: show each subject completely while it is narrated; the camera moves only after that sentence ends
   (camera key `from: lineEnd`). Never rush to the next place.
 - Let the user hear the narration before building the video when they ask for it.
@@ -22,8 +23,7 @@ visuals. Do not change the artistic direction without approval.
    backgrounds** — write ChatGPT prompts into REQUIRED_IMAGE_PROMPTS.md and use the user's files; fall back
    to a map beat until they exist.
 5. Captions/typography per VISUAL_STYLE_GUIDE.md (Lexend SemiBold captions at 80.5 % H, Playfair HUD).
-6. Sound per SOUND_DESIGN_GUIDE.md; master −14.6 LUFS / −1 dBTP; only the narrator speaks (dialogue = text)
-   unless the user asks for character voices. Never claim to have identified a reference track.
+6. Sound per SOUND_DESIGN_GUIDE.md; master −14.6 LUFS / −1 dBTP; all voices = the narrator clone (quips too). Never claim to have identified a reference track.
 7. Every asset licence-checked and recorded in ASSET_LIBRARY.json (+ catalog/manifest files).
 8. QC after every render (QUALITY_CHECKLIST.md, `tools/qc.py`); fix weak categories and re-render before
    delivering. Never invent scores.
@@ -39,8 +39,9 @@ pitch-preserving tempo 1.19 to match their pace. `--post-only` re-runs pacing wi
 instead. Never use the clone to voice anyone but this narrator.
 
 ## Workflow for a new video
-1. Script: hook "Imagine that every country on Earth …", 4–6 beats with travel connectors, 2.4–2.8 words/s,
-   punchline ending; one clause per line in `projects/<p>/script.txt`. **User-supplied voice-over** (the
+1. Script: follow **SCRIPT_STYLE_GUIDE.md** exactly (copied from the 7 reference transcripts: present tense,
+   100–135 words, 4–5 beats, quip after each beat, "But the big winner is…", irony ending); one clause per line
+   in `projects/<p>/script.txt`, quips as `Country: line`. **User-supplied voice-over** (the
    normal case): convert to `projects/<p>/audio/voice_raw.wav` (`ffmpeg -i vo.mp3 -ac 1 -ar 24000 ...`), put
    the user's script in `script.txt` one clause per line, run `python3 tools/align_voice.py projects/<p>`
    (Whisper words + script line spans, reports matched words) then `tools/captions.py`. Never re-voice it.
