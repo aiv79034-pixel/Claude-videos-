@@ -55,24 +55,26 @@ export async function build(api) {
   // ---------------- flag characters (voiced quips: talk = their line) ----------------
   let sd = 1; const fc = (o) => new FlagChar(Object.assign({ size: 0.12, seed: sd++ }, o));
   const talk = (i) => [[S(i), E(i)]];
+  // voiced quip: mouth moves + the spoken line written above the character (same style as the earlier reactions)
+  const quip = (i) => ({ talk: talk(i), label: [{ t0: S(i), t1: E(i) + 0.45, text: lines[i].text }] });
   const chars = [
     fc({ img: F.in, lon: 78.5, lat: 22.0, size: 0.06, t0: 1.2, t1: E(0) + 0.3, expr: [[0, 'happy']] }),
     fc({ img: F.cn, lon: 104, lat: 34, size: 0.06, t0: 1.4, t1: E(0) + 0.3, expr: [[0, 'smug']] }),
     fc({ img: F.mn, lon: 103, lat: 47, size: 0.06, t0: 1.6, t1: E(0) + 0.3, expr: [[0, 'happy']] }),
     // India / Bangladesh
-    fc({ img: F.bd, lon: 90.4, lat: 23.6, size: 0.10, t0: T.bangladesh, t1: E(2) + 0.3, refSpan: 4300, expr: [[0, 'neutral'], [S(2), 'sad']], talk: talk(2) }),
-    fc({ img: F.in, lon: 79.0, lat: 21.5, size: 0.11, t0: T.india, t1: E(4) + 0.3, refSpan: 4300, zoomGain: 0.1, expr: [[0, 'happy'], [T.maurya, 'celebrating'], [S(4), 'shocked']], talk: talk(4),
+    fc({ img: F.bd, lon: 90.4, lat: 23.6, size: 0.10, t0: T.bangladesh, t1: E(2) + 0.3, refSpan: 4300, expr: [[0, 'neutral'], [S(2), 'sad']], ...quip(2) }),
+    fc({ img: F.in, lon: 79.0, lat: 21.5, size: 0.11, t0: T.india, t1: E(4) + 0.3, refSpan: 4300, zoomGain: 0.1, expr: [[0, 'happy'], [T.maurya, 'celebrating'], [S(4), 'shocked']], ...quip(4),
       moves: [{ t0: E(2), t1: T.delhi, lon: 79.5, lat: 23.6 }] }),
     // China (Qin)
-    fc({ img: F.cn, lon: 111, lat: 31.5, size: 0.11, t0: T.china, t1: E(6) + 0.3, refSpan: 5600, expr: [[0, 'smug'], [T.shrinks + 0.3, 'shocked'], [S(6), 'angry']], talk: talk(6) }),
+    fc({ img: F.cn, lon: 111, lat: 31.5, size: 0.11, t0: T.china, t1: E(6) + 0.3, refSpan: 5600, expr: [[0, 'smug'], [T.shrinks + 0.3, 'shocked'], [S(6), 'angry']], ...quip(6) }),
     // USA
-    fc({ img: F.us, lon: -104.5, lat: 42.5, size: 0.11, t0: T.ends, t1: E(8) + 0.3, refSpan: 5300, expr: [[0, 'nervous'], [T.hollywood, 'shocked'], [S(8), 'confused']], talk: talk(8) }),
+    fc({ img: F.us, lon: -104.5, lat: 42.5, size: 0.11, t0: T.ends, t1: E(8) + 0.3, refSpan: 5300, expr: [[0, 'nervous'], [T.hollywood, 'shocked'], [S(8), 'confused']], ...quip(8) }),
     // Italy -> London
-    fc({ img: F.it, lon: 12.6, lat: 43.2, size: 0.11, t0: T.roman, t1: E(10) + 0.3, refSpan: 5600, expr: [[0, 'happy'], [T.london, 'celebrating'], [S(10), 'smug']], talk: talk(10),
-      moves: [{ t0: T.london - 0.1, t1: T.istanbul + 0.5, lon: -7.5, lat: 48.6, arc: 0.06 }] }),
+    fc({ img: F.it, lon: 12.6, lat: 43.2, size: 0.11, t0: T.roman, t1: E(10) + 0.3, refSpan: 5600, expr: [[0, 'happy'], [T.london, 'celebrating'], [S(10), 'smug']], ...quip(10),
+      moves: [{ t0: T.london - 0.1, t1: T.istanbul + 0.5, lon: -9.5, lat: 47.2, arc: 0.06 }] }),
     // Mongolia (to the end)
-    fc({ img: F.mn, lon: 103.5, lat: 46.6, size: 0.12, t0: T.mongolia, t1: END + 1, refSpan: 2700, zoomGain: 0.12, expr: [[0, 'happy'], [T.horses, 'smug'], [T.genghis, 'celebrating'], [S(15), 'celebrating']], talk: talk(15) }),
-    fc({ img: F.cn, lon: 113, lat: 31, size: 0.11, t0: T.china3, t1: END + 1, refSpan: 6400, expr: [[0, 'neutral'], [T.swallowed, 'shocked'], [S(14), 'angry']], talk: talk(14) }),
+    fc({ img: F.mn, lon: 103.5, lat: 46.6, size: 0.12, t0: T.mongolia, t1: END + 1, refSpan: 2700, zoomGain: 0.12, expr: [[0, 'happy'], [T.horses, 'smug'], [T.genghis, 'celebrating'], [S(15), 'celebrating']], ...quip(15) }),
+    fc({ img: F.cn, lon: 113, lat: 31, size: 0.11, t0: T.china3, t1: END + 1, refSpan: 6400, expr: [[0, 'neutral'], [T.swallowed, 'shocked'], [S(14), 'angry']], ...quip(14) }),
   ];
   const captions = new Captions(caps);
   const sparkle = new Particles({ kind: 'sparkle', lon: P.patna[0], lat: P.patna[1], n: 22, radiusKm: 120, sizeKm: 18, t0: T.patna, t1: E(4) + 0.3, seed: 4 });
