@@ -41,6 +41,7 @@ TURBO_TAGS = {'gasps': '[gasp]', 'gasp': '[gasp]', 'chuckles': '[chuckle]', 'chu
               'surprised': '[surprised]', 'angry': '[angry]', 'scared': '[fear]', 'fear': '[fear]', 'crying': '[crying]',
               'whispering': '[whispering]', 'groan': '[groan]', 'groans': '[groan]', 'cough': '[cough]', 'sniff': '[sniff]',
               'clear throat': '[clear throat]', 'happy': '[happy]', 'hesitates': ''}
+LANGS = {'it', 'fr', 'de', 'es', 'pt', 'ru', 'zh', 'ja', 'ko', 'hi', 'ar', 'nl', 'pl', 'tr', 'sv', 'el'}   # [it] etc -> multilingual model
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower())
 TAG_RE = re.compile(r'\[([a-z \-]+)\]', re.I)
 
@@ -63,10 +64,11 @@ def plan(spk, line, i, n):
     """-> dict(engine, exaggeration, text_for_tts, clean_text, tags)"""
     tags = [t.lower() for t in TAG_RE.findall(line)]
     clean = re.sub(r'\s+', ' ', TAG_RE.sub('', line)).strip()
-    lead = TAG_RE.match(line)
-    lead_tag = lead.group(1).lower() if lead else None
+    lang = next((t for t in tags if t in LANGS), None)
+    tags = [t for t in tags if t not in LANGS]
+    lead_tag = tags[0] if tags and TAG_RE.match(line) else None
     is_char = spk != 'Narrator'
-    turbo = any(t in TURBO_TAGS for t in tags if t != 'hesitates') or (is_char and lead_tag == 'shocked')
+    turbo = not lang and (any(t in TURBO_TAGS for t in tags if t != 'hesitates') or (is_char and lead_tag == 'shocked'))
     if turbo:
         def rep(m):
             t = m.group(1).lower()
@@ -82,7 +84,7 @@ def plan(spk, line, i, n):
         if i == n - 1: ex += 0.12
         if re.match(r'^(Meanwhile|But|Well|So)\b', clean): ex -= 0.08
     if is_char: ex += 0.08                      # characters are a little more animated than the narrator
-    return dict(engine='main', exaggeration=float(np.clip(ex, 0.25, 1.2)), text=clean, clean=clean, tags=tags)
+    return dict(engine='mtl' if lang else 'main', lang=lang, exaggeration=float(np.clip(ex, 0.25, 1.2)), text=clean, clean=clean, tags=tags)
 
 
 def pause_after(cur, nxt):
@@ -146,6 +148,12 @@ def main():
             elif kind == 'vc':
                 from chatterbox.vc import ChatterboxVC
                 m = ChatterboxVC.from_pretrained('cpu')
+            elif kind == 'mtl':   # multilingual: real accent for foreign-language quips, same cloned voice
+                from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+                m = ChatterboxMultilingualTTS.from_pretrained('cpu')
+            elif kind == 'whisper_ml':
+                from faster_whisper import WhisperModel
+                m = WhisperModel('small', device='cpu', compute_type='int8')
             elif kind == 'turbo':
                 from chatterbox.tts_turbo import ChatterboxTurboTTS
                 m = ChatterboxTurboTTS.from_pretrained(device='cpu'); m.prepare_conditionals(ref)
@@ -163,6 +171,9 @@ def main():
             if pl['engine'] == 'main':
                 m = get('main')
                 wav = m.generate(pl['text'], exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
+            elif pl['engine'] == 'mtl':
+                m = get('mtl')
+                wav = m.generate(pl['text'], language_id=pl['lang'], audio_prompt_path=ref, exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
             else:
                 m = get('turbo')
                 wav = m.generate(pl['text'], temperature=0.8).squeeze(0).numpy()
@@ -172,7 +183,13 @@ def main():
                     _sf.write(td + '/t.wav', wav, m.sr)
                     v = get('vc'); wav = v.generate(td + '/t.wav', target_voice_path=ref); m = v
             wav = wav.squeeze(0).numpy() if hasattr(wav, 'squeeze') and not isinstance(wav, np.ndarray) else np.asarray(wav).squeeze(); sr = m.sr
-            heard = ' '.join(s.text for s in get('whisper').transcribe(librosa.resample(wav, orig_sr=sr, target_sr=16000), vad_filter=False)[0])
+            w16 = librosa.resample(wav, orig_sr=sr, target_sr=16000)
+            if pl['engine'] == 'mtl':   # check in its language and cut the model's trailing babble after the last word
+                segs = list(get('whisper_ml').transcribe(w16, language=pl['lang'], word_timestamps=True)[0])
+                heard = ' '.join(s.text for s in segs); ws = [x for g in segs for x in g.words]
+                if ws: wav = wav[:int(min(len(wav) / sr, ws[-1].end + 0.12) * sr)]
+            else:
+                heard = ' '.join(s.text for s in get('whisper').transcribe(w16, vad_filter=False)[0])
             sc = word_match(pl['clean'], heard)
             print(f'    take {take} [{pl["engine"]}]: match {sc:.2f}  "{heard.strip()}"', flush=True)
             if best is None or sc > best[0]: best = (sc, wav, sr)
@@ -193,7 +210,7 @@ def main():
             import librosa; a = librosa.resample(a, orig_sr=sr, target_sr=SR)
         # narrator lines are tightened to the narrator's pace; character lines keep their dramatic "..." pauses
         a = squeeze_pauses(a, SR, cfg.get('max_inner_pause', NV.get('max_inner_pause', 0.12)) if spk == 'Narrator' else 0.45)
-        tempo = cfg.get('tempo', NV.get('tempo', 1.0)) if pl['engine'] == 'main' else cfg.get('turbo_tempo', NV.get('turbo_tempo', 1.0))
+        tempo = cfg.get('tempo', NV.get('tempo', 1.0)) if pl['engine'] in ('main', 'mtl') else cfg.get('turbo_tempo', NV.get('turbo_tempo', 1.0))
         st = SPEAKERS.get(spk, 0.0)
         af = []
         if abs(st) > 1e-3: af.append(f'rubberband=pitch={2 ** (st / 12):.5f}:formant=preserved')

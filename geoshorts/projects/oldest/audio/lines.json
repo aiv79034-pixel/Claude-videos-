@@ -1,0 +1,176 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth snapped back to the borders of its first great empire.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 3.9
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "India goes first and turns back into the Maurya Empire, all the way from Afghanistan to Bangladesh.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.58,
+  "t1": 8.66
+ },
+ {
+  "line": 2,
+  "speaker": "Bangladesh",
+  "text": "Wait... again?",
+  "tags": [
+   "confused"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 9.4,
+  "t1": 9.9
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "And the capital isn't Delhi anymore. It's Patna.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 10.4,
+  "t1": 12.42
+ },
+ {
+  "line": 4,
+  "speaker": "India",
+  "text": "Not Delhi? Patna?!",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 12.84,
+  "t1": 13.88
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Meanwhile, right next door, China shrinks back to the Qin dynasty, without Tibet, Xinjiang or Manchuria.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 14.38,
+  "t1": 19.3
+ },
+ {
+  "line": 6,
+  "speaker": "China",
+  "text": "That's not fair!",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 19.82,
+  "t1": 20.5
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Across the Pacific, America ends at the Mississippi River. No Texas, no California, no Hollywood.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.04,
+  "t1": 26.04
+ },
+ {
+  "line": 8,
+  "speaker": "USA",
+  "text": "Who's going to make the movies?",
+  "tags": [
+   "confused"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 26.54,
+  "t1": 27.6
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "Back in Europe, Italy turns into the Roman Empire again, and London, Paris and Istanbul all wake up Italian.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 28.14,
+  "t1": 33.18
+ },
+ {
+  "line": 10,
+  "speaker": "Italy",
+  "text": "Ciao, bella Londra!",
+  "tags": [
+   "amused"
+  ],
+  "engine": "mtl",
+  "pitch_st": 0,
+  "t0": 33.76,
+  "t1": 34.16
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "But the big winner is Mongolia, a country with more horses than people.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 34.92,
+  "t1": 38.04
+ },
+ {
+  "line": 12,
+  "speaker": "Narrator",
+  "text": "It gets Genghis Khan's empire back, the biggest land empire in history.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 38.5,
+  "t1": 41.48
+ },
+ {
+  "line": 13,
+  "speaker": "Narrator",
+  "text": "And China, which just shrank, gets swallowed anyway.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 41.96,
+  "t1": 44.16
+ },
+ {
+  "line": 14,
+  "speaker": "China",
+  "text": "Oh, come on! Seriously?!",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 44.7,
+  "t1": 45.62
+ },
+ {
+  "line": 15,
+  "speaker": "Mongolia",
+  "text": "Giddy up.",
+  "tags": [
+   "amused"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 46.34,
+  "t1": 46.76
+ }
+]
