@@ -60,3 +60,16 @@ Good topics: built on names, flags, food, famous places, wordplay or one simple 
 - [ ] every beat has a connector, a physical action, one real fact, and a quip
 - [ ] "But the big winner is …" beat, then a callback/irony ending with a quip
 - [ ] every fact checked; no political insults (jokes about names/food/size only)
+
+## 7. Topic bank in the reference style (not yet made)
+- Every "New" country moves back to the original: New Zealand into Zeeland, New Caledonia onto Scotland, New
+  Mexico into Mexico, Papua New Guinea onto Guinea. Winner: tiny Zeeland province owning a whole country.
+- Every river belongs to the country where it starts: the Nile to its sources in East Africa, the Brahmaputra and
+  Indus to China (Tibet), the Danube to Germany, the Amazon to Peru. Ending irony: Egypt left with only desert.
+- Every country belongs to whoever gave it its language: Portugal gets Brazil (90× bigger), Spain gets
+  Latin America, Britain gets the USA, Australia, Canada. Winner/irony: English came from Germany's Angles & Saxons.
+- Every country merges with the country whose capital is closest to its own: Vatican + Italy (Rome), Congo +
+  DR Congo (Brazzaville–Kinshasa face each other), Austria + Slovakia (Vienna–Bratislava 55 km).
+- Every country turns into its national animal: Wales's dragon breathes fire on England, Scotland's unicorn,
+  China's panda sits on Mongolia, America's eagle snatches Canada. Irony: Australia's kangaroo can't walk backwards.
+- Every country swaps with its rhyme / name twin: Austria–Australia, Niger–Nigeria, Iran–Iraq, the 4 Guineas.
