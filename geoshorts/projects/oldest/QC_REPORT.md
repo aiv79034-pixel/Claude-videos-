@@ -17,10 +17,10 @@ Video: `build/oldest/oldest_1080x1920.mp4`
 
 | Probe | Result | Tolerance |
 |---|---|---|
-| Map colour (unmatched) | ocean [ 22.  86. 115.] vs ref [ 31. 108. 132.] (Δ 15.8); vegetation [87. 99. 56.] vs ref [ 97. 104.  57.] (Δ 5.7) | tol 30 |
+| Map colour (unmatched) | ocean [ 22.  86. 115.] vs ref [ 31. 108. 132.] (Δ 15.8); vegetation [87. 99. 55.] vs ref [ 97. 104.  57.] (Δ 5.7) | tol 30 |
 | Globe | halo-disc R/w 0.507 (ref 0.552), cy/h 0.500 (ref 0.503), bg top [ 0. 64. 50.] (ref [0 66 51]), bottom [ 0. 28. 55.] (ref [0 29 57]) | tol 25 |
 | Captions | text band y 677-697 (ref 677-695), centre x 240 (ref 240) | tol 20 px |
-| Camera | moving 25% (ref 24-42), moves/10s 3.1 (ref 2.6-6.1), median move 0.73s (ref 0.43-1.03), longest still 6.8s | tol: 1.5 range-widths |
+| Camera | moving 25% (ref 24-42), moves/10s 2.9 (ref 2.6-6.1), median move 0.77s (ref 0.43-1.03), longest still 6.8s | tol: 1.5 range-widths |
 | Audio | -14.6 LUFS (ref -14.6), TP -1.2 dBTP (ref -0.5..-1.0), LRA 2.7 (ref 1.8-3.9), side-mid -46.0 dB (ref -23..-25) | tol 40 pts |
 | Caption sync | mean |caption start - word start| = 31 ms | tol 250 ms |
 
