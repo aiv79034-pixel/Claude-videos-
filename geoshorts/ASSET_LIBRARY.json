@@ -196,5 +196,33 @@
    "author": "TheK00lK1dUtk4r5h",
    "note": "Reconstruction after the Arthashastra; re-laid to 3:2. (Avoided File:Flag_of_Maurya_Empire.svg: swastika is misread outside India)"
   }
+ ],
+ "photos": [
+  {
+   "file": "assets/props/roast_turkey.png (+ assets/flags/x-roast-tr.png)",
+   "title": "Juicy Roast Turkey",
+   "author": "Zeetz Jones",
+   "source": "https://www.flickr.com/photos/78695167@N00/306200034",
+   "license": "CC BY 2.0",
+   "attribution_required": true,
+   "credit": "'Juicy Roast Turkey' by Zeetz Jones, CC BY 2.0 (background removed, composited)"
+  }
+ ],
+ "user_supplied": [
+  {
+   "file": "assets/props/bra_brazil.png",
+   "source": "user, generated with ChatGPT",
+   "note": "background removed (rembg isnet)"
+  },
+  {
+   "file": "assets/props/shark_fin.png",
+   "source": "user, generated with Gemini",
+   "note": "background + watermark removed"
+  },
+  {
+   "file": "assets/props/gigachad_meme.png (+ assets/flags/x-gigachad-td.png)",
+   "source": "user-supplied meme image",
+   "note": "third-party meme photo supplied by the user; user was told it may draw a copyright claim"
+  }
  ]
 }

@@ -25,7 +25,7 @@ export async function build(api) {
   const END = RX[RX.length - 1].t1 + 0.8;
 
   // ---------------- assets ----------------
-  const FC = ['ES', 'PT', 'DE', 'PL', 'FI', 'SE', 'BR', 'TD', 'TR', 'X-GIGACHAD-TD'];
+  const FC = ['ES', 'PT', 'DE', 'PL', 'FI', 'SE', 'BR', 'TD', 'TR', 'X-GIGACHAD-TD', 'X-ROAST-TR'];
   const FL = await api.flags(FC);
   const F = {}; for (const c of ['es', 'pt', 'de', 'pl', 'fi', 'se', 'br', 'ar', 'td', 'ly', 'tr', 'us']) F[c] = await api.image(`/assets/flags/${c}.png`);
   const IMG = { bra: await api.image('/assets/props/bra_brazil.png'), fin: await api.image('/assets/props/shark_fin.png') };
@@ -47,7 +47,8 @@ export async function build(api) {
     { from: R('Sweden').t1 + 0.05, t: T.brazil + 0.3, lon: -58, lat: -16, span: 7200, ease: 'ref', rho: 1.4, drift: { zoom: 1.2 } },
     { from: R('Argentina').t1 + 0.05, t: T.chad + 0.3, lon: 18.6, lat: 15.8, span: 4300, ease: 'ref', rho: 1.4, drift: { zoom: 1.5 } },
     { from: T.gigachad - 0.1, t: T.mogs + 0.2, lon: 18.8, lat: 15.6, span: 3300, ease: 'soft', path: 'direct' },
-    { from: R('Libya').t1 + 0.05, t: T.turkey + 0.35, lon: -30, lat: 40, globe: 0.46, ease: 'ref', rho: 1.3 },
+    { from: R('Libya').t1 + 0.05, t: T.turkey + 0.35, lon: 35.0, lat: 39.0, span: 2400, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.america2 - 0.35, t: T.thanksgiving + 0.25, lon: -30, lat: 40, globe: 0.46, ease: 'soft', path: 'direct' },
   ]);
 
   // ---------------- flag characters (labels = their voiced lines) ----------------
@@ -63,7 +64,7 @@ export async function build(api) {
     fc({ img: F.br, lon: -41.5, lat: -15.5, size: 0.11, t0: T.brazil, t1: R('Argentina').t1 + 0.3, refSpan: 7200, zoomGain: 0, expr: [[0, 'happy'], [T.bra, 'shocked'], [R('Brazil').t0, 'angry']], ...say('Brazil') }),
     fc({ img: F.ar, lon: -64.5, lat: -35.5, size: 0.1, t0: T.bra + 0.4, t1: R('Argentina').t1 + 0.3, refSpan: 7200, zoomGain: 0, expr: [[0, 'nervous']], look: [[0, [-1, 0]]], ...say('Argentina') }),
     fc({ img: F.ly, lon: 18.0, lat: 28.2, size: 0.1, t0: T.mogs - 0.2, t1: R('Libya').t1 + 0.3, refSpan: 3300, zoomGain: 0, expr: [[0, 'sad'], [R('Libya').t0, 'shocked']], ...say('Libya') }),
-    fc({ img: F.tr, lon: 30.5, lat: 40.0, size: 0.1, t0: T.turkey, t1: END + 1, expr: [[0, 'nervous']], look: [[0, [-1, 0]]], ...say('Turkey') }),
+    fc({ img: F.tr, lon: 29.0, lat: 41.6, size: 0.1, t0: T.turkey, t1: END + 1, refSpan: 2400, zoomGain: 0.1, expr: [[0, 'happy'], [T.bird, 'nervous']], look: [[0, [-1, 0]]], ...say('Turkey') }),
   ];
   const captions = new Captions(caps);
   const mogged = new Counter({ t0: T.mogs, t1: R('Libya').t1 + 0.2, y: 0.07, title: () => 'MOGGED', value: (t) => Math.min(6, Math.floor(1 + (t - T.mogs) / 0.18)), format: (v) => `${v}/6` });
@@ -138,7 +139,9 @@ export async function build(api) {
       if (t > T.mogs - 0.05 && t < R('Libya').t1 + 0.9) { CHAD_N.forEach((c, i) => { const k = clamp((t - T.mogs - i * 0.18) / 0.4) * (t > R('Libya').t1 ? 1 - clamp((t - R('Libya').t1) / 0.8) : 1);
         st.fill(c, '#10141a', 0.6 * k); st.border(c, 1); }); }
       // Turkey
-      flow(st, t, ['TUR'], FL.TR, BB.TUR, T.turkey - 0.05, [35, 39], 1100, 0.6, 120);
+      if (t < T.bird) flow(st, t, ['TUR'], FL.TR, BB.TUR, T.turkey - 0.05, [35, 39], 1100, 0.6, 120);
+      else flow(st, t, ['TUR'], FL['X-ROAST-TR'], BB.TUR, T.bird - 0.05, [35, 39], 1100, 0.55, 90, 1e9, { alpha: 0.97, wave: 0.4, terrain: 0.08 });
+      if (t > T.bird - 0.05 && t < T.bird + 0.35) st.flash('TUR', 0.8 * (1 - (t - T.bird + 0.05) / 0.4));
     },
     drawWorld(t, ctx, camera) {
       const W = camera.W;
@@ -181,6 +184,8 @@ export async function build(api) {
       }
       // Chad speaks from inside its own borders (no flag character on top of the face)
       { const r = R('Chad'); if (t >= r.t0 && t <= r.t1 + 0.5) { const p = api.project(camera, 18.7, 23.0); drawSpeech(ctx, r.text, p[0], p[1], W * 0.06, t - r.t0, r.t1 + 0.5 - t, W); } }
+      // steam rising off the roast Turkey
+      { const p = api.project(camera, 35, 39.6); if (p[2]) P.drawSteam(ctx, p[0], p[1], camera.W * 0.2 * Math.min(1, 2400 / camera.state.span), t, T.bird + 0.2); }
       // Thanksgiving calendar over the USA
       { const p = api.project(camera, -84, 41); if (p[2]) P.drawCalendar(ctx, p[0] + W * 0.04, p[1], W * 0.2, t, T.thanksgiving - 0.6, { label: 'THANKSGIVING' }); }
       for (const ch of chars) ch.draw(ctx, t, camera);

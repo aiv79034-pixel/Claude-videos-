@@ -433,3 +433,20 @@ export function drawGigachadImage(ctx, img, x, y, h, t, t0, o = {}) {
     ctx.restore();
   }
 }
+
+// STEAM: soft wisps rising from a hot dish (x, y = base, size = wisp height px)
+export function drawSteam(ctx, x, y, size, t, t0, n = 5) {
+  if (t < t0) return;
+  const k = clamp((t - t0) / 0.6);
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const ph = ((t - t0) * 0.55 + i / n) % 1, ox = (i - (n - 1) / 2) * size * 0.32;
+    const a = Math.sin(Math.PI * ph) * 0.55 * k;
+    ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = size * 0.07 * (1 - ph * 0.5); ctx.filter = `blur(${(size * 0.035).toFixed(1)}px)`;
+    ctx.beginPath();
+    for (let j = 0; j <= 12; j++) { const v = j / 12, yy = y - ph * size * 0.6 - v * size * 0.7, xx = x + ox + Math.sin(v * 5 + t * 2.2 + i) * size * 0.12 * (0.4 + v);
+      if (j) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
