@@ -261,3 +261,62 @@ export function drawPopLetters(ctx, x, y, size, letters, t, o = {}) {
     ctx.fillStyle = g; ctx.fillText(L.ch, 0, 0); ctx.restore();
   });
 }
+
+// ================================================================ image props (user-supplied ChatGPT renders)
+// Ballistic drop with restitution: real bounces, each lower than the last; returns the frame state.
+export function bounceSim(t, t0, { h = 1.0, g = 9.0, e = 0.42, vmin = 0.18 } = {}) {
+  const u = t - t0; if (u < 0) return { pre: true, y: h, v: 0, contacts: [] };
+  const tf = Math.sqrt(2 * h / g); const contacts = [{ t: t0 + tf, v: g * tf }];
+  if (u < tf) return { y: h - 0.5 * g * u * u, v: -g * u, falling: true, contacts };
+  let tc = tf, v = g * tf * e;
+  while (v > vmin) { const fl = 2 * v / g; if (u < tc + fl) { const s = u - tc; return { y: v * s - 0.5 * g * s * s, v: v - g * s, contacts }; } tc += fl; contacts.push({ t: t0 + tc, v: v }); v *= e; }
+  return { y: 0, v: 0, rest: true, contacts };
+}
+// damped spring response to a list of impulses (contacts) — secondary motion for cups / straps / rocking
+function springResp(t, contacts, f, zeta, gain, ph = 0) {
+  let s = 0;
+  for (const c of contacts) { const u = t - c.t; if (u <= 0) continue; const w = TAU * f; s += gain * c.v * Math.exp(-zeta * w * u) * Math.sin(w * Math.sqrt(1 - zeta * zeta) * u + ph); }
+  return s;
+}
+// BRA from an image: grid-warped so each cup and strap moves on its own.
+// cx, cy = landing point (bottom-centre of the bra on the map), W = width px
+export function drawBraImage(ctx, img, cx, cy, W, t, t0, o = {}) {
+  if (t < t0 || !img) return;
+  const H = W * img.height / img.width;
+  const sim = bounceSim(t, t0, { h: o.h ?? 1.0, e: 0.4 });
+  const lift = sim.y * (o.dropPx ?? H * 2.4);
+  // squash on each contact, proportional to impact speed (short, ~0.12 s), stretch while falling fast
+  let sq = 0; for (const c of sim.contacts) { const u = t - c.t; if (u > 0 && u < 0.22) sq += Math.sin(Math.PI * u / 0.22) * 0.05 * c.v; }
+  if (sim.falling) sq = -Math.min(0.12, -sim.v * 0.025);
+  const sx = 1 + sq * 0.8, sy = 1 - sq;
+  // rocking: one side lands first -> a damped rotation
+  const rock = springResp(t, sim.contacts, 1.6, 0.18, 0.012, 0.5) + (sim.falling ? -0.18 * sim.y : 0);
+  const cupL = springResp(t, sim.contacts, 3.4, 0.12, 0.010, 0.0), cupR = springResp(t, sim.contacts, 3.0, 0.12, 0.010, 0.9);
+  const strap = springResp(t, sim.contacts, 1.9, 0.14, 0.03, 0.0), strapSw = springResp(t, sim.contacts, 1.3, 0.1, 0.012, 1.2);
+  // ground shadow (grows / darkens as it gets closer)
+  ctx.save(); const sk = 1 - Math.min(1, lift / (H * 2.4)); ctx.globalAlpha = 0.18 + 0.32 * sk;
+  ctx.filter = `blur(${(W * (0.03 + 0.05 * (1 - sk))).toFixed(1)}px)`; ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(cx, cy - H * 0.02, W * (0.35 + 0.12 * sk), H * (0.06 + 0.03 * sk), 0, 0, TAU); ctx.fill(); ctx.restore();
+  // grid-warped image
+  ctx.save(); ctx.translate(cx, cy - lift); ctx.rotate(rock); ctx.scale(sx, sy);
+  const NX = 28, NY = 18, iw = img.width, ih = img.height;
+  const bump = (x, a, b) => (x < a || x > b ? 0 : Math.sin(Math.PI * (x - a) / (b - a)));
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const u0 = i / NX, v0 = j / NY, uc = (i + 0.5) / NX, vc = (j + 0.5) / NY;
+    let dx = 0, dy = 0;
+    const cupW = bump(vc, 0.36, 1.05);
+    dy += (cupL * bump(uc, 0.02, 0.5) + cupR * bump(uc, 0.5, 0.98)) * cupW * H;
+    dx += (cupL * bump(uc, 0.02, 0.5) * -0.4 + cupR * bump(uc, 0.5, 0.98) * 0.4) * cupW * W * 0.3;
+    if (vc < 0.42) { const k = Math.pow((0.42 - vc) / 0.42, 1.4); dy += strap * k * H; dx += strapSw * k * W * (uc < 0.5 ? -1 : 1); }
+    ctx.drawImage(img, u0 * iw, v0 * ih, iw / NX, ih / NY, -W / 2 + u0 * W + dx, -H + v0 * H + dy, W / NX + 0.8, H / NY + 0.8);
+  }
+  ctx.restore();
+  // dust ring + puffs at the first (hardest) contact
+  const c0 = sim.contacts[0]; const u = t - c0.t;
+  if (u > 0 && u < 0.7) { const k = u / 0.7;
+    ctx.save(); ctx.globalAlpha = (1 - k) * 0.85; ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = W * 0.01 * (1 - k);
+    ctx.beginPath(); ctx.ellipse(cx, cy, W * (0.45 + 0.4 * k), H * (0.1 + 0.08 * k), 0, 0, TAU); ctx.stroke();
+    for (let i = 0; i < 12; i++) { const a = Math.PI * (i / 11); const r = W * (0.42 + 0.5 * k) * (0.8 + 0.25 * Math.sin(i * 7.1));
+      ctx.beginPath(); ctx.arc(cx - Math.cos(a) * r, cy - Math.sin(a) * H * 0.18 * k - H * 0.02, W * 0.022 * (1 - 0.5 * k), 0, TAU); ctx.fillStyle = 'rgba(255,250,235,0.9)'; ctx.fill(); }
+    ctx.restore(); }
+}

@@ -2,6 +2,7 @@
 export async function build(api) {
   const P = await import('/engine/web/props.js?v=' + Date.now());
   const { FlagChar, drawLabel } = api.S2;
+  const BRA = await api.image('/assets/props/bra_brazil.png');
   const F = {}; for (const c of ['br', 'de', 'se', 'td', 'tr', 'pt', 'es', 'pl', 'ly', 'us']) F[c] = await api.image(`/assets/flags/${c}.png`);
   const cam = api.camera([
     { t: 0, lon: -58, lat: -17, span: 7200 },
@@ -33,7 +34,7 @@ export async function build(api) {
       if (t < 4.9) {   // BRA
         P.drawPopLetters(ctx, W / 2, H * 0.2, W * 0.2, [{ ch: 'B', t: 0.3 }, { ch: 'R', t: 0.65 }, { ch: 'A', t: 1.0 }], t);
         const a = api.project(camera, -74, -12), b = api.project(camera, -34.8, -12), c = api.project(camera, -56, -14);
-        const bw = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.45; P.drawBra(ctx, c[0], c[1] + bw * 0.12, bw, t, 1.4);
+        const bw = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.4; P.drawBraImage(ctx, BRA, c[0], c[1] + bw * 0.33, bw, t, 1.3);
       } else if (t < 8.4) {   // GERMS
         const c0 = api.project(camera, 10.3, 51.1); const sz = W * 0.095;
         germRoutes.forEach(([lo, la], i) => { const k = Math.max(0, Math.min(1, (t - 5.3 - i * 0.18) / 2.2)); const p = api.project(camera, 10.3 + (lo - 10.3) * k, 51.1 + (la - 51.1) * k);
