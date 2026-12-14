@@ -16,14 +16,13 @@
   "country": "Portugal",
   "voice": "pm_alex",
   "sex": "m",
-  "text": "Hey! Why am I the pinky toe?!",
-  "say": "Hey! Why am I the pinky toe?!",
-  "mood": "shocked",
-  "ex": 0.95,
+  "text": "Ha! Finally! Revenge!",
+  "say": "[laugh] Ha! Finally! Revenge!",
+  "mood": "celebrating",
   "index": 1,
   "file": "audio/reactions/r_01.wav",
-  "dur": 1.79,
-  "engine": "main",
+  "dur": 2.74,
+  "engine": "turbo+vc",
   "match": 1.0
  },
  {
@@ -31,13 +30,14 @@
   "country": "Germany",
   "voice": "bm_george",
   "sex": "m",
-  "text": "Permit first, please.",
-  "say": "Permit first, please.",
+  "text": "Relax, it's just a little cold!",
+  "say": "[sarcastic] Relax, it's just a little cold!",
   "mood": "smug",
-  "ex": 0.45,
   "index": 2,
   "file": "audio/reactions/r_02.wav",
-  "dur": 1.35475
+  "dur": 2.33,
+  "engine": "turbo+vc",
+  "match": 1.0
  },
  {
   "after_line": 3,
@@ -101,15 +101,30 @@
  },
  {
   "after_line": 6,
-  "country": "Norway",
-  "voice": "af_sky",
-  "sex": "f",
-  "text": "No way.",
-  "say": "No way.",
-  "mood": "bored",
-  "ex": 0.35,
+  "country": "Turkey",
+  "voice": "am_puck",
+  "sex": "m",
+  "text": "Please... don't look at me.",
+  "say": "[fear] Please... don't look at me.",
+  "mood": "nervous",
   "index": 8,
   "file": "audio/reactions/r_08.wav",
-  "dur": 0.6299583333333333
+  "dur": 1.79,
+  "engine": "turbo+vc",
+  "match": 1.0
+ },
+ {
+  "after_line": 2,
+  "country": "Poland",
+  "voice": "am_michael",
+  "sex": "m",
+  "text": "Oh no. Not again!",
+  "say": "[gasp] Oh no. Not again!",
+  "mood": "shocked",
+  "index": 9,
+  "file": "audio/reactions/r_09.wav",
+  "dur": 1.9,
+  "engine": "turbo+vc",
+  "match": 1.0
  }
 ]
