@@ -37,20 +37,30 @@ export async function build(api) {
 
   // ---------------- camera ----------------
   const cam = api.camera([
-    { t: 0, lon: -16, lat: 27, globe: 0.52 },
-    { from: 0.15, t: E(0) + 0.1, lon: -10, lat: 30, globe: 0.55, ease: 'soft', path: 'direct' },
+    { t: 0, lon: -48, lat: 24, globe: 0.5 },
+    { from: 0.1, t: E(0) + 0.1, lon: -8, lat: 31, globe: 0.55, ease: 'soft', path: 'direct' },                       // globe spin
     { from: E(0) + 0.05, t: T.spain + 0.35, lon: -4.2, lat: 40.0, span: 1500, ease: 'dive', drift: { zoom: 1.5 } },
+    { from: T.pain - 0.1, t: T.pain + 0.5, lon: -4.4, lat: 40.1, span: 1200, ease: 'soft', path: 'direct' },          // punch on "pain"
     { from: T.look - 0.1, t: T.portugal + 0.2, lon: -7.6, lat: 39.7, span: 950, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
-    { from: R('Spain').t0 - 0.1, t: R('Portugal').t1, lon: -5.8, lat: 39.9, span: 1300, ease: 'soft', path: 'direct' },
+    { from: R('Spain').t0 - 0.05, t: R('Spain').t0 + 0.6, lon: -5.8, lat: 39.9, span: 1300, ease: 'soft', path: 'direct' },   // back to Spain yelling
+    { from: R('Portugal').t0 - 0.05, t: R('Portugal').t0 + 0.6, lon: -7.7, lat: 39.7, span: 900, ease: 'soft', path: 'direct' }, // Portugal laughing
     { from: R('Portugal').t1 + 0.05, t: T.germany + 0.3, lon: 13.0, lat: 51.0, span: 1900, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
-    { from: T.spreading, t: R('Poland').t0, lon: 13.6, lat: 50.6, span: 2500, ease: 'soft', path: 'direct' },
+    { from: T.germs - 0.1, t: T.germs + 0.5, lon: 10.8, lat: 51.1, span: 1450, ease: 'soft', path: 'direct' },           // push on "germs"
+    { from: T.spreading, t: T.spreading + 1.0, lon: 13.6, lat: 50.6, span: 2600, ease: 'soft', path: 'direct' },      // pull out as they spread
+    { from: R('Germany').t0 - 0.05, t: R('Germany').t0 + 0.6, lon: 11.0, lat: 51.2, span: 1900, ease: 'soft', path: 'direct' },
+    { from: R('Poland').t0 - 0.1, t: R('Poland').t0 + 0.6, lon: 18.6, lat: 52.0, span: 1700, ease: 'soft', path: 'direct' },  // Poland panics
     { from: R('Poland').t1 + 0.05, t: T.finland + 0.3, lon: 20.6, lat: 61.2, span: 1650, ease: 'ref', rho: 1.3, drift: { zoom: 1.2 } },
     { from: T.swims, t: T.happened + 0.8, lon: 17.5, lat: 58.4, span: 1750, ease: 'soft', path: 'direct' },
     { from: R('Sweden').t1 + 0.05, t: T.brazil + 0.3, lon: -58, lat: -16, span: 7200, ease: 'ref', rho: 1.4, drift: { zoom: 1.2 } },
-    { from: R('Brazil').t0 - 0.1, t: R('Argentina').t1, lon: -58.5, lat: -20, span: 8000, ease: 'soft', path: 'direct' },
+    { from: T.letters + 0.5, t: T.letters + 1.3, lon: -56, lat: -13, span: 6400, ease: 'soft', path: 'direct' },       // lean in while spelling
+    { from: T.bra, t: T.bra + 0.45, lon: -56, lat: -14, span: 5600, ease: 'soft', path: 'direct' },                    // punch on the impact
+    { from: R('Brazil').t0 - 0.05, t: R('Brazil').t0 + 0.6, lon: -55, lat: -16, span: 6800, ease: 'soft', path: 'direct' },
+    { from: R('Argentina').t0 - 0.1, t: R('Argentina').t0 + 0.7, lon: -62, lat: -29, span: 5200, ease: 'soft', path: 'direct' },   // look at Argentina
     { from: R('Argentina').t1 + 0.05, t: T.chad + 0.3, lon: 18.6, lat: 15.8, span: 4300, ease: 'ref', rho: 1.4, drift: { zoom: 1.5 } },
     { from: T.gigachad - 0.1, t: T.mogs + 0.2, lon: 18.8, lat: 15.6, span: 3300, ease: 'soft', path: 'direct' },
-    { from: R('Chad').t0, t: R('Libya').t1, lon: 18.4, lat: 19.0, span: 3900, ease: 'soft', path: 'direct' },
+    { from: T.mogs + 0.25, t: T.mogs + 1.0, lon: 18.6, lat: 16.5, span: 4400, ease: 'soft', path: 'direct' },          // show the mogged neighbours
+    { from: R('Chad').t0 - 0.05, t: R('Chad').t0 + 0.6, lon: 18.7, lat: 16.0, span: 3500, ease: 'soft', path: 'direct' },
+    { from: R('Libya').t0 - 0.1, t: R('Libya').t0 + 0.7, lon: 18.2, lat: 22.0, span: 3700, ease: 'soft', path: 'direct' },    // Libya stares
     { from: R('Libya').t1 + 0.05, t: T.turkey + 0.35, lon: 35.0, lat: 39.0, span: 2400, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
     { from: T.bird, t: T.america2 - 0.4, lon: 35.0, lat: 39.3, span: 1900, ease: 'soft', path: 'direct' },
     { from: T.america2 - 0.35, t: T.america2 + 0.75, lon: -92, lat: 41, span: 6200, ease: 'ref', rho: 1.3, drift: { zoom: 1.2 } },
