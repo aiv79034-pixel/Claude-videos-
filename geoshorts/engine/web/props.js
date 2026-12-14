@@ -320,3 +320,114 @@ export function drawBraImage(ctx, img, cx, cy, W, t, t0, o = {}) {
       ctx.beginPath(); ctx.arc(cx - Math.cos(a) * r, cy - Math.sin(a) * H * 0.18 * k - H * 0.02, W * 0.022 * (1 - 0.5 * k), 0, TAU); ctx.fillStyle = 'rgba(255,250,235,0.9)'; ctx.fill(); }
     ctx.restore(); }
 }
+
+// SHARK FIN from an image (side profile, tip pointing right = swimming LEFT in the source).
+// path(tt) -> [x, y] screen position of the fin base; size = fin height px. 2.5D: the fin turns with the
+// heading (foreshortened when swimming toward / away from camera, mirrored when changing direction), banks into
+// turns, bobs, and sits in real-looking water: foam collar, V-wake, trailing foam, ripples, spray, an underwater
+// body shadow and a wobbly reflection.
+export function drawFinImage(ctx, img, path, size, t, t0, o = {}) {
+  if (t < t0 || !img) return;
+  const rise = easeOutBack(clamp((t - t0) / 0.8)) * clamp((t - t0) / 0.25);
+  const p = path(t), pa = path(t - 0.06), pb = path(t + 0.06);
+  const vx = pb[0] - pa[0], vy = pb[1] - pa[1], head = Math.atan2(vy, vx);
+  const h2 = Math.atan2(path(t + 0.18)[1] - path(t + 0.06)[1], path(t + 0.18)[0] - path(t + 0.06)[0]);
+  let turn = h2 - head; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+  const cx = Math.cos(head), side = 0.2 + 0.8 * Math.abs(cx), dir = cx >= 0 ? -1 : 1;   // image swims left; mirror when moving right
+  const bob = Math.sin(t * 3.1) * size * 0.025;
+  const [x, y] = p;
+  const W = size * img.width / img.height;
+  // ---- underwater body (top-down shadow along the heading) with a swaying tail
+  ctx.save(); ctx.translate(x, y + size * 0.05); ctx.rotate(head); ctx.scale(1, 0.55); ctx.globalAlpha = 0.32 * rise;
+  ctx.filter = `blur(${(size * 0.09).toFixed(1)}px)`; ctx.fillStyle = '#04141c';
+  ctx.beginPath(); ctx.ellipse(-size * 0.35, 0, size * 1.5, size * 0.42, 0, 0, TAU); ctx.fill();
+  const tw = Math.sin(t * 6) * size * 0.25;
+  ctx.beginPath(); ctx.moveTo(-size * 1.7, 0); ctx.lineTo(-size * 2.5, -size * 0.45 + tw); ctx.lineTo(-size * 2.25, tw * 0.3); ctx.lineTo(-size * 2.5, size * 0.45 + tw); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // ---- trailing foam + V-wake from the recent path
+  const N = 34, hist = []; for (let k = 0; k <= N; k++) { const tt = t - k * 0.055; if (tt < t0) break; hist.push([path(tt), k]); }
+  for (let k = 1; k < hist.length; k++) {
+    const [q, age] = hist[k], [q0] = hist[k - 1];
+    const dx = q0[0] - q[0], dy = q0[1] - q[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+    const a = (1 - age / N) * rise, spread = size * (0.25 + age * 0.06);
+    ctx.save(); ctx.globalAlpha = a * 0.55; ctx.strokeStyle = '#eaf6fb'; ctx.lineCap = 'round';
+    ctx.lineWidth = size * 0.05 * (1 - age / N) + 0.8;
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(q0[0] + nx * s * (spread - size * 0.06), q0[1] + ny * s * (spread - size * 0.06) * 0.5); ctx.lineTo(q[0] + nx * s * spread, q[1] + ny * s * spread * 0.5); ctx.stroke(); }
+    ctx.globalAlpha = a * 0.7; ctx.lineWidth = size * 0.12 * (1 - age / N) + 1;
+    const wig = Math.sin(age * 1.7 + t * 5) * size * 0.04;
+    ctx.beginPath(); ctx.moveTo(q0[0] + nx * wig, q0[1] + ny * wig); ctx.lineTo(q[0] - nx * wig, q[1] - ny * wig); ctx.stroke();
+    ctx.restore();
+  }
+  // ---- expanding ripples emitted from the base
+  for (let i = 0; i < 5; i++) {
+    const ph = ((t - t0) * 1.8 + i / 5) % 1, rr = size * (0.3 + ph * 1.6);
+    const em = path(t - ph / 1.8);
+    ctx.save(); ctx.globalAlpha = (1 - ph) * 0.45 * rise; ctx.strokeStyle = '#d8eef6'; ctx.lineWidth = size * 0.025 * (1 - ph) + 0.6;
+    ctx.beginPath(); ctx.ellipse(em[0], em[1], rr, rr * 0.38, 0, 0, TAU); ctx.stroke(); ctx.restore();
+  }
+  // ---- reflection (flipped, wobbly, faint)
+  ctx.save(); ctx.globalAlpha = 0.16 * rise; ctx.translate(x, y + 1); ctx.scale(dir * side, -0.6);
+  const RS = 10; for (let j = 0; j < RS; j++) { const sy = img.height * j / RS, dxw = Math.sin(t * 7 + j) * size * 0.03;
+    ctx.drawImage(img, 0, sy, img.width, img.height / RS, -W / 2 + dxw, -size * rise + size * j / RS, W, size / RS + 1); }
+  ctx.restore();
+  // ---- the fin itself (clipped at a wavy waterline, colour-graded to the sea)
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(x - W * 2, y - size * 3);
+  ctx.lineTo(x + W * 2, y - size * 3);
+  for (let i = 0; i <= 24; i++) { const xx = x + W * 2 - i * W * 4 / 24; ctx.lineTo(xx, y + Math.sin(xx * 0.08 + t * 6) * size * 0.015); }
+  ctx.closePath(); ctx.clip();
+  ctx.translate(x, y + bob); ctx.rotate(clamp(-turn * 1.4, -0.22, 0.22)); ctx.scale(dir * side, 1);
+  const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(size);
+  const oc = off.getContext('2d'); oc.drawImage(img, 0, 0, W, size);
+  oc.globalCompositeOperation = 'source-atop';
+  const g = oc.createLinearGradient(0, 0, 0, size); g.addColorStop(0, 'rgba(255,240,220,0.06)'); g.addColorStop(0.65, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(18,70,92,0.45)');
+  oc.fillStyle = g; oc.fillRect(0, 0, W, size);
+  ctx.drawImage(off, -W / 2, -size * rise);
+  ctx.restore();
+  // ---- foam collar + spray at the base
+  ctx.save(); ctx.globalAlpha = 0.9 * rise;
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU, r = W * side * 0.42 * (0.8 + 0.3 * Math.sin(i * 3.3 + t * 9));
+    ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.25, size * (0.035 + 0.015 * Math.sin(i + t * 11)), 0, TAU); ctx.fillStyle = 'rgba(245,252,255,0.85)'; ctx.fill(); }
+  for (let i = 0; i < 16; i++) {   // spray droplets thrown forward and up, falling back with gravity
+    const life = 0.45, ph = ((t - t0) / life + i / 16) % 1, s = ph * life;
+    const ang = -Math.PI / 2 - 0.9 + (i % 5) * 0.45, sp = size * (2.2 + (i % 3) * 0.6);
+    const ox = x + cx * W * side * 0.45, oy = y;
+    const px = ox + Math.cos(ang) * sp * s * (cx >= 0 ? 1 : -1) * 0.6, py = oy + Math.sin(ang) * sp * s + 0.5 * size * 9 * s * s;
+    if (py > oy + 2) continue;
+    ctx.beginPath(); ctx.arc(px, py, size * 0.02 * (1 - ph) + 0.6, 0, TAU); ctx.fillStyle = `rgba(240,250,255,${0.9 * (1 - ph)})`; ctx.fill();
+  }
+  ctx.restore();
+}
+
+// GIGACHAD reveal from an image: flash, light rays, portrait pops in with a glow, pixel shades drop onto the eyes.
+// x, y = centre of the portrait ; h = portrait height px ; eyes = [ex, ey] fraction of the image (eye-line centre)
+export function drawGigachadImage(ctx, img, x, y, h, t, t0, o = {}) {
+  if (t < t0 || !img) return;
+  const u = t - t0, w = h * img.width / img.height;
+  // flash
+  if (u < 0.35) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1 - u / 0.35; const g = ctx.createRadialGradient(x, y, 0, x, y, h * 0.9);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - h, y - h, h * 2, h * 2); ctx.restore(); }
+  // rotating rays in the Chad flag colours
+  ctx.save(); ctx.globalAlpha = Math.min(1, u / 0.4) * 0.6; ctx.translate(x, y); ctx.rotate(u * 0.35);
+  const cols = ['rgba(0,38,100,', 'rgba(254,203,0,', 'rgba(198,12,48,'];
+  for (let i = 0; i < 18; i++) { ctx.rotate(TAU / 18); const g = ctx.createLinearGradient(0, 0, h * 1.1, 0); g.addColorStop(0, cols[i % 3] + '0.85)'); g.addColorStop(1, cols[i % 3] + '0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(h * 1.1, -h * 0.09); ctx.lineTo(h * 1.1, h * 0.09); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+  // portrait with sticker outline + glow
+  const k = easeOutBack(clamp(u / 0.45));
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.shadowColor = 'rgba(255,240,190,0.95)'; ctx.shadowBlur = h * 0.05;
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-0.7, -0.7], [0.7, 0.7], [0.7, -0.7], [-0.7, 0.7]]) ctx.drawImage(img, -w / 2 + dx * h * 0.012, -h / 2 + dy * h * 0.012, w, h);
+  ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = '#ffffff'; ctx.fillRect(-w, -h, w * 2, h * 2);
+  ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.restore();
+  // pixel shades slide down onto the eyes
+  const eyes = o.eyes || [0.365, 0.314], sk = clamp((u - 0.55) / 0.45);
+  if (sk > 0) {
+    const ex = x + (eyes[0] - 0.5) * w * k, ey = y + (eyes[1] - 0.5) * h * k - (1 - easeOutBack(sk)) * h * 0.7;
+    ctx.save(); ctx.translate(ex, ey); ctx.rotate(o.tilt ?? -0.06); const px = w * 0.024;
+    const rows = ['XXXXXXXXXXXXXXXXXX', 'XWWXXXXX..XWWXXXXX', 'XWXXXXXX..XWXXXXXX', '.XXXXXX....XXXXXX.', '..XXXX......XXXX..'];
+    rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === '.') return; ctx.fillStyle = c === 'W' ? '#ffffff' : '#0a0a0a'; ctx.fillRect((i - 9) * px, (j - 1) * px, px + 0.6, px + 0.6); }));
+    ctx.restore();
+  }
+}
