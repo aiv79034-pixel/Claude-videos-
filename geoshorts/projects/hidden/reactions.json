@@ -75,13 +75,12 @@
   },
   {
    "after_line": 6,
-   "country": "Norway",
-   "voice": "af_sky",
-   "sex": "f",
-   "text": "No way.",
-   "say": "No way.",
-   "mood": "bored",
-   "ex": 0.35
+   "country": "Turkey",
+   "voice": "am_puck",
+   "sex": "m",
+   "text": "Please... don't look at me.",
+   "say": "[fear] Please... don't look at me.",
+   "mood": "nervous"
   },
   {
    "after_line": 2,
