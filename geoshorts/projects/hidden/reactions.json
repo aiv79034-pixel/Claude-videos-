@@ -1,12 +1,89 @@
-{"_doc": "Flag-character reactions: written above the character AND voiced (user request for this video) with their own natural voices: Kokoro voice -> reference sample -> Chatterbox (main / Turbo for [laugh] [gasp] [sigh] [chuckle] [sarcastic] / multilingual for [es] etc). after_line = narration line index.",
+{
+ "_doc": "Flag-character reactions: written above the character AND voiced (user request for this video) with their own natural voices: Kokoro voice -> reference sample -> Chatterbox (main / Turbo for [laugh] [gasp] [sigh] [chuckle] [sarcastic] / multilingual for [es] etc). after_line = narration line index.",
  "reactions": [
-  {"after_line": 1, "country": "Spain",     "voice": "em_alex",  "sex": "m", "text": "¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!", "say": "[es] ¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!", "mood": "furious"},
-  {"after_line": 1, "country": "Portugal",  "voice": "pm_alex",  "sex": "m", "text": "Why am I the toe?!", "say": "[gasp] Why am I the toe?!", "mood": "shocked"},
-  {"after_line": 2, "country": "Germany",   "voice": "bm_george","sex": "m", "text": "Permit first, please.", "say": "Permit first, please.", "mood": "smug", "ex": 0.45},
-  {"after_line": 3, "country": "Sweden",    "voice": "bf_emma",  "sex": "f", "text": "Is that... a fin?!", "say": "[gasp] Is that... a fin?!", "mood": "nervous"},
-  {"after_line": 4, "country": "Brazil",    "voice": "pf_dora",  "sex": "f", "text": "Stop spelling me!", "say": "[angry] Stop spelling me!", "mood": "angry"},
-  {"after_line": 4, "country": "Argentina", "voice": "em_santa", "sex": "m", "text": "I'm not looking!", "say": "[chuckle] I'm not looking! I'm not looking!", "mood": "nervous"},
-  {"after_line": 5, "country": "Chad",      "voice": "am_onyx",  "sex": "m", "text": "Hey there, neighbours.", "say": "[chuckle] Hey there, neighbours.", "mood": "smug"},
-  {"after_line": 5, "country": "Libya",     "voice": "am_adam",  "sex": "m", "text": "How is his jawline that sharp?!", "say": "[gasp] How is his jawline that sharp?!", "mood": "shocked"},
-  {"after_line": 6, "country": "Norway",    "voice": "af_sky",   "sex": "f", "text": "No way.", "say": "No way.", "mood": "bored", "ex": 0.35}
- ]}
+  {
+   "after_line": 1,
+   "country": "Spain",
+   "voice": "em_alex",
+   "sex": "m",
+   "text": "¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!",
+   "say": "[es] ¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!",
+   "mood": "furious"
+  },
+  {
+   "after_line": 1,
+   "country": "Portugal",
+   "voice": "pm_alex",
+   "sex": "m",
+   "text": "Hey! Why am I the pinky toe?!",
+   "say": "Hey! Why am I the pinky toe?!",
+   "mood": "shocked",
+   "ex": 0.95
+  },
+  {
+   "after_line": 2,
+   "country": "Germany",
+   "voice": "bm_george",
+   "sex": "m",
+   "text": "Permit first, please.",
+   "say": "Permit first, please.",
+   "mood": "smug",
+   "ex": 0.45
+  },
+  {
+   "after_line": 3,
+   "country": "Sweden",
+   "voice": "bf_emma",
+   "sex": "f",
+   "text": "Is that... a fin?!",
+   "say": "[gasp] Is that... a fin?!",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 4,
+   "country": "Brazil",
+   "voice": "pf_dora",
+   "sex": "f",
+   "text": "Stop spelling me!",
+   "say": "[angry] Stop spelling me!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 4,
+   "country": "Argentina",
+   "voice": "em_santa",
+   "sex": "m",
+   "text": "I'm not looking!",
+   "say": "[chuckle] I'm not looking! I'm not looking!",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 5,
+   "country": "Chad",
+   "voice": "am_onyx",
+   "sex": "m",
+   "text": "Hey there, neighbours.",
+   "say": "[chuckle] Hey there, neighbours.",
+   "mood": "smug"
+  },
+  {
+   "after_line": 5,
+   "country": "Libya",
+   "voice": "am_adam",
+   "sex": "m",
+   "text": "How is his jawline that sharp?!",
+   "say": "[gasp] How is his jawline that sharp?!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 6,
+   "country": "Norway",
+   "voice": "af_sky",
+   "sex": "f",
+   "text": "No way.",
+   "say": "No way.",
+   "mood": "bored",
+   "ex": 0.35
+  }
+ ]
+}
