@@ -15,20 +15,18 @@
    "country": "Portugal",
    "voice": "pm_alex",
    "sex": "m",
-   "text": "Hey! Why am I the pinky toe?!",
-   "say": "Hey! Why am I the pinky toe?!",
-   "mood": "shocked",
-   "ex": 0.95
+   "text": "Ha! Finally! Revenge!",
+   "say": "[laugh] Ha! Finally! Revenge!",
+   "mood": "celebrating"
   },
   {
    "after_line": 2,
    "country": "Germany",
    "voice": "bm_george",
    "sex": "m",
-   "text": "Permit first, please.",
-   "say": "Permit first, please.",
-   "mood": "smug",
-   "ex": 0.45
+   "text": "Relax, it's just a little cold!",
+   "say": "[sarcastic] Relax, it's just a little cold!",
+   "mood": "smug"
   },
   {
    "after_line": 3,
@@ -84,6 +82,15 @@
    "say": "No way.",
    "mood": "bored",
    "ex": 0.35
+  },
+  {
+   "after_line": 2,
+   "country": "Poland",
+   "voice": "am_michael",
+   "sex": "m",
+   "text": "Oh no. Not again!",
+   "say": "[gasp] Oh no. Not again!",
+   "mood": "shocked"
   }
  ]
 }
