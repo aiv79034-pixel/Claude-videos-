@@ -254,3 +254,25 @@ Already requested (reuse): `vatican_square.png` (Kim: "This is the whole country
 
 **Fallback until the files exist:** each line appears as a speech bubble from a flag character over the
 capital on the globe, so the video renders without the images.
+
+---
+
+## Assets for `projects/hidden` (word hidden in each country's name)
+
+### `assets/props/bra_brazil.png`  (drops onto South America and bounces)
+> Photorealistic product photo of a padded balconette bra laid flat, seen straight from the front, perfectly
+> centred and symmetrical. The fabric is printed with the Brazilian flag: bright green base, a yellow rhombus on
+> each cup, and a deep-blue circle with a thin white band inside each rhombus. Glossy satin texture with soft
+> realistic folds, small gold bow in the centre, thin green straps going straight up from the top of each cup,
+> subtle stitching and lace trim. Soft studio lighting from the top left, gentle shadows inside the cups.
+> Transparent background PNG (if transparency is not possible: plain solid pure green #00FF00 background with no
+> green on the bra), 2048x1536, the bra fills about 90 % of the width. No person, no mannequin, no body, no text,
+> no logo, no watermark.
+
+### `assets/props/gigachad_style.png`  (Chad becomes "Gigachad")
+> Dramatic black-and-white studio portrait of a fictional extremely handsome man with an exaggerated, chiselled,
+> very square jawline, sharp cheekbones, strong brow, short slicked-back dark hair and a light stubble, turned in a
+> confident three-quarter view, chin slightly raised, calm smug expression. High-contrast cinematic lighting with
+> a hard rim light on the jaw, deep shadows, glossy skin, muscular neck and shoulders, cropped at the upper chest.
+> Plain pure black background (or transparent PNG), 1536x2048, the head fills the upper 60 % of the image.
+> Photographic, sharp focus. Fictional person — not any real celebrity or model. No text, no watermark.
