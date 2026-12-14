@@ -38,18 +38,23 @@ export async function build(api) {
   // ---------------- camera ----------------
   const cam = api.camera([
     { t: 0, lon: -16, lat: 27, globe: 0.52 },
-    { from: 0.15, t: E(0) + 0.1, lon: -10, lat: 30, globe: 0.6, ease: 'soft', path: 'direct' },
+    { from: 0.15, t: E(0) + 0.1, lon: -10, lat: 30, globe: 0.55, ease: 'soft', path: 'direct' },
     { from: E(0) + 0.05, t: T.spain + 0.35, lon: -4.2, lat: 40.0, span: 1500, ease: 'dive', drift: { zoom: 1.5 } },
     { from: T.look - 0.1, t: T.portugal + 0.2, lon: -7.6, lat: 39.7, span: 950, ease: 'soft', path: 'direct', drift: { zoom: 1.5 } },
+    { from: R('Spain').t0 - 0.1, t: R('Portugal').t1, lon: -5.8, lat: 39.9, span: 1300, ease: 'soft', path: 'direct' },
     { from: R('Portugal').t1 + 0.05, t: T.germany + 0.3, lon: 13.0, lat: 51.0, span: 1900, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.spreading, t: R('Poland').t0, lon: 13.6, lat: 50.6, span: 2500, ease: 'soft', path: 'direct' },
     { from: R('Poland').t1 + 0.05, t: T.finland + 0.3, lon: 20.6, lat: 61.2, span: 1650, ease: 'ref', rho: 1.3, drift: { zoom: 1.2 } },
     { from: T.swims, t: T.happened + 0.8, lon: 17.5, lat: 58.4, span: 1750, ease: 'soft', path: 'direct' },
     { from: R('Sweden').t1 + 0.05, t: T.brazil + 0.3, lon: -58, lat: -16, span: 7200, ease: 'ref', rho: 1.4, drift: { zoom: 1.2 } },
+    { from: R('Brazil').t0 - 0.1, t: R('Argentina').t1, lon: -58.5, lat: -20, span: 8000, ease: 'soft', path: 'direct' },
     { from: R('Argentina').t1 + 0.05, t: T.chad + 0.3, lon: 18.6, lat: 15.8, span: 4300, ease: 'ref', rho: 1.4, drift: { zoom: 1.5 } },
     { from: T.gigachad - 0.1, t: T.mogs + 0.2, lon: 18.8, lat: 15.6, span: 3300, ease: 'soft', path: 'direct' },
+    { from: R('Chad').t0, t: R('Libya').t1, lon: 18.4, lat: 19.0, span: 3900, ease: 'soft', path: 'direct' },
     { from: R('Libya').t1 + 0.05, t: T.turkey + 0.35, lon: 35.0, lat: 39.0, span: 2400, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.bird, t: T.america2 - 0.4, lon: 35.0, lat: 39.3, span: 1900, ease: 'soft', path: 'direct' },
     { from: T.america2 - 0.35, t: T.america2 + 0.75, lon: -92, lat: 41, span: 6200, ease: 'ref', rho: 1.3, drift: { zoom: 1.2 } },
-    { from: R('Turkey').t0 - 0.15, t: R('Turkey').t0 + 1.0, lon: -38, lat: 42, globe: 0.5, ease: 'soft', path: 'direct' },
+    { from: R('Turkey').t0 - 0.15, t: R('Turkey').t0 + 1.0, lon: -38, lat: 42, globe: 0.55, ease: 'soft', path: 'direct' },
   ]);
 
   // ---------------- flag characters (labels = their voiced lines) ----------------
