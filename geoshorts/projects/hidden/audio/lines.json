@@ -32,12 +32,12 @@
  {
   "line": 3,
   "speaker": "Narrator",
-  "text": "Meanwhile, Finland grows a giant fin and starts slowly circling Sweden.",
+  "text": "Meanwhile, Finland grows a giant shark fin, circles Sweden once, and then swims off into the Baltic like nothing happened.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
   "t0": 19.76,
-  "t1": 23.595
+  "t1": 25.504
  },
  {
   "line": 4,
@@ -46,8 +46,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 23.935,
-  "t1": 31.041
+  "t0": 25.844,
+  "t1": 32.95
  },
  {
   "line": 5,
@@ -56,8 +56,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 31.591,
-  "t1": 36.611
+  "t0": 33.5,
+  "t1": 38.521
  },
  {
   "line": 6,
@@ -66,7 +66,7 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 36.951,
-  "t1": 43.284
+  "t0": 38.861,
+  "t1": 45.193
  }
 ]

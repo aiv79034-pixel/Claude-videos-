@@ -175,6 +175,9 @@ export function drawSpeech(ctx, text, x, y, fh, age, left, W) {
   ctx.save(); ctx.globalAlpha = a; ctx.font = `700 ${fs}px Lexend`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.lineWidth = fs * 0.22; ctx.strokeStyle = 'rgba(10,10,10,0.95)'; ctx.lineJoin = 'round';
   const s = text.slice(0, n), ty = y - fh * 0.45;
+  // dark pill behind the text so reactions stay readable on bright ground (desert, ice, clouds)
+  const tw = ctx.measureText(text).width, ph = fs * 1.35, pw = tw + fs * 0.9;
+  ctx.save(); ctx.fillStyle = 'rgba(12,16,22,0.62)'; ctx.beginPath(); ctx.roundRect(x - pw / 2, ty - ph * 0.78, pw, ph, ph / 2); ctx.fill(); ctx.restore();
   ctx.strokeText(s, x, ty); ctx.fillStyle = '#fff'; ctx.fillText(s, x, ty);
   ctx.beginPath(); ctx.moveTo(x, ty + fs * 0.25); ctx.lineTo(x, y); ctx.lineWidth = Math.max(1.5, W * 0.0022); ctx.strokeStyle = '#fff'; ctx.stroke();
   ctx.restore();
