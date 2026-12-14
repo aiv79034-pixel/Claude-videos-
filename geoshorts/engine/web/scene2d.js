@@ -168,7 +168,7 @@ export class FlagChar {
 
 // ============================ SPEECH LABEL (character line) ============================
 // Reference: small bold white sans text with dark outline, a thin vertical tick down to the speaker.
-export function drawSpeech(ctx, text, x, y, fh, age, left, W) {
+export function drawSpeech(ctx, text, x, y, fh, age, left, W) {   // x may be shifted to keep the label on screen
   const a = clamp(age / 0.1) * clamp(left / 0.1);
   const n = Math.max(1, Math.ceil(clamp(age / 0.35) * text.length));     // typed in over 0.35 s
   const fs = W * 0.030;
@@ -177,9 +177,10 @@ export function drawSpeech(ctx, text, x, y, fh, age, left, W) {
   const s = text.slice(0, n), ty = y - fh * 0.45;
   // dark pill behind the text so reactions stay readable on bright ground (desert, ice, clouds)
   const tw = ctx.measureText(text).width, ph = fs * 1.35, pw = tw + fs * 0.9;
+  const x0 = x; x = Math.min(Math.max(x, pw / 2 + W * 0.03), W * 0.97 - pw / 2);   // keep the whole label on screen
   ctx.save(); ctx.fillStyle = 'rgba(12,16,22,0.62)'; ctx.beginPath(); ctx.roundRect(x - pw / 2, ty - ph * 0.78, pw, ph, ph / 2); ctx.fill(); ctx.restore();
   ctx.strokeText(s, x, ty); ctx.fillStyle = '#fff'; ctx.fillText(s, x, ty);
-  ctx.beginPath(); ctx.moveTo(x, ty + fs * 0.25); ctx.lineTo(x, y); ctx.lineWidth = Math.max(1.5, W * 0.0022); ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x, ty + fs * 0.25); ctx.lineTo(x0, y); ctx.lineWidth = Math.max(1.5, W * 0.0022); ctx.strokeStyle = '#fff'; ctx.stroke();
   ctx.restore();
 }
 
