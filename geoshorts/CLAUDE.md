@@ -7,10 +7,9 @@ visuals. Do not change the artistic direction without approval.
 ## User preferences (override anything below)
 - Deliver ONLY 1080x1920 (`tools/produce.sh <p>` renders 1080p; 1440p only if the user asks: mode `hires`).
 - Background music quiet: mix default `--music-db -35.5`.
-- Narrator = the user's cloned voice. Character quips (SCRIPT_STYLE_GUIDE.md §4) are voiced in the SAME narrator
-  voice with no pitch change (user rule); text-only if the user asks.
-- Every voiced quip is ALSO written above its flag character (FlagChar `label`, typed-in speech style) while
-  it is spoken — see `quip(i)` in projects/oldest/timeline.js.
+- Narrator = the user's cloned voice and the ONLY voice. Map flag characters do NOT speak (latest user rule):
+  their quips are written reactions above them (FlagChar `label`, typed-in speech style) + expressions, kept in
+  `projects/<p>/reactions.json`, not in script.txt.
 - Pacing: show each subject completely while it is narrated; the camera moves only after that sentence ends
   (camera key `from: lineEnd`). Never rush to the next place.
 - Let the user hear the narration before building the video when they ask for it.
@@ -25,7 +24,7 @@ visuals. Do not change the artistic direction without approval.
    backgrounds** — write ChatGPT prompts into REQUIRED_IMAGE_PROMPTS.md and use the user's files; fall back
    to a map beat until they exist.
 5. Captions/typography per VISUAL_STYLE_GUIDE.md (Lexend SemiBold captions at 80.5 % H, Playfair HUD).
-6. Sound per SOUND_DESIGN_GUIDE.md; master −14.6 LUFS / −1 dBTP; all voices = the narrator clone (quips too). Never claim to have identified a reference track.
+6. Sound per SOUND_DESIGN_GUIDE.md; master −14.6 LUFS / −1 dBTP; only the narrator speaks (quips = written reactions). Never claim to have identified a reference track.
 7. Every asset licence-checked and recorded in ASSET_LIBRARY.json (+ catalog/manifest files).
 8. QC after every render (QUALITY_CHECKLIST.md, `tools/qc.py`); fix weak categories and re-render before
    delivering. Never invent scores.
@@ -43,7 +42,7 @@ instead. Never use the clone to voice anyone but this narrator.
 ## Workflow for a new video
 1. Script: follow **SCRIPT_STYLE_GUIDE.md** exactly (copied from the 7 reference transcripts: present tense,
    100–135 words, 4–5 beats, quip after each beat, "But the big winner is…", irony ending); one clause per line
-   in `projects/<p>/script.txt`, quips as `Country: line`. **User-supplied voice-over** (the
+   in `projects/<p>/script.txt`; quips go to `reactions.json` as written reactions. **User-supplied voice-over** (the
    normal case): convert to `projects/<p>/audio/voice_raw.wav` (`ffmpeg -i vo.mp3 -ac 1 -ar 24000 ...`), put
    the user's script in `script.txt` one clause per line, run `python3 tools/align_voice.py projects/<p>`
    (Whisper words + script line spans, reports matched words) then `tools/captions.py`. Never re-voice it.

@@ -43,8 +43,9 @@ User rule: copy the **narration style and the topic style** of these videos 1:1;
 - Two-line exchanges between rivals land hardest: *"It's the East Sea!" "Not anymore."* ·
   *"Persian!" "Arabian!"* · *"Your flag is backwards." "Yours."* · *"Beat you!"*
 - The victim answers, the winner deadpans (often in its own language: *Merci. Danke. Mamma mia.*).
-- Script format: `Country: line` on its own line (narrate.py speakers). **Voice:** same narrator voice, no
-  pitch change (user rule, swap project) — unless the user says text-only.
+- **Not voiced** (latest user rule): quips are written reactions above the flag character + expression,
+  stored in `projects/<p>/reactions.json` (`after_line`, `country`, `text`, `mood`); script.txt = narrator only.
+  Keep the quips in the written script you show the user, marked as on-screen reactions.
 
 ## 5. Topic style (what a reference topic looks like)
 One literal, absurd rule that changes the MAP and that anyone gets in 3 seconds:

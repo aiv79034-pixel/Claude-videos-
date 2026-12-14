@@ -1,0 +1,35 @@
+{
+ "_doc": "Written reactions shown on the flag characters (not voiced). after_line = narration line index.",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "Argentina",
+   "text": "Finally, we're rich!",
+   "mood": "excited"
+  },
+  {
+   "after_line": 2,
+   "country": "Brazil",
+   "text": "Can somebody please water me?",
+   "mood": "confused"
+  },
+  {
+   "after_line": 3,
+   "country": "Cameroon",
+   "text": "Out of all the animals... a shrimp?",
+   "mood": "sigh"
+  },
+  {
+   "after_line": 4,
+   "country": "Spain",
+   "text": "Who's a good island?",
+   "mood": "chuckle"
+  },
+  {
+   "after_line": 6,
+   "country": "Monaco",
+   "text": "We did ask for a bigger garden.",
+   "mood": "amused"
+  }
+ ]
+}
