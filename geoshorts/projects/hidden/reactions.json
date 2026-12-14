@@ -1,10 +1,11 @@
 {"_doc": "Written reactions shown on the flag characters (not voiced). after_line = narration line index.",
  "reactions": [
-  {"after_line": 1, "country": "Spain", "text": "OW! OW! OW!", "mood": "furious"},
-  {"after_line": 1, "country": "Portugal", "text": "Sorry!", "mood": "nervous"},
-  {"after_line": 2, "country": "Germany", "text": "Where is my disinfectant?!", "mood": "shocked"},
+  {"after_line": 1, "country": "Spain", "text": "¡AY! ¡AY! ¡AY!", "mood": "furious"},
+  {"after_line": 1, "country": "Portugal", "text": "Why am I the toe?!", "mood": "shocked"},
+  {"after_line": 2, "country": "Germany", "text": "Permit first, please.", "mood": "smug"},
   {"after_line": 3, "country": "Sweden", "text": "Is that... a fin?!", "mood": "nervous"},
   {"after_line": 4, "country": "Brazil", "text": "Stop spelling me!", "mood": "angry"},
-  {"after_line": 5, "country": "Chad", "text": "Bro, do you even lift?", "mood": "smug"},
-  {"after_line": 6, "country": "Oman", "text": "...", "mood": "sad"}
+  {"after_line": 4, "country": "Argentina", "text": "I'm not looking!", "mood": "nervous"},
+  {"after_line": 5, "country": "Libya", "text": "How is his jawline that sharp?!", "mood": "shocked"},
+  {"after_line": 6, "country": "Norway", "text": "No way.", "mood": "shocked"}
  ]}
