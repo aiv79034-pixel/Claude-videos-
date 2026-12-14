@@ -7,9 +7,12 @@ visuals. Do not change the artistic direction without approval.
 ## User preferences (override anything below)
 - Deliver ONLY 1080x1920 (`tools/produce.sh <p>` renders 1080p; 1440p only if the user asks: mode `hires`).
 - Background music quiet: mix default `--music-db -35.5`.
-- Narrator = the user's cloned voice and the ONLY voice. Map flag characters do NOT speak (latest user rule):
-  their quips are written reactions above them (FlagChar `label`, typed-in speech style) + expressions, kept in
-  `projects/<p>/reactions.json`, not in script.txt.
+- Narrator = the user's cloned voice. Flag-character quips live in `projects/<p>/reactions.json` (not script.txt)
+  and are ALWAYS written above the character (FlagChar `label`, typed-in speech style) + expression. Voice them
+  only when the user asks — then with their OWN natural voices (never the narrator clone):
+  `/home/user/cbenv/bin/python tools/charvoices.py projects/<p>` (Kokoro voice → reference → Chatterbox main /
+  Turbo for [laugh] [gasp] [sigh] [chuckle] [sarcastic] [angry] / multilingual for [es] [pt] …). The `hidden`
+  project is the first one with voiced characters.
 - Pacing: show each subject completely while it is narrated; the camera moves only after that sentence ends
   (camera key `from: lineEnd`). Never rush to the next place.
 - Let the user hear the narration before building the video when they ask for it.
@@ -24,7 +27,7 @@ visuals. Do not change the artistic direction without approval.
    backgrounds** — write ChatGPT prompts into REQUIRED_IMAGE_PROMPTS.md and use the user's files; fall back
    to a map beat until they exist.
 5. Captions/typography per VISUAL_STYLE_GUIDE.md (Lexend SemiBold captions at 80.5 % H, Playfair HUD).
-6. Sound per SOUND_DESIGN_GUIDE.md; master −14.6 LUFS / −1 dBTP; only the narrator speaks (quips = written reactions). Never claim to have identified a reference track.
+6. Sound per SOUND_DESIGN_GUIDE.md; master −14.6 LUFS / −1 dBTP; narrator + (on request) charvoices.py character lines. Never claim to have identified a reference track.
 7. Every asset licence-checked and recorded in ASSET_LIBRARY.json (+ catalog/manifest files).
 8. QC after every render (QUALITY_CHECKLIST.md, `tools/qc.py`); fix weak categories and re-render before
    delivering. Never invent scores.
