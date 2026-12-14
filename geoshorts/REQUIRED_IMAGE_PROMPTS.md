@@ -276,3 +276,11 @@ capital on the globe, so the video renders without the images.
 > a hard rim light on the jaw, deep shadows, glossy skin, muscular neck and shoulders, cropped at the upper chest.
 > Plain pure black background (or transparent PNG), 1536x2048, the head fills the upper 60 % of the image.
 > Photographic, sharp focus. Fictional person — not any real celebrity or model. No text, no watermark.
+
+### `assets/props/shark_fin.png`  (Finland's fin circling Sweden — engine adds the water, wake and turning)
+> Photorealistic dorsal fin of a great white shark sticking straight up out of the sea, seen exactly from the
+> side (pure profile), the fin's swept-back tip pointing to the right. Wet slate-grey skin, darker on top and
+> lighter toward the waterline, realistic skin texture, small nicks on the trailing edge, glossy wet highlights
+> along the leading edge, soft natural daylight from the top left. Cut off cleanly at the waterline: only the fin
+> above the water, no water, no splash, no body. Transparent background PNG (or plain pure green #00FF00
+> background with no green on the fin), 1536x1536, the fin fills ~85 % of the height. No text, no watermark.
