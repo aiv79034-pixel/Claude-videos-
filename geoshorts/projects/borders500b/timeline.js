@@ -27,6 +27,7 @@ export async function build(api) {
   // ---------------- assets ----------------
   const FL = await api.flags(['HIST-BURGUNDY', 'HIST-SAFAVID', 'SE', 'DK', 'PL', 'PH']);
   const F = {}; for (const c of ['nl', 'be', 'fr', 'se', 'no', 'dk', 'by', 'pl', 'lt', 'iq', 'ir', 'ml', 'ph', 'es']) F[c] = await api.image(`/assets/flags/${c}.png`);
+  const PIC = { charles: await api.image('/assets/props/portrait_charles5.jpg'), philip: await api.image('/assets/props/portrait_philip2.jpg') };
   const LOOK = { alpha: 0.82, wave: 2.4, terrain: 0.35 };
   const BB = { LOW: [1.8, 7.4, 49.2, 53.7], ESP: [-9.6, 3.5, 35.9, 43.9], ITA: [8.0, 18.7, 36.5, 43.0], MEX: [-105.8, -93.8, 15.5, 23.0],
     SWE: [10.8, 31.8, 55.2, 70.2], NOR: [4.4, 31.2, 57.8, 71.3], DNK: [7.9, 19.2, 54.4, 58.0], PLLT: [14, 34, 47.5, 56.5], PERS: [38.7, 63.5, 25, 39.9], PHL: [116.5, 127, 4.5, 21] };
@@ -140,6 +141,36 @@ export async function build(api) {
       ctx.beginPath(); ctx.moveTo(e, ey); ctx.lineTo(e - ux * hw * 1.6 - uy * hw, ey - uy * hw * 1.6 + ux * hw); ctx.lineTo(e - ux * hw * 1.6 + uy * hw, ey - uy * hw * 1.6 - ux * hw); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
+  }
+  // framed portrait poster (HUD): pops in with overshoot + tilt, sways gently, shrinks out
+  function poster(ctx, t, t0, t1, img, cx, cy, wf, rot, title, sub) {
+    if (t < t0 || t > t1 + 0.3) return;
+    const W = api.W, H = api.H, u = clamp((t - t0) / 0.45), back = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+    const out = t > t1 ? EASE.soft(clamp((t - t1) / 0.3)) : 0;
+    const sc = (0.55 + 0.45 * back(u)) * (1 - 0.35 * out), a = clamp(u / 0.35) * (1 - out);
+    const ang = (rot + (1 - EASE.soft(u)) * -10 + Math.sin((t - t0) * 1.6) * 0.8) * Math.PI / 180;
+    const w = W * wf, ih = w * 4 / 3, fr = w * 0.07, ph = w * 0.3, fw = w + fr * 2, fh = ih + fr * 2 + ph;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(W * cx, H * cy); ctx.rotate(ang); ctx.scale(sc, sc);
+    // shadow + gold frame
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = W * 0.04; ctx.shadowOffsetY = W * 0.015;
+    const g = ctx.createLinearGradient(-fw / 2, -fh / 2, fw / 2, fh / 2);
+    g.addColorStop(0, '#f6d77a'); g.addColorStop(0.35, '#b8862b'); g.addColorStop(0.6, '#f1cd6a'); g.addColorStop(1, '#8a5f18');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-fw / 2, -fh / 2, fw, fh, fr * 0.5); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(70,40,5,0.7)'; ctx.lineWidth = fr * 0.18; ctx.strokeRect(-w / 2 - fr * 0.45, -fh / 2 + fr * 0.55, w + fr * 0.9, ih + fr * 0.9);
+    // painting
+    const x0 = -w / 2, y0 = -fh / 2 + fr;
+    ctx.drawImage(img, x0, y0, w, ih);
+    const v = ctx.createRadialGradient(0, y0 + ih * 0.45, w * 0.3, 0, y0 + ih * 0.45, w * 0.85);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.35)'); ctx.fillStyle = v; ctx.fillRect(x0, y0, w, ih);
+    ctx.strokeStyle = 'rgba(40,20,0,0.8)'; ctx.lineWidth = W * 0.003; ctx.strokeRect(x0, y0, w, ih);
+    // name plate
+    const py = y0 + ih + fr * 0.6, pw = w * 0.92;
+    ctx.fillStyle = '#16120c'; ctx.beginPath(); ctx.roundRect(-pw / 2, py, pw, ph - fr * 0.2, ph * 0.12); ctx.fill();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff'; ctx.font = `800 ${w * 0.115}px Playfair`; ctx.letterSpacing = `${w * 0.006}px`; ctx.fillText(title, 0, py + ph * 0.33);
+    ctx.fillStyle = '#ffd34d'; ctx.font = `700 ${w * 0.075}px Lexend`; ctx.letterSpacing = '0px'; ctx.fillText(sub, 0, py + ph * 0.7);
+    ctx.restore();
   }
   // badge (HUD): Philip II birth year
   function badge(ctx, t, t0, t1, l1, l2) {
@@ -261,7 +292,7 @@ export async function build(api) {
       L(P.timbuktu[0] - 0.4, P.timbuktu[1] + 1.2, 'TIMBUKTU', T.timbuktu, E(8) + 0.2, { size: 0.04 });
       if (t > T.timbuktu - 0.05 && t < E(8) + 0.3) drawPulse(ctx, camera, P.timbuktu[0], P.timbuktu[1], t, T.timbuktu, { r1: 0.05, rings: 2 });
       // Philippines
-      struck(ctx, camera, 121.3, 17.8, 'PHILIPPINES', t, T.philippines, END + 1, T.cant + 0.15, { size: 0.042 });
+      struck(ctx, camera, 124.6, 17.3, 'PHILIPPINES', t, T.philippines, END + 1, T.cant + 0.15, { size: 0.042 });
       for (const c of chars) c.draw(ctx, t, camera);
     },
     drawHud(t, ctx) {
@@ -272,6 +303,8 @@ export async function build(api) {
       banner(ctx, t, T.merge - 0.05, E(5) + 0.2, 'POLAND–LITHUANIA');
       banner(ctx, t, T.persia - 0.05, E(6) + 0.2, 'SAFAVID PERSIA');
       banner(ctx, t, T.songhai - 0.05, E(8) + 0.2, 'SONGHAI EMPIRE');
+      poster(ctx, t, T.charles - 0.1, T.southern + 0.15, PIC.charles, 0.215, 0.36, 0.28, -4, 'CHARLES V', '1500 – 1558');
+      poster(ctx, t, T.prince - 0.1, END + 1, PIC.philip, 0.24, 0.44, 0.3, -3, 'PHILIP II', 'BORN 1527');
       badge(ctx, t, T.prince - 0.05, END + 1, 'NAMED AFTER PRINCE PHILIP II', 'BORN 1527');
       captions.draw(ctx, t, api.W, api.H);
     },

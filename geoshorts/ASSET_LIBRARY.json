@@ -220,6 +220,20 @@
    "license": "CC BY 2.0",
    "attribution_required": true,
    "credit": "'Juicy Roast Turkey' by Zeetz Jones, CC BY 2.0 (background removed, composited)"
+  },
+  {
+   "file": "assets/props/portrait_charles5.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_V,_Holy_Roman_Emperor,_seated_(1500–1558),_formerly_attributed_to_Titian_(Alte_Pinakothek,_Munich).jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "author": "formerly attributed to Titian, 1548, Alte Pinakothek",
+   "note": "head-and-shoulders crop 3:4"
+  },
+  {
+   "file": "assets/props/portrait_philip2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "author": "Sofonisba Anguissola, 1565, Museo del Prado",
+   "note": "head-and-shoulders crop 3:4"
   }
  ],
  "user_supplied": [
