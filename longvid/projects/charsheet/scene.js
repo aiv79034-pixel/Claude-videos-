@@ -15,12 +15,16 @@ export async function build({ W, H }) {
   ];
   return { duration: 1, draw(ctx, t) {
     const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#e2c99a'); bg.addColorStop(1, '#c9a46c'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#222'; ctx.font = `700 ${H * 0.04}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('CHARACTER SHEET v2 — hand-drawn shading test', W / 2, H * 0.07);
+    ctx.fillStyle = '#222'; ctx.font = `700 ${H * 0.04}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('CHARACTER SHEET v4', W / 2, H * 0.045);
     cast.forEach(([name, spec], i) => {
-      const col = i % 5, row = Math.floor(i / 5), x = W * (0.12 + col * 0.19), y = H * (0.47 + row * 0.44), h = H * 0.3;
-      drawPerson(ctx, x, y, h, spec, t);
-      ctx.fillStyle = '#333'; ctx.font = `600 ${H * 0.022}px sans-serif`; ctx.fillText(name, x, y + H * 0.045);
+      const col = i % 5, row = Math.floor(i / 5), x = W * (0.12 + col * 0.19), y = H * (0.36 + row * 0.31), h = H * 0.22;
+      drawPerson(ctx, x, y, h, Object.assign({ facing: col < 2 ? 0.55 : col > 2 ? -0.55 : 0.2 }, spec), t);
+      ctx.fillStyle = '#333'; ctx.font = `600 ${H * 0.02}px sans-serif`; ctx.fillText(name, x, y + H * 0.035);
     });
+    const ex = ['neutral', 'happy', 'angry', 'yell', 'shocked', 'worried', 'sad', 'smug', 'skeptic', 'talk'];
+    ex.forEach((e, i) => { const x = W * (0.06 + i * 0.098), y = H * 0.95;
+      drawPerson(ctx, x, y, H * 0.17, { hair: 'sides', expr: e, facing: 0.5, arms: ['down', 'down'], seed: i + 3 }, t);
+      ctx.fillStyle = '#333'; ctx.font = `600 ${H * 0.018}px sans-serif`; ctx.fillText(e, x, H * 0.985); });
     grain(ctx, W, H, 0.06, t);
   } };
 }
