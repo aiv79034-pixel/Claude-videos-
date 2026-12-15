@@ -237,7 +237,7 @@ export async function build(api) {
       // France
       squeeze(ctx, camera, t, T.surrounded, T.king - 0.1);
       polyline(ctx, camera, KINGWAY, t, T.king, E(3) + 0.2, 0.9, [[0.008, 'rgba(255,255,255,0.9)', 0.01, [0.018, 0.014]]]);
-      L(P.madrid[0], P.madrid[1] - 1.3, 'MADRID PRISON', T.king, E(3) + 0.2, { size: 0.03, color: '#ffd6d6' });
+      L(P.madrid[0] - 0.5, 35.9, 'MADRID PRISON', T.king, E(3) + 0.2, { size: 0.03, color: '#ffd6d6' });
       if (t > T.prison - 0.05 && t < E(3) + 0.3) drawPulse(ctx, camera, P.paris[0], P.paris[1], t, T.prison, { r1: 0.05, rings: 1 });
       // Scandinavia
       L(P.stockholm[0] + 1.5, P.stockholm[1] - 1.0, 'SWEDEN', T.sweden, E(4) + 0.2, { size: 0.04 });
@@ -245,7 +245,7 @@ export async function build(api) {
       // Poland-Lithuania
       L(19.3, 51.4, 'POLAND', T.poland, T.eats, { size: 0.038 });
       L(24.5, 55.4, 'LITHUANIA', T.lithuania, T.eats, { size: 0.036 });
-      struck(ctx, camera, 28.3, 52.6, 'BELARUS', t, T.belarus, E(5) + 0.2, T.belarus + 0.3, { size: 0.036 });
+      struck(ctx, camera, 27.6, 51.45, 'BELARUS', t, T.belarus, E(5) + 0.2, T.belarus + 0.3, { size: 0.036 });
       L(P.kyiv[0], P.kyiv[1] - 0.8, 'KYIV', T.kyiv, E(5) + 0.2, { size: 0.036, color: '#ffe08a' });
       if (t > T.kyiv - 0.05 && t < E(5) + 0.3) drawPulse(ctx, camera, P.kyiv[0], P.kyiv[1], t, T.kyiv, { r1: 0.05, rings: 1 });
       // Persia

@@ -195,6 +195,20 @@
    "license": "CC0",
    "author": "TheK00lK1dUtk4r5h",
    "note": "Reconstruction after the Arthashastra; re-laid to 3:2. (Avoided File:Flag_of_Maurya_Empire.svg: swastika is misread outside India)"
+  },
+  {
+   "file": "assets/flags/hist-burgundy.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cross_of_Burgundy.svg",
+   "license": "Public domain release by the author (also offered under CC BY-SA 3.0 / GFDL)",
+   "author": "Ningyou",
+   "note": "Cross of Burgundy, banner of Charles V's Habsburg lands; 1280x854 thumbnail"
+  },
+  {
+   "file": "assets/flags/hist-safavid.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Safavid_Flag.svg",
+   "license": "Public domain",
+   "author": "Orange Tuesday (raster), vectorised by Himasaram",
+   "note": "Safavid lion-and-sun flag (Tahmasp I era); 1280x854 thumbnail"
   }
  ],
  "photos": [
