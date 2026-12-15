@@ -66,9 +66,9 @@ function drawToga(ctx, B, cx, top, bot, wt, wb, u, stripe, seed, face = 1) {
   ribbon(ctx, thru([P(-0.28, 0.6), P(-0.02, 0.58), P(0.24, 0.44), P(0.47, 0.19)]), Wd * 0.075, Wd * 0.11, purple, lw);
   // big lower U-drape with the widest border
   ink(thru([P(-0.33, 0.72), P(-0.05, 0.77), P(0.25, 0.7), P(0.36, 0.58)]), lw * 1.2, 0.08);
-  ribbon(ctx, thru([P(-0.4, 0.5), P(-0.37, 0.74), P(-0.2, 0.86), P(0.14, 0.86), P(0.38, 0.68), P(0.45, 0.2)], 60), Wd * 0.12, Wd * 0.19, purple, lw, Wd * 0.1);
+  ribbon(ctx, thru([P(-0.39, 0.57), P(-0.36, 0.76), P(-0.2, 0.86), P(0.14, 0.86), P(0.38, 0.68), P(0.45, 0.2)], 60), Wd * 0.12, Wd * 0.19, purple, lw, Wd * 0.1);
   // the arm under the cloth
-  stroke(ctx, thru([P(-0.22, 0.2), P(-0.31, 0.36), P(-0.31, 0.52), P(-0.24, 0.66)]), Wd * 0.052, seed + 77, { taper: 0.12 });
+  stroke(ctx, thru([P(-0.22, 0.2), P(-0.31, 0.36), P(-0.31, 0.52), P(-0.24, 0.66)]), Wd * 0.046, seed + 77, { taper: 0.12 });
   // faint skirt folds + hem
   for (const X of [-0.07, 0.38]) stroke(ctx, [P(X, 0.88), P(X + 0.005, 0.98)], lw * 0.8, seed + X * 10, { taper: 0.4, color: 'rgba(120,120,120,0.35)' });
   for (const hy0 of [0.97, 0.995]) { const hem = []; for (let i = 0; i <= 20; i++) hem.push(P(-0.52 + i * 1.04 / 20, hy0 + Math.sin(i * 1.5 + Math.sin(i * 0.7) + seed + hy0 * 9) * 0.008)); ink(hem, lw * 0.8, 0.05); }
@@ -234,7 +234,7 @@ function drawHelmet(ctx, hx, hy, R, u, crest, seed, f = 0.55) {
   if (crest) {   // feather plume
     const base = [X(0.26), Y(-1.22)];
     stroke(ctx, [[X(0.26), Y(-1.1)], base], R * 0.035, seed, { taper: 0.05 });
-    for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + [-0.62, -0.12, 0.26, 0.62][i] + d * 0.24, L = R * [0.55, 1.15, 0.78, 0.5][i];
+    for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + [-0.62, -0.12, 0.26, 0.62][i] + d * 0.24, L = R * [0.52, 1.08, 0.74, 0.48][i];
       const b0 = [base[0] + Math.cos(a) * R * 0.08, base[1] + Math.sin(a) * R * 0.08], tip = [base[0] + Math.cos(a) * L, base[1] + Math.sin(a) * L], mid = [base[0] + Math.cos(a - 0.12 * (i - 2)) * L * 0.55, base[1] + Math.sin(a - 0.12 * (i - 2)) * L * 0.55];
       const curl = (i - 1.5) * 0.36, tip2 = [tip[0] + Math.cos(a + curl) * R * 0.12, tip[1] + Math.sin(a + curl) * R * 0.12];
       const P = bez(b0, mid, tip, tip2, 18), Lft = [], Rgt = [];
