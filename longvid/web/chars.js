@@ -16,8 +16,8 @@ function bodyPts(cx, top, bot, wt, wb, u, seed) {
   pts.push(...quad([cx - wt / 2, top + r], [cx - wt / 2, top], [cx - wt / 2 + r, top], 6));
   pts.push(...quad([cx + wt / 2 - r, top], [cx + wt / 2, top], [cx + wt / 2, top + r], 6));
   pts.push(...quad([cx + wt / 2, top + r], [cx + wb / 2 + u * 0.012, (top + bot) / 2], [cx + wb / 2, bot - r * 0.3], 10));
-  pts.push(...quad([cx + wb / 2, bot - r * 0.3], [cx + wb / 2, bot], [cx + wb / 2 - r * 0.3, bot], 4));
-  pts.push(...quad([cx - wb / 2 + r * 0.3, bot], [cx - wb / 2, bot], [cx - wb / 2, bot - r * 0.3], 4));
+  pts.push([cx + wb / 2, bot - r * 0.05], [cx + wb / 2 - r * 0.05, bot]);
+  pts.push([cx - wb / 2 + r * 0.05, bot], [cx - wb / 2, bot - r * 0.05]);
   pts.push(...quad([cx - wb / 2, bot - r * 0.3], [cx - wb / 2 - u * 0.012, (top + bot) / 2], [cx - wt / 2, top + r], 10));
   return jitter(pts, u * 0.0025, seed);
 }
@@ -273,12 +273,16 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   const s = Object.assign({ outfit: 'toga', expr: 'neutral', arms: ['down', 'down'], skin: PAL.skin, seed: 1 }, spec);
   const u = H, R = H * (s.outfit === 'legion' || s.outfit === 'ally' ? 0.29 : 0.255), bob = Math.sin(t * 2 + s.seed) * H * 0.005;
   const hx = x + (s.lean || 0) * H * 0.05 + (s.facing ?? 0.85) * R * 0.16, hy = y - H + R + bob;
-  const legs = s.outfit === 'toga' ? H * 0.04 : H * 0.06;
+  const legs = s.outfit === 'toga' ? H * 0.045 : H * 0.065;
   const top = hy + R * 0.55, bot = y - legs, wt = H * 0.37, wb = H * 0.38;
   softShadow(ctx, x, y, wb * 0.66, H * 0.025, 0.3);
   if (s.cloak) drawCloak(ctx, x, top, y - H * 0.015, wt, wb, u, s.cloak, Math.sin(t * 1.5) * H * 0.01, s.seed);
-  if (legs) { const Lg = jitter([[x - wb * 0.3, bot - H * 0.02], [x + wb * 0.3, bot - H * 0.02], [x + wb * 0.3, y], [x - wb * 0.3, y]], u * 0.0015, s.seed);
-    paint(ctx, Lg, { base: s.skin, dark: 'rgba(120,70,40,0.35)' }); outline(ctx, Lg, u * 0.008, s.seed); }
+  if (legs) {   // legs: a full-width skin block under the hem (straight sides, flat bottom), like the reference
+    const lx0 = x - wb * 0.48, lx1 = x + wb * 0.48, ly0 = bot - H * 0.02, r = H * 0.008;
+    ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(lx1, ly0); ctx.lineTo(lx1, y - r); ctx.quadraticCurveTo(lx1, y, lx1 - r, y); ctx.lineTo(lx0 + r, y); ctx.quadraticCurveTo(lx0, y, lx0, y - r); ctx.closePath();
+    ctx.fillStyle = s.skin; ctx.fill();
+    ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(190,140,115,0.22)'; ctx.fillRect(x + wb * 0.18, ly0, wb, y - ly0); ctx.restore();
+    ctx.strokeStyle = INK; ctx.lineWidth = u * 0.006; ctx.lineJoin = 'round'; ctx.stroke(); }
   const B = bodyPts(x, top, bot, wt, wb, u, s.seed);
   if (s.outfit === 'toga') drawToga(ctx, B, x, top, bot, wt, wb, u, s.stripe ?? PAL.stripe, s.seed, (s.facing ?? 0.85) >= 0 ? 1 : -1);
   else if (s.outfit === 'legion' || s.outfit === 'ally') drawLegion(ctx, B, x, top, bot, wt, wb, u, s.seed, (s.facing ?? 0.85) >= 0 ? 1 : -1, s.outfit === 'ally' ? (s.color || '#2c64a0') : (s.color || PAL.red), s.outfit === 'ally');
