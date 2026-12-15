@@ -1,4 +1,5 @@
 import { drawPerson, PAL } from '../../web/chars.js';
+import { grain } from '../../web/ink.js';
 export async function build({ W, H }) {
   const cast = [
     ['Senator', { hair: 'sides', wrinkles: true, expr: 'neutral' }],
@@ -13,12 +14,13 @@ export async function build({ W, H }) {
     ['Merchant', { hair: 'short', hairCol: '#2f241f', beard: '#2f241f', outfit: 'tunic', color: '#3d5f9a', colorSh: '#2d4777', belt: '#d2ad5e', expr: 'sad', arms: ['down', 'out'] }],
   ];
   return { duration: 1, draw(ctx, t) {
-    ctx.fillStyle = '#e9e4da'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#222'; ctx.font = `700 ${H * 0.04}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('CHARACTER SHEET — round-head history cartoon (test)', W / 2, H * 0.07);
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#e2c99a'); bg.addColorStop(1, '#c9a46c'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#222'; ctx.font = `700 ${H * 0.04}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('CHARACTER SHEET v2 — hand-drawn shading test', W / 2, H * 0.07);
     cast.forEach(([name, spec], i) => {
       const col = i % 5, row = Math.floor(i / 5), x = W * (0.12 + col * 0.19), y = H * (0.47 + row * 0.44), h = H * 0.3;
       drawPerson(ctx, x, y, h, spec, t);
       ctx.fillStyle = '#333'; ctx.font = `600 ${H * 0.022}px sans-serif`; ctx.fillText(name, x, y + H * 0.045);
     });
+    grain(ctx, W, H, 0.06, t);
   } };
 }
