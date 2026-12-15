@@ -136,7 +136,7 @@ function drawCloak(ctx, cx, top, bot, wt, wb, u, col, sway, seed) {
 // ---------------- head ----------------
 // expressions: brow = rotation of the short brow dashes (rad, + = inner end down = angry), brow2 = optional other brow
 const EXPR = {
-  neutral: { brow: 0.0 }, angry: { brow: 0.5 }, worried: { brow: -0.26, inner: true }, shocked: { brow: -0.2, mouth: 'O', eye: 1.2, browUp: 0.06 },
+  neutral: { brow: 0.0 }, angry: { brow: 0.5 }, worried: { brow: -0.4 }, shocked: { brow: -0.2, mouth: 'O', eye: 1.2, browUp: 0.06 },
   happy: { brow: -0.1, mouth: 'D' }, yell: { brow: 0.5, mouth: 'D' }, smug: { brow: 0.2, brow2: -0.3, mouth: 'smirk' },
   sad: { brow: -0.4, mouth: 'frown' }, skeptic: { brow: 0.35, brow2: -0.25 }, talk: { brow: 0.15, mouth: 'o' },
 };
@@ -192,8 +192,8 @@ function drawFace(ctx, hx, hy, R, s, u) {
   if (!s.helmet) stroke(ctx, quad([fx + f * R * 0.05, fy + R * 0.08], [fx + f * R * 0.08 + R * 0.02, fy + R * 0.18], [fx + f * R * 0.02, fy + R * 0.24], 8), R * 0.012, s.seed + 5, { taper: 0.5, color: 'rgba(170,130,110,0.35)' });
   [[fx - gap, fy, -1], [fx + gap, fy, 1]].forEach(([x, y, sd], i) => {
     ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y, er, 0, Math.PI * 2); ctx.fill();
-    const tilt = (i && E.brow2 !== undefined ? E.brow2 : E.brow) * (s.helmet ? 0.5 : 1), L = R * 0.18, Tk = R * (s.helmet ? 0.07 : 0.088);
-    ctx.save(); ctx.translate(E.inner ? x + sd * R * 0.09 : x - fs * R * 0.075, y - R * (0.1 + (E.browUp || 0))); ctx.rotate(E.parallel ? -tilt * fs : -tilt * sd); ctx.fillStyle = INK;
+    const tilt = (i && E.brow2 !== undefined ? E.brow2 : E.brow) * (s.helmet ? 0.5 : 1), L = R * 0.15, Tk = R * (s.helmet ? 0.07 : 0.095);
+    ctx.save(); ctx.translate(E.inner ? x + sd * R * 0.075 : x - fs * R * 0.075, y - R * (0.1 + (E.browUp || 0))); ctx.rotate(E.parallel ? -tilt * fs : -tilt * sd); ctx.fillStyle = INK;
     ctx.beginPath(); ctx.roundRect(-L, -Tk / 2, L * 2, Tk, Tk * 0.45); ctx.fill(); ctx.restore();
   });
   if (s.beard) {
