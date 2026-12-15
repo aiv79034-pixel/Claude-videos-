@@ -83,6 +83,9 @@ Lessons (keep):
 - "X inherits Y" = growth front from X's border/seed; on pull-outs pass `follow` (0.3–0.42) so the front
   tracks the view, zoom out ON the seed first, then glide; drive counters from the same front radius.
 - Every FlagChar needs `t1` at the end of its beat or it clutters later globe shots.
+- Small fixes: re-render only the changed time ranges (`node engine/render.mjs <p> --from A --to B --out build/<p>/segX`)
+  and splice them into the previous video by frame number (ffmpeg trim + concat, then mux `build/<p>/mix.wav`).
+  Start each segment before ANY changed element first appears (moved labels too), or it jumps at the cut.
 
 Environment notes: WebGL2 runs on SwiftShader (`--use-angle=swiftshader --enable-unsafe-swiftshader`), max texture
 8192. Float accumulation textures must use NEAREST unless OES_texture_float_linear exists; integer overlay
