@@ -5,7 +5,7 @@ export async function build({ W, H }) {
   const rows = [
     [[600, 40, 'cap'], [700, 30, 'bald'], [815, 45, 'cap']],
     [[555, 110, 'cap'], [675, 130, 'bald'], [790, 125, 'cap']],
-    [[515, 225, 'bald'], [630, 250, 'cap'], [745, 265, 'cap'], [850, 290, 'bald']],
+    [[515, 215, 'bald'], [630, 240, 'cap'], [745, 262, 'cap'], [850, 292, 'bald']],
   ];
   return { duration: 1, draw(ctx, t) {
     ctx.fillStyle = '#d8d4cc'; ctx.fillRect(0, 0, W, H);
@@ -13,12 +13,14 @@ export async function build({ W, H }) {
     let sd = 1;
     for (const row of rows) for (const [x, y, hair] of row)
       drawPerson(ctx, x * k, (y + HH - R) * k, HH * k, { hair, expr: 'worried', facing: -0.55, arms: ['none', 'none'], seed: sd++ }, t);
-    // curved rail sloping down to the right, thick outline, soft shadow, grey floor
-    const ry = (x) => (300 + (x / 854) * 70) * k;
-    ctx.fillStyle = '#9c9a96'; ctx.fillRect(0, 400 * k, W, H);
-    ctx.beginPath(); ctx.moveTo(0, ry(0)); for (let x = 0; x <= 854; x += 20) ctx.lineTo(x * k, ry(x) + Math.sin(x / 854 * Math.PI) * 10 * k);
-    ctx.lineTo(W, (ry(854) + 70 * k)); for (let x = 854; x >= 0; x -= 20) ctx.lineTo(x * k, ry(x) + 90 * k + Math.sin(x / 854 * Math.PI) * 14 * k); ctx.closePath();
-    const g = ctx.createLinearGradient(0, 300 * k, 0, 470 * k); g.addColorStop(0, '#8a7a3c'); g.addColorStop(0.7, '#7d6e34'); g.addColorStop(1, '#5c5026');
-    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 3 * k; ctx.stroke();
+    // curved rail: convex band, top edge from ~y=300 (left) bowing down to ~y=370 (right), runs off the frame
+    const top = (x) => (300 + Math.pow(x / 854, 1.6) * 75) * k, bot = (x) => (300 + 130 + Math.pow(x / 854, 1.4) * 140) * k;
+    const fl = ctx.createLinearGradient(0, 380 * k, 0, H); fl.addColorStop(0, '#a3a19c'); fl.addColorStop(1, '#8e8c88'); ctx.fillStyle = fl; ctx.fillRect(0, 380 * k, W, H);
+    ctx.beginPath(); ctx.moveTo(-10, top(0)); for (let x = 0; x <= 880; x += 10) ctx.lineTo(x * k, top(x)); for (let x = 880; x >= 0; x -= 10) ctx.lineTo(x * k, bot(x)); ctx.lineTo(-10, bot(0)); ctx.closePath();
+    const g = ctx.createLinearGradient(0, 300 * k, 0, 560 * k); g.addColorStop(0, '#8b7b3d'); g.addColorStop(0.6, '#7b6c33'); g.addColorStop(1, '#5a4e24');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ctx.clip(); ctx.filter = `blur(${14 * k}px)`; ctx.strokeStyle = 'rgba(40,30,0,0.45)'; ctx.lineWidth = 30 * k; ctx.beginPath(); for (let x = 0; x <= 880; x += 10) ctx.lineTo(x * k, bot(x)); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = '#151515'; ctx.lineWidth = 2.5 * k; ctx.beginPath(); for (let x = 0; x <= 880; x += 10) ctx.lineTo(x * k, top(x)); ctx.stroke();
+    ctx.beginPath(); for (let x = 0; x <= 880; x += 10) ctx.lineTo(x * k, bot(x)); ctx.stroke();
   } };
 }
