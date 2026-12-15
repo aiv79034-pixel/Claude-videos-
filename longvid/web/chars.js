@@ -156,7 +156,7 @@ function fuzzHair(ctx, hx, hy, R, col, edge, regionPts, seed, u) {
   ctx.restore(); ctx.globalAlpha = 1; ctx.restore();
 }
 function drawHair(ctx, hx, hy, R, s, u) {
-  const f = s.facing ?? 0.55, back = f >= 0 ? -1 : 1, col = s.hairCol || PAL.hairGrey;
+  const f = s.facing ?? 0.85, back = f >= 0 ? -1 : 1, col = s.hairCol || PAL.hairGrey;
   if (s.hair === 'bald') {   // soft grey patch on the back of the head
     const c = [hx + back * R * 0.86, hy - R * 0.32];
     ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, R * 0.99, 0, Math.PI * 2); ctx.clip();
@@ -176,9 +176,9 @@ function drawHair(ctx, hx, hy, R, s, u) {
   }
 }
 function drawFace(ctx, hx, hy, R, s, u) {
-  const E = EXPR[s.expr] || EXPR.neutral, f = s.facing ?? 0.55;
-  const fx = hx + f * R * (s.helmet ? 0.45 : 0.32) + (s.look?.[0] || 0) * R * 0.06, fy = hy + R * (s.helmet ? 0.34 : 0.14) + (s.look?.[1] || 0) * R * 0.05;
-  const gap = R * 0.27 * (1 - Math.abs(f) * 0.18), er = R * 0.068 * (E.eye || 1), fs = f >= 0 ? 1 : -1;
+  const E = EXPR[s.expr] || EXPR.neutral, f = s.facing ?? 0.85;
+  const fx = hx + f * R * (s.helmet ? 0.56 : 0.64) + (s.look?.[0] || 0) * R * 0.06, fy = hy + R * (s.helmet ? 0.34 : 0.14) + (s.look?.[1] || 0) * R * 0.05;
+  const gap = R * 0.25 * (1 - Math.abs(f) * 0.22), er = R * 0.068 * (E.eye || 1), fs = f >= 0 ? 1 : -1;
   // faint skin lines: forehead + nose
   if (s.wrinkles !== false) {
     for (let i = 0; i < 2; i++) stroke(ctx, quad([fx - R * 0.28, hy - R * (0.12 + i * 0.09)], [fx, hy - R * (0.15 + i * 0.09)], [fx + R * 0.28, hy - R * (0.12 + i * 0.09)], 10), R * 0.012, s.seed + i, { taper: 0.5, color: 'rgba(180,140,120,0.35)' });
@@ -196,7 +196,7 @@ function drawFace(ctx, hx, hy, R, s, u) {
     fuzzHair(ctx, hx, hy, R, s.beard, edge.slice().reverse(), [...edge, [hx + R * 1.1, hy + R * 1.2], [hx - R * 1.1, hy + R * 1.2]], s.seed + 9, u);
     ctx.restore();
   }
-  const mx = fx + f * R * 0.04, my = fy + R * 0.36;
+  const mx = fx + f * R * 0.06, my = fy + R * 0.36;
   if (E.mouth === 'D') {
     const w = R * 0.3, h = R * 0.3, P = [[mx - w, my - h * 0.2], [mx + w, my - h * 0.2], ...ellipsePts(mx, my - h * 0.2, w, h, 28, 0, 0, 0, Math.PI).slice(1)];
     ctx.save(); ctx.fillStyle = '#d4202c'; path(ctx, P, true); ctx.fill(); ctx.clip();
@@ -272,7 +272,7 @@ function drawArm(ctx, sx, sy, side, pose, L, u, wob, seed) {
 export function drawPerson(ctx, x, y, H, spec, t = 0) {
   const s = Object.assign({ outfit: 'toga', expr: 'neutral', arms: ['down', 'down'], skin: PAL.skin, seed: 1 }, spec);
   const u = H, R = H * (s.outfit === 'legion' || s.outfit === 'ally' ? 0.29 : 0.255), bob = Math.sin(t * 2 + s.seed) * H * 0.005;
-  const hx = x + (s.lean || 0) * H * 0.05, hy = y - H + R + bob;
+  const hx = x + (s.lean || 0) * H * 0.05 + (s.facing ?? 0.85) * R * 0.16, hy = y - H + R + bob;
   const legs = s.outfit === 'toga' ? H * 0.04 : H * 0.06;
   const top = hy + R * 0.55, bot = y - legs, wt = H * 0.37, wb = H * 0.38;
   softShadow(ctx, x, y, wb * 0.66, H * 0.025, 0.3);
@@ -280,8 +280,8 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   if (legs) { const Lg = jitter([[x - wb * 0.3, bot - H * 0.02], [x + wb * 0.3, bot - H * 0.02], [x + wb * 0.3, y], [x - wb * 0.3, y]], u * 0.0015, s.seed);
     paint(ctx, Lg, { base: s.skin, dark: 'rgba(120,70,40,0.35)' }); outline(ctx, Lg, u * 0.008, s.seed); }
   const B = bodyPts(x, top, bot, wt, wb, u, s.seed);
-  if (s.outfit === 'toga') drawToga(ctx, B, x, top, bot, wt, wb, u, s.stripe ?? PAL.stripe, s.seed, (s.facing ?? 0.55) >= 0 ? 1 : -1);
-  else if (s.outfit === 'legion' || s.outfit === 'ally') drawLegion(ctx, B, x, top, bot, wt, wb, u, s.seed, (s.facing ?? 0.55) >= 0 ? 1 : -1, s.outfit === 'ally' ? (s.color || '#2c64a0') : (s.color || PAL.red), s.outfit === 'ally');
+  if (s.outfit === 'toga') drawToga(ctx, B, x, top, bot, wt, wb, u, s.stripe ?? PAL.stripe, s.seed, (s.facing ?? 0.85) >= 0 ? 1 : -1);
+  else if (s.outfit === 'legion' || s.outfit === 'ally') drawLegion(ctx, B, x, top, bot, wt, wb, u, s.seed, (s.facing ?? 0.85) >= 0 ? 1 : -1, s.outfit === 'ally' ? (s.color || '#2c64a0') : (s.color || PAL.red), s.outfit === 'ally');
   else drawTunic(ctx, B, x, top, bot, wt, wb, u, s.color || '#c46a3a', s.seed, s.belt || null);
   outline(ctx, B, u * 0.0075, s.seed);
   // soft shadow of the head on the body
@@ -297,6 +297,6 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   ctx.strokeStyle = INK; ctx.lineWidth = R * 0.034; ctx.beginPath(); ctx.arc(hx, hy, R, 0, Math.PI * 2); ctx.stroke();
   if (s.bunTop) { const bn = jitter(ellipsePts(hx + R * 0.1, hy - R * 1.02, R * 0.3, R * 0.28, 30), u * 0.001, 4);
     paint(ctx, bn, { base: s.hairCol || PAL.hairDark, light: 'rgba(255,255,255,0.3)', dark: 'rgba(0,0,0,0.4)' }); outline(ctx, bn, u * 0.008, 4); }
-  if (s.helmet === 'legion') drawHelmet(ctx, hx, hy, R, u, s.crest === undefined ? '#24359a' : s.crest, s.seed, s.facing ?? 0.55);
+  if (s.helmet === 'legion') drawHelmet(ctx, hx, hy, R, u, s.crest === undefined ? '#24359a' : s.crest, s.seed, s.facing ?? 0.85);
   if (s.wreath) drawWreath(ctx, hx, hy, R, u);
 }
