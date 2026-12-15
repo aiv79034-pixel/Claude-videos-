@@ -17,3 +17,4 @@ videos/*/lines_bak/
 skills/*.skill
 skills/*.zip
 skills/**/__pycache__/
+refs/
