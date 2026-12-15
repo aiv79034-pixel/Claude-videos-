@@ -196,7 +196,7 @@ function drawHair(ctx, hx, hy, R, s, u) {
 }
 function drawFace(ctx, hx, hy, R, s, u) {
   const E = EXPR[s.expr] || EXPR.neutral, f = s.facing ?? 0.85;
-  const fx = hx + f * R * (s.helmet ? 0.56 : 0.64) + (s.look?.[0] || 0) * R * 0.06, fy = hy + R * (s.helmet ? 0.36 : 0.2) + (s.look?.[1] || 0) * R * 0.05;
+  const fx = hx + f * R * (s.helmet ? 0.56 : 0.64) + (s.look?.[0] || 0) * R * 0.06, fy = hy + R * (s.helmet ? 0.2 : 0.2) + (s.look?.[1] || 0) * R * 0.05;
   const gap = R * 0.25 * (1 - Math.abs(f) * 0.22), er = R * 0.062 * (E.eye || 1), fs = f >= 0 ? 1 : -1;
   // faint skin lines: forehead + nose
   if (s.wrinkles !== false && !s.helmet) {
@@ -232,8 +232,8 @@ function drawHelmet(ctx, hx, hy, R, u, crest, seed, f = 0.55) {
   const d = f >= 0 ? 1 : -1, lw = R * 0.03;
   const X = (x) => hx + d * x * R, Y = (y) => hy + y * R;
   if (crest) {   // feather plume
-    const base = [X(0.26), Y(-1.22)];
-    stroke(ctx, [[X(0.26), Y(-1.1)], base], R * 0.035, seed, { taper: 0.05 });
+    const base = [X(0.04), Y(-1.76)];
+    stroke(ctx, [[X(0.04), Y(-1.62)], base], R * 0.035, seed, { taper: 0.05 });
     for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + [-0.62, -0.12, 0.26, 0.62][i] + d * 0.24, L = R * [0.52, 1.08, 0.74, 0.48][i];
       const b0 = [base[0] + Math.cos(a) * R * 0.08, base[1] + Math.sin(a) * R * 0.08], tip = [base[0] + Math.cos(a) * L, base[1] + Math.sin(a) * L], mid = [base[0] + Math.cos(a - 0.12 * (i - 2)) * L * 0.55, base[1] + Math.sin(a - 0.12 * (i - 2)) * L * 0.55];
       const curl = (i - 1.5) * 0.36, tip2 = [tip[0] + Math.cos(a + curl) * R * 0.12, tip[1] + Math.sin(a + curl) * R * 0.12];
@@ -253,15 +253,20 @@ function drawHelmet(ctx, hx, hy, R, u, crest, seed, f = 0.55) {
     ctx.strokeStyle = INK; ctx.lineWidth = lw; ctx.lineJoin = 'round'; path(ctx, P, true); ctx.stroke();
   };
   // cheek guard (back half of the face), drawn first so the bowl overlaps it
-  const G = [[X(-1.02), Y(0.1)], [X(-1.0), Y(0.3)], [X(-0.8), Y(0.72)], [X(-0.42), Y(0.97)], [X(-0.18), Y(1.0)], [X(-0.12), Y(0.82)],
-    [X(-0.2), Y(0.6)], [X(-0.06), Y(0.42)], [X(-0.2), Y(0.18)], [X(-0.12), Y(-0.08)]];
+  const G = [[X(-1.04), Y(-0.34)], [X(-1.02), Y(0.2)], [X(-0.82), Y(0.68)], [X(-0.45), Y(0.95)], [X(-0.2), Y(1.0)], [X(-0.14), Y(0.8)],
+    [X(-0.06), Y(0.5)], [X(-0.2), Y(0.36)], [X(-0.04), Y(0.1)], [X(-0.02), Y(-0.24)]];
   metal(G);
-  // bowl: slightly pointed onion shape + flared rim
-  const bowl = [[X(-1.03), Y(0.12)], ...bez([X(-1.03), Y(0.12)], [X(-1.1), Y(-0.85)], [X(-0.6), Y(-1.14)], [X(0.3), Y(-1.12)], 14).slice(1),
-    ...bez([X(0.3), Y(-1.12)], [X(0.88), Y(-1.0)], [X(1.25), Y(-0.55)], [X(1.44), Y(0.04)], 14).slice(1),
-    ...quad([X(1.44), Y(0.04)], [X(0.1), Y(-0.08)], [X(-1.03), Y(0.12)], 12).slice(1)];
+  // bowl traced from the reference: tall bell / acorn shape, widest at the rim, rounded point on top,
+  // rim sits above the eyes and slopes slightly down toward the front
+  const bowl = [[X(-1.2), Y(-0.33)],
+    ...bez([X(-1.2), Y(-0.33)], [X(-1.04), Y(-0.72)], [X(-0.9), Y(-1.62)], [X(0.04), Y(-1.62)], 20).slice(1),
+    ...bez([X(0.04), Y(-1.62)], [X(0.92), Y(-1.62)], [X(1.08), Y(-0.62)], [X(1.24), Y(-0.17)], 20).slice(1),
+    ...quad([X(1.24), Y(-0.17)], [X(0.0), Y(-0.24)], [X(-1.2), Y(-0.33)], 12).slice(1)];
   metal(bowl);
-  stroke(ctx, quad([X(-0.98), Y(0.08)], [X(0.15), Y(-0.02)], [X(1.37), Y(0.05)], 12), R * 0.07, seed, { taper: 0.1, color: 'rgba(80,60,25,0.85)' });
+  // soft facet highlight on the front-top and a thin rim line
+  ctx.save(); path(ctx, bowl, true); ctx.clip(); ctx.filter = `blur(${R * 0.08}px)`; ctx.fillStyle = 'rgba(230,212,160,0.45)';
+  ctx.beginPath(); ctx.ellipse(X(0.35), Y(-1.05), R * 0.32, R * 0.42, d * 0.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  stroke(ctx, quad([X(-1.08), Y(-0.42)], [X(0.0), Y(-0.32)], [X(1.1), Y(-0.28)], 14), R * 0.02, seed, { taper: 0.2, color: 'rgba(90,70,30,0.5)' });
 }
 function drawWreath(ctx, hx, hy, R, u) {
   for (const sd of [-1, 1]) for (let i = 0; i < 8; i++) {
