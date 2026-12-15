@@ -34,7 +34,7 @@ The argument in front of the Spanish experts wasn't about the shape.
 It was about the size.
 
 Columbus had done his own maths, and he decided the Earth was small. Like, really small.
-By his calculation, Japan was about 4,000 kilometres west of the Canary Islands.
+By his calculation, Japan was only about 4,400 kilometres west of the Canary Islands.
 The experts looked at his numbers and said:
 "Chris, that's way off. Asia is much, much further away. Your crew will run out of food and die in the middle of the ocean."
 
