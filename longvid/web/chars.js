@@ -66,13 +66,12 @@ function drawToga(ctx, B, cx, top, bot, wt, wb, u, stripe, seed, face = 1) {
   ribbon(ctx, thru([P(-0.28, 0.6), P(-0.02, 0.58), P(0.24, 0.44), P(0.47, 0.19)]), Wd * 0.075, Wd * 0.11, purple, lw);
   // big lower U-drape with the widest border
   ink(thru([P(-0.36, 0.72), P(-0.05, 0.76), P(0.33, 0.63)]), lw * 1.2, 0.08);
-  ribbon(ctx, thru([P(-0.44, 0.48), P(-0.42, 0.75), P(-0.22, 0.92), P(0.14, 0.92), P(0.4, 0.74), P(0.48, 0.32)], 60), Wd * 0.08, Wd * 0.18, purple, lw);
+  ribbon(ctx, thru([P(-0.44, 0.48), P(-0.42, 0.75), P(-0.22, 0.92), P(0.14, 0.92), P(0.42, 0.72), P(0.5, 0.2)], 60), Wd * 0.1, Wd * 0.23, purple, lw);
   // the arm under the cloth
-  stroke(ctx, thru([P(-0.3, 0.2), P(-0.41, 0.36), P(-0.4, 0.56), P(-0.28, 0.74)]), Wd * 0.06, seed + 77, { taper: 0.12 });
+  stroke(ctx, thru([P(-0.3, 0.2), P(-0.44, 0.38), P(-0.44, 0.58), P(-0.3, 0.78)]), Wd * 0.065, seed + 77, { taper: 0.12 });
   // faint skirt folds + hem
   for (const X of [-0.07, 0.38]) stroke(ctx, [P(X, 0.88), P(X + 0.005, 0.98)], lw * 0.8, seed + X * 10, { taper: 0.4, color: 'rgba(120,120,120,0.35)' });
-  const hem = []; for (let i = 0; i <= 16; i++) hem.push(P(-0.52 + i * 1.04 / 16, 0.975 + Math.sin(i * 1.7 + seed) * 0.011));
-  ink(hem, lw, 0.05);
+  for (const hy0 of [0.955, 0.985]) { const hem = []; for (let i = 0; i <= 20; i++) hem.push(P(-0.52 + i * 1.04 / 20, hy0 + Math.sin(i * 1.5 + seed + hy0 * 9) * 0.009)); ink(hem, lw * 0.8, 0.05); }
   ctx.restore();
 }
 function drawTunic(ctx, B, cx, top, bot, wt, wb, u, col, seed, belt) {
@@ -99,7 +98,7 @@ function drawLegion(ctx, B, cx, top, bot, wt, wb, u, seed, face = 1, col = PAL.r
   const Hb = bot - top, P = (X, Y) => [cx + face * X * wb, top + Y * Hb], lw = u * 0.0045;
   ctx.fillStyle = col; path(ctx, B, true); ctx.fill();
   ctx.save(); path(ctx, B, true); ctx.clip();
-  ctx.save(); ctx.filter = `blur(${u * 0.012}px)`; ctx.fillStyle = 'rgba(40,0,0,0.12)'; path(ctx, [P(0.32, -0.1), P(0.6, -0.1), P(0.6, 1.1), P(0.36, 1.1)], true); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.filter = `blur(${u * 0.012}px)`; ctx.fillStyle = 'rgba(40,0,0,0.18)'; path(ctx, [P(0.32, -0.1), P(0.6, -0.1), P(0.6, 1.1), P(0.36, 1.1)], true); ctx.fill(); ctx.restore();
   const met = (pts) => { ctx.save(); poly(ctx, pts); ctx.fillStyle = shade(PAL.bronze, -0.08); ctx.fill(); ctx.clip(); ctx.filter = `blur(${u * 0.01}px)`;
     ctx.fillStyle = 'rgba(120,95,45,0.5)'; path(ctx, pts.map(([x, y]) => [x + face * u * 0.03, y + u * 0.02]), true); ctx.lineWidth = u * 0.03; ctx.strokeStyle = 'rgba(120,95,45,0.5)'; ctx.stroke(); ctx.restore();
     ctx.strokeStyle = INK; ctx.lineWidth = lw; ctx.lineJoin = 'round'; poly(ctx, pts); ctx.stroke(); };
@@ -110,15 +109,15 @@ function drawLegion(ctx, B, cx, top, bot, wt, wb, u, seed, face = 1, col = PAL.r
   ctx.fillStyle = ally ? '#9a5a2c' : '#3a2418'; poly(ctx, bp); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = lw; poly(ctx, bp); ctx.stroke();
   for (const X of [-0.1, 0.18]) { const q = [P(X - 0.04, by - 0.005), P(X + 0.04, by - 0.005), P(X + 0.04, by + 0.065), P(X - 0.04, by + 0.065)]; ctx.fillStyle = PAL.bronze; poly(ctx, q); ctx.fill(); ctx.stroke(); }
   // sword scabbard hanging at the hip
-  if (!ally) { const sw = [P(-0.3, by + 0.05), P(-0.2, by + 0.05), P(-0.32, 0.97), P(-0.38, 1.02), P(-0.42, 0.95)];
+  if (!ally) { const sw = [P(-0.31, by + 0.05), P(-0.19, by + 0.05), P(-0.31, 0.97), P(-0.38, 1.02), P(-0.44, 0.95)];
     ctx.fillStyle = '#6a5a3a'; poly(ctx, sw); ctx.fill(); ctx.stroke();
     ctx.fillStyle = PAL.bronze; ctx.beginPath(); ctx.arc(...P(-0.24, by + 0.02), wb * 0.035, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
   // arm stroke across the torso
   ctx.strokeStyle = INK; ctx.lineWidth = u * 0.028; ctx.lineCap = 'round'; path(ctx, quad(P(-0.5, 0.12), P(-0.55, 0.45), P(-0.18, by + 0.02), 12), false); ctx.stroke();
   // hem: frayed line (+ red/white stripes for allies)
-  if (ally) { const zz = (y0, h, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx - wb, top + Hb * (y0 + h)); for (let i = 0; i <= 48; i++) ctx.lineTo(cx - wb / 2 + (i / 48) * wb, top + Hb * (y0 + h * 0.3 * (1 + Math.sin(i * 1.1)))); ctx.lineTo(cx + wb, top + Hb * (y0 + h)); ctx.closePath(); ctx.fill(); };
+  if (ally) { const zz = (y0, h, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx - wb, top + Hb * (y0 + h)); for (let i = 0; i <= 48; i++) ctx.lineTo(cx - wb / 2 + (i / 48) * wb, top + Hb * (y0 + h * 0.3 + h * 0.15 * Math.sin(i * 1.1))); ctx.lineTo(cx + wb, top + Hb * (y0 + h)); ctx.closePath(); ctx.fill(); };
     ctx.fillStyle = 'rgba(10,30,70,0.13)'; ctx.fillRect(cx - wb, top + Hb * 0.62, wb * 2, Hb * 0.3);
-    zz(0.875, 0.045, '#d23a3a'); zz(0.915, 0.02, '#f2f2f2'); zz(0.932, 0.045, '#d23a3a');
+    zz(0.875, 0.045, '#c24444'); zz(0.915, 0.02, '#f2f2f2'); zz(0.932, 0.045, '#c24444');
     const b2 = [P(-0.55, 0.5), P(0.55, 0.5), P(0.55, 0.535), P(-0.55, 0.535)]; ctx.fillStyle = '#7a4522'; poly(ctx, b2); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = lw; poly(ctx, b2); ctx.stroke(); }
   const hem = []; for (let i = 0; i <= 20; i++) hem.push(P(-0.52 + i * 1.04 / 20, 0.975 + Math.sin(i * 2.1 + seed) * 0.014));
   stroke(ctx, hem, lw, seed, { taper: 0.05 });
@@ -180,7 +179,7 @@ function drawHair(ctx, hx, hy, R, s, u) {
   if (s.hair === 'bald') {   // soft grey patch on the back of the head
     const c = [hx + back * R * 0.86, hy - R * 0.32];
     ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, R * 0.99, 0, Math.PI * 2); ctx.clip();
-    ctx.filter = `blur(${R * 0.04}px)`; ctx.fillStyle = shade(col, 0.08); path(ctx, ellipsePts(c[0], c[1], R * 0.49, R * 0.35, 40, 0.1, s.seed), true); ctx.fill();
+    ctx.filter = `blur(${R * 0.04}px)`; ctx.fillStyle = shade(col, 0.05); path(ctx, ellipsePts(c[0], c[1], R * 0.49, R * 0.35, 40, 0.1, s.seed), true); ctx.fill();
     ctx.filter = `blur(${R * 0.06}px)`; ctx.fillStyle = 'rgba(60,60,60,0.15)'; path(ctx, ellipsePts(c[0] + back * R * 0.18, c[1] - R * 0.05, R * 0.3, R * 0.26, 30, 0.1, s.seed + 1), true); ctx.fill();
     ctx.filter = 'none'; ctx.globalAlpha = 0.25;
     for (let i = 0; i < 26; i++) { const x = c[0] - back * R * 0.1 + back * hsh(s.seed + i) * R * 0.4, y = c[1] - R * 0.25 + hsh(i * 3.3 + s.seed) * R * 0.5;
@@ -206,7 +205,7 @@ function drawFace(ctx, hx, hy, R, s, u) {
   if (!s.helmet) stroke(ctx, quad([fx + f * R * 0.05, fy + R * 0.08], [fx + f * R * 0.08 + R * 0.02, fy + R * 0.18], [fx + f * R * 0.02, fy + R * 0.24], 8), R * 0.012, s.seed + 5, { taper: 0.5, color: 'rgba(170,130,110,0.35)' });
   [[fx - gap, fy, -1], [fx + gap, fy, 1]].forEach(([x, y, sd], i) => {
     ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y, er, 0, Math.PI * 2); ctx.fill();
-    const tilt = (i && E.brow2 !== undefined ? E.brow2 : E.brow) * (s.helmet ? 0.5 : 1), L = R * 0.157, Tk = R * (s.helmet ? 0.09 : 0.108);
+    const tilt = (i && E.brow2 !== undefined ? E.brow2 : E.brow) * (s.helmet ? 0.8 : 1), L = R * (s.helmet ? 0.14 : 0.157), Tk = R * (s.helmet ? 0.09 : 0.108);
     ctx.save(); ctx.translate(E.inner ? x + sd * R * 0.075 : x - fs * R * 0.075, y - R * (0.088 + (E.browUp || 0))); ctx.rotate(E.parallel ? -tilt * fs : -tilt * sd); ctx.fillStyle = INK;
     ctx.beginPath(); ctx.roundRect(-L, -Tk / 2, L * 2, Tk, Tk * 0.45); ctx.fill(); ctx.restore();
   });
@@ -233,10 +232,10 @@ function drawHelmet(ctx, hx, hy, R, u, crest, seed, f = 0.55) {
   const d = f >= 0 ? 1 : -1, lw = R * 0.03;
   const X = (x) => hx + d * x * R, Y = (y) => hy + y * R;
   if (crest) {   // feather plume
-    const base = [X(0.16), Y(-1.18)];
-    stroke(ctx, [[X(0.16), Y(-1.06)], base], R * 0.035, seed, { taper: 0.05 });
-    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + [-0.75, -0.38, -0.05, 0.28, 0.6][i] + d * 0.1, L = R * [0.62, 0.86, 0.95, 0.85, 0.6][i];
-      const b0 = [base[0] + Math.cos(a) * R * 0.08, base[1] + Math.sin(a) * R * 0.08], tip = [base[0] + Math.cos(a) * L, base[1] + Math.sin(a) * L], mid = [base[0] + Math.cos(a) * L * 0.5 + R * 0.05 * (i - 2), base[1] + Math.sin(a) * L * 0.5];
+    const base = [X(0.26), Y(-1.22)];
+    stroke(ctx, [[X(0.26), Y(-1.1)], base], R * 0.035, seed, { taper: 0.05 });
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + [-0.7, -0.33, -0.02, 0.3, 0.7][i] + d * 0.1, L = R * [0.55, 0.9, 1.0, 0.78, 0.62][i];
+      const b0 = [base[0] + Math.cos(a) * R * 0.08, base[1] + Math.sin(a) * R * 0.08], tip = [base[0] + Math.cos(a) * L, base[1] + Math.sin(a) * L], mid = [base[0] + Math.cos(a - 0.12 * (i - 2)) * L * 0.55, base[1] + Math.sin(a - 0.12 * (i - 2)) * L * 0.55];
       const P = quad(b0, mid, tip, 16), Lft = [], Rgt = [];
       P.forEach((p, k) => { const t = k / (P.length - 1), w = R * 0.05 * Math.pow(Math.sin(Math.min(1, t * 1.02) * Math.PI * 0.98), 0.8), a2 = a + Math.PI / 2;
         Lft.push([p[0] + Math.cos(a2) * w, p[1] + Math.sin(a2) * w]); Rgt.push([p[0] - Math.cos(a2) * w, p[1] - Math.sin(a2) * w]); });
@@ -257,11 +256,11 @@ function drawHelmet(ctx, hx, hy, R, u, crest, seed, f = 0.55) {
     [X(-0.2), Y(0.6)], [X(-0.06), Y(0.42)], [X(-0.2), Y(0.18)], [X(-0.12), Y(-0.08)]];
   metal(G);
   // bowl: slightly pointed onion shape + flared rim
-  const bowl = [[X(-1.03), Y(0.12)], ...bez([X(-1.03), Y(0.12)], [X(-1.06), Y(-0.58)], [X(-0.45), Y(-1.04)], [X(0.16), Y(-1.08)], 14).slice(1),
-    ...bez([X(0.16), Y(-1.08)], [X(0.72), Y(-1.0)], [X(1.12), Y(-0.6)], [X(1.3), Y(-0.1)], 14).slice(1),
-    ...quad([X(1.3), Y(-0.1)], [X(0.1), Y(-0.08)], [X(-1.03), Y(0.12)], 12).slice(1)];
+  const bowl = [[X(-1.03), Y(0.12)], ...bez([X(-1.03), Y(0.12)], [X(-1.12), Y(-0.72)], [X(-0.55), Y(-1.16)], [X(0.26), Y(-1.12)], 14).slice(1),
+    ...bez([X(0.26), Y(-1.12)], [X(0.8), Y(-1.04)], [X(1.16), Y(-0.6)], [X(1.32), Y(0.0)], 14).slice(1),
+    ...quad([X(1.32), Y(0.0)], [X(0.1), Y(-0.08)], [X(-1.03), Y(0.12)], 12).slice(1)];
   metal(bowl);
-  stroke(ctx, quad([X(-0.98), Y(0.06)], [X(0.15), Y(-0.04)], [X(1.24), Y(-0.08)], 12), R * 0.05, seed, { taper: 0.15, color: 'rgba(110,85,40,0.6)' });
+  stroke(ctx, quad([X(-0.98), Y(0.06)], [X(0.15), Y(-0.04)], [X(1.26), Y(0.02)], 12), R * 0.05, seed, { taper: 0.15, color: 'rgba(110,85,40,0.6)' });
 }
 function drawWreath(ctx, hx, hy, R, u) {
   for (const sd of [-1, 1]) for (let i = 0; i < 8; i++) {
@@ -285,7 +284,7 @@ function drawArm(ctx, sx, sy, side, pose, L, u, wob, seed) {
   const P = Array.isArray(pose) ? pose : (POSES[pose] || POSES.down);
   const hx = sx + side * P[0] * L, hy = sy + P[1] * L + wob, dx = hx - sx, dy = hy - sy, len = Math.hypot(dx, dy) || 1;
   const c = [(sx + hx) / 2 - dy / len * len * P[2] * side, (sy + hy) / 2 + dx / len * len * P[2] * side];
-  const A = quad([sx, sy], c, [hx, hy], 18); ctx.strokeStyle = '#1c1c26'; ctx.lineWidth = u * 0.018; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; path(ctx, A, false); ctx.stroke();
+  const A = quad([sx, sy], c, [hx, hy], 18); ctx.strokeStyle = '#1c1c26'; ctx.lineWidth = u * 0.023; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; path(ctx, A, false); ctx.stroke();
 }
 
 // ---------------- person ----------------
@@ -301,8 +300,8 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   if (legs) {   // legs: a full-width skin block under the hem (straight sides, flat bottom), like the reference
     const lx0 = x - wb * 0.5, lx1 = x + wb * 0.5, ly0 = bot - H * 0.02, r = H * 0.008;
     ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(lx1, ly0); ctx.lineTo(lx1, y - r); ctx.quadraticCurveTo(lx1, y, lx1 - r, y); ctx.lineTo(lx0 + r, y); ctx.quadraticCurveTo(lx0, y, lx0, y - r); ctx.closePath();
-    ctx.fillStyle = s.skin; ctx.fill();
-    ctx.strokeStyle = INK; ctx.lineWidth = u * 0.006; ctx.lineJoin = 'round'; ctx.stroke(); }
+    ctx.fillStyle = '#f8dcc8'; ctx.fill();
+    ctx.strokeStyle = 'rgba(20,15,10,0.85)'; ctx.lineWidth = u * 0.0045; ctx.lineJoin = 'round'; ctx.stroke(); }
   const B = bodyPts(x, top, bot, wt, wb, u, s.seed);
   if (s.outfit === 'toga') drawToga(ctx, B, x, top, bot, wt, wb, u, s.stripe ?? PAL.stripe, s.seed, (s.facing ?? 0.85) >= 0 ? 1 : -1);
   else if (s.outfit === 'legion' || s.outfit === 'ally') drawLegion(ctx, B, x, top, bot, wt, wb, u, s.seed, (s.facing ?? 0.85) >= 0 ? 1 : -1, s.outfit === 'ally' ? (s.color || '#3a6eb5') : (s.color || PAL.red), s.outfit === 'ally');
@@ -320,6 +319,6 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   ctx.strokeStyle = INK; ctx.lineWidth = R * 0.034; ctx.beginPath(); ctx.arc(hx, hy, R, 0, Math.PI * 2); ctx.stroke();
   if (s.bunTop) { const bn = jitter(ellipsePts(hx + R * 0.1, hy - R * 1.02, R * 0.3, R * 0.28, 30), u * 0.001, 4);
     paint(ctx, bn, { base: s.hairCol || PAL.hairDark, light: 'rgba(255,255,255,0.3)', dark: 'rgba(0,0,0,0.4)' }); outline(ctx, bn, u * 0.008, 4); }
-  if (s.helmet === 'legion') drawHelmet(ctx, hx, hy, R, u, s.crest === undefined ? '#1f2f8a' : s.crest, s.seed, s.facing ?? 0.85);
+  if (s.helmet === 'legion') drawHelmet(ctx, hx, hy, R, u, s.crest === undefined ? '#2a3f8a' : s.crest, s.seed, s.facing ?? 0.85);
   if (s.wreath) drawWreath(ctx, hx, hy, R, u);
 }
