@@ -4,7 +4,7 @@
 import { INK, hsh, ellipsePts, bez, quad, jitter, path, stroke, outline, paint, softShadow } from './ink.js';
 
 export const PAL = {
-  skin: '#efdcc9', toga: '#f2f0ee', stripe: '#6e2347', red: '#b5302a', bronze: '#c9a04c', iron: '#a3abb3',
+  skin: '#e9d6c6', toga: '#f2f0ee', stripe: '#6e2347', red: '#b5302a', bronze: '#c9a04c', iron: '#a3abb3',
   hairGrey: '#8b8a8a', hairDark: '#3b2a21', hairBrown: '#5b3b25', hairBlond: '#d6ad55', leather: '#6a4528', gold: '#d8b04a',
 };
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -24,18 +24,18 @@ function bodyPts(cx, top, bot, wt, wb, u, seed) {
 
 // ---------------- outfits ----------------
 function drawToga(ctx, B, cx, top, bot, wt, wb, u, stripe, seed) {
-  paint(ctx, B, { base: PAL.toga, light: 'rgba(255,255,255,0.6)', dark: 'rgba(80,80,105,0.32)', shadow: 'rgba(70,70,95,0.28)' });
+  paint(ctx, B, { base: PAL.toga, light: 'rgba(255,255,255,0.3)', dark: 'rgba(80,80,105,0.2)', shadow: 'rgba(70,70,95,0.16)' });
   const H = bot - top;
   ctx.save(); path(ctx, B, true); ctx.clip();
   // U-shaped sinus folds from the left shoulder to the right hip: crease shading + coloured border + ink lines
   // two deep U-drapes hanging between the shoulders (like a sash), then a diagonal sweep to the right hip
   const folds = [
-    [[cx - wt * 0.5, top + H * 0.0], [cx - wt * 0.3, top + H * 0.42], [cx + wt * 0.3, top + H * 0.42], [cx + wt * 0.58, top + H * 0.02]],
-    [[cx - wt * 0.48, top + H * 0.16], [cx - wt * 0.25, top + H * 0.66], [cx + wt * 0.35, top + H * 0.58], [cx + wt * 0.62, top + H * 0.22]],
+    [[cx - wt * 0.52, top + H * 0.02], [cx - wt * 0.2, top + H * 0.5], [cx + wt * 0.35, top + H * 0.5], [cx + wt * 0.6, top + H * 0.12]],
+    [[cx - wt * 0.5, top + H * 0.3], [cx - wt * 0.15, top + H * 0.82], [cx + wt * 0.4, top + H * 0.72], [cx + wt * 0.62, top + H * 0.42]],
   ];
   folds.forEach((c, i) => {
     const A = bez(c[0], c[1], c[2], c[3], 28);
-    const off = H * 0.085, Bc = bez([c[0][0], c[0][1] + off], [c[1][0], c[1][1] + off], [c[2][0], c[2][1] + off], [c[3][0], c[3][1] + off], 28);
+    const off = H * 0.11, Bc = bez([c[0][0], c[0][1] + off], [c[1][0], c[1][1] + off], [c[2][0], c[2][1] + off], [c[3][0], c[3][1] + off], 28);
     ctx.save(); ctx.filter = `blur(${u * 0.01}px)`; ctx.fillStyle = 'rgba(85,85,110,0.3)';
     path(ctx, A.concat(Bc.slice().reverse().map(([x, y]) => [x, y - off * 0.45])), true); ctx.fill(); ctx.restore();
     if (stripe) { ctx.save(); ctx.strokeStyle = stripe; ctx.lineWidth = u * 0.032; ctx.lineCap = 'round'; path(ctx, Bc.map(([x, y]) => [x, y - u * 0.014]), false); ctx.stroke();
@@ -138,12 +138,12 @@ function drawHairCap(ctx, hx, hy, R, col, fringe, seed, u) {
 }
 function drawFace(ctx, hx, hy, R, s, u) {
   const E = EXPR[s.expr] || EXPR.neutral, lx = (s.look?.[0] || 0) * R * 0.12, ly = (s.look?.[1] || 0) * R * 0.08;
-  const ex = R * 0.3, ey = hy + R * 0.08 + ly, er = R * 0.075 * (E.eye || 1);
+  const ex = R * 0.27, ey = hy + R * 0.06 + ly, er = R * 0.07 * (E.eye || 1);
   for (const sd of [-1, 1]) {
     ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(hx + sd * ex + lx, ey, er * 0.92, er * 1.08, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(hx + sd * ex + lx - er * 0.3, ey - er * 0.35, er * 0.22, 0, Math.PI * 2); ctx.fill();
-    const bx = hx + sd * ex + lx * 0.6, by = ey - R * 0.19, L = R * 0.15, k = L * E.brow;
-    stroke(ctx, quad([bx + sd * L, by - k], [bx, by - L * 0.12], [bx - sd * L, by + k], 8), R * 0.085, s.seed + sd, { taper: 0.35 });
+    const bx = hx + sd * ex + lx * 0.6, by = ey - R * 0.16, L = R * 0.12, k = L * E.brow;
+    stroke(ctx, quad([bx + sd * L, by - k], [bx, by - L * 0.08], [bx - sd * L, by + k], 8), R * 0.095, s.seed + sd, { taper: 0.25 });
   }
   if (E.lid) for (const sd of [-1, 1]) { ctx.fillStyle = s.skin || PAL.skin; ctx.fillRect(hx + sd * ex + lx - er * 1.4, ey - er * 1.6, er * 2.8, er * 1.4); stroke(ctx, [[hx + sd * ex + lx - er * 1.3, ey - er * 0.2], [hx + sd * ex + lx + er * 1.3, ey - er * 0.2]], R * 0.03, sd); }
   if (s.wrinkles) for (let i = 0; i < 2; i++) stroke(ctx, quad([hx - R * 0.28, hy - R * (0.34 + i * 0.1)], [hx, hy - R * (0.39 + i * 0.1)], [hx + R * 0.28, hy - R * (0.34 + i * 0.1)], 8), R * 0.018, i, { taper: 0.5, color: 'rgba(90,55,35,0.35)' });
@@ -212,10 +212,10 @@ function drawArm(ctx, sx, sy, side, pose, L, u, wob, seed) {
 // ---------------- person ----------------
 export function drawPerson(ctx, x, y, H, spec, t = 0) {
   const s = Object.assign({ outfit: 'toga', expr: 'neutral', arms: ['down', 'down'], skin: PAL.skin, seed: 1 }, spec);
-  const u = H, R = H * 0.255, bob = Math.sin(t * 2 + s.seed) * H * 0.005;
+  const u = H, R = H * 0.28, bob = Math.sin(t * 2 + s.seed) * H * 0.005;
   const hx = x + (s.lean || 0) * H * 0.05, hy = y - H + R + bob;
   const legs = s.outfit === 'toga' ? 0 : H * 0.06;
-  const top = hy + R * 0.6, bot = y - legs, wt = H * 0.38, wb = H * 0.42;
+  const top = hy + R * 0.62, bot = y - legs, wt = H * 0.36, wb = H * 0.39;
   softShadow(ctx, x, y, wb * 0.66, H * 0.025, 0.3);
   if (s.cloak) drawCloak(ctx, x, top, y - H * 0.015, wt, wb, u, s.cloak, Math.sin(t * 1.5) * H * 0.01, s.seed);
   if (legs) { const Lg = jitter([[x - wb * 0.3, bot - H * 0.02], [x + wb * 0.3, bot - H * 0.02], [x + wb * 0.3, y], [x - wb * 0.3, y]], u * 0.0015, s.seed);
@@ -224,7 +224,7 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   if (s.outfit === 'toga') drawToga(ctx, B, x, top, bot, wt, wb, u, s.stripe ?? PAL.stripe, s.seed);
   else if (s.outfit === 'legion') drawLegion(ctx, B, x, top, bot, wt, wb, u, s.seed);
   else drawTunic(ctx, B, x, top, bot, wt, wb, u, s.color || '#c46a3a', s.seed, s.belt || null);
-  outline(ctx, B, u * 0.009, s.seed);
+  outline(ctx, B, u * 0.0075, s.seed);
   // soft shadow of the head on the body
   ctx.save(); path(ctx, B, true); ctx.clip(); softShadow(ctx, hx + R * 0.15, hy + R * 0.95, R * 0.85, R * 0.18, 0.28); ctx.restore();
   const L = H * 0.26, sy = top + H * 0.1, wob = Math.sin(t * 3 + s.seed) * H * 0.004;
@@ -233,11 +233,11 @@ export function drawPerson(ctx, x, y, H, spec, t = 0) {
   // head
   const HP = jitter(ellipsePts(hx, hy, R, R, 72, 0.012, s.seed), u * 0.0012, s.seed);
   if (s.hairBack) { const hb = ellipsePts(hx, hy + R * 0.25, R * 1.08, R * 1.15, 50, 0.02, s.seed); paint(ctx, hb, { base: s.hairBack, dark: 'rgba(0,0,0,0.4)' }); outline(ctx, hb, u * 0.008, s.seed); }
-  paint(ctx, HP, { base: s.skin, light: 'rgba(255,250,240,0.45)', dark: 'rgba(150,95,60,0.28)', shadow: 'rgba(150,95,60,0.18)', shadowW: 0.18 });
+  paint(ctx, HP, { base: s.skin, light: 'rgba(255,250,240,0.18)', dark: 'rgba(140,100,75,0.16)', shadow: 'rgba(140,100,75,0.10)', shadowW: 0.14 });
   if (s.hair === 'sides') drawHairSides(ctx, hx, hy, R, s.hairCol || PAL.hairGrey, s.seed, u);
   if (s.hair === 'short' || s.hair === 'bun') drawHairCap(ctx, hx, hy, R, s.hairCol || PAL.hairDark, s.fringe ?? 0.45, s.seed, u);
   drawFace(ctx, hx, hy, R, s, u);
-  outline(ctx, HP, u * 0.009, s.seed + 9);
+  outline(ctx, HP, u * 0.0075, s.seed + 9);
   if (s.bunTop) { const bn = jitter(ellipsePts(hx + R * 0.1, hy - R * 1.02, R * 0.3, R * 0.28, 30), u * 0.001, 4);
     paint(ctx, bn, { base: s.hairCol || PAL.hairDark, light: 'rgba(255,255,255,0.3)', dark: 'rgba(0,0,0,0.4)' }); outline(ctx, bn, u * 0.008, 4); }
   if (s.helmet === 'legion') drawHelmet(ctx, hx, hy, R, u, s.crest ?? '#b8312b', s.seed);
