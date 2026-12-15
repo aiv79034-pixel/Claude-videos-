@@ -1,0 +1,122 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth snaps back to its borders from exactly 500 years ago. Part two.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 4.492
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Belgium and the Netherlands go first, and vanish completely.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.832,
+  "t1": 8.052
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "One man swallows them, Charles the Fifth, who already owns Spain, southern Italy and brand-new Mexico.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 8.392,
+  "t1": 13.24
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "France is surrounded by one single guy, and its king just got out of his prison.",
+  "tags": [
+   "chuckle"
+  ],
+  "engine": "turbo",
+  "pitch_st": 0,
+  "t0": 13.58,
+  "t1": 18.538
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Way up north, Sweden breaks free from Denmark, but Norway gets swallowed instead.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 18.878,
+  "t1": 22.764
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Further east, Poland and Lithuania merge into a monster that eats Belarus and Kyiv.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 23.104,
+  "t1": 27.864
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Over in the Middle East, Persia grabs all of Iraq.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 28.204,
+  "t1": 30.466
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But the big winner doesn't even exist today.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 31.016,
+  "t1": 32.93
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "The Songhai Empire rises along the Niger River and takes Mali, Niger and Timbuktu.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 33.27,
+  "t1": 37.38
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "And the Philippines?",
+  "tags": [
+   "question"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 37.72,
+  "t1": 38.616
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "It can't come back at all, because the prince it's named after isn't born yet.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 39.016,
+  "t1": 42.069
+ }
+]
