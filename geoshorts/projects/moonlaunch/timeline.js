@@ -12,7 +12,7 @@ export async function build(api) {
   const E = (i) => lines[i].t1, S = (i) => lines[i].t0;
   const wt = (w, n = 1) => { let k = 0; for (const x of words) if (x.w.replace(/[^A-Za-z0-9]/g, '') === w && ++k === n) return x.t0; throw new Error('word ' + w + ' ' + n); };
   const T = {
-    moon: wt('Moon'), launched: wt('launched'), turkey: wt('Turkey'), goes: wt('goes'), istanbul: wt('Istanbul'), only: wt('only'),
+    moon: wt('Moon'), launched: wt('launched'), turkey: wt('Turkey'), goes: wt('goes'), istanbul: wt('Istanbul'), only: wt('famous'),
     two: wt('two'), continents: wt('continents'), zero: wt('zero'), azerbaijan: wt('Azerbaijan'), turkmenistan: wt('Turkmenistan'),
     blast: wt('blast'), caspian: wt('Caspian'), two2: wt('two', 2), five: wt('five'), africa: wt('Africa'), algeria: wt('Algeria'),
     libya: wt('Libya'), leave: wt('leave'), congo: wt('Congo'), biggest: wt('biggest'), malaysia: wt('Malaysia'), singapore: wt('Singapore'),
@@ -309,7 +309,7 @@ export async function build(api) {
     },
     drawHud(t, ctx) {
       drawMoon(ctx, t); moonCrew(ctx, t);
-      counter(ctx, t, T.two - 0.1, E(2) + 0.2, 'CITIES ON TWO CONTINENTS', 1, 0, T.zero);
+      counter(ctx, t, T.two - 0.1, E(2) + 0.2, 'ISTANBUL: CONTINENTS', 2, 0, T.zero);
       counter(ctx, t, T.caspian, E(3) + 0.2, 'CASPIAN SEA SHORES', 5, 3, T.two2);
       captions.draw(ctx, t, W, H);
     },

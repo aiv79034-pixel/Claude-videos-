@@ -24,12 +24,12 @@
  {
   "line": 2,
   "speaker": "Narrator",
-  "text": "The only city on two continents is now on zero.",
+  "text": "The most famous city on two continents is now on zero.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
   "t0": 5.748,
-  "t1": 8.29
+  "t1": 8.261
  },
  {
   "line": 3,
@@ -38,8 +38,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 8.63,
-  "t1": 13.78
+  "t0": 8.601,
+  "t1": 13.751
  },
  {
   "line": 4,
@@ -48,8 +48,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 14.12,
-  "t1": 19.348
+  "t0": 14.091,
+  "t1": 19.32
  },
  {
   "line": 5,
@@ -58,8 +58,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 19.898,
-  "t1": 25.812
+  "t0": 19.87,
+  "t1": 25.784
  },
  {
   "line": 6,
@@ -70,8 +70,8 @@
   ],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 26.362,
-  "t1": 27.843
+  "t0": 26.334,
+  "t1": 27.814
  },
  {
   "line": 7,
@@ -80,8 +80,8 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 28.183,
-  "t1": 33.088
+  "t0": 28.154,
+  "t1": 33.059
  },
  {
   "line": 8,
@@ -92,7 +92,7 @@
   ],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 33.428,
-  "t1": 37.823
+  "t0": 33.399,
+  "t1": 37.795
  }
 ]
