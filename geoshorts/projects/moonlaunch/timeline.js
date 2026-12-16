@@ -101,7 +101,7 @@ export async function build(api) {
       return { tx: lerp(cx, ox, o), ty: lerp(cy - up * H * 0.06, oy, o), sc: lerp(1 + up * 0.15, (W * 0.13) / size, o), rot: Math.sin(tq * 2) * 0.06, lift };
     }
     const fly = clamp((tq - l.tl) / l.dur), e = fly * fly * (1.6 - 0.6 * fly), [mx, my] = MOONP();   // slow start, accelerating (real lift-off)
-    return { tx: lerp(cx, mx, e), ty: lerp(cy, my, e) - Math.sin(e * Math.PI) * H * 0.1, sc: lerp(1.08, (MOONR * 0.55) / size, e), rot: Math.sin(fly * 5) * 0.05, lift: clamp(fly * 5) };
+    return { tx: lerp(cx, mx, e), ty: lerp(cy, my, e) - Math.sin(e * Math.PI) * H * 0.1, sc: lerp(1.08, Math.min(1.2, (MOONR * 0.55) / size), e), rot: Math.sin(fly * 5) * 0.05, lift: clamp(fly * 5) };
   }
   const apply = (m, cx, cy, x, y) => { const c = Math.cos(m.rot), s = Math.sin(m.rot), dx = (x - cx) * m.sc, dy = (y - cy) * m.sc; return [m.tx + dx * c - dy * s, m.ty + dx * s + dy * c]; };
   // one realistic booster: white cylinder with shading, black bands, nose cone, fins, nozzle
