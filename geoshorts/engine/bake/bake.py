@@ -91,7 +91,8 @@ def _overlay(grid, land):
         cid = reg['custom'][c['code']]['id']
         m = grid.raster([custom_polys(c)], [1]) > 0
         if c.get('within'):
-            m &= ids == reg['countries'][c['within']]['id']
+            host = reg['countries'].get(c['within']) or reg['custom'][c['within']]   # a custom host works too (declared earlier)
+            m &= ids == host['id']
         if c.get('land_only'):
             m &= land > 0.5
         for ex in c.get('except', []):          # leave these countries to their own id

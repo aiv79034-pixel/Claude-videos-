@@ -1,0 +1,137 @@
+[
+ {
+  "index": 0,
+  "country": "Portugal",
+  "text": "I would like to speak to Brazil about who the capital is.",
+  "mood": "neutral",
+  "after_line": 14,
+  "t0": 43.819,
+  "t1": 46.289
+ },
+ {
+  "index": 1,
+  "country": "Brazil",
+  "text": "We have two hundred million people.",
+  "mood": "neutral",
+  "after_line": 14,
+  "t0": 46.409,
+  "t1": 48.975
+ },
+ {
+  "index": 2,
+  "country": "Portugal",
+  "text": "...Okay, you can be the capital.",
+  "mood": "neutral",
+  "after_line": 14,
+  "t0": 49.095,
+  "t1": 50.549
+ },
+ {
+  "index": 3,
+  "country": "Spain",
+  "text": "Hold on. Who's in charge here?",
+  "mood": "neutral",
+  "after_line": 22,
+  "t0": 74.182,
+  "t1": 75.812
+ },
+ {
+  "index": 4,
+  "country": "Mexico",
+  "text": "Democracy, amigo.",
+  "mood": "neutral",
+  "after_line": 22,
+  "t0": 75.932,
+  "t1": 77.243
+ },
+ {
+  "index": 5,
+  "country": "DR Congo",
+  "text": "Bonjour, little brother.",
+  "mood": "neutral",
+  "after_line": 29,
+  "t0": 100.067,
+  "t1": 101.285
+ },
+ {
+  "index": 6,
+  "country": "Egypt",
+  "text": "Who's in charge?",
+  "mood": "neutral",
+  "after_line": 33,
+  "t0": 115.379,
+  "t1": 116.314
+ },
+ {
+  "index": 7,
+  "country": "Saudi Arabia",
+  "text": "We wrote the dictionary.",
+  "mood": "neutral",
+  "after_line": 33,
+  "t0": 116.434,
+  "t1": 117.51
+ },
+ {
+  "index": 8,
+  "country": "Egypt",
+  "text": "We have the movies.",
+  "mood": "neutral",
+  "after_line": 33,
+  "t0": 117.63,
+  "t1": 118.587
+ },
+ {
+  "index": 9,
+  "country": "Switzerland",
+  "text": "We remain neutral.",
+  "mood": "neutral",
+  "after_line": 39,
+  "t0": 134.626,
+  "t1": 135.906
+ },
+ {
+  "index": 10,
+  "country": "UK",
+  "text": "Right. Tea, everyone?",
+  "mood": "neutral",
+  "after_line": 45,
+  "t0": 153.852,
+  "t1": 155.76
+ },
+ {
+  "index": 11,
+  "country": "USA",
+  "text": "Absolutely not.",
+  "mood": "neutral",
+  "after_line": 45,
+  "t0": 155.88,
+  "t1": 157.06
+ },
+ {
+  "index": 12,
+  "country": "Angeln",
+  "text": "...Hallo?",
+  "mood": "neutral",
+  "after_line": 51,
+  "t0": 180.399,
+  "t1": 180.929
+ },
+ {
+  "index": 13,
+  "country": "Denmark",
+  "text": "Technically, that was our land for centuries.",
+  "mood": "neutral",
+  "after_line": 51,
+  "t0": 181.049,
+  "t1": 183.464
+ },
+ {
+  "index": 14,
+  "country": "Vatican",
+  "text": "Amen.",
+  "mood": "neutral",
+  "after_line": 58,
+  "t0": 203.854,
+  "t1": 204.485
+ }
+]

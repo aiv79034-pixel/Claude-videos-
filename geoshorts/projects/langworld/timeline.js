@@ -60,7 +60,7 @@ export async function build(api) {
     { from: T.portugal - 0.1, t: T.portugal + 1.1, lon: -8.2, lat: 39.6, span: 1500, tilt: 22, ease: 'dive', drift: { zoom: 2 } },
     { from: T.owns - 0.2, t: T.owns + 1.4, lon: -28, lat: -2, span: 11500, tilt: 10, ease: 'ref', rho: 1.2, drift: { zoom: 1.5 } },
     { from: T.mozambique - 0.2, t: T.mozambique + 1.0, lon: 5, lat: -8, span: 13500, tilt: 8, ease: 'soft', path: 'direct' },
-    { from: T.macau - 0.3, t: T.four + 0.3, lon: 60, lat: 8, globe: 0.255, ease: 'soft', path: 'direct', drift: { pan: [3, 0] } },
+    { from: T.macau - 0.3, t: T.four + 0.3, lon: 82, lat: 8, globe: 0.255, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
     // Spain
     { from: T.spain - 0.1, t: T.spain + 1.3, lon: -3.7, lat: 40.2, span: 1700, tilt: 22, ease: 'ref', rho: 1.3, drift: { zoom: 2 } },
     { from: T.mexico - 0.2, t: T.mexico + 1.3, lon: -78, lat: 0, globe: 0.26, ease: 'ref', rho: 1.2, drift: { pan: [-1.5, 0] } },
@@ -166,16 +166,23 @@ export async function build(api) {
     return rows.filter((r) => r.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
   }
   const LBSHOW = [[T.four - 0.6, T.spain - 0.2], [T.twenty - 0.4, T.y1550 - 0.1], [T.biggestFr - 0.4, T.mostAfrica + 1.5], [T.showing - 0.6, T.arabic + 2.5], [T.decades - 0.3, T.problem - 0.2], [T.at1202 + 0.8, T.looks - 0.2], [T.by1203 + 1.0, T.bed - 0.4]];
-  const prevPos = {};
+  const TALK = RT.map((r) => [r.t0 - 0.4, r.t1 + 0.6]);
+  const talking = (t) => TALK.some(([a, b]) => t > a && t < b);
   function leaderboard(ctx, t) {
     const win = LBSHOW.find(([a, b]) => t > a && t < b + 0.4); if (!win) return;
-    const a = clamp((t - win[0]) / 0.3) * (t > win[1] ? 1 - clamp((t - win[1]) / 0.4) : 1);
+    // hide while a character speaks (deterministic fade, both directions)
+    let hide = 0; for (const [a, b] of TALK) hide = Math.max(hide, clamp((t - a) / 0.3) * clamp((b + 0.3 - t) / 0.3));
+    const a = clamp((t - win[0]) / 0.3) * (t > win[1] ? 1 - clamp((t - win[1]) / 0.4) : 1) * (1 - hide);
+    if (a <= 0.01) return;
+    // deterministic row slide: average rank over the last 0.4 s
+    const rankAt = (tt) => { const m = {}; board(tt).forEach((r, i) => (m[r.n] = i)); return m; };
+    const hist = [0, 0.1, 0.2, 0.3, 0.4].map((d) => rankAt(t - d));
     const rows = board(t), max = rows[0].v, x0 = W * 0.785, y0 = H * 0.1, rh = H * 0.07, bw = W * 0.2;
     ctx.save(); ctx.globalAlpha = a;
     ctx.fillStyle = 'rgba(8,12,20,0.6)'; ctx.beginPath(); ctx.roundRect(x0 - W * 0.012, y0 - H * 0.06, bw + W * 0.024, rh * rows.length + H * 0.075, H * 0.02); ctx.fill();
     ctx.font = `700 ${H * 0.026}px Roboto`; ctx.fillStyle = '#ffe14a'; ctx.textBaseline = 'middle'; ctx.fillText('BIGGEST COUNTRIES (km²)', x0, y0 - H * 0.03);
     rows.forEach((r, i) => {
-      const target = y0 + i * rh; const py = prevPos[r.n] === undefined ? target : lerp(prevPos[r.n], target, 0.18); prevPos[r.n] = py;
+      const py = y0 + rh * hist.reduce((s, m) => s + (m[r.n] ?? 5), 0) / hist.length;
       const w = bw * 0.62 * (r.v / max), y = py + rh * 0.1;
       ctx.fillStyle = r.n === 'Vatican' || r.n === 'Angeln' ? '#ffd34d' : 'rgba(255,255,255,0.85)'; ctx.fillRect(x0 + bw * 0.12, y, Math.max(4, w), rh * 0.62);
       if (r.f && IMG[r.f]) { const im = IMG[r.f], hh = rh * 0.5; ctx.drawImage(im, x0, y + rh * 0.06, hh * 1.5, hh); }
@@ -262,11 +269,13 @@ export async function build(api) {
       bloc(st, t, ['RUS', 'BLR', 'KAZ', 'KGZ'], FL.RU, T.russia, 0.18, SEED.RUS);
       bloc(st, t, ['SAU', 'YEM', 'OMN', 'ARE', 'QAT', 'BHR', 'KWT', 'IRQ', 'JOR', 'SYR', 'LBN', 'PSX', 'EGY', 'SDN', 'LBY', 'TUN', 'DZA', 'MAR', 'SAH', 'MRT', 'SOM'], FL.SA, T.arabic, 0.09, SEED.SAU);
       // Switzerland splits
-      if (t > T.swiss && t < T.deNorth) { for (const c of ['CH_DE', 'CH_FR', 'CH_IT', 'CH_RM', 'CH_RM2']) try { st.flagFill(c, FL.CH, LOOK.alpha * ramp(t, T.swiss), LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1); } catch (e) {} }
-      if (t > T.deNorth - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_DE', FL.DE, LOOK.alpha, LOOK.wave, BB('CH_DE'), LOOK.terrain); st.flagFill('DEU', FL.DE, LOOK.alpha * ramp(t, T.deNorth), LOOK.wave, BB('DEU'), LOOK.terrain); st.border('CH_DE', 1); if (t < T.deNorth + 0.3) st.flash('CH_DE', 0.6); }
-      if (t > T.frWest - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_FR', FL.FR, LOOK.alpha, LOOK.wave, BB('CH_FR'), LOOK.terrain); st.border('CH_FR', 1); if (t < T.frWest + 0.3) st.flash('CH_FR', 0.6); }
-      if (t > T.itSouth - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_IT', FL.IT, LOOK.alpha, LOOK.wave, BB('CH_IT'), LOOK.terrain); st.flagFill('ITA', FL.IT, LOOK.alpha * ramp(t, T.itSouth), LOOK.wave, BB('ITA'), LOOK.terrain); st.border('CH_IT', 1); if (t < T.itSouth + 0.3) st.flash('CH_IT', 0.6); }
+      if (t > T.swiss && t < T.deNorth) { for (const c of ['CH_DE', 'CH_FR', 'CH_IT', 'CH_RM', 'CH_RM2']) try { st.flagFill(c, FL.CH, LOOK.alpha * ramp(t, T.swiss), LOOK.wave, BBX.CHE, LOOK.terrain); st.border(c, 1); } catch (e) {} }
+      const dim = t > T.romansh ? 1 - 0.35 * ramp(t, T.romansh, 0.5) : 1;
+      if (t > T.deNorth - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_DE', FL.DE, LOOK.alpha * dim, LOOK.wave, BB('CH_DE'), LOOK.terrain); st.flagFill('DEU', FL.DE, LOOK.alpha * dim * ramp(t, T.deNorth), LOOK.wave, BB('DEU'), LOOK.terrain); st.border('CH_DE', 1); if (t < T.deNorth + 0.3) st.flash('CH_DE', 0.6); }
+      if (t > T.frWest - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_FR', FL.FR, LOOK.alpha * dim, LOOK.wave, BB('CH_FR'), LOOK.terrain); st.border('CH_FR', 1); if (t < T.frWest + 0.3) st.flash('CH_FR', 0.6); }
+      if (t > T.itSouth - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_IT', FL.IT, LOOK.alpha * dim, LOOK.wave, BB('CH_IT'), LOOK.terrain); st.flagFill('ITA', FL.IT, LOOK.alpha * dim * ramp(t, T.itSouth), LOOK.wave, BB('ITA'), LOOK.terrain); st.border('CH_IT', 1); if (t < T.itSouth + 0.3) st.flash('CH_IT', 0.6); }
       if (t > T.deNorth && t < T.mainEvent) for (const c of ['CH_RM', 'CH_RM2']) { st.flagFill(c, FL.CH, LOOK.alpha, LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1); if (t > T.romansh && t < T.romansh + 0.6) st.flash(c, 0.4 * Math.sin((t - T.romansh) * 10)); }
+      if (t > T.romansh + 0.2 && t < T.mainEvent) for (const c of ['CH_RM', 'CH_RM2']) st.border(c, 1);
       // English -> then Angeln takes it over
       const engF = t > T.at1202 ? FL['X-ANGELN'] : FL.GB;
       if (t > T.english) { try { st.flagFill('GBR', engF, LOOK.alpha * ramp(t, T.english), LOOK.wave, BB('GBR'), LOOK.terrain); st.border('GBR', 1); } catch (e) {} }
@@ -287,12 +296,12 @@ export async function build(api) {
       if (t > T.drive && t < T.at1200 + 0.3) {      // a road across Portugal
         const p0 = api.project(camera, -9.1, 38.75), p1 = api.project(camera, -7.0, 38.85), k = CEASE.cine(clamp((t - T.drive) / 1.0));
         if (p0[2] && p1[2]) { ctx.save(); ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = H * 0.008; ctx.setLineDash([H * 0.02, H * 0.012]); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k)); ctx.stroke(); ctx.restore(); }
-        L(-8.05, 38.35, '≈ 2.5 h', T.drive + 0.4, T.at1200, { size: 0.032, color: '#ffe14a' });
+        L(-8.05, 37.9, '≈ 2.5 h', T.drive + 0.4, T.at1200, { size: 0.032, color: '#ffe14a' });
       }
       L(102, 24, 'MACAU', T.macau, T.four + 0.6, { size: 0.022, color: '#ffe08a' }); L(125.8, -7.5, 'EAST TIMOR', T.macau - 0.2, T.four + 0.6, { size: 0.022, color: '#ffe08a' });
       if (t > T.drc && t < T.haiti) glowRing(ctx, camera, t, { lon: 23.6, lat: -2.8, t0: T.drc, t1: T.haiti - 0.2, r: 0.045, color: '#ffb000' });
-      L(23.6, 4.5, 'DR CONGO  ~105 M people', T.drc + 0.3, T.haiti - 0.1, { size: 0.026, color: '#ffe08a' });
-      L(2.3, 49.5, 'FRANCE  ~68 M', T.drc + 0.6, T.haiti - 0.1, { size: 0.026 });
+      labelChip(ctx, camera, t, { text: 'DR Congo · ~105 M people', lon: 23.6, lat: -2.8, t0: T.drc + 0.3, t1: T.haiti - 0.2, off: [0.1, -0.12], size: 0.02 });
+      labelChip(ctx, camera, t, { text: 'France · ~68 M', lon: 2.3, lat: 46.8, t0: T.drc + 0.9, t1: T.haiti - 0.2, off: [-0.1, 0.05], size: 0.02, bg: '#1d3b8a', fg: '#fff' });
       labelChip(ctx, camera, t, { text: 'Romansh', lon: 9.95, lat: 46.62, t0: T.romansh + 0.3, t1: T.mainEvent - 0.2, off: [0.06, -0.12], size: 0.026 });
       mapTitle(ctx, camera, t, { text: 'Angeln', sub: 'Schleswig-Holstein, Germany', lon: 9.75, lat: 54.5, t0: T.angeln, t1: T.at1202, size: 0.05, rot: -4, subColor: '#ffffff' });
       if (t > T.angles + 0.3 && t < T.angeln) {    // the Angles sail from Angeln to Britain

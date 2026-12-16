@@ -43,7 +43,7 @@
    "text": "Democracy, amigo.",
    "voice": "em_santa",
    "sex": "m",
-   "say": "[es] Democracy, amigo.",
+   "say": "Democracy, amigo.",
    "mood": "neutral"
   },
   {
@@ -112,10 +112,10 @@
   {
    "after_line": 51,
    "country": "Angeln",
-   "text": "...Hello?",
+   "text": "...Hallo?",
    "voice": "am_michael",
    "sex": "m",
-   "say": "[de] ...Hello?",
+   "say": "[de] Hallo?",
    "mood": "neutral"
   },
   {
