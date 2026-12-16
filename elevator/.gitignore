@@ -1,0 +1,6 @@
+node_modules/
+dist/
+out/
+*.mov
+tools/**/*_b.js
+tools/pt/eric.glb

@@ -1,0 +1,122 @@
+[
+ {
+  "i": 0,
+  "s": 0.35,
+  "e": 4.795,
+  "text": "If someone holds the elevator for you while you're still far away, most people do that awkward little jog.",
+  "heard": "if someone holds the elevator for you while you're still far away most people do that awkward little jog",
+  "ok": true
+ },
+ {
+  "i": 1,
+  "s": 5.245,
+  "e": 6.157,
+  "text": "That's a mistake.",
+  "heard": "that's a mistake",
+  "ok": true
+ },
+ {
+  "i": 2,
+  "s": 6.707,
+  "e": 8.085,
+  "text": "You see, they're watching the jog.",
+  "heard": "you see they're watching the jog",
+  "ok": true
+ },
+ {
+  "i": 3,
+  "s": 8.535,
+  "e": 9.742,
+  "text": "There are three steps.",
+  "heard": "there are three steps",
+  "ok": true
+ },
+ {
+  "i": 4,
+  "s": 10.242,
+  "e": 11.708,
+  "text": "First, slow down.",
+  "heard": "first slow down",
+  "ok": true
+ },
+ {
+  "i": 5,
+  "s": 12.058,
+  "e": 12.63,
+  "text": "Slower.",
+  "heard": "slower",
+  "ok": true
+ },
+ {
+  "i": 6,
+  "s": 13.08,
+  "e": 14.147,
+  "text": "Stop and tie your shoe.",
+  "heard": "stop and tie your shoe",
+  "ok": true
+ },
+ {
+  "i": 7,
+  "s": 14.747,
+  "e": 16.357,
+  "text": "Second, buy a coffee.",
+  "heard": "second buy a coffee",
+  "ok": true
+ },
+ {
+  "i": 8,
+  "s": 16.707,
+  "e": 17.323,
+  "text": "Drink it.",
+  "heard": "drink it",
+  "ok": true
+ },
+ {
+  "i": 9,
+  "s": 17.673,
+  "e": 19.162,
+  "text": "Read the entire newspaper.",
+  "heard": "read the entire newspaper",
+  "ok": true
+ },
+ {
+  "i": 10,
+  "s": 19.762,
+  "e": 22.233,
+  "text": "Third, the moment the doors close, start jogging.",
+  "heard": "third the moment the doors close start jogging",
+  "ok": true
+ },
+ {
+  "i": 11,
+  "s": 22.683,
+  "e": 23.694,
+  "text": "Jog home.",
+  "heard": "jog home",
+  "ok": true
+ },
+ {
+  "i": 12,
+  "s": 23.994,
+  "e": 25.569,
+  "text": "Jog for the rest of your life.",
+  "heard": "jog for the rest of your life",
+  "ok": true
+ },
+ {
+  "i": 13,
+  "s": 26.469,
+  "e": 28.161,
+  "text": "Ten years later, the elevator opens.",
+  "heard": "ten years later the elevator opens",
+  "ok": true
+ },
+ {
+  "i": 14,
+  "s": 28.661,
+  "e": 29.424,
+  "text": "They're still holding it.",
+  "heard": "they're still holding it",
+  "ok": true
+ }
+]
