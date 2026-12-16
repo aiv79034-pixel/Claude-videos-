@@ -10,13 +10,13 @@ And who wins in the end? The smallest country in the world.
 
 0:00 11:59 PM
 0:20 Portugal
-0:40 Spain
-1:05 France
-1:30 Russia & Arabic
-1:45 Switzerland
-2:05 English
-2:30 Angeln
-2:55 Latin
+0:50 Spain
+1:17 France
+1:41 Russia & Arabic
+1:58 Switzerland
+2:18 English
+2:37 Angeln
+3:04 Latin
 
 Facts: official/co-official language status (national level); Spanish speaker counts are native speakers, rounded.
 Satellite imagery: NASA GIBS / Blue Marble; Sentinel-2 cloudless by EOX (Contains modified Copernicus Sentinel data).

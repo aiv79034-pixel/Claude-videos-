@@ -54,8 +54,8 @@ export async function build(api) {
   const pt1 = R('Portugal', 1), br = R('Brazil'), pt2 = R('Portugal', 2), es = R('Spain'), mx = R('Mexico'), cd = R('DR Congo');
   const eg1 = R('Egypt', 1), sa = R('Saudi Arabia'), eg2 = R('Egypt', 2), ch = R('Switzerland'), uk = R('UK'), us = R('USA'), an = R('Angeln'), dk = R('Denmark'), va = R('Vatican');
   const KEYS = [
-    { t: 0, lon: -15, lat: 22, globe: 0.22, tilt: 0, drift: { pan: [2.5, 0] } },
-    { from: T.every - 0.2, t: T.every + 1.5, lon: 0, lat: 25, globe: 0.245, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
+    { t: 0, lon: -22, lat: 22, globe: 0.2, tilt: 0, drift: { pan: [5, 0], zoom: 2.5 } },
+    { from: T.every - 0.2, t: T.every + 1.5, lon: 0, lat: 25, globe: 0.245, ease: 'soft', path: 'direct', drift: { pan: [5, 0], zoom: 2 } },
     // Portugal
     { from: T.portugal - 0.1, t: T.portugal + 1.1, lon: -8.2, lat: 39.6, span: 1500, tilt: 22, ease: 'dive', drift: { zoom: 2 } },
     { from: T.owns - 0.2, t: T.owns + 1.4, lon: -28, lat: -2, span: 11500, tilt: 10, ease: 'ref', rho: 1.2, drift: { zoom: 1.5 } },
@@ -64,7 +64,7 @@ export async function build(api) {
     // Spain
     { from: T.spain - 0.1, t: T.spain + 1.3, lon: -3.7, lat: 40.2, span: 1700, tilt: 22, ease: 'ref', rho: 1.3, drift: { zoom: 2 } },
     { from: T.mexico - 0.2, t: T.mexico + 1.3, lon: -78, lat: 0, globe: 0.26, ease: 'ref', rho: 1.2, drift: { pan: [-1.5, 0] } },
-    { from: T.numbers - 0.1, t: T.numbers + 1.0, lon: -60, lat: 8, globe: 0.235, ease: 'soft', path: 'direct' },
+    { from: T.numbers - 0.1, t: T.numbers + 1.0, lon: -60, lat: 8, globe: 0.235, ease: 'soft', path: 'direct', drift: { pan: [-4, 0], zoom: 2 } },
     // France
     { from: T.france - 0.1, t: T.france + 1.2, lon: 2.4, lat: 46.6, span: 1700, tilt: 20, ease: 'ref', rho: 1.3, drift: { zoom: 2 } },
     { from: T.africanFr - 0.2, t: T.africanFr + 1.4, lon: 12, lat: 2, span: 8800, tilt: 10, ease: 'ref', rho: 1.2, drift: { zoom: 1.5 } },

@@ -57,6 +57,7 @@ def caption_box(f):
     ys, xs = np.nonzero(m)
     if len(ys) < 30: return None
     rows = np.bincount(ys, minlength=854); band = np.nonzero(rows > 2)[0]
+    if len(band) == 0: return None
     return band.min(), band.max(), (xs.min() + xs.max()) / 2
 
 
