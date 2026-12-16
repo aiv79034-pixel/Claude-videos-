@@ -89,6 +89,96 @@ export async function build(api) {
     const out = []; for (const ring of SH[code]) { const pr = []; for (const [lo, la] of ring) { const p = api.project(camera, lo, la); if (p[2]) pr.push([p[0], p[1]]); } if (pr.length > 2) out.push(pr); } return out;
   }
   const frozen = {};   // screen polygon frozen at lift-off (so camera moves after lift-off don't deform it)
+  const hsh = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  // where the cut-out is at time tq (translation, scale, rotation, lift 0..1)
+  function motion(l, tq, cx, cy, size) {
+    let tx = cx, ty = cy, sc = 1, rot = 0, lift = 0;
+    if (tq < l.tl) { const sh = clamp((tq - l.t0) / (l.tl - l.t0)); tx += Math.sin(tq * 90) * W * 0.004 * sh; ty += Math.cos(tq * 77) * W * 0.003 * sh; return { tx, ty, sc, rot, lift: 0 }; }
+    if (l.orbit) {
+      const up = EASE.soft(clamp((tq - l.tl) / 0.9)); lift = up;
+      const ph = Math.max(0, tq - l.tl - 0.9), gc = [W * 0.5, H * 0.5], rad = W * 0.43, ang = -Math.PI / 2 - ph * 1.15;
+      const ox = gc[0] + Math.cos(ang) * rad, oy = gc[1] + Math.sin(ang) * rad * 0.75, o = tq - l.tl < 0.9 ? 0 : smooth(clamp((tq - l.tl - 0.9) / 0.6));
+      return { tx: lerp(cx, ox, o), ty: lerp(cy - up * H * 0.06, oy, o), sc: lerp(1 + up * 0.15, (W * 0.13) / size, o), rot: Math.sin(tq * 2) * 0.06, lift };
+    }
+    const fly = clamp((tq - l.tl) / l.dur), e = fly * fly * (1.6 - 0.6 * fly), [mx, my] = MOONP();   // slow start, accelerating (real lift-off)
+    return { tx: lerp(cx, mx, e), ty: lerp(cy, my, e) - Math.sin(e * Math.PI) * H * 0.1, sc: lerp(1.08, (MOONR * 0.55) / size, e), rot: Math.sin(fly * 5) * 0.05, lift: clamp(fly * 5) };
+  }
+  const apply = (m, cx, cy, x, y) => { const c = Math.cos(m.rot), s = Math.sin(m.rot), dx = (x - cx) * m.sc, dy = (y - cy) * m.sc; return [m.tx + dx * c - dy * s, m.ty + dx * s + dy * c]; };
+  // one realistic booster: white cylinder with shading, black bands, nose cone, fins, nozzle
+  function booster(ctx, x, y, w, h) {
+    const g = ctx.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+    g.addColorStop(0, '#8b9096'); g.addColorStop(0.25, '#f4f6f8'); g.addColorStop(0.5, '#ffffff'); g.addColorStop(0.8, '#b9bec4'); g.addColorStop(1, '#6d7278');
+    ctx.fillStyle = g; ctx.fillRect(x - w / 2, y - h, w, h);
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y - h); ctx.quadraticCurveTo(x - w / 2, y - h - w * 1.1, x, y - h - w * 1.5); ctx.quadraticCurveTo(x + w / 2, y - h - w * 1.1, x + w / 2, y - h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(25,25,30,0.85)'; ctx.fillRect(x - w / 2, y - h * 0.62, w, h * 0.07); ctx.fillRect(x - w / 2, y - h * 0.2, w, h * 0.05);
+    const fg = ctx.createLinearGradient(x - w, 0, x + w, 0); fg.addColorStop(0, '#5a5f66'); fg.addColorStop(0.5, '#c8ccd2'); fg.addColorStop(1, '#4d5258');
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y - h * 0.28); ctx.lineTo(x - w * 1.05, y + w * 0.1); ctx.lineTo(x - w / 2, y); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + w / 2, y - h * 0.28); ctx.lineTo(x + w * 1.05, y + w * 0.1); ctx.lineTo(x + w / 2, y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2b2d31'; ctx.beginPath(); ctx.moveTo(x - w * 0.32, y); ctx.lineTo(x + w * 0.32, y); ctx.lineTo(x + w * 0.45, y + w * 0.45); ctx.lineTo(x - w * 0.45, y + w * 0.45); ctx.closePath(); ctx.fill();
+  }
+  // realistic exhaust flame: many additive, flickering blobs (white core -> yellow -> orange -> red), plus heat glow
+  function flame(ctx, x, y, w, len, t, seed, power) {
+    if (power <= 0) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const glow = ctx.createRadialGradient(x, y + len * 0.2, 0, x, y + len * 0.2, len * 0.9);
+    glow.addColorStop(0, `rgba(255,170,60,${0.35 * power})`); glow.addColorStop(1, 'rgba(255,90,20,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y + len * 0.2, len * 0.9, 0, Math.PI * 2); ctx.fill();
+    const n = 26;
+    for (let i = 0; i < n; i++) {
+      const u = ((t * 3.1 + hsh(seed + i)) % 1), d = u * len * power;
+      const jx = (hsh(seed + i * 3.7 + Math.floor(t * 30)) - 0.5) * w * (0.25 + u * 0.9), r = w * (0.55 - u * 0.25) * (0.7 + 0.5 * hsh(i + seed));
+      const col = u < 0.15 ? [255, 252, 235] : u < 0.38 ? [255, 214, 110] : u < 0.65 ? [255, 140, 40] : [235, 60, 15];
+      const al = (1 - u) * 0.55 * power;
+      const g = ctx.createRadialGradient(x + jx, y + d, 0, x + jx, y + d, Math.max(r, 0.5));
+      g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${al.toFixed(3)})`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + jx, y + d, Math.max(r, 0.5), 0, Math.PI * 2); ctx.fill();
+    }
+    const core = ctx.createLinearGradient(x, y, x, y + len * 0.45 * power);   // bright Mach core
+    core.addColorStop(0, 'rgba(255,255,255,0.95)'); core.addColorStop(1, 'rgba(255,240,200,0)');
+    ctx.fillStyle = core; ctx.beginPath(); ctx.moveTo(x - w * 0.22, y); ctx.quadraticCurveTo(x, y + len * 0.55 * power, x + w * 0.22, y); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  // exhaust smoke: puffs emitted from each nozzle over time, left behind in the air, growing and fading
+  function smokeTrail(ctx, l, k, t, cx, cy, size, nozzles) {
+    const start = l.t0 + (l.tl - l.t0) * 0.4, dt = 0.03, life = 1.8;
+    ctx.save();
+    for (let te = Math.max(start, t - life); te <= t; te += dt) {
+      const m = motion(l, te, cx, cy, size), age = t - te, u = age / life;
+      if (l.orbit && te > l.tl + 1.2) continue;
+      nozzles.forEach(([nx, ny], j) => {
+        const p = apply(m, cx, cy, nx, ny), seed = Math.floor(te / dt) * 7 + j;
+        const spread = (hsh(seed) - 0.5) * size * m.sc * 0.25 * u, down = age * H * (te < l.tl ? 0.02 : 0.08);
+        const r = size * m.sc * (0.05 + 0.2 * Math.sqrt(u)) * (0.7 + 0.6 * hsh(seed + 1)) + W * 0.004;
+        const x = p[0] + spread + (te < l.tl ? (hsh(seed + 2) - 0.5) * size * u * 0.9 : 0), y = p[1] + down;
+        const hot = Math.max(0, 1 - age / 0.25), a = 0.32 * (1 - u) * (te < l.tl ? 0.8 : 1);
+        const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+        const c0 = hot > 0 ? `rgba(255,${Math.round(200 - hot * 60)},${Math.round(150 - hot * 110)},${a.toFixed(3)})` : `rgba(236,234,230,${a.toFixed(3)})`;
+        g.addColorStop(0, c0); g.addColorStop(0.7, `rgba(190,188,184,${(a * 0.6).toFixed(3)})`); g.addColorStop(1, 'rgba(160,158,155,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    ctx.restore();
+  }
+  // burning edges of the hole left behind: glowing embers along the outline, cooling to scorched black
+  function burnHole(ctx, camera, k, l, t) {
+    if (t < l.tl || t > l.tl + 4.5) return;
+    const rings = projRings(camera, k); if (!rings.length) return;
+    const age = t - l.tl, heat = Math.max(0, 1 - age / 4.5), fl = 0.75 + 0.25 * Math.sin(t * 23 + k.length);
+    ctx.save(); ctx.lineJoin = 'round';
+    const path = () => { ctx.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); } };
+    ctx.filter = `blur(${W * 0.006}px)`; ctx.globalCompositeOperation = 'lighter';
+    path(); ctx.strokeStyle = `rgba(255,110,20,${(0.85 * heat * fl).toFixed(3)})`; ctx.lineWidth = W * 0.016; ctx.stroke();
+    ctx.filter = 'none';
+    path(); ctx.strokeStyle = `rgba(255,220,120,${(0.9 * heat * heat * fl).toFixed(3)})`; ctx.lineWidth = W * 0.004; ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+    for (const r of rings) for (let i = 0; i < r.length; i += 3) {     // sparks / embers drifting up
+      const h1 = hsh(i + k.length * 13), u = ((age * 0.9 + h1) % 1); if (h1 > heat + 0.2) continue;
+      const [x, y] = r[i]; ctx.fillStyle = `rgba(255,${Math.round(150 + 90 * (1 - u))},60,${((1 - u) * heat).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x + (hsh(i * 3.3) - 0.5) * W * 0.02 * u, y - u * H * 0.03, W * 0.0025, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
   function cutout(ctx, camera, k, t) {
     const l = L[k]; if (t < l.t0) return;
     const fly = clamp((t - l.tl) / l.dur);
@@ -97,60 +187,40 @@ export async function build(api) {
     if (!rings.length) return;
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const r of rings) for (const [x, y] of r) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, size = Math.max(x1 - x0, y1 - y0, 4);
-    let tx = cx, ty = cy, sc = 1, rot = 0;
-    const shake = t < l.tl ? clamp((t - l.t0) / (l.tl - l.t0)) : 0;
-    if (shake > 0 && shake < 1) { tx += Math.sin(t * 90) * W * 0.004 * shake; ty += Math.cos(t * 77) * W * 0.003 * shake; }
-    let lift = 0;
-    if (t >= l.tl) {
-      if (l.orbit) {      // Nepal: rise, then circle the globe in screen space
-        const up = EASE.soft(clamp((t - l.tl) / 0.9)); lift = up;
-        const ph = Math.max(0, t - l.tl - 0.9), gc = [W * 0.5, H * 0.5], rad = W * 0.43;
-        const ang = -Math.PI / 2 - ph * 1.15;
-        const ox = gc[0] + Math.cos(ang) * rad, oy = gc[1] + Math.sin(ang) * rad * 0.75;
-        const o = t - l.tl < 0.9 ? 0 : smooth(clamp((t - l.tl - 0.9) / 0.6));
-        tx = lerp(cx, ox, o); ty = lerp(cy - up * H * 0.06, oy, o); sc = lerp(1 + up * 0.15, (W * 0.13) / size, o); rot = Math.sin(t * 2) * 0.08;
-      } else {
-        const e = EASE.soft(fly), [mx, my] = MOONP();
-        lift = clamp(fly * 4);
-        tx = lerp(cx, mx, e); ty = lerp(cy, my, e) - Math.sin(e * Math.PI) * H * 0.12; sc = lerp(1.12, (MOONR * 0.55) / size, e); rot = Math.sin(fly * 6) * 0.08;
-      }
-    }
+    const m = motion(l, t, cx, cy, size), { tx, ty, sc, rot, lift } = m;
     const a = l.orbit ? 1 - smooth(clamp((t - E(7) - 0.2) / 0.3)) + smooth(clamp((t - T.looks - 0.2) / 0.4)) : 1 - smooth(clamp((fly - 0.82) / 0.18));
     if (a <= 0.01) return;
+    // boosters: 3-4 along the underside
+    const nB = size > W * 0.12 ? 4 : 3, bw = Math.min(W * 0.013, Math.max(W * 0.006, size * 0.045)), bh = bw * 5.2, th = Math.max(3, size * 0.05);
+    const ign = clamp((t - l.t0) / Math.max(0.1, l.tl - l.t0));     // engines spool up during the shake
+    const xs = Array.from({ length: nB }, (_, i) => x0 + (x1 - x0) * (0.18 + 0.64 * i / (nB - 1)));
+    const nozzles = xs.map((x, i) => [x, y1 + th + bh * 0.45 + (i % 2) * bw * 0.5]);
+    ctx.save(); ctx.globalAlpha = a; smokeTrail(ctx, l, k, t, cx, cy, size, nozzles); ctx.restore();
     ctx.save(); ctx.globalAlpha = a;
     ctx.translate(tx, ty); ctx.rotate(rot); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
     const path = () => { ctx.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); } };
-    const th = Math.max(3, size * 0.06) * lift;
-    if (lift > 0) {   // rocket flame + glow under the cut-out
-      const fx = cx, fy = y1 + th * 0.8, base = Math.min(size * 0.5, Math.max(size * 0.16, W * 0.02 / sc));
-      // smoke trail (puffs trailing below, growing and fading)
-      for (let i = 0; i < 7; i++) { const u = ((t * 2.2 + i / 7) % 1), r = base * (0.5 + u * 1.6), yy = fy + base * (0.6 + u * 3.2), xx = fx + Math.sin(i * 2.1 + t * 3) * base * 0.35 * u;
-        ctx.fillStyle = `rgba(225,222,215,${(0.45 * (1 - u) * lift).toFixed(3)})`; ctx.beginPath(); ctx.arc(xx, yy, r, 0, Math.PI * 2); ctx.fill(); }
-      const fl = base * (2.2 + 0.35 * Math.sin(t * 47) + 0.2 * Math.sin(t * 83)) * lift;
-      const flame = (w, len, c0, c1) => { const g = ctx.createLinearGradient(fx, fy, fx, fy + len); g.addColorStop(0, c0); g.addColorStop(1, c1);
-        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(fx - w, fy); ctx.bezierCurveTo(fx - w, fy + len * 0.45, fx - w * 0.15, fy + len * 0.8, fx, fy + len); ctx.bezierCurveTo(fx + w * 0.15, fy + len * 0.8, fx + w, fy + len * 0.45, fx + w, fy); ctx.closePath(); ctx.fill(); };
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      flame(base * 0.75, fl * 1.1, 'rgba(255,90,20,0.75)', 'rgba(255,40,0,0)');
-      flame(base * 0.5, fl * 0.85, 'rgba(255,190,60,0.95)', 'rgba(255,120,20,0)');
-      flame(base * 0.24, fl * 0.55, 'rgba(255,255,235,1)', 'rgba(255,230,140,0)');
-      ctx.restore();
-      ctx.save(); ctx.translate(0, th); path(); ctx.fillStyle = '#4a3a2a'; ctx.fill(); ctx.restore();       // earth edge (thickness)
-      ctx.save(); ctx.translate(0, th * 0.5); path(); ctx.fillStyle = '#6b543b'; ctx.fill(); ctx.restore();
-    }
+    const power = t < l.tl ? 0.35 + 0.4 * ign : 1;
+    nozzles.forEach(([nx, ny], i) => flame(ctx, nx, ny, bw * 1.15, bh * (2.4 + 0.3 * Math.sin(t * 31 + i * 2)), t, i * 11 + k.length, power * Math.min(1, ign * 1.5)));
+    nozzles.forEach(([nx, ny]) => booster(ctx, nx, ny - bw * 0.45, bw, bh));
+    // earth thickness under the cut-out (only once it is off the ground)
+    const lt = Math.min(1, lift * 3 + (t >= l.tl ? 0.2 : 0));
+    if (lt > 0) { ctx.save(); ctx.translate(0, th * lt); path(); ctx.fillStyle = '#3f3124'; ctx.fill(); ctx.restore(); ctx.save(); ctx.translate(0, th * 0.5 * lt); path(); ctx.fillStyle = '#5e4a35'; ctx.fill(); ctx.restore(); }
     ctx.save(); path(); ctx.clip();
     ctx.fillStyle = k === 'NPL' ? '#dc143c' : '#ffffff'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     const img = IMG[k], ar = img.width / img.height, w = Math.max(x1 - x0, (y1 - y0) * ar), h = w / ar;
     ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+    const lg = ctx.createLinearGradient(0, y1, 0, y0); lg.addColorStop(0, `rgba(255,140,40,${(0.3 * power).toFixed(3)})`); lg.addColorStop(0.4, 'rgba(255,140,40,0)');   // flame light on the underside
+    ctx.fillStyle = lg; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.restore();
     path(); ctx.lineWidth = Math.max(1.5, W * 0.003) / sc; ctx.strokeStyle = '#ffffff'; ctx.lineJoin = 'round'; ctx.stroke();
-    for (const [txt, lo, la] of l.labels || []) {      // city / mountain labels ride along
+    for (const [txt, lo, la] of l.labels || []) {
       const p = frozen[k] && t >= l.tl ? (l._lp ||= {})[txt] ||= api.project(camera, lo, la) : api.project(camera, lo, la);
       if (!p[2]) continue; const fs = W * 0.034 / Math.max(0.6, sc);
       ctx.font = `800 ${fs}px Playfair`; ctx.textAlign = 'center'; ctx.lineWidth = fs * 0.18; ctx.strokeStyle = 'rgba(0,0,0,0.65)'; ctx.fillStyle = '#ffe08a';
       ctx.strokeText(txt, p[0], p[1] - fs * 0.6); ctx.fillText(txt, p[0], p[1] - fs * 0.6);
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p[0], p[1], fs * 0.16, 0, Math.PI * 2); ctx.fill();
     }
-    if (l.towers) {     // two little towers riding on the cut-out
+    if (l.towers) {
       const p = frozen[k] && t >= l.tl ? (l._tp ||= api.project(camera, l.towers[0], l.towers[1])) : api.project(camera, l.towers[0], l.towers[1]);
       if (p[2] && t > T.twin - 0.2) { const hh = W * 0.07 / Math.max(0.6, sc), ww = hh * 0.12, k2 = smooth(clamp((t - T.twin + 0.2) / 0.3));
         for (const dx of [-ww * 1.1, ww * 1.1]) { ctx.fillStyle = '#c9ced6'; ctx.strokeStyle = '#222'; ctx.lineWidth = hh * 0.03;
@@ -225,10 +295,10 @@ export async function build(api) {
     },
     drawWorld(t, ctx, camera) {
       const Lb = (lon, lat, text, a, b, o = {}) => drawLabel(ctx, camera, lon, lat, text, t, a, b, Object.assign({ size: 0.04 }, o));
-      for (const s of smoke) s.draw(ctx, t, camera);
       Lb(51.4, 42.2, 'CASPIAN SEA', T.caspian, E(3) + 0.2, { size: 0.036, color: '#bfe8ff' });
       crown(ctx, camera, t, 2.6, 28.0, 19.5, 1.5, T.africa + 0.2, T.congo - 0.2, E(4) + 0.3);
       if (t > T.everest - 0.3 && t < T.orbiting) drawPulse(ctx, camera, 86.93, 27.99, t, T.everest - 0.3, { r1: 0.05, rings: 2 });
+      for (const k of Object.keys(L)) burnHole(ctx, camera, k, L[k], t);
       for (const k of Object.keys(L)) cutout(ctx, camera, k, t);
       for (const c of chars) c.draw(ctx, t, camera);
     },
