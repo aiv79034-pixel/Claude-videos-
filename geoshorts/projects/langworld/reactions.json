@@ -1,0 +1,80 @@
+{
+ "_doc": "Character reactions (written above characters; voice with charvoices.py only if the user asks). after_line = 0-based narration line.",
+ "reactions": [
+  {
+   "after_line": 14,
+   "country": "Portugal",
+   "text": "I would like to speak to Brazil about who the capital is."
+  },
+  {
+   "after_line": 14,
+   "country": "Brazil",
+   "text": "We have two hundred million people."
+  },
+  {
+   "after_line": 14,
+   "country": "Portugal",
+   "text": "...Okay, you can be the capital."
+  },
+  {
+   "after_line": 22,
+   "country": "Spain",
+   "text": "Hold on. Who's in charge here?"
+  },
+  {
+   "after_line": 22,
+   "country": "Mexico",
+   "text": "Democracy, amigo."
+  },
+  {
+   "after_line": 29,
+   "country": "DR Congo",
+   "text": "Bonjour, little brother."
+  },
+  {
+   "after_line": 33,
+   "country": "Egypt",
+   "text": "Who's in charge?"
+  },
+  {
+   "after_line": 33,
+   "country": "Saudi Arabia",
+   "text": "We wrote the dictionary."
+  },
+  {
+   "after_line": 33,
+   "country": "Egypt",
+   "text": "We have the movies."
+  },
+  {
+   "after_line": 39,
+   "country": "Switzerland",
+   "text": "We remain neutral."
+  },
+  {
+   "after_line": 45,
+   "country": "UK",
+   "text": "Right. Tea, everyone?"
+  },
+  {
+   "after_line": 45,
+   "country": "USA",
+   "text": "Absolutely not."
+  },
+  {
+   "after_line": 51,
+   "country": "Angeln",
+   "text": "...Hello?"
+  },
+  {
+   "after_line": 51,
+   "country": "Denmark",
+   "text": "Technically, that was our land for centuries."
+  },
+  {
+   "after_line": 58,
+   "country": "Vatican",
+   "text": "Amen."
+  }
+ ]
+}
