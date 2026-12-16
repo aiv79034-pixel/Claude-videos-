@@ -129,7 +129,7 @@ def area_table(codes, step=0.5, maxkm=400):
     return out
 
 
-def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs'):
+def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs', match_gibs=False):
     os.makedirs(outdir, exist_ok=True)
     rgb = tiles.equirect_eox(lon0, lon1, lat0, lat1, z) if source == 'eox' else tiles.equirect(lon0, lon1, lat0, lat1, z)
     h, w = rgb.shape[:2]
@@ -142,6 +142,14 @@ def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs'):
     land = np.clip(grid.mask(geo.land_polys()) - grid.mask(lakes), 0, 1)
     kx, _ = grid.km_per_px()
     g = grade.grade_natural(rgb) if source == 'eox' else grade.grade(rgb, land, px_scale=max(0.5, min(2.0, 1.0 / max(kx, 0.25))))
+    if source == 'eox' and match_gibs:   # low-frequency colour transfer onto the GIBS grade, keeps EOX detail; seams vanish
+        from PIL import ImageFilter
+        ref = tiles.equirect(lon0, lon1, lat0, lat1, min(7, z))
+        ref = grade.grade(ref, np.asarray(Image.fromarray((land * 255).astype(np.uint8)).resize((ref.shape[1], ref.shape[0]))) / 255.0, px_scale=1.0)
+        ref = np.asarray(Image.fromarray(ref).resize((W, H), Image.BICUBIC)).astype(np.float32)
+        rad = max(6, W // 60)
+        blur = lambda a: np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(rad))).astype(np.float32)
+        g = np.clip(g.astype(np.float32) - blur(g.astype(np.float32)) + blur(ref), 0, 255).astype(np.uint8)
     Image.fromarray(g).save(os.path.join(outdir, name + '.jpg'), quality=94)
     ov = _overlay(grid, land)
     Image.fromarray(ov, 'RGBA').save(os.path.join(outdir, name + '_ov.png'), compress_level=3)
@@ -218,7 +226,7 @@ def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), a
     for r in regions:
         if isinstance(r, dict):   # {"name","bbox":[lon0,lon1,lat0,lat1],"z","source":"gibs|eox","areas":[...]}
             codes = r.get('areas', [])
-            man['regions'].append(bake(outdir, r['name'], *r['bbox'], r['z'], source=r.get('source', 'gibs')))
+            man['regions'].append(bake(outdir, r['name'], *r['bbox'], r['z'], source=r.get('source', 'gibs'), match_gibs=r.get('match_gibs', False)))
         else:
             r = list(r); codes = r[6] if len(r) > 6 else []
             man['regions'].append(bake(outdir, *r[:6]))
