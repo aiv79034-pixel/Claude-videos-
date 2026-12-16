@@ -1,0 +1,24 @@
+{"project": "langworld",
+ "custom": [
+  {"code": "CH_DE", "within": "CHE", "poly": [[5.8,45.7],[10.6,45.7],[10.6,47.9],[5.8,47.9],[5.8,45.7]]},
+  {"code": "CH_FR", "admin1": {"adm0": "CHE", "field": "name", "values": ["Genève", "Vaud", "Neuchâtel", "Jura", "Fribourg", "Valais"]}},
+  {"code": "CH_IT", "admin1": {"adm0": "CHE", "field": "name", "values": ["Ticino"]}},
+  {"code": "CH_RM", "within": "CHE", "poly": [[9.75,46.38],[10.35,46.6],[10.48,46.84],[10.2,46.88],[9.85,46.62],[9.6,46.48],[9.75,46.38]]},
+  {"code": "CH_RM2", "within": "CHE", "poly": [[8.66,46.6],[9.05,46.66],[9.33,46.78],[9.28,46.87],[8.95,46.78],[8.66,46.68],[8.66,46.6]]},
+  {"code": "WALLONIA", "admin1": {"adm0": "BEL", "field": "region", "values": ["Walloon"]}},
+  {"code": "QUEBEC", "admin1": {"adm0": "CAN", "field": "name", "values": ["Québec"]}},
+  {"code": "ANGELN", "within": "DEU", "land_only": true, "poly": [[9.42,54.56],[9.9,54.62],[10.05,54.72],[9.95,54.82],[9.6,54.84],[9.45,54.72],[9.42,54.56]]}
+ ],
+ "regions": [
+  {"name": "iberia",   "bbox": [-11, 6, 35, 45],      "z": 6},
+  {"name": "westeu",   "bbox": [-11, 20, 40, 58],     "z": 6},
+  {"name": "latam",    "bbox": [-120, -30, -57, 33],  "z": 5},
+  {"name": "africa",   "bbox": [-20, 55, -36, 38],    "z": 5},
+  {"name": "mideast",  "bbox": [-18, 62, 10, 40],     "z": 5},
+  {"name": "swiss",    "bbox": [5.6, 10.8, 45.6, 48.0], "z": 7},
+  {"name": "romansh",  "bbox": [8.5, 10.6, 46.3, 47.0], "z": 11, "source": "eox", "match_gibs": true},
+  {"name": "northsea", "bbox": [-6, 14, 50, 58],      "z": 7},
+  {"name": "angeln",   "bbox": [9.3, 10.2, 54.45, 54.95], "z": 12, "source": "eox", "match_gibs": true},
+  {"name": "rome",     "bbox": [12.25, 12.7, 41.75, 42.05], "z": 13, "source": "eox", "match_gibs": true},
+  {"name": "vatican",  "bbox": [12.44, 12.465, 41.897, 41.909], "z": 16, "source": "eox", "match_gibs": true}
+ ]}

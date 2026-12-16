@@ -112,6 +112,26 @@
    "license": "CC BY 4.0",
    "attribution": "required if used",
    "commercial": true
+  },
+  {
+   "name": "Marty Gots a Plan",
+   "file": "assets/music/Marty_Gots_a_Plan.mp3",
+   "use": "langworld bed (assets/music/langworld_bed.mp3 = crossfade of both)",
+   "creator": "Kevin MacLeod",
+   "source": "https://incompetech.com/music/royalty-free/",
+   "license": "Creative Commons Attribution 4.0",
+   "attribution": "REQUIRED in description: \"Marty Gots a Plan\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/",
+   "commercial": true
+  },
+  {
+   "name": "Jaunty Gumption",
+   "file": "assets/music/Jaunty_Gumption.mp3",
+   "use": "langworld bed (assets/music/langworld_bed.mp3 = crossfade of both)",
+   "creator": "Kevin MacLeod",
+   "source": "https://incompetech.com/music/royalty-free/",
+   "license": "Creative Commons Attribution 4.0",
+   "attribution": "REQUIRED in description: \"Jaunty Gumption\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/",
+   "commercial": true
   }
  ],
  "sfx": [
