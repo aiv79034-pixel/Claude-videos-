@@ -1,0 +1,10 @@
+{"project": "moonlaunch",
+ "shapes": ["TUR", "AZE", "TKM", "DZA", "LBY", "MYS", "SGP", "NPL", "JPN", "PAK", "UZB", "MNG", "LAO", "TUN", "MRT", "MDV", "COM", "PLW"],
+ "regions": [
+  {"name": "turkey",  "bbox": [24, 46, 33, 44],   "z": 6},
+  {"name": "caspian", "bbox": [42, 64, 34, 48],   "z": 6},
+  {"name": "africa",  "bbox": [-20, 52, -36, 38], "z": 5},
+  {"name": "seasia",  "bbox": [97, 121, -2, 9],   "z": 6},
+  {"name": "himal",   "bbox": [78, 92, 24, 33],   "z": 6},
+  {"name": "japan",   "bbox": [127, 148, 28, 46], "z": 6}
+ ]}

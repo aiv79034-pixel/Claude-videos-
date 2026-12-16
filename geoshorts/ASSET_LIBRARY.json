@@ -234,6 +234,13 @@
    "license": "Public domain (PD-Art, PD-old-100)",
    "author": "Sofonisba Anguissola, 1565, Museo del Prado",
    "note": "head-and-shoulders crop 3:4"
+  },
+  {
+   "file": "assets/props/moon_lroc.png",
+   "source": "https://svs.gsfc.nasa.gov/4720 (CGI Moon Kit, lroc_color_poles_1k.jpg)",
+   "license": "Public domain (NASA)",
+   "author": "NASA's Scientific Visualization Studio / LRO LROC",
+   "note": "texture projected onto a lit disc"
   }
  ],
  "user_supplied": [
