@@ -13,6 +13,7 @@ import { buildStreet } from './world/street.js';
 import { load } from './world/kit.js';
 import { MocapLib, Actor, RIG_MIXAMO, RIG_RENDERPEOPLE } from './anim/mocap.js';
 import { Story } from './story.js';
+import { Coffee } from './coffee.js';
 import { GradeShader } from './post/grade.js';
 import { loadFonts, drawOverlay } from './brand.js';
 
@@ -49,7 +50,7 @@ async function init() {
   const xander = new Actor(lib, xg.scene, RIG_MIXAMO(), { height: 1.84, name: 'xander' });
   const eric = new Actor(lib, eg.scene, RIG_RENDERPEOPLE(), { height: 1.8, name: 'eric' });
   scene.add(xander.root, eric.root);
-  window.story = new Story({ scene, camera, renderer, lobby, street, xander, eric, gtao, bloom, grade, env });
+  window.story = new (q.get('story') === 'coffee' ? Coffee : Story)({ scene, camera, renderer, lobby, street, xander, eric, gtao, bloom, grade, env });
   window.ready = true;
 }
 

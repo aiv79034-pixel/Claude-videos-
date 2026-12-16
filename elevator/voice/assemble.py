@@ -4,10 +4,10 @@ import sys, os, json, re, numpy as np, soundfile as sf, subprocess, tempfile
 from faster_whisper import WhisperModel
 TK, OUT = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
-lines = [l.strip() for l in open(f'{HERE}/script.txt') if l.strip()]
+lines = [l.strip() for l in open(os.environ.get('SCRIPT', f'{HERE}/script.txt')) if l.strip()]
 # pause AFTER each line (s); lead-in before line 0
-LEAD = 0.35
-GAP = [0.45, 0.55, 0.45, 0.5, 0.35, 0.45, 0.6, 0.35, 0.35, 0.6, 0.45, 0.3, 0.9, 0.5, 1.6]
+LEAD = float(os.environ.get('LEAD', 0.35))
+GAP = [float(g) for g in os.environ['GAPS'].split(',')] if os.environ.get('GAPS') else [0.45, 0.55, 0.45, 0.5, 0.35, 0.45, 0.6, 0.35, 0.35, 0.6, 0.45, 0.3, 0.9, 0.5, 1.6]
 SR = 48000
 def rd(f):
     with tempfile.TemporaryDirectory() as td:

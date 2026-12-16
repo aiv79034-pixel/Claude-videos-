@@ -209,7 +209,7 @@ export class Story {
     camera.position.copy(c.p).add(V(sh[0], sh[1], 0)); camera.lookAt(c.l); camera.rotateZ(sh[2]);
     camera.fov = c.fov; camera.updateProjectionMatrix();
     // key light follows the subject
-    const subj = shot === this.shots[3] || old ? E.wpos('head') : X.wpos('head');
+    const subj = shot.subj === 'eric' || (shot.subj === undefined && shot === this.shots[3]) || old ? E.wpos('head') : X.wpos('head');
     { // key from the camera side, 40 deg off axis and above, so faces toward camera are softly lit
       const d = camera.position.clone().sub(subj); d.y = 0; d.normalize().applyAxisAngle(V(0, 1, 0), 0.7);
       this.key.position.set(subj.x + d.x * 2.2, Math.min(3.1, subj.y + 1.7), subj.z + d.z * 2.2); this.key.target.position.set(subj.x, subj.y - 0.3, subj.z); this.key.intensity = old ? 6 : 12; }
@@ -221,7 +221,7 @@ export class Story {
     grade.uniforms.fade.value = fade;
     grade.uniforms.warm.value = old ? -0.01 : 0.03; grade.uniforms.sat.value = old ? 0.75 : shot.set === 'street' ? 1.1 : 1.05;
     grade.uniforms.vig.value = old ? 0.5 : 0.32;
-    this.overlay = { wm: 1 - fade, end: ss(29.95, 30.55, t) };
+    this.overlay = { wm: 1 - fade, end: this.endCard ? this.endCard(t) : ss(29.95, 30.55, t) };
   }
 
   ericFace(t) {

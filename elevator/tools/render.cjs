@@ -9,7 +9,7 @@ const [mode, a, b, c, w, h] = process.argv.slice(2);
   const p = await br.newPage(); p.on('console', (m) => { const s = m.text(); if (!s.includes('GL Driver') && !s.includes('GPU stall')) console.log('[page]', s.slice(0, 500)); });
   const W = mode === 'stills' ? (c && w ? +w : 540) : (w ? +w : 1080), H = mode === 'stills' ? (h ? +h : 960) : (h ? +h : 1920);
   const WW = mode === 'stills' ? (w ? +w : 540) : W, HH = mode === 'stills' ? (h ? +h : 960) : H;
-  await p.goto(`http://localhost:${srv.address().port}/index.html?w=${WW}&h=${HH}`);
+  await p.goto(`http://localhost:${srv.address().port}/index.html?w=${WW}&h=${HH}&story=${process.env.STORY || ''}`);
   await p.waitForFunction(() => window.ready, null, { timeout: 600000 });
   const shot = async (t) => { const u = await p.evaluate((t) => window.renderAt(t), t); return Buffer.from(u.split(',')[1], 'base64'); };
   if (mode === 'stills') {

@@ -6,7 +6,7 @@ from chatterbox.tts import ChatterboxTTS
 KIT, OUT, SEED = sys.argv[1], sys.argv[2], int(sys.argv[3])
 CFG = json.load(open(os.path.join(KIT, 'narrator.json')))
 HERE = os.path.dirname(os.path.abspath(__file__))
-lines = [l.strip() for l in open(f'{HERE}/script.txt') if l.strip()]
+lines = [l.strip() for l in open(os.environ.get('SCRIPT', f'{HERE}/script.txt')) if l.strip()]
 os.makedirs(OUT, exist_ok=True)
 torch.manual_seed(SEED)
 model = ChatterboxTTS.from_pretrained(device='cpu')
