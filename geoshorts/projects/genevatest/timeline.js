@@ -15,18 +15,18 @@ export async function build(api) {
   const FL = await api.flags(['X-HATCH-BLUE', 'CH', 'FR']);
   const G = [6.14, 46.2], VAUD = [6.2, 46.33], BERN = [7.45, 46.95];
   const cam = api.camera([
-    { t: 0, lon: 6.13, lat: 46.17, span: 62, tilt: 40, roll: -6, drift: { zoom: 5, pan: [0.004, 0.001] } },
-    { from: T.geneva - 0.1, t: T.geneva + 1.0, lon: G[0], lat: G[1] - 0.03, span: 48, tilt: 34, roll: 0, ease: CEASE.punch, path: 'direct', drift: { zoom: 4.5, pan: [0.006, 0] } },
-    { from: T.but - 0.1, t: T.map + 0.9, lon: 6.25, lat: 46.22, span: 240, tilt: 22, roll: 5, ease: CEASE.cine, path: 'direct', drift: { zoom: -4, pan: [0.01, 0] } },
-    { from: T.hundred - 0.15, t: T.hundred + 1.0, lon: 6.08, lat: 46.18, span: 95, tilt: 30, roll: -3, ease: CEASE.cine, path: 'direct', drift: { zoom: 4.5 } },
-    { from: T.less - 0.1, t: T.less + 1.0, lon: VAUD[0], lat: VAUD[1] - 0.02, span: 42, tilt: 38, roll: 4, ease: CEASE.punch, path: 'direct', drift: { zoom: 5 } },
-    { from: T.so - 0.15, t: T.so + 1.2, lon: 6.6, lat: 46.4, span: 520, tilt: 18, roll: -4, ease: CEASE.glide, path: 'direct', drift: { zoom: -4 } },
+    { t: 0, lon: 6.13, lat: 46.17, span: 62, tilt: 40, roll: -6, drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.geneva - 0.1, t: T.geneva + 1.0, lon: G[0], lat: G[1] - 0.03, span: 48, tilt: 34, roll: 0, ease: CEASE.punch, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.but - 0.1, t: T.map + 0.9, lon: 6.25, lat: 46.22, span: 240, tilt: 22, roll: 5, ease: CEASE.cine, path: 'direct', drift: { zoom: -9.0, pan: [0.012, 0.004] } },
+    { from: T.hundred - 0.15, t: T.hundred + 1.0, lon: 6.08, lat: 46.18, span: 95, tilt: 30, roll: -3, ease: CEASE.cine, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.less - 0.1, t: T.less + 1.0, lon: VAUD[0], lat: VAUD[1] - 0.02, span: 42, tilt: 38, roll: 4, ease: CEASE.punch, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.so - 0.15, t: T.so + 1.2, lon: 6.6, lat: 46.4, span: 520, tilt: 18, roll: -4, ease: CEASE.glide, path: 'direct', drift: { zoom: -9.0, pan: [0.012, 0.004] } },
     // under the clouds: the old republic, close-up again
-    { from: T.centuries + 0.1, t: T.centuries + 0.8, lon: G[0], lat: G[1] - 0.03, span: 160, tilt: 28, roll: 0, ease: CEASE.inout, path: 'direct', drift: { zoom: 4 } },
-    { from: T.then - 0.1, t: T.napoleon + 0.3, lon: 5.92, lat: 46.12, span: 300, tilt: 24, roll: -5, ease: CEASE.cine, path: 'direct', drift: { zoom: 4, pan: [0.03, 0] } },
-    { from: T.ran - 0.2, t: T.swiss2 + 0.6, lon: 6.85, lat: 46.55, span: 330, tilt: 22, roll: 4, ease: CEASE.cine, path: 'direct', drift: { zoom: 4, pan: [0.02, 0] } },
-    { from: T.which - 0.1, t: T.which + 1.6, lon: 6.3, lat: 46.3, span: 520, tilt: 16, roll: 0, ease: CEASE.glide, path: 'direct', drift: { zoom: 4 } },
-    { from: T.wrapped - 0.1, t: T.wrapped + 1.0, lon: G[0], lat: G[1] - 0.02, span: 130, tilt: 30, roll: -3, ease: CEASE.punch, path: 'direct', drift: { zoom: 4.5 } },
+    { from: T.centuries + 0.1, t: T.centuries + 0.8, lon: G[0], lat: G[1] - 0.03, span: 160, tilt: 28, roll: 0, ease: CEASE.inout, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.then - 0.1, t: T.napoleon + 0.3, lon: 5.92, lat: 46.12, span: 300, tilt: 24, roll: -5, ease: CEASE.cine, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.ran - 0.2, t: T.swiss2 + 0.6, lon: 6.85, lat: 46.55, span: 330, tilt: 22, roll: 4, ease: CEASE.cine, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.which - 0.1, t: T.which + 1.6, lon: 6.3, lat: 46.3, span: 520, tilt: 16, roll: 0, ease: CEASE.glide, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
+    { from: T.wrapped - 0.1, t: T.wrapped + 1.0, lon: G[0], lat: G[1] - 0.02, span: 130, tilt: 30, roll: -3, ease: CEASE.punch, path: 'direct', drift: { zoom: 9.0, pan: [0.012, 0.004] } },
   ]);
   const captions = new CineCaptions(chunkWords(words, 3));
   const CL = { t0: T.centuries - 0.45, tc: T.centuries + 0.1, t1: T.geneva2 + 0.05, t2: T.republic + 0.3 };
