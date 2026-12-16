@@ -30,6 +30,10 @@ P = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(P, 'voice.json'))) if os.path.exists(os.path.join(P, 'voice.json')) else {}
 POST_ONLY = '--post-only' in sys.argv
+RESPELL = cfg.get('respell', {})   # pronunciation help, synth text only (captions keep the real spelling)
+def SAY(x):
+    for k, v in RESPELL.items(): x = x.replace(k, v)
+    return x
 NV = json.load(open(os.path.join(ROOT, 'assets/voice/narrator.json')))
 SPEAKERS = {'Narrator': 0.0, 'USA': 3.0, 'England': 2.0, 'Ireland': 4.0, 'Spain': 1.5, 'Portugal': -1.5,
             'Germany': -2.5, 'Scotland': -3.0, 'Russia': -4.0, 'France': 2.5, 'Italy': 1.0, 'China': -2.0, 'Japan': 3.5}
@@ -170,13 +174,13 @@ def main():
             torch.manual_seed(seed + 97 * take)
             if pl['engine'] == 'main':
                 m = get('main')
-                wav = m.generate(pl['text'], exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
+                wav = m.generate(SAY(pl['text']), exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
             elif pl['engine'] == 'mtl':
                 m = get('mtl')
-                wav = m.generate(pl['text'], language_id=pl['lang'], audio_prompt_path=ref, exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
+                wav = m.generate(SAY(pl['text']), language_id=pl['lang'], audio_prompt_path=ref, exaggeration=pl['exaggeration'], cfg_weight=NV['cfg_weight'], temperature=NV.get('temperature', 0.8))
             else:
                 m = get('turbo')
-                wav = m.generate(pl['text'], temperature=0.8).squeeze(0).numpy()
+                wav = m.generate(SAY(pl['text']), temperature=0.8).squeeze(0).numpy()
                 # pull the Turbo timbre back onto the narrator (voice conversion keeps the gasp/laugh/sigh delivery)
                 import soundfile as _sf
                 with tempfile.TemporaryDirectory() as td:
