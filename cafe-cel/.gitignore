@@ -1,0 +1,5 @@
+blender/render_tripo/
+blender/base_anim/
+blender/__pycache__/
+*.log
+video/*.mp4
