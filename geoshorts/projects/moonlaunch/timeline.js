@@ -194,7 +194,12 @@ export async function build(api) {
     const nB = size > W * 0.12 ? 4 : 3, bw = Math.min(W * 0.013, Math.max(W * 0.006, size * 0.045)), bh = bw * 5.2, th = Math.max(3, size * 0.05);
     const ign = clamp((t - l.t0) / Math.max(0.1, l.tl - l.t0));     // engines spool up during the shake
     const xs = Array.from({ length: nB }, (_, i) => x0 + (x1 - x0) * (0.18 + 0.64 * i / (nB - 1)));
-    const nozzles = xs.map((x, i) => [x, y1 + th + bh * 0.45 + (i % 2) * bw * 0.5]);
+    const bottomAt = (x) => {   // lowest point of the outline on the vertical line through x (scanline), main ring only
+      let main = rings[0], best = 0; for (const r of rings) { let a2 = 0; for (let i = 0; i < r.length; i++) { const [ax, ay] = r[i], [bx, by] = r[(i + 1) % r.length]; a2 += ax * by - bx * ay; } if (Math.abs(a2) > best) { best = Math.abs(a2); main = r; } }
+      let yb = -1e9; for (let i = 0; i < main.length; i++) { const [ax, ay] = main[i], [bx, by] = main[(i + 1) % main.length];
+        if ((ax - x) * (bx - x) <= 0 && ax !== bx) { const yy = ay + (by - ay) * (x - ax) / (bx - ax); yb = Math.max(yb, yy); } }
+      return yb > -1e9 ? yb : y1; };
+    const nozzles = xs.map((x, i) => [x, bottomAt(x) + th * 0.6 + bh * 0.75 + (i % 2) * bw * 0.3]);
     ctx.save(); ctx.globalAlpha = a; smokeTrail(ctx, l, k, t, cx, cy, size, nozzles); ctx.restore();
     ctx.save(); ctx.globalAlpha = a;
     ctx.translate(tx, ty); ctx.rotate(rot); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
