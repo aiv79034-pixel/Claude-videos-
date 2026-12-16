@@ -20,5 +20,5 @@
   {"name": "northsea", "bbox": [-6, 14, 50, 58],      "z": 7},
   {"name": "angeln",   "bbox": [9.3, 10.2, 54.45, 54.95], "z": 12, "source": "eox", "match_gibs": true},
   {"name": "rome",     "bbox": [12.25, 12.7, 41.75, 42.05], "z": 13, "source": "eox", "match_gibs": true},
-  {"name": "vatican",  "bbox": [12.44, 12.465, 41.897, 41.909], "z": 16, "source": "eox", "match_gibs": true}
+  {"name": "vatican",  "bbox": [12.425, 12.485, 41.888, 41.918], "z": 16, "source": "eox", "match_gibs": true}
  ]}

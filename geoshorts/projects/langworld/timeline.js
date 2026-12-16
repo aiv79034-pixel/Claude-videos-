@@ -9,7 +9,7 @@ export async function build(api) {
   const get = async (f, d = null) => { try { const r = await fetch(PR + f); return r.ok ? await r.json() : d; } catch (e) { return d; } };
   const words = await get('audio/script_words.json'), caps = await get('audio/captions.json'), lines = await get('audio/lines.json');
   const RT = (await get('audio/reactions_timed.json', [])) || [];
-  const AREA = await get('areas.json'), BL = await get('blocs.json');
+  const AREA = await get('areas.json'), BL = await get('blocs.json'), BBX = await get('bbox.json');
   // ---- phrase finder: first occurrence of a word sequence (after an optional time) ----
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const WN = words.map((w) => norm(w.w));
@@ -46,11 +46,14 @@ export async function build(api) {
   const IMG = {}; for (const c of ['pt', 'br', 'es', 'mx', 'fr', 'cd', 'eg', 'sa', 'ch', 'gb', 'us', 'dk', 'va', 'ru', 'x-angeln']) IMG[c] = await api.image(`/assets/flags/${c}.png`);
   const LOOK = { alpha: 0.86, wave: 1.6, terrain: 0.32 };
   const WORLD = [-180, 180, -60, 75];
+  const BB = (c) => (c === 'CH_DE' ? BBX.CHE : BBX[c]) || WORLD;   // each country gets its own flag, fitted to its mainland
   const BLOC = { POR: BL.POR, ESP: BL.ESP, FRA: [...BL.FRA, 'QUEBEC', 'WALLONIA', 'CH_FR'], RUS: BL.RUS, ARA: BL.ARA, ENG: BL.ENG.filter((c) => c !== 'SSD'), CAN: ['CAN'] };
   const SEED = { PRT: [-8.5, 39.6], ESP: [-3.7, 40.4], FRA: [2.3, 46.8], RUS: [37.6, 55.7], SAU: [45, 24], GBR: [-1.5, 52.5], ANG: [9.75, 54.7], VAT: [12.45, 41.9] };
 
   // ---------------- camera (16:9; globe = radius fraction) ----------------
-  const cam = api.camera([
+  const pt1 = R('Portugal', 1), br = R('Brazil'), pt2 = R('Portugal', 2), es = R('Spain'), mx = R('Mexico'), cd = R('DR Congo');
+  const eg1 = R('Egypt', 1), sa = R('Saudi Arabia'), eg2 = R('Egypt', 2), ch = R('Switzerland'), uk = R('UK'), us = R('USA'), an = R('Angeln'), dk = R('Denmark'), va = R('Vatican');
+  const KEYS = [
     { t: 0, lon: -15, lat: 22, globe: 0.22, tilt: 0, drift: { pan: [2.5, 0] } },
     { from: T.every - 0.2, t: T.every + 1.5, lon: 0, lat: 25, globe: 0.245, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
     // Portugal
@@ -82,17 +85,24 @@ export async function build(api) {
     { from: T.angeln - 0.2, t: T.angeln + 1.2, lon: 9.72, lat: 54.62, span: 45, tilt: 34, ease: 'dive', drift: { zoom: 2 } },
     { from: T.at1202 - 0.1, t: T.at1202 + 1.6, lon: -40, lat: 25, globe: 0.255, ease: 'ref', rho: 1.4, drift: { pan: [2, 0] } },
     // Vatican
-    { from: T.exactly - 0.1, t: T.vatican + 0.4, lon: 12.454, lat: 41.9025, span: 2.2, tilt: 34, ease: 'dive', drift: { zoom: 2 } },
+    { from: T.latin - 0.1, t: T.latin + 1.3, lon: 6, lat: 43, span: 3600, tilt: 16, ease: 'ref', rho: 1.3, drift: { zoom: 1.5 } },
+    { from: T.exactly - 0.1, t: T.exactly + 1.4, lon: 12.47, lat: 41.9, span: 60, tilt: 26, ease: 'dive', drift: { zoom: 2 } },
+    { from: T.vatican - 0.15, t: T.vatican + 0.8, lon: 12.454, lat: 41.9025, span: 2.8, tilt: 34, ease: 'dive', drift: { zoom: 2 } },
     { from: T.by1203 - 0.1, t: T.by1203 + 1.8, lon: -20, lat: 10, globe: 0.255, ease: 'ref', rho: 1.4, drift: { pan: [2, 0] } },
     { from: T.bed - 0.3, t: END, lon: -10, lat: 15, globe: 0.22, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
-  ]);
+  ];
+  // frame every voiced exchange so both speakers are on screen
+  if (pt1) KEYS.push({ from: pt1.t0 - 0.5, t: pt1.t0 + 0.3, lon: -28, lat: 12, globe: 0.25, ease: 'soft', path: 'direct', drift: { pan: [-1, 0] } });
+  if (uk) KEYS.push({ from: uk.t0 - 0.5, t: uk.t0 + 0.4, lon: -45, lat: 40, globe: 0.25, ease: 'soft', path: 'direct', drift: { pan: [-1, 0] } });
+  if (an) { KEYS.push({ from: an.t0 - 0.6, t: an.t0 + 0.4, lon: 9.6, lat: 54.9, span: 420, tilt: 26, ease: 'dive', drift: { zoom: 2 } });
+            KEYS.push({ from: T.looks - 0.1, t: T.looks + 1.2, lon: -10, lat: 35, globe: 0.25, ease: 'dive', drift: { pan: [2, 0] } }); }
+  KEYS.sort((a, b) => (a.from ?? a.t) - (b.from ?? b.t));
+  const cam = api.camera(KEYS);
 
   // ---------------- characters (voiced reactions, label above) ----------------
-  let sd = 1; const fc = (o) => new FlagChar(Object.assign({ size: 0.07, seed: sd++ }, o));
+  let sd = 1; const fc = (o) => new FlagChar(Object.assign({ size: 0.085, seed: sd++ }, o));
   const say = (r, extra = 0.4) => r ? { talk: [[r.t0, r.t1]], label: [{ t0: r.t0, t1: r.t1 + extra, text: r.text }] } : {};
   const win = (rs, pre = 0.6, post = 0.6) => { const v = rs.filter(Boolean); return v.length ? [Math.min(...v.map((r) => r.t0)) - pre, Math.max(...v.map((r) => r.t1)) + post] : [0, 0]; };
-  const pt1 = R('Portugal', 1), br = R('Brazil'), pt2 = R('Portugal', 2), es = R('Spain'), mx = R('Mexico'), cd = R('DR Congo');
-  const eg1 = R('Egypt', 1), sa = R('Saudi Arabia'), eg2 = R('Egypt', 2), ch = R('Switzerland'), uk = R('UK'), us = R('USA'), an = R('Angeln'), dk = R('Denmark'), va = R('Vatican');
   const chars = [];
   if (pt1) { const [a, b] = win([pt1, br, pt2]);
     chars.push(fc({ img: IMG.pt, lon: -9, lat: 12, t0: a, t1: b, expr: [[0, 'smug'], [br.t0, 'shocked'], [pt2.t0, 'nervous']], talk: [[pt1.t0, pt1.t1], [pt2.t0, pt2.t1]], label: [{ t0: pt1.t0, t1: pt1.t1 + 0.3, text: pt1.text }, { t0: pt2.t0, t1: pt2.t1 + 0.4, text: pt2.text }] }));
@@ -104,13 +114,13 @@ export async function build(api) {
   if (eg1) { const [a, b] = win([eg1, sa, eg2]);
     chars.push(fc({ img: IMG.eg, lon: 30, lat: 26.5, t0: a, t1: b, expr: [[0, 'angry'], [eg2.t0, 'smug']], talk: [[eg1.t0, eg1.t1], [eg2.t0, eg2.t1]], label: [{ t0: eg1.t0, t1: eg1.t1 + 0.3, text: eg1.text }, { t0: eg2.t0, t1: eg2.t1 + 0.4, text: eg2.text }] }));
     chars.push(fc({ img: IMG.sa, lon: 45, lat: 23, t0: a, t1: b, expr: [[0, 'smug']], ...say(sa) })); }
-  if (ch) { const [a, b] = win([ch], 0.8); chars.push(fc({ img: IMG.ch, lon: 9.9, lat: 46.62, t0: a, t1: b, expr: [[0, 'neutral']], ...say(ch), size: 0.075 })); }
+  if (ch) { const [a, b] = win([ch], 0.8); chars.push(fc({ img: IMG.ch, lon: 9.9, lat: 46.62, t0: a, t1: b, expr: [[0, 'neutral']], ...say(ch), size: 0.09 })); }
   if (uk) { const [a, b] = win([uk, us]);
     chars.push(fc({ img: IMG.gb, lon: -2, lat: 53, t0: a, t1: b, expr: [[0, 'happy'], [us.t0, 'shocked']], ...say(uk) }));
     chars.push(fc({ img: IMG.us, lon: -98, lat: 39, t0: a, t1: b, expr: [[0, 'angry']], ...say(us) })); }
   if (an) { const [a, b] = win([an, dk]);
-    chars.push(fc({ img: IMG['x-angeln'], lon: 9.72, lat: 54.64, t0: a, t1: b, expr: [[0, 'nervous']], ...say(an), size: 0.075 }));
-    chars.push(fc({ img: IMG.dk, lon: 9.62, lat: 54.83, t0: a, t1: b, expr: [[0, 'smug']], ...say(dk), size: 0.075 })); }
+    chars.push(fc({ img: IMG['x-angeln'], lon: 9.72, lat: 54.64, t0: a, t1: b, expr: [[0, 'nervous']], ...say(an), size: 0.09 }));
+    chars.push(fc({ img: IMG.dk, lon: 9.35, lat: 55.25, t0: a, t1: b, expr: [[0, 'smug']], ...say(dk), size: 0.09 })); }
   if (va) { const [a, b] = win([va], 0.6, 1.2); chars.push(fc({ img: IMG.va, lon: 12.45, lat: 42.2, t0: a, t1: b, expr: [[0, 'smug']], ...say(va) })); }
   const captions = new Captions(caps, { y: 0.885, size: 0.042 });
 
@@ -121,7 +131,7 @@ export async function build(api) {
     codes.forEach((c, i) => {
       const ti = t0 + i * stagger; if (t < ti || t > tOff + 0.6) return;
       let a = ramp(t, ti, 0.35); if (t > tOff) a *= 1 - ramp(t, tOff, 0.5);
-      try { st.flagFill(c, flagIdx, LOOK.alpha * a, LOOK.wave, WORLD, LOOK.terrain); st.border(c, 1); if (t < ti + 0.3) st.flash(c, 0.5 * (1 - (t - ti) / 0.3)); } catch (e) {}
+      try { st.flagFill(c, flagIdx, LOOK.alpha * a, LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1); if (t < ti + 0.3) st.flash(c, 0.5 * (1 - (t - ti) / 0.3)); } catch (e) {}
     });
   }
   // the midnight clock
@@ -134,9 +144,9 @@ export async function build(api) {
     if (t >= T.by1203) txt = '12:03';
     const flip = [T.midnight, T.by1201, T.at1200, T.owns, T.at1202, T.by1203].some((x) => t > x && t < x + 0.25);
     const x = W * 0.035, y = H * 0.06, fs = H * 0.065;
-    ctx.save(); ctx.fillStyle = 'rgba(8,12,20,0.62)'; ctx.beginPath(); ctx.roundRect(x, y, fs * 3.9, fs * 1.45, fs * 0.25); ctx.fill();
+    ctx.save(); ctx.fillStyle = 'rgba(8,12,20,0.62)'; ctx.beginPath(); ctx.roundRect(x, y, fs * 4.05, fs * 1.45, fs * 0.25); ctx.fill();
     ctx.font = `${fs}px Archivo`; ctx.textBaseline = 'middle'; ctx.fillStyle = flip ? '#ffe14a' : '#ff5a4a'; ctx.shadowColor = flip ? '#ffd000' : '#ff2a2a'; ctx.shadowBlur = fs * 0.35;
-    ctx.fillText(txt, x + fs * 0.3, y + fs * 0.75); ctx.shadowBlur = 0; ctx.font = `700 ${fs * 0.38}px Roboto`; ctx.fillStyle = '#ffffff'; ctx.fillText(pm, x + fs * 3.15, y + fs * 0.8);
+    ctx.fillText(txt, x + fs * 0.3, y + fs * 0.75); ctx.shadowBlur = 0; ctx.font = `700 ${fs * 0.38}px Roboto`; ctx.fillStyle = '#ffffff'; ctx.fillText(pm, x + fs * 3.3, y + fs * 0.8);
     ctx.restore();
   }
   // leaderboard: biggest "countries" (km2), updates as blocs form
@@ -160,7 +170,7 @@ export async function build(api) {
   function leaderboard(ctx, t) {
     const win = LBSHOW.find(([a, b]) => t > a && t < b + 0.4); if (!win) return;
     const a = clamp((t - win[0]) / 0.3) * (t > win[1] ? 1 - clamp((t - win[1]) / 0.4) : 1);
-    const rows = board(t), max = rows[0].v, x0 = W * 0.71, y0 = H * 0.08, rh = H * 0.075, bw = W * 0.26;
+    const rows = board(t), max = rows[0].v, x0 = W * 0.785, y0 = H * 0.1, rh = H * 0.07, bw = W * 0.2;
     ctx.save(); ctx.globalAlpha = a;
     ctx.fillStyle = 'rgba(8,12,20,0.6)'; ctx.beginPath(); ctx.roundRect(x0 - W * 0.012, y0 - H * 0.06, bw + W * 0.024, rh * rows.length + H * 0.075, H * 0.02); ctx.fill();
     ctx.font = `700 ${H * 0.026}px Roboto`; ctx.fillStyle = '#ffe14a'; ctx.textBaseline = 'middle'; ctx.fillText('BIGGEST COUNTRIES (km²)', x0, y0 - H * 0.03);
@@ -177,12 +187,12 @@ export async function build(api) {
   function popBars(ctx, t) {   // Spain vs Mexico / Colombia / Argentina speakers
     if (t < T.numbers || t > T.spain + 60 || t > (es ? es.t0 - 0.2 : T.france)) return;
     const data = [['Mexico', 'mx', 130, T.twice], ['Colombia', null, 52, T.colombia], ['Spain', 'es', 48, T.numbers], ['Argentina', null, 46, T.argentina]];
-    const a = clamp((t - T.numbers) / 0.3), x0 = W * 0.06, y0 = H * 0.25, rh = H * 0.09, bw = W * 0.3;
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,12,20,0.6)'; ctx.beginPath(); ctx.roundRect(x0 - W * 0.012, y0 - H * 0.07, bw + W * 0.12, rh * 4 + H * 0.09, H * 0.02); ctx.fill();
-    ctx.font = `700 ${H * 0.028}px Roboto`; ctx.fillStyle = '#ffe14a'; ctx.textBaseline = 'middle'; ctx.fillText('SPANISH SPEAKERS (millions)', x0, y0 - H * 0.035);
+    const a = clamp((t - T.numbers) / 0.3), x0 = W * 0.025, y0 = H * 0.25, rh = H * 0.085, bw = W * 0.13;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,12,20,0.6)'; ctx.beginPath(); ctx.roundRect(x0 - W * 0.01, y0 - H * 0.07, bw + W * 0.1, rh * 4 + H * 0.09, H * 0.02); ctx.fill();
+    ctx.font = `700 ${H * 0.028}px Roboto`; ctx.fillStyle = '#ffe14a'; ctx.textBaseline = 'middle'; ctx.font = `700 ${H * 0.022}px Roboto`; ctx.fillText('SPANISH SPEAKERS (millions)', x0, y0 - H * 0.035);
     data.forEach(([n, f, v, t0], i) => { const k = CEASE.cine(clamp((t - t0) / 0.6)), w = bw * (v / 130) * k, y = y0 + i * rh;
-      if (k <= 0) return; ctx.fillStyle = n === 'Spain' ? '#c60b1e' : '#ffffff'; ctx.fillRect(x0 + W * 0.09, y, w, rh * 0.6);
-      ctx.fillStyle = '#fff'; ctx.font = `700 ${H * 0.026}px Roboto`; ctx.fillText(n, x0, y + rh * 0.3); ctx.fillText(Math.round(v * k), x0 + W * 0.095 + w, y + rh * 0.3); });
+      if (k <= 0) return; ctx.fillStyle = n === 'Spain' ? '#c60b1e' : '#ffffff'; ctx.fillRect(x0 + W * 0.062, y, w, rh * 0.6);
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${H * 0.024}px Roboto`; ctx.fillText(n, x0, y + rh * 0.3); ctx.fillText(Math.round(v * k), x0 + W * 0.066 + w, y + rh * 0.3); });
     ctx.restore();
   }
   function coffee(ctx, t) {    // France drops the coffee
@@ -197,7 +207,7 @@ export async function build(api) {
   function cows(ctx, camera, t) {
     if (t < T.farms - 0.1 || t > T.at1202) return;
     const pts = [[9.6, 54.62], [9.82, 54.66], [9.7, 54.72], [9.9, 54.7]];
-    pts.forEach(([lo, la], i) => { const p = api.project(camera, lo, la); if (!p[2]) return; const k = clamp((t - T.farms - i * 0.12) / 0.25), s = H * 0.05 * k;
+    pts.forEach(([lo, la], i) => { const p = api.project(camera, lo, la); if (!p[2]) return; const k = clamp((t - T.farms - i * 0.12) / 0.25), s = H * 0.075 * k;
       ctx.save(); ctx.translate(p[0], p[1]); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = s * 0.08;
       ctx.beginPath(); ctx.ellipse(0, 0, s * 0.6, s * 0.35, 0, 0, 7); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(-s * 0.15, -s * 0.05, s * 0.18, s * 0.12, 0.4, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(s * 0.25, s * 0.08, s * 0.12, s * 0.1, 0, 0, 7); ctx.fill();
@@ -229,11 +239,11 @@ export async function build(api) {
       if (t > T.by1201 && t < T.portugal - 0.3) {
         const a = Math.sin(clamp((t - T.by1201) / (T.portugal - 0.3 - T.by1201)) * Math.PI);
         for (const [codes, f] of [[BLOC.POR, FL.PT], [BLOC.ESP, FL.ES], [BLOC.FRA, FL.FR], [BLOC.ENG, FL.GB], [BLOC.ARA, FL.SA], [BLOC.RUS, FL.RU]])
-          for (const c of codes) { try { st.flagFill(c, f, 0.75 * a, LOOK.wave, WORLD, LOOK.terrain); } catch (e) {} }
+          for (const c of codes) { try { st.flagFill(c, f, 0.75 * a, LOOK.wave, BB(c), LOOK.terrain); } catch (e) {} }
       }
       const lateOff = T.by1203 + 0.2;    // Latin blocs switch to the Vatican at the end
       // Portugal
-      if (t > T.portugal) { try { st.flagFill('PRT', FL.PT, LOOK.alpha * ramp(t, T.portugal), LOOK.wave, WORLD, LOOK.terrain); st.border('PRT', 1); } catch (e) {} }
+      if (t > T.portugal) { try { st.flagFill('PRT', FL.PT, LOOK.alpha * ramp(t, T.portugal), LOOK.wave, BB('PRT'), LOOK.terrain); st.border('PRT', 1); } catch (e) {} }
       bloc(st, t, ['BRA'], FL.PT, T.owns + 0.2, 0, SEED.PRT, lateOff);
       bloc(st, t, ['AGO', 'MOZ', 'CPV', 'GNB', 'STP'], FL.PT, T.angola, 0.18, SEED.PRT, lateOff);
       bloc(st, t, ['TLS', 'MAC'], FL.PT, T.macau - 0.3, 0.2, SEED.PRT, lateOff);
@@ -252,21 +262,21 @@ export async function build(api) {
       bloc(st, t, ['RUS', 'BLR', 'KAZ', 'KGZ'], FL.RU, T.russia, 0.18, SEED.RUS);
       bloc(st, t, ['SAU', 'YEM', 'OMN', 'ARE', 'QAT', 'BHR', 'KWT', 'IRQ', 'JOR', 'SYR', 'LBN', 'PSX', 'EGY', 'SDN', 'LBY', 'TUN', 'DZA', 'MAR', 'SAH', 'MRT', 'SOM'], FL.SA, T.arabic, 0.09, SEED.SAU);
       // Switzerland splits
-      if (t > T.swiss && t < T.deNorth) { for (const c of ['CH_DE', 'CH_FR', 'CH_IT', 'CH_RM', 'CH_RM2']) try { st.flagFill(c, FL.CH, LOOK.alpha * ramp(t, T.swiss), LOOK.wave, [5.9, 10.5, 45.8, 47.8], LOOK.terrain); st.border(c, 1); } catch (e) {} }
-      if (t > T.deNorth - 0.05) { st.flagFill('CH_DE', FL.DE, LOOK.alpha, LOOK.wave, WORLD, LOOK.terrain); st.flagFill('DEU', FL.DE, LOOK.alpha * ramp(t, T.deNorth), LOOK.wave, WORLD, LOOK.terrain); st.border('CH_DE', 1); if (t < T.deNorth + 0.3) st.flash('CH_DE', 0.6); }
-      if (t > T.frWest - 0.05) { st.flagFill('CH_FR', FL.FR, LOOK.alpha, LOOK.wave, WORLD, LOOK.terrain); st.border('CH_FR', 1); if (t < T.frWest + 0.3) st.flash('CH_FR', 0.6); }
-      if (t > T.itSouth - 0.05) { st.flagFill('CH_IT', FL.IT, LOOK.alpha, LOOK.wave, WORLD, LOOK.terrain); st.flagFill('ITA', FL.IT, LOOK.alpha * ramp(t, T.itSouth), LOOK.wave, WORLD, LOOK.terrain); st.border('CH_IT', 1); if (t < T.itSouth + 0.3) st.flash('CH_IT', 0.6); }
-      if (t > T.deNorth && t < T.mainEvent) for (const c of ['CH_RM', 'CH_RM2']) { st.flagFill(c, FL.CH, LOOK.alpha, LOOK.wave, [8.6, 10.5, 46.3, 47.0], LOOK.terrain); st.border(c, 1); if (t > T.romansh && t < T.romansh + 0.6) st.flash(c, 0.4 * Math.sin((t - T.romansh) * 10)); }
+      if (t > T.swiss && t < T.deNorth) { for (const c of ['CH_DE', 'CH_FR', 'CH_IT', 'CH_RM', 'CH_RM2']) try { st.flagFill(c, FL.CH, LOOK.alpha * ramp(t, T.swiss), LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1); } catch (e) {} }
+      if (t > T.deNorth - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_DE', FL.DE, LOOK.alpha, LOOK.wave, BB('CH_DE'), LOOK.terrain); st.flagFill('DEU', FL.DE, LOOK.alpha * ramp(t, T.deNorth), LOOK.wave, BB('DEU'), LOOK.terrain); st.border('CH_DE', 1); if (t < T.deNorth + 0.3) st.flash('CH_DE', 0.6); }
+      if (t > T.frWest - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_FR', FL.FR, LOOK.alpha, LOOK.wave, BB('CH_FR'), LOOK.terrain); st.border('CH_FR', 1); if (t < T.frWest + 0.3) st.flash('CH_FR', 0.6); }
+      if (t > T.itSouth - 0.05 && t < T.mainEvent + 0.6) { st.flagFill('CH_IT', FL.IT, LOOK.alpha, LOOK.wave, BB('CH_IT'), LOOK.terrain); st.flagFill('ITA', FL.IT, LOOK.alpha * ramp(t, T.itSouth), LOOK.wave, BB('ITA'), LOOK.terrain); st.border('CH_IT', 1); if (t < T.itSouth + 0.3) st.flash('CH_IT', 0.6); }
+      if (t > T.deNorth && t < T.mainEvent) for (const c of ['CH_RM', 'CH_RM2']) { st.flagFill(c, FL.CH, LOOK.alpha, LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1); if (t > T.romansh && t < T.romansh + 0.6) st.flash(c, 0.4 * Math.sin((t - T.romansh) * 10)); }
       // English -> then Angeln takes it over
       const engF = t > T.at1202 ? FL['X-ANGELN'] : FL.GB;
-      if (t > T.english) { try { st.flagFill('GBR', engF, LOOK.alpha * ramp(t, T.english), LOOK.wave, WORLD, LOOK.terrain); st.border('GBR', 1); } catch (e) {} }
+      if (t > T.english) { try { st.flagFill('GBR', engF, LOOK.alpha * ramp(t, T.english), LOOK.wave, BB('GBR'), LOOK.terrain); st.border('GBR', 1); } catch (e) {} }
       bloc(st, t, ['USA', 'CAN', 'AUS', 'NZL', 'IRL', 'NGA', 'KEN', 'ZAF', 'GHA', 'UGA', 'ZMB', 'ZWE', 'BWA', 'NAM', 'LBR', 'SLE', 'GMB', 'MWI', 'TZA', 'JAM', 'BHS', 'GUY', 'BLZ', 'PNG'], engF, T.ukWakes + 0.4, 0.1, SEED.GBR);
-      if (t > T.angeln - 0.1) { st.flagFill('ANGELN', FL['X-ANGELN'], LOOK.alpha * ramp(t, T.angeln), LOOK.wave, [9.4, 10.1, 54.5, 54.9], LOOK.terrain); st.border('ANGELN', 1); if (t < T.angeln + 0.4) st.flash('ANGELN', 0.6); }
+      if (t > T.angeln - 0.1) { st.flagFill('ANGELN', FL['X-ANGELN'], LOOK.alpha * ramp(t, T.angeln), LOOK.wave, BB('ANGELN'), LOOK.terrain); st.border('ANGELN', 1); if (t < T.angeln + 0.4) st.flash('ANGELN', 0.6); }
       // Vatican takes all Latin lands
-      if (t > T.vatican - 0.1) { try { st.flagFill('VAT', FL.VA, LOOK.alpha, LOOK.wave, [12.445, 12.459, 41.9, 41.908], 0.2); st.border('VAT', 1); if (t < T.vatican + 0.5) st.flash('VAT', 0.8); } catch (e) {} }
+      if (t > T.vatican - 0.1) { try { st.flagFill('VAT', FL.VA, LOOK.alpha, LOOK.wave, BB('VAT'), 0.2); st.border('VAT', 1); if (t < T.vatican + 0.5) st.flash('VAT', 0.8); } catch (e) {} }
       if (t > lateOff) {
         const latin = [...BLOC.POR, ...BLOC.ESP, ...BLOC.FRA.filter((c) => c !== 'QUEBEC'), 'QUEBEC', 'ITA', 'ROU', 'MDA', 'CH_IT', 'SMR'];
-        latin.forEach((c, i) => { const ti = lateOff + 0.2 + (i % 12) * 0.08; if (t < ti) return; try { st.flagFill(c, FL.VA, LOOK.alpha * ramp(t, ti, 0.3), LOOK.wave, WORLD, LOOK.terrain); st.border(c, 1); } catch (e) {} });
+        latin.forEach((c, i) => { const ti = lateOff + 0.2 + (i % 12) * 0.08; if (t < ti) return; try { st.flagFill(c, FL.VA, LOOK.alpha * ramp(t, ti, 0.3), LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1); } catch (e) {} });
       }
       // end: everyone goes back to bed (fills fade)
       if (t > T.bed) st.params.baseBorder = 0.48;
@@ -280,11 +290,20 @@ export async function build(api) {
         L(-8.05, 38.35, '≈ 2.5 h', T.drive + 0.4, T.at1200, { size: 0.032, color: '#ffe14a' });
       }
       L(102, 24, 'MACAU', T.macau, T.four + 0.6, { size: 0.022, color: '#ffe08a' }); L(125.8, -7.5, 'EAST TIMOR', T.macau - 0.2, T.four + 0.6, { size: 0.022, color: '#ffe08a' });
-      if (t > T.drc && t < T.haiti) glowRing(ctx, camera, t, { lon: 23.6, lat: -2.8, t0: T.drc, t1: T.haiti - 0.2, r: 0.07, color: '#ffd34d' });
-      L(23.6, -9, 'DR CONGO  ~105 M people', T.drc + 0.3, T.haiti - 0.1, { size: 0.026, color: '#ffe08a' });
+      if (t > T.drc && t < T.haiti) glowRing(ctx, camera, t, { lon: 23.6, lat: -2.8, t0: T.drc, t1: T.haiti - 0.2, r: 0.045, color: '#ffb000' });
+      L(23.6, 4.5, 'DR CONGO  ~105 M people', T.drc + 0.3, T.haiti - 0.1, { size: 0.026, color: '#ffe08a' });
       L(2.3, 49.5, 'FRANCE  ~68 M', T.drc + 0.6, T.haiti - 0.1, { size: 0.026 });
       labelChip(ctx, camera, t, { text: 'Romansh', lon: 9.95, lat: 46.62, t0: T.romansh + 0.3, t1: T.mainEvent - 0.2, off: [0.06, -0.12], size: 0.026 });
-      mapTitle(ctx, camera, t, { text: 'Angeln', sub: 'Schleswig-Holstein, Germany', lon: 9.75, lat: 54.75, t0: T.angeln, t1: T.at1202, size: 0.05, rot: -4 });
+      mapTitle(ctx, camera, t, { text: 'Angeln', sub: 'Schleswig-Holstein, Germany', lon: 9.75, lat: 54.5, t0: T.angeln, t1: T.at1202, size: 0.05, rot: -4, subColor: '#ffffff' });
+      if (t > T.angles + 0.3 && t < T.angeln) {    // the Angles sail from Angeln to Britain
+        const k = CEASE.cine(clamp((t - T.angles - 0.3) / 1.6)), a = 1 - ramp(t, T.angeln - 0.3, 0.3);
+        const P = []; for (let i = 0; i <= 40 * k; i++) { const u = i / 40, lo = lerp(9.6, -0.2, u), la = lerp(54.65, 53.2, u) + Math.sin(u * Math.PI) * 1.4; const p = api.project(camera, lo, la); if (p[2]) P.push(p); }
+        if (P.length > 1) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = H * 0.007; ctx.setLineDash([H * 0.022, H * 0.014]); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = H * 0.01;
+          ctx.beginPath(); P.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke(); ctx.setLineDash([]);
+          const [x2, y2] = P[P.length - 1], [x1, y1] = P[Math.max(0, P.length - 4)], an = Math.atan2(y2 - y1, x2 - x1), h = H * 0.03;
+          ctx.beginPath(); ctx.moveTo(x2 - h * Math.cos(an - 0.5), y2 - h * Math.sin(an - 0.5)); ctx.lineTo(x2, y2); ctx.lineTo(x2 - h * Math.cos(an + 0.5), y2 - h * Math.sin(an + 0.5)); ctx.stroke(); ctx.restore(); }
+        L(9.7, 55.4, 'ANGLES', T.angles + 0.3, T.angeln - 0.2, { size: 0.02, color: '#ffe08a' });
+      }
       cows(ctx, camera, t);
       if (t > T.exactly && t < T.by1203) labelChip(ctx, camera, t, { text: 'Vatican City · 0.49 km²', lon: 12.4534, lat: 41.9029, t0: T.vatican, t1: T.by1203 - 0.1, off: [0.08, -0.14], size: 0.028 });
       for (const c of chars) c.draw(ctx, t, camera);
@@ -299,7 +318,7 @@ export async function build(api) {
       yearStamp(ctx, t, W, H, { text: '1550', t0: T.y1550 - 0.1, t1: T.numbers - 0.2, y: 0.32, size: 0.13, color: '#f4ead8' });
       popBars(ctx, t);
       coffee(ctx, t);
-      glowWord(ctx, t, W, H, { text: 'EMPIRE RESTORED', t0: T.decades - 0.05, t1: T.problem - 0.3, y: 0.22, size: 0.055, tilt: -4, glow: '#2f6bff' });
+      glowWord(ctx, t, W, H, { text: 'EMPIRE RESTORED', t0: T.decades - 0.05, t1: (uk ? uk.t0 : T.problem) - 0.3, y: 0.22, size: 0.055, tilt: -4, glow: '#2f6bff' });
       glowWord(ctx, t, W, H, { text: 'LATIN', t0: T.latin + 0.15, t1: T.exactly - 0.2, y: 0.3, size: 0.12, tilt: 4, glow: '#ffbf2a' });
       captions.draw(ctx, t, W, H);
     },
