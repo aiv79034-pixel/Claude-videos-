@@ -6,6 +6,7 @@ import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 export const INK = {
   res: new THREE.Vector2(1080, 1920),
   scale: 1, // resolution scale (pixel params scale with height/1920)
+  enabled: false, // realistic-actor look (like the comedy references): no ink lines
 };
 
 const hullCache = new WeakMap();
@@ -54,6 +55,7 @@ export function inkMaterial(px = 4.5, color = 0x0b0708) {
 
 // Add an ink hull to a mesh (or every mesh in a group). opts.px line width at 1080x1920.
 export function ink(obj, px = 4.5, color) {
+  if (!INK.enabled) return obj;
   obj.traverse((o) => {
     if (!o.isMesh || o.userData.noInk || o.userData.isHull) return;
     const hull = new THREE.Mesh(hullGeometry(o.geometry), inkMaterial(px, color));

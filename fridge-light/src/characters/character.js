@@ -46,8 +46,31 @@ export class Character {
     (parent || this.root).add(g); this.j[name] = g; g.userData.rest = g.position.clone(); return g;
   }
 
+  // invisible puppet with another body's proportions (the skinned actor copies its joints)
+  buildPuppet(P) {
+    this.hipH = P.hipH;
+    const hips = this.joint('hips', null, 0, P.hipH, 0);
+    const spine = this.joint('spine', hips, 0, P.spine, 0);
+    const chest = this.joint('chest', spine, 0, P.chest, 0);
+    const neck = this.joint('neck', chest, 0, P.neck, 0);
+    this.joint('head', neck, ...P.head);
+    for (const s of [1, -1]) {
+      const L = s > 0 ? 'L' : 'R';
+      const sh = this.joint('sh' + L, chest, P.sh[0] * s, P.sh[1], P.sh[2]);
+      const el = this.joint('el' + L, sh, 0, -P.upper, 0);
+      this.joint('wr' + L, el, 0, -P.fore, 0);
+      const hp = this.joint('hip' + L, hips, P.hip * s, 0, 0);
+      const kn = this.joint('kn' + L, hp, 0, -P.thigh, 0);
+      this.joint('an' + L, kn, 0, -P.shin, 0);
+    }
+    this.lens = { upper: P.upper, fore: P.fore, thigh: P.thigh, shin: P.shin };
+    this.eyes = []; this.mats = {}; this.acc = {};
+  }
+
   build() {
     const o = this.o;
+    if (o.puppet) return this.buildPuppet(o.puppet);
+    this.hipH = 0.6;
     const stripes = new THREE.MeshStandardMaterial({ map: stripeTex(true), roughness: 0.85 });
     const legStr = new THREE.MeshStandardMaterial({ map: stripeTex(true), roughness: 0.88 });
     const skinM = skin(o.skin);
@@ -194,7 +217,7 @@ export class Character {
       this.j[n].rotation.set(v[0], v[1], v[2], 'YXZ');
     }
     const hp = p.hipOffset || [0, 0, 0];
-    this.j.hips.position.set(hp[0], 0.6 + hp[1], hp[2]);
+    this.j.hips.position.set(hp[0], this.hipH + hp[1], hp[2]);
     Object.assign(this.face, p.face || {});
     this.root.updateMatrixWorld(true);
     if (p.ik) for (const [limb, target, pole, w = 1] of p.ik) if (w > 0.001) this.ik(limb, target, pole, w);
@@ -216,6 +239,7 @@ export class Character {
   }
 
   updateMouth() {
+    if (this.o.puppet) return;
     const f = this.face, w = 0.055 * f.mouthW;
     if (this.mouthLine) { this.mouthGroup.remove(this.mouthLine); this.mouthLine.geometry.dispose(); }
     const s = f.smile;

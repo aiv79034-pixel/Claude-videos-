@@ -60,10 +60,10 @@ export class Story {
     this.w = w; this.duration = DURATION; this.T = T; this.A = A;
     const { scene, pip, house, town } = w;
     // book (held / tucked / on bed)
-    this.book = makeBook(); ink(this.book, 3.2); scene.add(this.book);
+    this.book = makeBook(); ink(this.book, 3.2); scene.add(this.book); this.bookS = 0.62;
     // accessories
-    this.shades = sunglasses(); ink(this.shades, 3.0); pip.j.head.add(this.shades); this.shades.position.set(0, 0.22, 0.235);
-    this.cap = nightcap(pip.mats.stripes); ink(this.cap, 3.5); scene.add(this.cap);
+    this.shades = sunglasses(); ink(this.shades, 3.0); pip.j.head.add(this.shades); this.shades.position.set(-0.015, 0.074, 0.105); this.shades.scale.setScalar(0.42);
+    this.cap = nightcap(new THREE.MeshStandardMaterial({ color: 0x5b7fb0, roughness: 0.9 })); ink(this.cap, 3.5); scene.add(this.cap);
     // lamps: street lamps from town (A,B + others) + bedroom display set + bundle on Pip
     this.lamps = town.lamps;
     const xs = [LAMP_A.x, LAMP_B.x, ...STREET_X];
@@ -511,22 +511,22 @@ export class Story {
     if (holdBook) {
       chest.add(bk);
       const close = pose.close || 0;
-      bk.position.set(0, 0.05 + close * 0.1, 0.27 - close * 0.03);
+      bk.position.set(0, 0.12 + close * 0.12, 0.3 - close * 0.04);
       bk.rotation.set(-0.85 - close * 0.45, 0, 0);
-      if (pose.hold === 'doorR') { bk.position.set(0.08, 0.0, 0.24); bk.rotation.set(-0.95, 0.25, 0.2); }
-      if (pose.hold === 'readSide') { bk.position.set(0.12, -0.04, 0.22); bk.rotation.set(-0.6, 0.35, 0.3); }
-      bk.scale.set(1, 1, 1);
+      if (pose.hold === 'doorR') { bk.position.set(0.08, 0.08, 0.27); bk.rotation.set(-0.95, 0.25, 0.2); }
+      if (pose.hold === 'readSide') { bk.position.set(0.12, 0.04, 0.26); bk.rotation.set(-0.6, 0.35, 0.3); }
+      bk.scale.setScalar(this.bookS);
       const sl = pose.slam || 0; bk.children.forEach((c, i) => { if (c.isGroup) c.rotation.z = (i === 0 ? -1 : 1) * (0.16 + sl * 1.4); });
       bk.updateMatrixWorld(true);
       const eL = bk.localToWorld(V(0.17, 0.0, 0.02)), eR = bk.localToWorld(V(-0.17, 0.0, 0.02));
       this.handIK('L', eL, [0.6, 0.4, -0.5]);
       if (pose.hold !== 'doorR') this.handIK('R', eR, [-0.6, 0.4, -0.5]);
     } else if (pose.hold === 'tucked' || pose.hold === 'fridgeTop') {
-      chest.add(bk); bk.position.set(0.21, -0.02, -0.02); bk.rotation.set(0, 0, PI / 2 - 0.15);
+      chest.add(bk); bk.position.set(0.215, 0.06, 0.0); bk.rotation.set(0, 0, PI / 2 - 0.15); bk.scale.setScalar(this.bookS);
       bk.children.forEach((c, i) => { if (c.isGroup) c.rotation.z = (i === 0 ? -1 : 1) * 1.5; });
     } else {
       // on the bed after the slam
-      this.w.scene.add(bk); bk.position.set(-2.95, 0.64, -1.35); bk.rotation.set(0, 0.7, 0);
+      this.w.scene.add(bk); bk.position.set(-2.95, 0.64, -1.35); bk.rotation.set(0, 0.7, 0); bk.scale.setScalar(this.bookS);
       bk.children.forEach((c, i) => { if (c.isGroup) c.rotation.z = (i === 0 ? -1 : 1) * 1.5; });
       if (t < A.stand0) bk.visible = false; else bk.visible = true;
     }
@@ -566,22 +566,22 @@ export class Story {
     }
     // --- nightcap: on Pip's head until tossed onto the fridge ---
     const cap = this.cap;
-    if (t < A.toss0 + 0.05) { pip.j.head.add(cap); cap.position.set(0.0, 0.4, -0.04); cap.rotation.set(-0.25, 0, 0.1); cap.scale.setScalar(0.9); }
+    if (t < A.toss0 + 0.05) { pip.j.head.add(cap); cap.position.set(-0.01, 0.17, -0.015); cap.rotation.set(-0.25, 0, 0.1); cap.scale.setScalar(0.5); }
     else {
       this.w.scene.add(cap); fr.updateMatrixWorld(true);
       const top = fr.localToWorld(V(0.05, 1.79, -0.02));
       const u = ramp(t, A.toss0 + 0.05, A.toss1, (x) => x);
       if (u < 1) {
-        const from = pip.j.head.localToWorld(V(0.1, 0.5, 0.1));
+        const from = pip.j.head.localToWorld(V(0.05, 0.25, 0.05));
         cap.position.lerpVectors(from, top, u); cap.position.y += Math.sin(u * PI) * 0.6;
         cap.rotation.set(0, u * 5, u * 2.2 * (1 - u));
       } else { cap.position.copy(top); cap.position.y += Math.abs(settle(t, A.toss1, 3, 6)) * 0.04; cap.rotation.set(0, fr.rotation.y + 0.4, 0.15 + settle(t, A.toss1, 2.4, 4) * 0.25); }
-      cap.scale.setScalar(1.0);
+      cap.scale.setScalar(0.55);
     }
     // --- sunglasses ---
     this.shades.visible = !!pose.shades;
     // --- breath puffs when cold ---
-    const head = pip.j.head.localToWorld(V(0, 0.1, 0.25));
+    const head = pip.j.head.localToWorld(V(-0.015, 0.03, 0.13));
     const bs = [];
     for (let k = 0; k < 4; k++) bs.push([T.slightly + 0.1 + k * 0.32, head.x, head.y, head.z, 0.012, 0.7]);
     this.breath.update(t, bs.filter((x) => t > x[0] && t < x[0] + 0.8), 0.15, 3);
@@ -596,7 +596,7 @@ export class Story {
   afterCamera(t, cam) {
     const { post, camera, pip } = this.w;
     // focus: Pip's eyes by default; meter / switch / fridge for their shots
-    let focusP = pip.j.head.localToWorld(V(0, 0.22, 0.2));
+    let focusP = pip.j.head.localToWorld(V(-0.015, 0.072, 0.09));
     if (t > T.meter - 0.5 && t < T.still) focusP = V(-4.45, 1.35, -1.2);
     if (t > T.off14 - 0.4 && t < A.flick + 0.3) focusP = SWITCH.clone();
     if (t > T.except && t < T.stays) focusP = V(-1.6, 1.2, -1.75);

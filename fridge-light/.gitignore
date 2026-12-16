@@ -5,3 +5,4 @@ audio/stems/
 audio/mix_raw.wav
 audio/__pycache__/
 *.mov
+tools/probe/probe_b.js

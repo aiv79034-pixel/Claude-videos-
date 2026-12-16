@@ -2,7 +2,7 @@
 // feet never slide; yaw follows the path tangent with smoothing at corners.
 import { smoother, clamp, lerp } from '../core/time.js';
 
-export function pathMover(pts, t0, t1, { ease = smoother, stride = 0.62 } = {}) {
+export function pathMover(pts, t0, t1, { ease = smoother, stride = 0.84 } = {}) {
   const seg = []; let L = 0;
   for (let i = 0; i < pts.length - 1; i++) {
     const [ax, az] = pts[i], [bx, bz] = pts[i + 1]; const d = Math.hypot(bx - ax, bz - az);

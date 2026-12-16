@@ -8,6 +8,7 @@ import { buildLights } from './render/lights.js';
 import { buildHouse } from './env/house.js';
 import { buildTown, buildSky } from './env/town.js';
 import { Character } from './characters/character.js';
+import { Actor, ERIC_PROPS } from './characters/actor.js';
 import { CameraRig } from './camera/rig.js';
 import { Story } from './story/story.js';
 
@@ -31,7 +32,8 @@ async function init() {
   world.lights = await buildLights(renderer, scene);
   world.house = buildHouse(scene);
   world.town = buildTown(scene);
-  world.pip = new Character(); scene.add(world.pip.root);
+  world.pip = new Character({ puppet: ERIC_PROPS }); scene.add(world.pip.root);
+  world.actor = await Actor.load('assets/models/eric/eric.glb'); scene.add(world.actor.root);
   world.post = makePipeline(renderer, scene, camera, W, H);
   const story = new Story(world);
   world.rig = new CameraRig(camera, story.cameraKeys());
@@ -41,7 +43,7 @@ async function init() {
 
   window.renderAt = (frame, opts = {}) => {
     const t = frame / FPS;
-    story.update(t);
+    story.update(t); world.actor.sync(world.pip);
     const cam = world.rig.update(t);
     if (window.DEBUGCAM) { const d = window.DEBUGCAM; camera.position.set(d[0], d[1], d[2]); camera.lookAt(d[3], d[4], d[5]); camera.fov = d[6] || 50; camera.updateProjectionMatrix(); cam.aperture = 0; }
     story.afterCamera(t, cam);
@@ -49,7 +51,7 @@ async function init() {
     if (opts.noImage) return null;
     return canvas.toDataURL(opts.type || 'image/png', 0.92);
   };
-  window.storyUpdate = (t) => { story.update(t); world.rig.update(t); };
+  window.storyUpdate = (t) => { story.update(t); world.actor.sync(world.pip); world.rig.update(t); };
   window.duration = story.duration; window.cues = story.cues; window.world = world; window.TIMES = { ...story.T, ...story.A, DURATION: story.duration };
   window.ready = true;
 }
