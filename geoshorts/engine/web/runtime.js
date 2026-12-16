@@ -10,6 +10,10 @@ const fontsReady = (async () => {
     ['Playfair', '/assets/fonts/PlayfairDisplay.ttf', { weight: '400 900' }],
     ['Caveat', '/assets/fonts/Caveat.ttf', { weight: '400 700' }],
     ['Fell', '/assets/fonts/IMFellEnglishSC.ttf', {}],
+    ['Archivo', '/assets/fonts/ArchivoBlack.ttf', {}],
+    ['Roboto', '/assets/fonts/Roboto-Medium.ttf', { weight: '500' }],
+    ['Roboto', '/assets/fonts/Roboto-Bold.ttf', { weight: '700' }],
+    ['Roboto', '/assets/fonts/RobotoItalicVar.ttf', { weight: '100 900', style: 'italic' }],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
 })();
