@@ -284,3 +284,8 @@ capital on the globe, so the video renders without the images.
 > along the leading edge, soft natural daylight from the top left. Cut off cleanly at the waterline: only the fin
 > above the water, no water, no splash, no body. Transparent background PNG (or plain pure green #00FF00
 > background with no green on the fin), 1536x1536, the fin fills ~85 % of the height. No text, no watermark.
+
+## confusedswap (2026-12-17) — props on chroma key
+Full prompts + shared STYLE block: `projects/confusedswap/PROPS_PROMPTS.md` → files go to `assets/props/confusedswap/`:
+kangaroo_hop, kangaroo_stand, spider, snake, crocodile (magenta key), flatpack_box, screw, tshirt_austria,
+dust_puff (blue key).
