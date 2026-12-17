@@ -24,6 +24,8 @@ import testes_montar as TM  # noqa: E402
 
 TM.FONTE = "/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf"
 TM.FONTE_INDICE = 0
+TM.TRACKING = 0.0
+TM.ESPACO = 0.30
 FPS = 24
 RAIZ = AQUI.parent
 MARCA = str(RAIZ / "fontes" / "Pacifico-Regular.ttf")

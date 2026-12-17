@@ -1717,6 +1717,7 @@ def cafe_objetos(ctx):
     bot.location = (0.06, -0.03, 0.432)
     bot["sem_colisao"] = True
     jato = OO.OL._cil("cafeteira_jato", (0, 0, 0), (0, 0, -1.0), 0.010, m_cafe, col, 12)
+    OO.OL._assar(jato)                                  # a origem no topo: a escala z estica para baixo
     jato.parent = pai
     jato.location = (0.0, -0.06, 0.295)
     jato["sem_colisao"] = True
