@@ -181,8 +181,8 @@ export async function build(api) {
 
   // ---------------- camera (9:16) ----------------
   const cam = api.camera([
-    { t: 0, lon: 30, lat: 20, globe: 0.4, drift: { pan: [3, 0] } },
-    { from: 0.4, t: E(0), lon: 55, lat: 18, globe: 0.44, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
+    { t: 0, lon: 30, lat: 20, globe: 0.5, drift: { pan: [3, 0] } },
+    { from: 0.4, t: E(0), lon: 55, lat: 18, globe: 0.53, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
     { from: A(0), t: T.austria + 0.6, lon: 14.2, lat: 47.6, span: 1500, tilt: 18, ease: 'dive', drift: { zoom: 1.5 } },
     { from: SW.AUT.tl + 0.1, t: SW.AUT.tl + SW.AUT.dur + 0.15, lon: AUT_LAND[0], lat: AUT_LAND[1] - 1, span: 3600, tilt: 14, ease: 'ref', rho: 1.5, drift: { zoom: 1.5 } },
     { from: SW.AUS.tl - 0.1, t: SW.AUS.tl + SW.AUS.dur + 0.2, lon: 14, lat: 46, span: 5600, tilt: 10, ease: 'ref', rho: 1.5, drift: { zoom: 1.2 } },
