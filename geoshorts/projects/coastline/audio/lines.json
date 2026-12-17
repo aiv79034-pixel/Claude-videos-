@@ -1,0 +1,118 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth was only as big as its coastline.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 3.602
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Mongolia goes first. It has zero kilometres of coast, so it just disappears.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 3.942,
+  "t1": 8.324
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "So do more than forty other landlocked countries, from Switzerland to Bolivia.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 8.664,
+  "t1": 12.565
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Down in Africa, giant DR Congo has just thirty-seven kilometres of coast.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 14.87,
+  "t1": 18.983
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "It shrinks to a thin strip at the mouth of the Congo River.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 19.323,
+  "t1": 22.212
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Up north, Russia, the biggest country on Earth, shrinks to a fifth of Canada.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 23.918,
+  "t1": 27.447
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Across the Pacific, the Philippines grows as big as Russia, and Japan gets twice as big as China.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 29.622,
+  "t1": 34.489
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But the big winner is Norway.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 35.823,
+  "t1": 37.339
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Officially, its coast is twenty-nine thousand kilometres.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 37.679,
+  "t1": 40.287
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "Then Norway measures every fjord and every island, and gets over a hundred thousand. Second only to Canada.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 40.627,
+  "t1": 46.49
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "Because the closer you measure a coastline, the longer it gets.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 46.83,
+  "t1": 50.066
+ }
+]
