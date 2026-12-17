@@ -75,6 +75,9 @@ analysis/      reference measurements, contact sheets, detail crops (refs/*.mp4 
 data/, build/, refs/   git-ignored; `tools/fetch_data.sh` restores data/
 ```
 Lessons (keep):
+- Clock times / years in a script (12:01, 11:59 PM, 1550) are read by the clone as numbers ("twelve thousand one").
+  Put a `respell` map in `projects/<p>/voice.json` (e.g. `"12:01": "twelve oh one"`) — it changes only the synth text,
+  captions keep the digits. Same map fixes hard names (`"Angeln": "Ang-gulln"`). Check the Whisper take lines.
 - `wt('to', n)` counts every occurrence of the word from the start — check the index against
   `script_words.json`; a wrong index silently shifts whole beats.
 - Micro-states (Vatican, Monaco, San Marino…) need accurate outlines (geoBoundaries via GitHub raw — Overpass is
