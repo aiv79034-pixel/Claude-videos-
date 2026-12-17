@@ -24,3 +24,22 @@ Notes (honest):
   drift and re-rendered only 0–23.5 s and 65–80 s (spliced by frame). Longest still now 11.3 s (globe slow-drift beats).
 - Audio: voice -17 LUFS, SFX -31 LUFS, music bed (Kevin MacLeod, CC BY) -35.5 dB → -40 LUFS; master -14.6 LUFS / -1.1 dBTP.
 - Manual review of ~70 stills: flags fitted per country, Romansh valleys (bake fix), Vatican EOX close-up, reaction framing.
+
+## v2 (2026-12-17) — narration fix
+User: times were spoken as numbers ("twelve thousand one"). Added `respell` in voice.json (12:01 → "twelve oh one",
+11:59 PM → "eleven fifty-nine P.M.", 1550 → "fifteen fifty"), re-voiced lines 0, 6, 10, 11, 18, 35, 51, 58 only,
+re-assembled reactions, re-aligned, full re-render (all timings shifted). Duration 3:28.
+| Camera fluidity / rhythm | 65 |
+
+| Audio mix (loudness/peak/LRA/width) | 100 |
+
+| Narration sync (captions) | 87 |
+
+| Camera | moving 16% (ref 24-42), moves/10s 2.3 (ref 2.6-6.1), median move 0.43s (ref 0.43-1.03), longest still 20.5s | tol: 1.5 range-widths |
+
+| Audio | -14.6 LUFS (ref -14.6), TP -1.1 dBTP (ref -0.5..-1.0), LRA 2.1 (ref 1.8-3.9), side-mid -46.6 dB (ref -23..-25) | tol 40 pts |
+
+| Caption sync | mean |caption start - word start| = 33 ms | tol 250 ms |
+
+Camera probe reports longest still 20.5 s; a frame-difference scan (4 fps, threshold 1.2) finds no still run >= 3 s —
+the probe counts the slow globe drift as still.
