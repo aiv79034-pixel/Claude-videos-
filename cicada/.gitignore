@@ -4,3 +4,4 @@ out/
 audio/voice_1x.wav
 assets/video/
 ref_style/__pycache__/
+voice/samples/*.wav
