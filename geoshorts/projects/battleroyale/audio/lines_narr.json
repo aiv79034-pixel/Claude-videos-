@@ -76,23 +76,23 @@
  {
   "line": 7,
   "speaker": "Narrator",
-  "text": "But they never touch. The closest they get is two tiny islands, four kilometres apart.",
+  "text": "They never touch up north. But Russia just ate France, and France has a secret land border with Brazil, through French Guiana.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 31.867,
-  "t1": 36.873
+  "t0": 31.657,
+  "t1": 38.158
  },
  {
   "line": 8,
   "speaker": "Narrator",
-  "text": "So the last ones standing are the islands, and the UK survives thanks to the English Channel. Again.",
+  "text": "So Russia eats the Americas too, only the islands survive, and the UK is saved by the English Channel. Again.",
   "tags": [
    "punchline"
   ],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 37.213,
-  "t1": 42.315
+  "t0": 38.498,
+  "t1": 44.371
  }
 ]

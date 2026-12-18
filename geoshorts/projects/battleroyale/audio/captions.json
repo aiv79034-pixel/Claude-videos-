@@ -1,0 +1,308 @@
+[
+ {
+  "text": "Imagine that every",
+  "t0": 0.05,
+  "line": 0,
+  "t1": 0.99
+ },
+ {
+  "text": "country on Earth",
+  "t0": 0.96,
+  "line": 0,
+  "t1": 1.77
+ },
+ {
+  "text": "swallows any neighbour",
+  "t0": 1.74,
+  "line": 0,
+  "t1": 2.75
+ },
+ {
+  "text": "smaller than itself,",
+  "t0": 2.72,
+  "line": 0,
+  "t1": 3.65
+ },
+ {
+  "text": "and the last",
+  "t0": 3.62,
+  "line": 0,
+  "t1": 4.35
+ },
+ {
+  "text": "one standing wins.",
+  "t0": 4.32,
+  "line": 0,
+  "t1": 5.797
+ },
+ {
+  "text": "Russia goes first.",
+  "t0": 5.767,
+  "line": 1,
+  "t1": 6.907
+ },
+ {
+  "text": "It eats China,",
+  "t0": 6.877,
+  "line": 1,
+  "t1": 7.667
+ },
+ {
+  "text": "Mongolia and Kazakhstan,",
+  "t0": 7.637,
+  "line": 1,
+  "t1": 9.267
+ },
+ {
+  "text": "and most of",
+  "t0": 9.237,
+  "line": 1,
+  "t1": 9.747
+ },
+ {
+  "text": "Asia is gone",
+  "t0": 9.717,
+  "line": 1,
+  "t1": 10.407
+ },
+ {
+  "text": "in a week.",
+  "t0": 10.377,
+  "line": 1,
+  "t1": 11.447
+ },
+ {
+  "text": "Down in Africa,",
+  "t0": 13.93,
+  "line": 2,
+  "t1": 15.05
+ },
+ {
+  "text": "Algeria swallows the",
+  "t0": 15.02,
+  "line": 2,
+  "t1": 15.97
+ },
+ {
+  "text": "whole continent,",
+  "t0": 15.94,
+  "line": 2,
+  "t1": 16.85
+ },
+ {
+  "text": "then touches Russia",
+  "t0": 16.82,
+  "line": 2,
+  "t1": 17.581
+ },
+ {
+  "text": "in Egypt and",
+  "t0": 17.551,
+  "line": 2,
+  "t1": 18.35
+ },
+ {
+  "text": "gets eaten too.",
+  "t0": 18.32,
+  "line": 2,
+  "t1": 19.73
+ },
+ {
+  "text": "Over in Europe,",
+  "t0": 20.699,
+  "line": 3,
+  "t1": 21.559
+ },
+ {
+  "text": "the UK swallows",
+  "t0": 21.529,
+  "line": 3,
+  "t1": 22.539
+ },
+ {
+  "text": "Ireland,",
+  "t0": 22.509,
+  "line": 3,
+  "t1": 23.179
+ },
+ {
+  "text": "its only land",
+  "t0": 23.149,
+  "line": 3,
+  "t1": 23.938
+ },
+ {
+  "text": "neighbour.",
+  "t0": 23.908,
+  "line": 3,
+  "t1": 24.708
+ },
+ {
+  "text": "But the big",
+  "t0": 26.743,
+  "line": 4,
+  "t1": 27.303
+ },
+ {
+  "text": "winner is Canada.",
+  "t0": 27.273,
+  "line": 4,
+  "t1": 28.763
+ },
+ {
+  "text": "By most measures,",
+  "t0": 28.74,
+  "line": 5,
+  "t1": 29.76
+ },
+ {
+  "text": "it's slightly bigger",
+  "t0": 29.73,
+  "line": 5,
+  "t1": 30.44
+ },
+ {
+  "text": "than the USA,",
+  "t0": 30.41,
+  "line": 5,
+  "t1": 31.54
+ },
+ {
+  "text": "so it eats",
+  "t0": 31.51,
+  "line": 5,
+  "t1": 32.04
+ },
+ {
+  "text": "it first,",
+  "t0": 32.01,
+  "line": 5,
+  "t1": 32.72
+ },
+ {
+  "text": "then the rest",
+  "t0": 32.69,
+  "line": 5,
+  "t1": 33.16
+ },
+ {
+  "text": "of the Americas.",
+  "t0": 33.13,
+  "line": 5,
+  "t1": 34.4
+ },
+ {
+  "text": "Now it's Canada",
+  "t0": 36.41,
+  "line": 6,
+  "t1": 37.13
+ },
+ {
+  "text": "versus Russia for",
+  "t0": 37.1,
+  "line": 6,
+  "t1": 38.09
+ },
+ {
+  "text": "the whole planet.",
+  "t0": 38.06,
+  "line": 6,
+  "t1": 39.189
+ },
+ {
+  "text": "They never touch",
+  "t0": 39.159,
+  "line": 7,
+  "t1": 39.839
+ },
+ {
+  "text": "up north.",
+  "t0": 39.809,
+  "line": 7,
+  "t1": 40.639
+ },
+ {
+  "text": "But Russia just",
+  "t0": 40.609,
+  "line": 7,
+  "t1": 41.299
+ },
+ {
+  "text": "ate France,",
+  "t0": 41.269,
+  "line": 7,
+  "t1": 42.279
+ },
+ {
+  "text": "and France has",
+  "t0": 42.249,
+  "line": 7,
+  "t1": 42.819
+ },
+ {
+  "text": "a secret land",
+  "t0": 42.789,
+  "line": 7,
+  "t1": 43.519
+ },
+ {
+  "text": "border with Brazil,",
+  "t0": 43.489,
+  "line": 7,
+  "t1": 44.399
+ },
+ {
+  "text": "through French Guiana.",
+  "t0": 44.369,
+  "line": 7,
+  "t1": 46.119
+ },
+ {
+  "text": "So Russia eats",
+  "t0": 48.752,
+  "line": 8,
+  "t1": 49.532
+ },
+ {
+  "text": "the Americas too,",
+  "t0": 49.502,
+  "line": 8,
+  "t1": 50.692
+ },
+ {
+  "text": "only the islands",
+  "t0": 50.662,
+  "line": 8,
+  "t1": 51.392
+ },
+ {
+  "text": "survive,",
+  "t0": 51.362,
+  "line": 8,
+  "t1": 52.152
+ },
+ {
+  "text": "and the UK",
+  "t0": 52.122,
+  "line": 8,
+  "t1": 52.532
+ },
+ {
+  "text": "is saved by",
+  "t0": 52.502,
+  "line": 8,
+  "t1": 53.252
+ },
+ {
+  "text": "the English Channel.",
+  "t0": 53.222,
+  "line": 8,
+  "t1": 54.232
+ },
+ {
+  "text": "Again.",
+  "t0": 54.202,
+  "line": 8,
+  "t1": 55.072
+ }
+]

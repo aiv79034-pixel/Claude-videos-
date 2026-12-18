@@ -62,25 +62,25 @@
  {
   "after_line": 7,
   "country": "Russia",
-  "text": "Come here.",
+  "text": "Merci, France.",
   "fish": "a1413e509138430c972242c676cd105d",
-  "fish_say": "(confident) Come here.",
-  "mood": "angry",
+  "fish_say": "(satisfied) Merci, France.",
+  "mood": "smug",
   "index": 5,
   "file": "audio/reactions/r_05.wav",
-  "dur": 0.76,
+  "dur": 1.46,
   "engine": "fish"
  },
  {
   "after_line": 7,
   "country": "Canada",
-  "text": "No thanks.",
+  "text": "Seriously?!",
   "fish": "deab529fb3d342bbadbce949d44d7d7e",
-  "fish_say": "(nervous) No thanks.",
-  "mood": "nervous",
+  "fish_say": "(frustrated) (shouting) Seriously?!",
+  "mood": "angry",
   "index": 6,
   "file": "audio/reactions/r_06.wav",
-  "dur": 0.65,
+  "dur": 0.94,
   "engine": "fish"
  },
  {

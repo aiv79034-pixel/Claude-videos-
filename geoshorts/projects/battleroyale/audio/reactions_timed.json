@@ -47,20 +47,20 @@
  {
   "index": 5,
   "country": "Russia",
-  "text": "Come here.",
-  "mood": "angry",
+  "text": "Merci, France.",
+  "mood": "smug",
   "after_line": 7,
-  "t0": 44.625,
-  "t1": 45.382
+  "t0": 45.91,
+  "t1": 47.374
  },
  {
   "index": 6,
   "country": "Canada",
-  "text": "No thanks.",
-  "mood": "nervous",
+  "text": "Seriously?!",
+  "mood": "angry",
   "after_line": 7,
-  "t0": 45.502,
-  "t1": 46.156
+  "t0": 47.494,
+  "t1": 48.432
  },
  {
   "index": 7,
@@ -68,7 +68,7 @@
   "text": "Cheers, Channel.",
   "mood": "smug",
   "after_line": 8,
-  "t0": 51.828,
-  "t1": 52.633
+  "t0": 54.875,
+  "t1": 55.679
  }
 ]

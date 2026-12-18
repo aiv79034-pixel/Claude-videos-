@@ -11,9 +11,9 @@ Narrator: But the big winner is Canada.
 Narrator: By most measures, it's slightly bigger than the USA, so it eats it first, then the rest of the Americas.
   [USA] "Wait, WHAT?!"  [Canada] "Sorry."
 Narrator: Now it's Canada versus Russia for the whole planet.
-Narrator: But they never touch. The closest they get is two tiny islands, four kilometres apart.
-  [Russia] "Come here."  [Canada] "No thanks."
-Narrator: So the last ones standing are the islands, and the UK survives thanks to the English Channel. Again.
+Narrator: They never touch up north. But Russia just ate France, and France has a secret land border with Brazil, through French Guiana.
+Narrator: So Russia eats the Americas too, only the islands survive, and the UK is saved by the English Channel. Again.
+  [Russia] "Merci, France."  [Canada] "Seriously?!"
   [UK] "Cheers, Channel."
 
 ## Fact check
@@ -25,3 +25,6 @@ Narrator: So the last ones standing are the islands, and the UK survives thanks 
 - Bering Strait: Big Diomede (Russia) and Little Diomede (USA) are ~3.8 km apart.
 - Island countries with no land border (Australia, Japan, Iceland, New Zealand, Sri Lanka, Madagascar, Cuba…) are never touched.
 - "Again": Britain's Channel stopped Napoleon's and Hitler's invasion plans.
+
+## v2 ending (fact fix)
+France's French Guiana borders Brazil (and Suriname): once Russia eats France it reaches South America, so Russia wins the whole connected land. Only countries with no land border survive.
