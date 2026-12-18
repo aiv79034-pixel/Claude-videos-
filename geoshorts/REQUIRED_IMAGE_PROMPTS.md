@@ -289,3 +289,7 @@ capital on the globe, so the video renders without the images.
 Full prompts + shared STYLE block: `projects/confusedswap/PROPS_PROMPTS.md` → files go to `assets/props/confusedswap/`:
 kangaroo_hop, kangaroo_stand, spider, snake, crocodile (magenta key), flatpack_box, screw, tshirt_austria,
 dust_puff (blue key).
+
+## autocorrect (2026-12-18) — 3D-render props on chroma key
+Prompts: `projects/autocorrect/PROPS_PROMPTS.md` → `assets/props/autocorrect/`: whale_body + whale_tail (rigged), whale_breach,
+splash (magenta), nightcap, pajama_pattern, clothes_iron, takeaway_box_closed/open, scooter_body + scooter_wheel, phone_frame.
