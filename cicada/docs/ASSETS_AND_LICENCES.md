@@ -58,3 +58,14 @@ All assets were downloaded from their official sources. Licence checked per item
 - First puzzle began January 4, 2012 on 4chan (Wikipedia; Know Your Meme). Image asked for "highly intelligent individuals".
 - Hidden data via steganography (OutGuess); later a phone number (Fast Company profile of solver Joel Eriksson); posters with QR codes at real locations in several cities (e.g. Warsaw, Seattle).
 - Creators never identified; Liber Primus still largely unsolved.
+
+## v2 additions (16:9 reference-style version, Lewis narration)
+| Asset | Source | Licence |
+|---|---|---|
+| Storm sky over a city with lightning (29354) | https://mixkit.co/free-stock-video/x-29354/ | Mixkit Stock Video Free License (page verified) |
+| Lightning bolts on black (25004) | https://mixkit.co/free-stock-video/x-25004/ | Mixkit Stock Video Free License (page verified) |
+| Epical Drums 03 — Grigoriy Nuzhny (678) | https://mixkit.co/free-stock-music/ (cinematic) | Mixkit Stock Music Free License |
+| Fast thunder impact (1279) | https://mixkit.co/free-sound-effects/ (impact) | Mixkit Sound Effects Free License |
+| Narrator voice "Lewis" | Chatterbox (MIT) cloning a synthetic reference voice made with Kokoro-82M (Apache-2.0, voice bm_lewis) — not a real person's voice | MIT / Apache-2.0 |
+
+Unused downloads (not in the final video): storm clips 25081, 47947, 25004*, 47698, 47558, 47949 (* used as bolt overlay), drums 676/677/680.
