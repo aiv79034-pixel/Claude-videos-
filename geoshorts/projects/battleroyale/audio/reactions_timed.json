@@ -1,0 +1,74 @@
+[
+ {
+  "index": 0,
+  "country": "China",
+  "text": "Not like this.",
+  "mood": "sad",
+  "after_line": 1,
+  "t0": 11.195,
+  "t1": 13.61
+ },
+ {
+  "index": 1,
+  "country": "Algeria",
+  "text": "Good game.",
+  "mood": "sad",
+  "after_line": 2,
+  "t0": 19.475,
+  "t1": 20.379
+ },
+ {
+  "index": 2,
+  "country": "Ireland",
+  "text": "Oh, come on! Again?!",
+  "mood": "angry",
+  "after_line": 3,
+  "t0": 24.517,
+  "t1": 26.423
+ },
+ {
+  "index": 3,
+  "country": "USA",
+  "text": "Wait, WHAT?!",
+  "mood": "shocked",
+  "after_line": 5,
+  "t0": 34.283,
+  "t1": 34.888
+ },
+ {
+  "index": 4,
+  "country": "Canada",
+  "text": "Sorry.",
+  "mood": "nervous",
+  "after_line": 5,
+  "t0": 35.008,
+  "t1": 36.09
+ },
+ {
+  "index": 5,
+  "country": "Russia",
+  "text": "Come here.",
+  "mood": "angry",
+  "after_line": 7,
+  "t0": 44.625,
+  "t1": 45.382
+ },
+ {
+  "index": 6,
+  "country": "Canada",
+  "text": "No thanks.",
+  "mood": "nervous",
+  "after_line": 7,
+  "t0": 45.502,
+  "t1": 46.156
+ },
+ {
+  "index": 7,
+  "country": "UK",
+  "text": "Cheers, Channel.",
+  "mood": "smug",
+  "after_line": 8,
+  "t0": 51.828,
+  "t1": 52.633
+ }
+]

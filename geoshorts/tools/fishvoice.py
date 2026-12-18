@@ -8,6 +8,7 @@ assets/voice/fish_ref.wav (+ fish_ref.txt), characters = Fish library voices (re
 
 API key: /root/.secrets/fish_key (never in the repo). Model header: voice.json "fish_model" (default s1).
 Narrator text goes through voice.json "respell" (times/years/hard names); captions keep the script spelling.
+voice.json "fish_marks" {"<line>": "(excited) "} sets a line's Fish emotion markers; "fish_temp" (default 0.7) its variation.
 Script tags map to Fish emotion markers: [excited] -> (excited), [curious]/[question] -> (curious), [punchline] -> (confident),
 [shocked] -> (surprised), [calm] -> (relaxed). Reactions: "fish" = reference_id, optional "fish_say" text with markers.
 Each take is checked with Whisper and retaken (max 3) if the words do not match.
@@ -78,8 +79,9 @@ if MODE == 'narrator':
         if ONLY is not None and i not in ONLY: continue
         tags = re.findall(r'\[(\w+)\]', l); clean = re.sub(r'\[\w+\]\s*', '', l).strip()
         mark = ''.join(TAGMAP[t] + ' ' for t in tags if t in TAGMAP)
+        mark = cfg.get('fish_marks', {}).get(str(i), mark)   # per-line emotion override, e.g. "(excited) "
         print(f'[{i}] {clean}', flush=True)
-        render(mark + say_text(clean), clean, os.path.join(P, 'audio', 'lines_raw', f'line_{i:02d}.wav'), ref=ref)
+        render(mark + say_text(clean), clean, os.path.join(P, 'audio', 'lines_raw', f'line_{i:02d}.wav'), ref=ref, temperature=cfg.get('fish_temp', 0.7))
     print('NARRATOR DONE (now run narrate.py --post-only)')
 else:
     spec = json.load(open(os.path.join(P, 'reactions.json')))['reactions']

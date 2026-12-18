@@ -1,0 +1,98 @@
+[
+ {
+  "after_line": 1,
+  "country": "China",
+  "text": "Not like this.",
+  "fish": "654f19c7820c4c26a0ac74c0fbfeb70e",
+  "fish_say": "(sighing) Not like this.",
+  "mood": "sad",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 2.41,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Algeria",
+  "text": "Good game.",
+  "fish": "6e5f3dccbc4146d1905d417a00b034b4",
+  "fish_say": "(sighing) Good game.",
+  "mood": "sad",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.9,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Ireland",
+  "text": "Oh, come on! Again?!",
+  "fish": "29509e20f1a14a8698ffb42134fc944d",
+  "fish_say": "(angry) (shouting) Oh, come on! Again?!",
+  "mood": "angry",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 1.91,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "USA",
+  "text": "Wait, WHAT?!",
+  "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+  "fish_say": "(shocked) (shouting) Wait, WHAT?!",
+  "mood": "shocked",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 0.6,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "Canada",
+  "text": "Sorry.",
+  "fish": "deab529fb3d342bbadbce949d44d7d7e",
+  "fish_say": "(embarrassed) Sorry.",
+  "mood": "nervous",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 1.08,
+  "engine": "fish"
+ },
+ {
+  "after_line": 7,
+  "country": "Russia",
+  "text": "Come here.",
+  "fish": "a1413e509138430c972242c676cd105d",
+  "fish_say": "(confident) Come here.",
+  "mood": "angry",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.76,
+  "engine": "fish"
+ },
+ {
+  "after_line": 7,
+  "country": "Canada",
+  "text": "No thanks.",
+  "fish": "deab529fb3d342bbadbce949d44d7d7e",
+  "fish_say": "(nervous) No thanks.",
+  "mood": "nervous",
+  "index": 6,
+  "file": "audio/reactions/r_06.wav",
+  "dur": 0.65,
+  "engine": "fish"
+ },
+ {
+  "after_line": 8,
+  "country": "UK",
+  "text": "Cheers, Channel.",
+  "fish": "beb44e5fac1e4b33a15dfcdcc2a9421d",
+  "fish_say": "(satisfied) Cheers, Channel.",
+  "mood": "smug",
+  "index": 7,
+  "file": "audio/reactions/r_07.wav",
+  "dur": 0.8,
+  "engine": "fish"
+ }
+]

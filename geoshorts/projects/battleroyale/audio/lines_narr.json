@@ -1,0 +1,98 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth swallows any neighbour smaller than itself, and the last one standing wins.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 5.457
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Russia goes first. It eats China, Mongolia and Kazakhstan, and most of Asia is gone in a week.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 5.797,
+  "t1": 10.975
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Down in Africa, Algeria swallows the whole continent, then touches Russia in Egypt and gets eaten too.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 11.315,
+  "t1": 16.61
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Over in Europe, the UK swallows Ireland, its only land neighbour.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 16.95,
+  "t1": 20.518
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "But the big winner is Canada.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.068,
+  "t1": 22.725
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "By most measures, it's slightly bigger than the USA, so it eats it first, then the rest of the Americas.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 23.065,
+  "t1": 28.358
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Now it's Canada versus Russia for the whole planet.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 28.908,
+  "t1": 31.317
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But they never touch. The closest they get is two tiny islands, four kilometres apart.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 31.867,
+  "t1": 36.873
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "So the last ones standing are the islands, and the UK survives thanks to the English Channel. Again.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 37.213,
+  "t1": 42.315
+ }
+]
