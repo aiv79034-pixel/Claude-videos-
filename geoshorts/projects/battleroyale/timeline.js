@@ -1,5 +1,5 @@
 // BATTLE ROYALE — "Imagine that every country on Earth swallows any neighbour smaller than itself…"
-// Eaters chomp (FlagChar 'chomp'), bites are round scalloped chunks cut out of the victim (filled with the eater's flag),
+// Eaters chomp (FlagChar 'chomp'), the victim country lifts off whole and flies into the eater's mouth,
 // then a gulp: the victim takes the eater's flag (palette). Who-eats-whom comes from real land borders (plan.json).
 export async function build(api) {
   const { S2 } = api;
@@ -39,17 +39,18 @@ export async function build(api) {
   const take = (c, t, by) => { (own[c] ||= []).push([t, by]); };
   const spread = (list, t0, t1, by) => list.forEach((c, i) => take(c, lerp(t0, t1, list.length > 1 ? i / (list.length - 1) : 0), by));
   // featured bites: [victim, eater, [[lon, lat, rKm, t], ...], gulp]
+  // featured swallows: [victim, eater, -, -, -, start, gulp, eater character lon/lat]
   const BITES = [
-    ['CHN', 'RUS', [[127, 47.0, 560, T.russia + 0.35], [117, 45.8, 540, T.russia + 0.75], [88, 47.0, 520, T.eats - 0.05]], T.china + 0.25],
-    ['MNG', 'RUS', [[104, 48.8, 420, T.china + 0.4]], T.mongolia + 0.25],
-    ['KAZ', 'RUS', [[70, 52.5, 480, T.mongolia + 0.45], [55, 50.0, 440, T.kazakh - 0.1]], T.kazakh + 0.45],
-    ['MLI', 'DZA', [[-1.5, 21.5, 360, T.algeria + 0.1], [1.5, 18.5, 340, T.algeria + 0.5]], T.swallows1 + 0.3],
-    ['IRL', 'GBR', [[-7.2, 54.35, 48, T.uk + 0.15], [-6.9, 53.8, 50, T.uk + 0.55], [-7.6, 54.0, 50, T.ireland]], T.ireland + 0.45],
-    ['USA', 'CAN', [[-101, 47.5, 520, T.usa + 0.1], [-116, 46.5, 480, T.usa + 0.5], [-76, 43.5, 420, T.eatsit]], T.first + 0.3],
+    ['CHN', 'RUS', 0, 0, 0, T.russia + 0.35, T.china + 0.55, [112, 60]],
+    ['MLI', 'DZA', 0, 0, 0, T.swallows1 + 0.05, T.swallows1 + 1.15, [2.5, 28.5]],
+    ['IRL', 'GBR', 0, 0, 0, T.ireland - 0.15, T.ireland + 1.0, [-1.6, 53.0]],
+    ['USA', 'CAN', 0, 0, 0, T.usa + 0.05, T.first + 0.35, [-105, 60]],
   ];
-  for (const [v, e, , g] of BITES) take(v, g, e);
+  take('MNG', T.mongolia + 0.15, 'RUS'); take('KAZ', T.kazakh + 0.25, 'RUS');
+  for (const b of BITES) take(b[0], b[6], b[1]);
+  const FEAT = new Set(BITES.map((b) => b[0]));
   spread(PLAN.asia, T.most, E(1) + 0.4, 'RUS');
-  spread(PLAN.africa_dza.filter((c) => c !== 'MLI'), T.swallows1 + 0.5, T.touches - 0.1, 'DZA');
+  spread(PLAN.africa_dza.filter((c) => c !== 'MLI'), T.swallows1 + 1.2, T.touches - 0.1, 'DZA');
   spread(PLAN.africa_rus, T.eaten - 0.35, E(2) + 0.7, 'RUS');
   spread(PLAN.europe, S(3) + 0.1, E(3) + 0.2, 'RUS');
   spread(PLAN.americas, T.rest - 0.1, E(5) + 0.7, 'CAN');
@@ -63,9 +64,11 @@ export async function build(api) {
   const cam = api.camera([
     { t: 0, lon: 60, lat: 32, globe: 0.5, drift: { pan: [3, 0] } },
     { from: 0.4, t: E(0), lon: 80, lat: 35, globe: 0.52, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
-    { from: A(0), t: T.russia + 0.7, lon: 100, lat: 47, span: 7600, tilt: 10, ease: 'dive', drift: { zoom: 1.5 } },
+    { from: A(0), t: T.russia + 0.45, lon: 116, lat: 51, span: 3900, tilt: 14, ease: 'dive', drift: { zoom: 1.2 } },
+    { from: T.china + 0.35, t: T.kazakh + 0.1, lon: 90, lat: 48, span: 6200, tilt: 10, ease: 'soft', path: 'direct' },
     { from: T.most - 0.2, t: T.most + 1.2, lon: 85, lat: 30, globe: 0.5, ease: 'soft', path: 'direct', drift: { pan: [2, 0] } },
-    { from: A(1), t: T.algeria + 0.4, lon: 12, lat: 10, span: 9200, tilt: 10, ease: 'ref', rho: 1.3, drift: { zoom: 1.2 } },
+    { from: A(1), t: T.swallows1 + 0.05, lon: 1.5, lat: 22.5, span: 4300, tilt: 14, ease: 'ref', rho: 1.3, drift: { zoom: 1.2 } },
+    { from: T.continent - 0.5, t: T.continent + 0.6, lon: 12, lat: 10, span: 9200, tilt: 10, ease: 'soft', path: 'direct', drift: { zoom: 1.2 } },
     { from: T.touches - 0.2, t: T.egypt + 0.6, lon: 22, lat: 12, span: 10500, tilt: 8, ease: 'soft', path: 'direct' },
     { from: A(2), t: T.europe + 0.4, lon: 12, lat: 52, span: 5200, tilt: 10, ease: 'ref', rho: 1.3 },
     { from: T.uk - 0.1, t: T.ireland + 0.2, lon: -5.5, lat: 53.8, span: 1500, tilt: 18, ease: 'dive', drift: { zoom: 1.5 } },
@@ -84,13 +87,13 @@ export async function build(api) {
   const say = (r, extra = 0.4) => (r ? { talk: [[r.t0, r.t1]], label: [{ t0: r.t0, t1: r.t1 + extra, text: r.text }] } : {});
   const cn = R('China'), dz = R('Algeria'), ie = R('Ireland'), us = R('USA'), ca1 = R('Canada', 1), ru = R('Russia'), ca2 = R('Canada', 2), gb = R('UK');
   const chars = [
-    fc({ img: IMG.RUS, lon: 96, lat: 61, t0: T.russia, t1: T.most + 0.2, refSpan: 7600, expr: [[0, 'smug'], [T.russia + 0.15, 'chomp'], [T.kazakh + 0.6, 'smug']] }),
-    fc({ img: IMG.CHN, lon: 103, lat: 33, t0: T.russia + 0.2, t1: cn.t1 + 0.5, refSpan: 7600, expr: [[0, 'neutral'], [T.russia + 0.4, 'shocked'], [cn.t0, 'sad']], ...say(cn) }),
-    fc({ img: IMG.DZA, lon: 2.5, lat: 28.5, t0: T.algeria - 0.1, t1: dz.t1 + 0.5, refSpan: 9200, expr: [[0, 'smug'], [T.algeria - 0.05, 'chomp'], [T.continent + 0.6, 'celebrating'], [T.touches + 0.2, 'shocked'], [dz.t0, 'sad']], ...say(dz) }),
+    fc({ img: IMG.RUS, lon: 112, lat: 60, t0: T.russia, t1: T.most + 0.2, refSpan: 3900, expr: [[0, 'smug'], [T.russia + 0.3, 'chomp'], [T.china + 0.6, 'happy'], [T.mongolia, 'chomp'], [T.kazakh + 0.6, 'smug']] }),
+    fc({ img: IMG.CHN, lon: 112, lat: 40, t0: T.russia + 0.2, t1: cn.t1 + 0.5, refSpan: 3900, expr: [[0, 'neutral'], [T.russia + 0.5, 'shocked'], [cn.t0, 'sad']], ...say(cn) }),
+    fc({ img: IMG.DZA, lon: 2.5, lat: 28.5, t0: T.algeria - 0.1, t1: dz.t1 + 0.5, refSpan: 4300, expr: [[0, 'smug'], [T.swallows1, 'chomp'], [T.swallows1 + 1.2, 'happy'], [T.continent + 0.6, 'celebrating'], [T.touches + 0.2, 'shocked'], [dz.t0, 'sad']], ...say(dz) }),
     fc({ img: IMG.RUS, lon: 33, lat: 34, t0: T.touches, t1: E(2) + 0.6, refSpan: 9200, size: 0.11, expr: [[0, 'chomp']] }),
-    fc({ img: IMG.GBR, lon: -1.6, lat: 53.0, t0: T.uk - 0.1, t1: ie.t1 + 0.5, refSpan: 1500, expr: [[0, 'smug'], [T.uk, 'chomp'], [T.ireland + 0.7, 'smug']] }),
-    fc({ img: IMG.IRL, lon: -8.2, lat: 52.6, t0: T.uk, t1: ie.t1 + 0.5, refSpan: 1500, expr: [[0, 'neutral'], [T.uk + 0.2, 'shocked'], [ie.t0, 'angry']], ...say(ie) }),
-    fc({ img: IMG.CAN, lon: -105, lat: 60, t0: T.canada - 0.1, t1: ca1.t1 + 0.4, refSpan: 7000, expr: [[0, 'happy'], [T.usa - 0.1, 'chomp'], [ca1.t0, 'nervous']], ...say(ca1) }),
+    fc({ img: IMG.GBR, lon: -1.6, lat: 53.0, t0: T.uk - 0.1, t1: ie.t1 + 0.5, refSpan: 1500, expr: [[0, 'smug'], [T.ireland - 0.3, 'chomp'], [T.ireland + 1.1, 'smug']] }),
+    fc({ img: IMG.IRL, lon: -8.2, lat: 52.6, t0: T.uk, t1: ie.t1 + 0.5, refSpan: 1500, expr: [[0, 'neutral'], [T.ireland, 'shocked'], [ie.t0, 'angry']], ...say(ie) }),
+    fc({ img: IMG.CAN, lon: -105, lat: 60, t0: T.canada - 0.1, t1: ca1.t1 + 0.4, refSpan: 7000, expr: [[0, 'happy'], [T.usa - 0.1, 'chomp'], [T.first + 0.45, 'happy'], [ca1.t0, 'nervous']], ...say(ca1) }),
     fc({ img: IMG.USA, lon: -98, lat: 38, t0: T.usa - 0.2, t1: us.t1 + 0.5, refSpan: 7000, expr: [[0, 'confused'], [T.usa + 0.15, 'shocked']], ...say(us) }),
     fc({ img: IMG.RUS, lon: -49.5, lat: 8.8, t0: T.guiana - 0.1, t1: ru.t1 + 0.4, refSpan: 2600, expr: [[0, 'smug']], ...say(ru) }),
     fc({ img: IMG.CAN, lon: -60.5, lat: -1.5, t0: T.guiana, t1: ca2.t1 + 0.5, refSpan: 2600, expr: [[0, 'shocked'], [ca2.t0, 'angry']], ...say(ca2) }),
@@ -105,29 +108,35 @@ export async function build(api) {
   }
   const kmPx = (camera, lon, lat, km) => { const a = api.project(camera, lon, lat), b = api.project(camera, lon, lat + km / 111.32); return Math.hypot(b[0] - a[0], b[1] - a[1]); };
   const scallop = (ctx, x, y, r, n = 9) => { ctx.moveTo(x + r, y); for (let i = 1; i <= n * 6; i++) { const a = (i / (n * 6)) * Math.PI * 2, rr = r * (1 - 0.09 * Math.pow(Math.abs(Math.sin(a * n / 2)), 0.6)); ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); };
+  // WHOLE-country swallow (user, 2026-12-18): the victim lifts off the map with its flag, flies into the eater's
+  // open mouth and vanishes; its land takes the eater's flag.
   function bites(ctx, camera, t) {
-    for (const [v, e, list, g] of BITES) {
-      if (t < list[0][3] || t > g + 0.05) continue;
+    for (const [v, e, lo, la, km, tb, g, ec] of BITES) {
+      if (t < tb || t > g + 0.05) continue;
       const rings = projRings(camera, v); if (!rings.length) continue;
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const r of rings) for (const [x, y] of r) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-      const live = list.filter((b) => t >= b[3]).map(([lo, la, km, tb]) => { const p = api.project(camera, lo, la); return p[2] ? { x: p[0], y: p[1], r: kmPx(camera, lo, la, km) * (0.3 + 0.7 * smooth(clamp((t - tb) / 0.12))), tb } : null; }).filter(Boolean);
-      if (!live.length) continue;
-      ctx.save(); ctx.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); } ctx.clip();
-      const img = IMG[e], ar = img.width / img.height;
-      for (const b of live) {   // every bite shows the eater's whole flag
-        ctx.save(); ctx.beginPath(); scallop(ctx, b.x, b.y, b.r); ctx.clip();
-        const h = b.r * 2.05, w = h * ar; ctx.drawImage(img, b.x - w / 2, b.y - h / 2, w, h); ctx.restore();
-      }
-      for (const b of live) {   // white flash outline on the fresh bite + a darker inner rim
-        const f = 1 - clamp((t - b.tb) / 0.45);
-        ctx.beginPath(); scallop(ctx, b.x, b.y, b.r); ctx.lineJoin = 'round';
-        ctx.lineWidth = W * 0.004 + W * 0.006 * f; ctx.strokeStyle = `rgba(255,255,255,${0.55 + 0.45 * f})`; ctx.stroke();
-      }
-      ctx.restore();
-      for (const b of live) {   // crumbs flying off
-        const u = clamp((t - b.tb) / 0.55); if (u >= 1) continue;
-        for (let i = 0; i < 9; i++) { const a = hsh(i + b.tb * 7) * Math.PI * 2, d = b.r * (0.6 + u * 1.1) * (0.6 + 0.6 * hsh(i * 3.1 + b.tb)), s = W * 0.006 * (1 - u * 0.5);
-          ctx.fillStyle = `rgba(${i % 2 ? '255,255,255' : '90,70,50'},${(1 - u).toFixed(3)})`; ctx.fillRect(b.x + Math.cos(a) * d - s / 2, b.y + Math.sin(a) * d - s / 2 + u * u * W * 0.03, s, s); }
+      { // flags are mapped to the mainland (largest ring), like the map fills (Alaska must not stretch the US flag)
+        const ar2 = (r) => { let q = 0; for (let i = 0; i < r.length; i++) { const [ax, ay] = r[i], [bx, by] = r[(i + 1) % r.length]; q += ax * by - bx * ay; } return Math.abs(q); };
+        const main = rings.reduce((m, r) => (ar2(r) > ar2(m) ? r : m)); x0 = 1e9; x1 = -1e9; y0 = 1e9; y1 = -1e9;
+        for (const [x, y] of main) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+      const cxv = (x0 + x1) / 2, cyv = (y0 + y1) / 2, u = t - tb, dur = g - tb;
+      const path = () => { ctx.beginPath(); for (const rr of rings) { rr.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); } };
+      const flagOver = (img) => ctx.drawImage(img, x0, y0, x1 - x0, y1 - y0);   // stretched to the country, like the map fills
+      // the land left behind takes the eater's flag
+      const ha = smooth(clamp((u - 0.25) / 0.35));
+      if (ha > 0) { ctx.save(); path(); ctx.clip(); ctx.globalAlpha = ha * LOOK.alpha; flagOver(IMG[e]); ctx.restore(); }
+      // the whole country: lifts, wobbles, flies into the eater's mouth, shrinks and vanishes
+      const tl = 0.3, tf = Math.max(0.5, dur - 0.45);
+      if (u < tl + tf) {
+        const lift = smooth(clamp(u / tl)), fly = clamp((u - tl) / tf), fe = fly * fly * (3 - 2 * fly);
+        const m = api.project(camera, ec[0], ec[1]), mx = m[0], my = m[1] + W * 0.022;
+        const cx = lerp(cxv, mx, fe), cy = lerp(cyv - lift * W * 0.035, my, fe) - Math.sin(fe * Math.PI) * W * 0.05;
+        const sc = (1 + 0.06 * lift) * lerp(1, 0.04, fe), rot = Math.sin(u * 18) * 0.03 * (1 - fe) + fe * 0.5, al = 1 - smooth(clamp((fly - 0.88) / 0.12));
+        ctx.save(); ctx.globalAlpha = al; ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(sc, sc); ctx.translate(-cxv, -cyv);
+        ctx.save(); path(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = W * 0.04 * lift; ctx.shadowOffsetY = W * 0.03 * lift; ctx.fillStyle = '#3f3124'; ctx.fill(); ctx.restore();
+        ctx.save(); path(); ctx.clip(); flagOver(IMG[v]); ctx.restore();
+        path(); ctx.lineJoin = 'round'; ctx.lineWidth = W * 0.006 / Math.max(sc, 0.15); ctx.strokeStyle = '#ffffff'; ctx.stroke();
+        ctx.restore();
       }
     }
   }
@@ -168,7 +177,7 @@ export async function build(api) {
 
   // ---------------- SFX ----------------
   const sfx = [{ t: 0.6, s: 'pop_soft', g: -17 }];
-  for (const [, , list, g] of BITES) { for (const b of list) sfx.push({ t: b[3], s: 'bite', g: -9 }); sfx.push({ t: g, s: 'pop_soft', g: -13 }); }
+  for (const b of BITES) { sfx.push({ t: b[6] - 0.4, s: 'bite', g: -9 }); sfx.push({ t: b[6], s: 'pop_soft', g: -13 }); }
   for (const t of [A(0), A(1), A(2), A(3), A(5), A(7), T.uk2 - 0.2]) sfx.push({ t, s: 'whoosh_soft', g: -10 });
   sfx.push({ t: T.eaten - 0.3, s: 'whoosh_light', g: -12 }, { t: T.guiana, s: 'pop_soft', g: -12 });
 
@@ -184,8 +193,9 @@ export async function build(api) {
       // eaten countries wear the eater's flag
       for (const c in own) {
         const [o, te] = ownerAt(c, t); if (!o) continue;
-        st.flagFill(c, fl(o), LOOK.alpha * smooth(clamp((t - te) / 0.3)), LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1);
-        if (t < te + 0.3) st.flash(c, 0.6 * (1 - (t - te) / 0.3));
+        const feat = FEAT.has(c);   // swallowed whole on screen: the overlay already shows the eater's flag
+        st.flagFill(c, fl(o), LOOK.alpha * (feat ? 1 : smooth(clamp((t - te) / 0.3))), LOOK.wave, BB(c), LOOK.terrain); st.border(c, 1);
+        if (!feat && t < te + 0.3) st.flash(c, 0.6 * (1 - (t - te) / 0.3));
       }
       // survivors: the islands glow at the end
       if (t > T.islands - 0.2) SURV.forEach((c, i) => { const tin = T.islands - 0.1 + i * 0.12; if (t < tin) return;
