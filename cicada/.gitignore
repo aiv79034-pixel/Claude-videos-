@@ -1,0 +1,4 @@
+node_modules/
+dist/
+out/
+audio/voice_1x.wav
