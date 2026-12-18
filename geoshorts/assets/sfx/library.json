@@ -158,6 +158,12 @@
    "gain": 0,
    "max": 1.2,
    "use": "battle / big event (soft thud) - DEFAULT"
+  },
+  "bite": {
+   "file": "human_bites_a_juicy_sausage_117.mp3",
+   "gain": -4,
+   "max": 0.8,
+   "use": "country takes a bite out of a neighbour (battleroyale)"
   }
  }
 }

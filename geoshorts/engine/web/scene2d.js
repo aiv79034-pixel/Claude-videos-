@@ -33,6 +33,7 @@ const EXPR = {
   celebrating: { brow: [-0.15, -0.15], lid: 0, mouth: 'grin', arms: 'cheer', bounce: 1 },
   smug:        { brow: [-0.2, 0.1], lid: 0.5, mouth: 'smirk', arms: 'hips' },
   sleepy:      { brow: [0.1, 0.1], lid: 0.6, mouth: 'flat', arms: 'down' },
+  chomp:       { brow: [-0.45, -0.45], lid: 0.05, mouth: 'chomp', arms: 'fists', eyeScale: 1.08 },   // eating a neighbour (R2 'takes a bite')
 };
 export class FlagChar {
   // opts: {img, lon, lat, size (fraction of W, flag width), aspect, t0 (appear), t1 (disappear),
@@ -155,6 +156,16 @@ export class FlagChar {
       case 'wavy': ctx.moveTo(-mw, my); for (let i = 1; i <= 8; i++) ctx.lineTo(-mw + i * mw / 4, my + Math.sin(i * Math.PI / 2) * mw * 0.18); ctx.stroke(); break;
       case 'grit': ctx.rect(-mw * 0.8, my - mw * 0.1, mw * 1.6, mw * 0.5); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-mw * 0.8, my + mw * 0.15); ctx.lineTo(mw * 0.8, my + mw * 0.15); ctx.lineWidth = lw; ctx.stroke(); break;
       case 'smirk': ctx.moveTo(-mw * 0.7, my + mw * 0.1); ctx.quadraticCurveTo(mw * 0.2, my + mw * 0.3, mw * 0.8, my - mw * 0.25); ctx.stroke(); break;
+      case 'chomp': {   // big mouth opening and snapping shut, two rows of teeth, red tongue
+        const o = 0.12 + 0.88 * Math.abs(Math.sin((t - te) * 10.5)), w2 = mw * 1.15, h2 = mw * 1.25 * o, cy = my + mw * 0.35;
+        ctx.beginPath(); ctx.ellipse(0, cy, w2, Math.max(h2, mw * 0.12), 0, 0, Math.PI * 2); ctx.fillStyle = '#2a0c0c'; ctx.fill();
+        ctx.save(); ctx.clip();
+        ctx.fillStyle = '#e0464f'; ctx.beginPath(); ctx.ellipse(0, cy + h2 * 0.75, w2 * 0.6, h2 * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; const n = 5, tw = (w2 * 2) / n, th = Math.min(h2 * 0.55, mw * 0.42);
+        for (let i = 0; i < n; i++) { const x0 = -w2 + i * tw;
+          ctx.beginPath(); ctx.moveTo(x0, cy - h2 - 1); ctx.lineTo(x0 + tw, cy - h2 - 1); ctx.lineTo(x0 + tw / 2, cy - h2 + th); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x0, cy + h2 + 1); ctx.lineTo(x0 + tw, cy + h2 + 1); ctx.lineTo(x0 + tw / 2, cy + h2 - th); ctx.closePath(); ctx.fill(); }
+        ctx.restore(); ctx.beginPath(); ctx.ellipse(0, cy, w2, Math.max(h2, mw * 0.12), 0, 0, Math.PI * 2); ctx.lineWidth = lw * 1.1; ctx.strokeStyle = '#111'; ctx.stroke(); break; }
       default: ctx.moveTo(-mw * 0.6, my + mw * 0.1); ctx.lineTo(mw * 0.6, my + mw * 0.1); ctx.stroke();
     }
     ctx.restore();
