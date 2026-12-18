@@ -2,3 +2,5 @@ node_modules/
 dist/
 out/
 audio/voice_1x.wav
+assets/video/
+ref_style/__pycache__/
