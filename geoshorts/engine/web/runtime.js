@@ -1,7 +1,7 @@
 // GeoShorts runtime: loads a project timeline, evaluates it per sub-frame, renders the 3D pass + the
 // world-attached 2D layer per sub-frame (true motion blur, shutter 180 deg) and the HUD once per frame.
 import { GlobeRenderer } from './globe.js';
-import { CameraTrack, pose, project, gcDistKm, pxPerKm, R_KM, EASE } from './camera.js';
+import { CameraTrack, pose, project, gcDistKm, pxPerKm, R_KM, EASE, CAM } from './camera.js';
 import * as S2 from './scene2d.js';
 
 const fontsReady = (async () => {
@@ -44,6 +44,7 @@ export async function boot(projectName, W, H, FPS) {
   };
   const mod = await import(`/projects/${projectName}/timeline.js?v=${Date.now()}`);
   const tl = await mod.build(api);
+  CAM.flat = !!tl.flat;
   const wctx = wc.getContext('2d'), hctx = hc.getContext('2d');
 
   // overlay state helper handed to timeline.update each sub-frame

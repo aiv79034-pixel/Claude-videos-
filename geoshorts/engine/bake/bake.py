@@ -213,14 +213,16 @@ def export_admin1_shapes(specs, tol=0.01):
     return out
 
 
-def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), admin1_shapes=()):
-    """regions: list of (name, lon0, lon1, lat0, lat1, z[, area_codes]). 'globe' is always baked."""
+def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), admin1_shapes=(), grade_over=None):
+    """regions: list of (name, lon0, lon1, lat0, lat1, z[, area_codes]). 'globe' is always baked.
+    grade_over: dict of grade.GRADE overrides (e.g. the CineShorts look); forces a globe re-bake."""
+    if grade_over: grade.GRADE.update({k: tuple(v) if isinstance(v, list) else v for k, v in grade_over.items()})
     custom = expand_custom(custom)
     CUSTOM[:] = list(custom); registry.cache_clear()
     outdir = os.path.join(ROOT, 'build', project, 'tex')
     man = {'registry': registry(), 'regions': [], 'areas': {}}
     gpath = os.path.join(outdir, 'globe_ov.png')
-    if not os.path.exists(gpath) or custom:
+    if not os.path.exists(gpath) or custom or grade_over:
         man['globe'] = bake(outdir, 'globe', -180, 180, -90, 90, 4, 8192)
     else:
         man['globe'] = {'name': 'globe', 'bbox': [-180, 180, -90, 90], 'size': [8192, 4096]}
@@ -247,4 +249,4 @@ def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), a
 
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1]))
-    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []), spec.get('admin1_shapes', []))
+    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []), spec.get('admin1_shapes', []), spec.get('grade'))

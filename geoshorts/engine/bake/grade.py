@@ -44,9 +44,26 @@ def grade(rgb, land, g=GRADE, px_scale=1.0):
     # keep ice / snow white-blue (high lum, low sat)
     ice = np.clip((L - 0.78) / 0.12, 0, 1)[..., None]
     la = la * (1 - ice) + (a * np.array([0.97, 0.99, 1.03])) * ice
+    if g.get('snow_fill'):
+        la = _snow_fill(la, L, a, px_scale)
     w = np.clip(land, 0, 1)[..., None]
     out = ocean * (1 - w) + la * w
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def _snow_fill(la, L, a, px_scale=1.0):
+    """Summer look (CineShorts refs show no mountain snow): replace bright low-saturation land with the
+    surrounding land colour (normalised convolution), keeping the shaded-relief luminance detail."""
+    sat = a.max(2) - a.min(2)
+    m = np.clip((L - 0.45) / 0.15, 0, 1) * np.clip((0.22 - sat) / 0.08, 0, 1)
+    m = ndimage.gaussian_filter(m, 1.0 * px_scale)
+    keep = 1 - m
+    sig = 12 * px_scale
+    num = np.stack([ndimage.gaussian_filter(la[..., i] * keep, sig) for i in range(3)], -1)
+    den = ndimage.gaussian_filter(keep, sig)[..., None] + 1e-4
+    fill = num / den
+    rel = (L - ndimage.gaussian_filter(L, 2 * px_scale))[..., None] * 0.5
+    return la * (1 - m[..., None]) + np.clip(fill + rel, 0, 1) * m[..., None]
 
 
 def grade_natural(rgb, g=GRADE):

@@ -13,7 +13,7 @@ in vec2 p; out vec2 uv; void main(){ uv = p*0.5+0.5; gl_Position = vec4(p,0.,1.)
 const FS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2DArray;
 in vec2 uv; out vec4 o;
-uniform vec2 res; uniform vec3 camP, camF, camR, camU; uniform float fpx, camC, time;
+uniform vec2 res; uniform vec3 camP, camF, camR, camU; uniform float fpx, camC, time, flatMode;
 uniform sampler2D gTex; uniform highp usampler2D gOv;
 uniform sampler2D rTex0, rTex1, rTex2, rTex3; uniform highp usampler2D rOv0, rOv1, rOv2, rOv3;
 uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; uniform vec2 gSize;
@@ -61,9 +61,18 @@ void main(){
   vec3 d = normalize(camF * fpx + camR * (fc.x - res.x*0.5) + camU * (fc.y - res.y*0.5));
   float b = dot(camP, d);
   float disc = b*b - camC;
+  float pixAng = 1.0 / fpx;
+  vec3 p; float mu, t, lon, lat;
+  if (flatMode > 0.5) {   // flat Web-Mercator plane (z = 0)
+    if (d.z >= -1e-4) { o = vec4(background(fc, 1., 0.), 1.); return; }
+    t = -camP.z / d.z; vec3 q = camP + d * t;
+    lon = q.x; lat = 2. * atan(exp(q.y)) - 1.5707963;
+    lon = mod(lon + 3.14159265, 6.2831853) - 3.14159265;
+    p = vec3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon));
+    mu = max(-d.z, 1e-3); t *= cos(lat);
+  } else {
   // closest approach of ray to centre -> halo/rim outside the sphere
   float tc = -b; vec3 cpt = camP + d * max(tc, 0.); float rc = length(cpt);
-  float pixAng = 1.0 / fpx;
   if (disc < 0. || -b < 0.) {
     float camDist = length(camP);
     float e = (rc - 1.0) / max(camDist * pixAng, 1e-6);          // pixels outside the limb
@@ -73,12 +82,13 @@ void main(){
     c += rimCol * exp(-e / max(rPx*0.010, 1.2)) * 0.85;            // thin cyan rim
     o = vec4(c, 1.); return;
   }
-  float t = camC / (-b + sqrt(disc));                               // stable near-surface root
-  vec3 p = normalize(camP + d * t);
-  float lon = atan(p.x, p.z), lat = asin(clamp(p.y, -1., 1.));
+  t = camC / (-b + sqrt(disc));                               // stable near-surface root
+  p = normalize(camP + d * t);
+  lon = atan(p.x, p.z); lat = asin(clamp(p.y, -1., 1.));
+  mu = max(dot(p, -d), 1e-3);
+  }
   float lonD = degrees(lon), latD = degrees(lat);
   // pixel footprint on ground (radians of arc) for LOD
-  float mu = max(dot(p, -d), 1e-3);
   float foot = t * pixAng / mu;
   // ---------------- base texture (finest non-minified region, feathered) ----------------
   vec2 gtc = vec2((lonD + 180.) / 360., (90. - latD) / 180.);
@@ -203,7 +213,7 @@ void main(){
   vec3 L = normalize(camR * -0.45 + camU * 0.55 - camF * 0.75);
   float diff = clamp(dot(p, L), 0., 1.);
   float limb = pow(mu, 0.45);
-  float globeness = smoothstep(1.4, 4.5, length(camP) - 1.0);    // globe lighting only at globe framings (maps are flat-lit like the refs)
+  float globeness = flatMode > 0.5 ? 0. : smoothstep(1.4, 4.5, length(camP) - 1.0);    // globe lighting only at globe framings (maps are flat-lit like the refs)
   vec3 lit = col * mix(1.0, (0.80 + 0.32 * diff) * mix(0.62, 1.04, limb), globeness);
   vec3 haze = vec3(0.30, 0.62, 0.78);
   lit = mix(lit, haze, globeness * pow(1. - mu, 3.0) * 0.45);
@@ -362,7 +372,7 @@ export class GlobeRenderer {
     gl.useProgram(this.main.p);
     gl.uniform2f(u.res, this.W, this.H);
     gl.uniform3fv(u.camP, cam.P); gl.uniform3fv(u.camF, cam.f); gl.uniform3fv(u.camR, cam.r); gl.uniform3fv(u.camU, cam.u);
-    gl.uniform1f(u.fpx, cam.fpx); gl.uniform1f(u.camC, cam.c); gl.uniform1f(u.time, time);
+    gl.uniform1f(u.fpx, cam.fpx); gl.uniform1f(u.camC, cam.c); gl.uniform1f(u.time, time); gl.uniform1f(u.flatMode, cam.flat ? 1 : 0);
     this.bindTex(0, gl.TEXTURE_2D, this.g.t, u.gTex); this.bindTex(1, gl.TEXTURE_2D, this.gov.t, u.gOv);
     gl.uniform2f(u.gSize, this.gov.w, this.gov.h);
     const boxes = new Float32Array(16), sizes = new Float32Array(8);

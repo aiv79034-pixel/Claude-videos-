@@ -12,6 +12,7 @@ const D2R = Math.PI / 180;
 export const CAM = {
   fovY: 26,            // vertical field of view (deg)
   globeR: 0.48,        // reference globe radius as a fraction of frame WIDTH (measured 0.48 w)
+  flat: false,         // CineShorts v2: flat Web-Mercator map plane instead of the globe (timeline returns {flat:true})
 };
 
 // ---------- vector helpers ----------
@@ -101,6 +102,7 @@ export function globeSpan(rFrac, W, H) {
 
 // ---------- camera pose from state ----------
 export function pose(s, W, H) {
+  if (CAM.flat) return poseFlat(s, W, H);
   const T = ll2v(s.lon, s.lat);
   const U = T;
   let E = v3.norm(v3.cross([0, 1, 0], U));
@@ -124,8 +126,28 @@ export function pose(s, W, H) {
   const lenP = v3.len(P);
   return { P, f, r, u, h, fpx: focalPx(H), W, H, c: (lenP - 1) * (lenP + 1), state: s };
 }
+// ---------- flat map (Web Mercator plane: X = lon rad, Y = ln tan(pi/4 + lat/2), Z = up) ----------
+const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * D2R / 2));
+function poseFlat(s, W, H) {
+  const T = [s.lon * D2R, mercY(s.lat), 0], U = [0, 0, 1];
+  const hd = (s.heading || 0) * D2R, N = [Math.sin(hd), Math.cos(hd), 0];
+  const h = altForSpan(s.span, W, H) / Math.cos(s.lat * D2R);
+  const tl = (s.tilt || 0) * D2R;
+  const offs = v3.add(v3.mul(U, Math.cos(tl)), v3.mul(N, -Math.sin(tl)));
+  const P = v3.add(T, v3.mul(offs, h));
+  const f = v3.norm(v3.sub(T, P));
+  let r = v3.norm(v3.cross(f, N)), u = v3.cross(r, f);
+  const rl = (s.roll || 0) * D2R;
+  if (rl) { const r2 = v3.add(v3.mul(r, Math.cos(rl)), v3.mul(u, Math.sin(rl))), u2 = v3.add(v3.mul(u, Math.cos(rl)), v3.mul(r, -Math.sin(rl))); r = r2; u = u2; }
+  return { P, f, r, u, h, fpx: focalPx(H), W, H, c: 0, state: s, flat: true, kmUnit: R_KM * Math.cos(s.lat * D2R) };
+}
 // lon/lat -> screen. returns [x, y, visible, depth]
 export function project(cam, lon, lat, alt = 0) {
+  if (cam.flat) {
+    let lo = lon * D2R; while (lo - cam.P[0] > Math.PI) lo -= 2 * Math.PI; while (lo - cam.P[0] < -Math.PI) lo += 2 * Math.PI;
+    const v = v3.sub([lo, mercY(lat), alt / Math.cos(lat * D2R)], cam.P), z = v3.dot(v, cam.f);
+    return [cam.W / 2 + cam.fpx * v3.dot(v, cam.r) / z, cam.H / 2 - cam.fpx * v3.dot(v, cam.u) / z, z > 0, z];
+  }
   const p = v3.mul(ll2v(lon, lat), 1 + alt);
   const v = v3.sub(p, cam.P);
   const z = v3.dot(v, cam.f);
@@ -135,7 +157,7 @@ export function project(cam, lon, lat, alt = 0) {
   return [x, y, vis, z];
 }
 // screen pixels per km at the target (for sizing things that live on the ground)
-export function pxPerKm(cam) { return cam.fpx / (cam.h * R_KM); }
+export function pxPerKm(cam) { return cam.flat ? cam.fpx / (cam.h * cam.kmUnit) : cam.fpx / (cam.h * R_KM); }
 
 // ---------- van Wijk & Nuij optimal path ----------
 function vanWijk(s0, s1, rho = 1.35) {
