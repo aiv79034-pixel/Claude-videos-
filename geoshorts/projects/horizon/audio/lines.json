@@ -1,0 +1,92 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth can only keep the land it sees from the tallest thing in its capital.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 5.003
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Russia goes first. From Moscow's TV tower, it sees eighty-three kilometers, and loses ninety-nine point nine percent of Russia.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 5.343,
+  "t1": 11.869
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Across the ocean, America climbs the Washington Monument, and shrinks into a tiny circle around DC.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 12.209,
+  "t1": 17.411
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Over in Asia, Seoul's 555-meter tower sees right over the border, so South Korea takes a bite of the North.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 17.751,
+  "t1": 24.118
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Down in Africa, Kinshasa and Brazzaville face each other across the same river, and both swallow the other.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 24.458,
+  "t1": 29.759
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "On the Riviera, Monaco climbs its tallest tower, and takes Nice.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 30.099,
+  "t1": 33.525
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "But the big winner is the Vatican.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 34.075,
+  "t1": 35.747
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "From the dome of Saint Peter's, it sees forty kilometers, and swallows all of Rome.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 36.087,
+  "t1": 40.008
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "And Japan? Tokyo's Skytree sees ninety kilometers, but Mount Fuji is so tall it peeks over the horizon. Japan keeps its volcano.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 40.348,
+  "t1": 47.694
+ }
+]

@@ -44,7 +44,9 @@ def heard(path):
     if _wh is None:
         from faster_whisper import WhisperModel
         _wh = WhisperModel('small.en', device='cpu', compute_type='int8')
-    return ' '.join(s.text for s in _wh.transcribe(path)[0]).strip()
+    import numpy as np   # decode with ffmpeg (PyAV in this env rejects faster-whisper's open() arguments)
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
+    return ' '.join(s.text for s in _wh.transcribe(np.frombuffer(pcm, np.float32))[0]).strip()
 
 
 norm = lambda s: re.findall(r"[a-z0-9']+", s.lower())
