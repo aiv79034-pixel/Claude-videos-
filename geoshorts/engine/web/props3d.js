@@ -48,6 +48,24 @@ export async function makeProps3D(api, opt = {}) {
     else obj = o.build(THREE);
     obj.traverse((m) => { if (m.isMesh) { m.frustumCulled = false; const mats = Array.isArray(m.material) ? m.material : [m.material];
       for (const mt of mats) { if (!mt) continue; if (o.tweak) o.tweak(mt, m); mt.needsUpdate = true; } } });
+    if (o.keepAbove) {   // drop ground plates / podiums: meshes whose top is below keepAbove × total height
+      obj.updateMatrixWorld(true); const all = new THREE.Box3().setFromObject(obj), Ht = all.max.y - all.min.y, kill = [];
+      obj.traverse((m) => { if (m.isMesh) { const b = new THREE.Box3().setFromObject(m); if (b.max.y - all.min.y < o.keepAbove * Ht) kill.push(m); } });
+      for (const m of kill) m.parent.remove(m);
+    }
+    if (o.keepRadius) {   // cut away a wide site / plaza: drop triangles farther than keepRadius × height from the tower axis
+      obj.updateMatrixWorld(true); const all = new THREE.Box3().setFromObject(obj), Ht = all.max.y - all.min.y, ax = new THREE.Vector3(), v = new THREE.Vector3(); let na = 0;
+      obj.traverse((m) => { if (!m.isMesh) return; const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i += 7) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (v.y > all.min.y + 0.6 * Ht) { ax.x += v.x; ax.z += v.z; na++; } } });
+      ax.multiplyScalar(1 / Math.max(na, 1)); const Rk = o.keepRadius * Ht;
+      obj.traverse((m) => { if (!m.isMesh) return; let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); const p = g.attributes.position, keep = [];
+        const a3 = new THREE.Vector3(), b3 = new THREE.Vector3(), c3 = new THREE.Vector3();
+        for (let i = 0; i < p.count; i += 3) { a3.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); b3.fromBufferAttribute(p, i + 1).applyMatrix4(m.matrixWorld); c3.fromBufferAttribute(p, i + 2).applyMatrix4(m.matrixWorld);
+          const cx = (a3.x + b3.x + c3.x) / 3 - ax.x, cz = (a3.z + b3.z + c3.z) / 3 - ax.z; if (Math.hypot(cx, cz) <= Rk) keep.push(i); }
+        const ng = new THREE.BufferGeometry();
+        for (const [name, attr] of Object.entries(g.attributes)) { const n = attr.itemSize, arr = new attr.array.constructor(keep.length * 3 * n);
+          keep.forEach((i, j) => { for (let q = 0; q < 3 * n; q++) arr[j * 3 * n + q] = attr.array[i * n + q]; }); ng.setAttribute(name, new THREE.BufferAttribute(arr, n, attr.normalized)); }
+        m.geometry = ng; });
+    }
     const n = normalise(obj), holder = new THREE.Group(); holder.add(n); holder.matrixAutoUpdate = false; holder.visible = false; scene.add(holder);
     props[name] = { ...o, holder, footprint: n.userData.footprint };
     return props[name];
@@ -100,7 +118,7 @@ export async function makeProps3D(api, opt = {}) {
 export function buildTourOdeon(THREE) {
   const g = new THREE.Group();
   const white = new THREE.MeshStandardMaterial({ color: 0xf4f3ee, roughness: 0.55, metalness: 0.0 });
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0x23466e, roughness: 0.08, metalness: 0.2, reflectivity: 0.9, clearcoat: 1, clearcoatRoughness: 0.05 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x3a6d9c, roughness: 0.05, metalness: 0.35, reflectivity: 0.9, clearcoat: 1, clearcoatRoughness: 0.05 });
   const rail = new THREE.MeshStandardMaterial({ color: 0x9fb9cc, roughness: 0.15, metalness: 0.6, transparent: true, opacity: 0.55 });
   const stone = new THREE.MeshStandardMaterial({ color: 0xd9d1c2, roughness: 0.8 });
   const green = new THREE.MeshStandardMaterial({ color: 0x3f7a35, roughness: 0.9 });
@@ -131,16 +149,17 @@ export function buildTourOdeon(THREE) {
       rib.rotation.y = i / 9 * Math.PI; rib.scale.set(1.05, 0.75, 0.62); rib.position.set(0, topY, 3.5); t.add(rib); }
     t.position.set(x, 0, z); t.rotation.y = rotY; if (mirror) t.scale.x = -1; g.add(t);
   }
-  tower(-15, 0, 0.35, false); tower(15, 3, -0.35, true);
+  tower(-16, 0, 0.55, false); tower(16, 3, -0.55, true);
   // glass link between the towers
-  const link = new THREE.Mesh(new THREE.BoxGeometry(14, FL * FH * 0.92, 10), glass); link.position.set(0, 12 + FL * FH * 0.46, 4); g.add(link);
+  const link = new THREE.Mesh(new THREE.BoxGeometry(9, FL * FH * 0.9, 8), glass); link.position.set(0, 12 + FL * FH * 0.45, -6); g.add(link);
+  for (let i = 0; i < FL; i += 3) { const b = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.5, 8.4), white); b.position.set(0, 12 + i * FH, -6); g.add(b); }
   // podium + palms
   const pod = new THREE.Mesh(new THREE.BoxGeometry(86, 12, 52), stone); pod.position.y = 6; g.add(pod);
   for (let i = 0; i < 8; i++) {
     const px = -38 + i * 11, pz = 27;
     const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.8, 11, 8), trunk); tr.position.set(px, 12 + 5.5, pz); g.add(tr);
-    for (let j = 0; j < 7; j++) { const leaf = new THREE.Mesh(new THREE.ConeGeometry(1.1, 7, 6), green);
-      leaf.position.set(px, 12 + 11, pz); leaf.rotation.set(1.1, j / 7 * Math.PI * 2, 0); leaf.translateY(3); g.add(leaf); }
+    for (let j = 0; j < 8; j++) { const leaf = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), green); leaf.scale.set(0.9, 0.25, 3.6);
+      const a = j / 8 * Math.PI * 2; leaf.position.set(px + Math.cos(a) * 2.8, 12 + 10.4, pz + Math.sin(a) * 2.8); leaf.rotation.set(0, -a + Math.PI / 2, 0.35); g.add(leaf); }
   }
   return g;
 }
