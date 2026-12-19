@@ -31,12 +31,13 @@ MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf'
 
 PALETTES = {
     # name: (background, body text, small text, accent)
+    'whitered': ((6, 6, 7),  (250, 250, 250), (250, 250, 250), (240, 12, 24)),
     'amber':  ((8, 8, 10),   (242, 237, 228), (176, 172, 166), (255, 184, 0)),
     'cyan':   ((6, 8, 12),   (232, 236, 242), (160, 168, 180), (46, 230, 214)),
     'crimson': ((10, 8, 8),  (240, 232, 220), (170, 160, 150), (255, 59, 59)),
     'lime':   ((7, 8, 9),    (236, 234, 244), (168, 166, 182), (198, 255, 61)),
 }
-PAL = os.environ.get('PALETTE', 'amber')
+PAL = os.environ.get('PALETTE', 'whitered')
 _bg, _tx, _sm, _ac = PALETTES[PAL]
 BG = np.array(_bg, np.float32)[::-1]                       # BGR
 TEXT = np.array(_tx, np.float32)                           # RGB
