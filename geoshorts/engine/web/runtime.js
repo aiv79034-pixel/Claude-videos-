@@ -13,6 +13,7 @@ const fontsReady = (async () => {
     ['Archivo', '/assets/fonts/ArchivoBlack.ttf', {}],
     ['Roboto', '/assets/fonts/Roboto-Medium.ttf', { weight: '500' }],
     ['Roboto', '/assets/fonts/Roboto-Bold.ttf', { weight: '700' }],
+    ['Roboto', '/assets/fonts/Roboto-Black.ttf', { weight: '900' }],
     ['Roboto', '/assets/fonts/RobotoItalicVar.ttf', { weight: '100 900', style: 'italic' }],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
@@ -95,7 +96,7 @@ export async function boot(projectName, W, H, FPS) {
       if (probe.blur) n = Math.max(n, probe.blur);
       R.beginFrame();
       for (let i = 0; i < n; i++) {
-        const sh = (zoomDominant ? 0.9 : 0.5);
+        const sh = (zoomDominant ? 0.9 : 0.5) * (tl.shutter ? tl.shutter(t) : 1);
         const ts = n === 1 ? t : t + ((i + 0.5) / n - 0.5) * sh / FPS;
         const st = makeState(); tl.update(ts, st, api); R.uploadPalette();
         const cam = camAt(ts);
