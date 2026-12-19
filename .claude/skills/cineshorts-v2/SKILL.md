@@ -59,5 +59,7 @@ km-sized, soft drop shadow, pop/ease in with `C.punch` / `C.ease`. No peg dolls 
   Mixkit music tracks against C6, C7, C9 and C2 found NO exact match: the references do not use Mixkit audio. See
   `cineshorts/analysis_v2/AUDIO_MATCH.md` for the method and its positive controls.
 - Never extract sound from the reference videos themselves, because that audio belongs to someone else.
-- Ask the user for the source or name of the reference music and SFX (YouTube description credits) before choosing.
-- Mix levels and SFX placement follow `AUDIO_MATCH.md` (measured from the references).
+- The user then said (2026-12-19): add the sound yourself, as before. So by default use the Mixkit SFX library roles
+  (`whoosh_soft`, `whoosh_light`, `pop_soft`, `impact`, `boom_soft`, `land`, `tick`): few, soft, on cuts, chips and
+  key words. Add quiet Kevin MacLeod music via `tools/mix.py --music assets/music/Investigations.mp3 --music-offset 0`
+  (default −35.5 dB; never Local Forecast). Credit the music (CC BY) in the description.
