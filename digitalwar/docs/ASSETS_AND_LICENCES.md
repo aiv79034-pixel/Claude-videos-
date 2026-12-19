@@ -44,3 +44,14 @@ Fraunces (OFL, instanced Black / SOFT 100), Inter Display (OFL), JetBrains Mono 
 - DOJ confirmed a legacy system breached; system being decommissioned, taken offline — CNBC, Forbes (Dec 16, 2026), SecurityWeek.
 - Czech Interior Ministry cyberattack detected Dec 10, 2026; portals offline — BleepingComputer, TechRadar, Czech MFA notice.
 - No attacker publicly identified in any of these incidents.
+
+## No-music version (house style going forward): sound effects only (Mixkit Sound Effects Free License)
+| ID | Name | Used for |
+|---|---|---|
+| 175 | Short transition sweep | big serif word lands (alternating) |
+| 3115 | Fast transitions swoosh | big serif word lands (alternating) |
+| 3005 | Explainer video pops whoosh light pop | numbers and word swaps |
+| 2357 | Explainer video pops whoosh light pop | icon / badge pop |
+| 1489 | Air woosh | image cards fade in |
+| 1490 | Fast whoosh transition | red smear between sections |
+Generated automatically from the timeline by `src/sfx_editorial.py`.
