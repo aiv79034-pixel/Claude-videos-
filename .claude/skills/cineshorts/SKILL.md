@@ -1,6 +1,6 @@
 ---
 name: cineshorts
-description: Make a cinematic 9:16 geography/history explainer Short in the user's CineShorts style (the 10 references of 2026-12-16 - "Why is Chile so long", "Why the UK is 4 countries", Korea, Kaliningrad...) - continuous reference-eased camera with tilt/roll and drift, volumetric cloud wipes, glow words flying from the lens, serif map titles, label chips with hand-drawn arrows, hatched country fills, Roboto captions at 0.71 H. Use when the user asks for a "cinematic"/"new style"/"why ..." explainer short or says "CineShorts". Not for the "Imagine that every country..." GeoShorts (use the geoshorts skill).
+description: OLD v1 CineShorts style (kept on request only; the default is now cineshorts-v2). Make a cinematic 9:16 geography/history explainer Short in the user's CineShorts v1 style (the 10 references of 2026-12-16 - "Why is Chile so long", "Why the UK is 4 countries", Korea, Kaliningrad...) - continuous reference-eased camera with tilt/roll and drift, volumetric cloud wipes, glow words flying from the lens, serif map titles, label chips with hand-drawn arrows, hatched country fills, Roboto captions at 0.71 H. Use when the user asks for a "cinematic"/"new style"/"why ..." explainer short or says "CineShorts". Not for the "Imagine that every country..." GeoShorts (use the geoshorts skill).
 ---
 
 # CineShorts
