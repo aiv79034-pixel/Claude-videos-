@@ -125,36 +125,44 @@ export async function build(api) {
     ctx.fillStyle = 'rgba(255,240,160,0.10)'; ctx.fill(P);
     ctx.shadowColor = '#ffe27a'; ctx.shadowBlur = W * 0.02; ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = W * 0.006; ctx.setLineDash([W * 0.018, W * 0.01]); ctx.lineDashOffset = -t * W * 0.03; ctx.stroke(P);
     ctx.setLineDash([]); ctx.shadowBlur = 0;
-    // radius label on the ring's southern edge
-    if (k > 0.6) { const e = circleLL(tw.lon, tw.lat, tw.r * 1.18, 4)[2], q = proj(camera, e[0], e[1]), fs = W * 0.042;
-      ctx.globalAlpha = a * clamp((k - 0.6) / 0.3); ctx.font = `800 ${fs}px Lexend`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const txt = `${Math.round(tw.r)} km`, tw2 = ctx.measureText(txt).width;
-      ctx.fillStyle = 'rgba(20,24,30,0.78)'; ctx.beginPath(); ctx.roundRect(q[0] - tw2 / 2 - fs * 0.5, q[1] - fs * 0.75, tw2 + fs, fs * 1.5, fs * 0.4); ctx.fill();
-      ctx.fillStyle = '#ffe27a'; ctx.fillText(txt, q[0], q[1] + fs * 0.03); }
+    // radius label below the ring: gold Playfair numerals, soft dark halo (house map-label style)
+    if (k > 0.6) { const e = circleLL(tw.lon, tw.lat, tw.r * 1.22, 4)[2], q = proj(camera, e[0], e[1]), fs = W * 0.046;
+      ctx.globalAlpha = a * clamp((k - 0.6) / 0.3); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `800 ${fs * 0.9}px Lexend`; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = fs * 0.45; ctx.fillStyle = '#ffd76a';
+      ctx.fillText(`${Math.round(tw.r)} km`, q[0], q[1]); ctx.shadowBlur = fs * 0.2; ctx.fillText(`${Math.round(tw.r)} km`, q[0], q[1]);
+      ctx.font = `600 ${fs * 0.42}px Lexend`; ctx.letterSpacing = `${fs * 0.08}px`; ctx.fillStyle = '#ffffff'; ctx.fillText('HORIZON', q[0], q[1] - fs * 0.78); ctx.letterSpacing = '0px'; }
     ctx.restore();
     return k;
   }
-  function pin(ctx, camera, lon, lat, text, t, t0, t1, o = {}) {   // city pin + label (red cross when lost)
+  function pin(ctx, camera, lon, lat, text, t, t0, t1, o = {}) {   // city dot + Playfair label (red cross when lost)
     if (t < t0 || t > t1 + 0.3) return;
     const q = proj(camera, lon, lat); if (!q[2]) return;
-    const a = clamp((t - t0) / 0.2) * (t > t1 ? 1 - clamp((t - t1) / 0.3) : 1), s = W * 0.016, fs = W * 0.04;
+    const a = clamp((t - t0) / 0.25) * (t > t1 ? 1 - clamp((t - t1) / 0.3) : 1), s = W * 0.011, fs = W * 0.038, sp = 0.25 * (1 - smooth(clamp((t - t0) / 0.5)));
     ctx.save(); ctx.globalAlpha = a;
-    ctx.fillStyle = o.lost ? '#ff4b3e' : '#ffffff'; ctx.strokeStyle = '#111'; ctx.lineWidth = s * 0.3; ctx.beginPath(); ctx.arc(q[0], q[1], s, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.font = `700 ${fs}px Lexend`; ctx.textAlign = 'center'; ctx.lineWidth = fs * 0.2; ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineJoin = 'round';
-    ctx.strokeText(text, q[0], q[1] - s * 2.2); ctx.fillStyle = '#fff'; ctx.fillText(text, q[0], q[1] - s * 2.2);
-    if (o.lostAt && t > o.lostAt) { const k = clamp((t - o.lostAt) / 0.25), L = s * 1.8 * k; ctx.strokeStyle = '#ff2d20'; ctx.lineWidth = s * 0.55; ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = s * 1.2;
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(q[0], q[1], s * 1.35, 0, 7); ctx.fill();
+    ctx.fillStyle = o.lost ? '#e5392d' : '#1d2733'; ctx.beginPath(); ctx.arc(q[0], q[1], s * 0.75, 0, 7); ctx.fill();
+    ctx.font = `700 ${fs}px Playfair`; ctx.letterSpacing = `${fs * (0.03 + sp)}px`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = fs * 0.35; ctx.fillStyle = '#ffffff'; ctx.fillText(text, q[0], q[1] - s * 2.4); ctx.letterSpacing = '0px';
+    if (o.lostAt && t > o.lostAt) { const k = clamp((t - o.lostAt) / 0.25), L = s * 2.2 * k; ctx.shadowBlur = s; ctx.strokeStyle = '#ff3b2f'; ctx.lineWidth = s * 0.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(q[0] - L, q[1] - L); ctx.lineTo(q[0] + L, q[1] + L); ctx.moveTo(q[0] + L, q[1] - L); ctx.lineTo(q[0] - L, q[1] + L); ctx.stroke(); }
     ctx.restore();
   }
   // tower name tag floating above the top
-  function tag(ctx, camera, key, st, t, t0, t1) {
+  function tag(ctx, camera, key, st, t, t0, t1) {   // landmark title: Playfair name + gold height, gold leader line to the top
     if (t < t0 || t > t1 + 0.3) return;
     const q = P3.topScreen(camera, key, st); if (!q[2]) return;
-    const a = clamp((t - t0) / 0.25) * (t > t1 ? 1 - clamp((t - t1) / 0.3) : 1), fs = W * 0.036, txt = TW[key].name;
-    ctx.save(); ctx.globalAlpha = a; ctx.font = `700 ${fs}px Lexend`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const w = ctx.measureText(txt).width, y = Math.max(fs * 2.2, q[1] - fs * 1.4);
-    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.beginPath(); ctx.roundRect(q[0] - w / 2 - fs * 0.5, y - fs * 0.7, w + fs, fs * 1.4, fs * 0.35); ctx.fill();
-    ctx.fillStyle = '#16202a'; ctx.fillText(txt, q[0], y + fs * 0.02); ctx.restore();
+    const a = clamp((t - t0) / 0.3) * (t > t1 ? 1 - clamp((t - t1) / 0.3) : 1), fs = W * 0.05, sp = 0.3 * (1 - smooth(clamp((t - t0) / 0.6)));
+    const y = Math.max(fs * 2.6, q[1] - fs * 1.9), lead = clamp((t - t0) / 0.35);
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = W * 0.0025; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = W * 0.006;
+    ctx.beginPath(); ctx.moveTo(q[0], q[1] - fs * 0.15); ctx.lineTo(q[0], lerp(q[1] - fs * 0.15, y + fs * 0.62, lead)); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `800 ${fs}px Playfair`; ctx.letterSpacing = `${fs * (0.02 + sp)}px`; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = fs * 0.4; ctx.fillStyle = '#ffffff';
+    ctx.fillText(TW[key].name, q[0], y);
+    ctx.font = `600 ${fs * 0.42}px Lexend`; ctx.letterSpacing = `${fs * 0.1}px`; ctx.fillStyle = '#ffd76a'; ctx.shadowBlur = fs * 0.3;
+    ctx.fillText(`${Math.round(TW[key].h * 1000)} M TALL`, q[0], y + fs * 0.55); ctx.letterSpacing = '0px';
+    ctx.restore();
   }
   // per-beat tower state: rise with overshoot, scaled to the view so it always reads as a landmark
   const BEAT = {
@@ -226,11 +234,14 @@ export async function build(api) {
       for (const c of chars) c.draw(ctx, t, camera);
     },
     drawHud(t, ctx) {
-      // hook title
-      if (t < E(0) + 0.3) { const a = clamp((t - 0.3) / 0.3) * (t > E(0) ? 1 - clamp((t - E(0)) / 0.3) : 1), fs = W * 0.075;
-        ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, H * 0.17); ctx.rotate(-0.03); ctx.font = `${fs}px Archivo`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-        ctx.lineWidth = fs * 0.18; ctx.strokeStyle = '#000'; ctx.strokeText('TALLEST TOWER', 0, 0); ctx.fillStyle = '#ffe14a'; ctx.fillText('TALLEST TOWER', 0, 0);
-        ctx.font = `${fs * 0.62}px Archivo`; ctx.lineWidth = fs * 0.14; ctx.strokeText('= YOUR BORDER', 0, fs * 0.95); ctx.fillStyle = '#ffffff'; ctx.fillText('= YOUR BORDER', 0, fs * 0.95);
+      // hook title: small gold kicker + two Playfair lines, a gold rule draws on underneath
+      if (t < E(0) + 0.4) { const a = clamp((t - 0.25) / 0.35) * (t > E(0) ? 1 - clamp((t - E(0)) / 0.4) : 1), fs = W * 0.068, rise = (1 - smooth(clamp((t - 0.25) / 0.6))) * H * 0.02;
+        ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, H * 0.135 + rise); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = fs * 0.45;
+        ctx.font = `600 ${fs * 0.34}px Lexend`; ctx.letterSpacing = `${fs * 0.16}px`; ctx.fillStyle = '#ffd76a'; ctx.fillText('THE NEW RULE', 0, -fs * 1.05);
+        ctx.letterSpacing = `${fs * 0.01}px`; ctx.font = `800 ${fs}px Playfair`; ctx.fillStyle = '#ffffff';
+        ctx.fillText('Your tallest building', 0, 0); ctx.font = `italic 700 ${fs}px Playfair`; ctx.fillText('is your border', 0, fs * 1.12);
+        const L = W * 0.34 * smooth(clamp((t - 0.8) / 0.6)); ctx.shadowBlur = 0; ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = W * 0.004; ctx.beginPath(); ctx.moveTo(-L, fs * 1.5); ctx.lineTo(L, fs * 1.5); ctx.stroke();
         ctx.restore(); }
       captions.draw(ctx, t, W, H);
     },
