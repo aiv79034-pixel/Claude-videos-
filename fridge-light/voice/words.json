@@ -1,0 +1,872 @@
+[
+{
+"w": "your",
+"start": 0.6,
+"end": 0.68,
+"line": 0
+},
+{
+"w": "bedroom",
+"start": 0.7,
+"end": 0.94,
+"line": 0
+},
+{
+"w": "light",
+"start": 0.94,
+"end": 1.2,
+"line": 0
+},
+{
+"w": "just",
+"start": 1.2,
+"end": 1.36,
+"line": 0
+},
+{
+"w": "died",
+"start": 1.36,
+"end": 1.6,
+"line": 0
+},
+{
+"w": "normal",
+"start": 2.12,
+"end": 2.42,
+"line": 1
+},
+{
+"w": "people",
+"start": 2.42,
+"end": 2.7,
+"line": 1
+},
+{
+"w": "would",
+"start": 2.7,
+"end": 2.86,
+"line": 1
+},
+{
+"w": "buy",
+"start": 2.86,
+"end": 3.06,
+"line": 1
+},
+{
+"w": "a",
+"start": 3.06,
+"end": 3.18,
+"line": 1
+},
+{
+"w": "new",
+"start": 3.18,
+"end": 3.3,
+"line": 1
+},
+{
+"w": "bulb",
+"start": 3.3,
+"end": 3.5,
+"line": 1
+},
+{
+"w": "you",
+"start": 3.94,
+"end": 4.02,
+"line": 2
+},
+{
+"w": "are",
+"start": 4.02,
+"end": 4.12,
+"line": 2
+},
+{
+"w": "not",
+"start": 4.12,
+"end": 4.32,
+"line": 2
+},
+{
+"w": "normal",
+"start": 4.32,
+"end": 4.56,
+"line": 2
+},
+{
+"w": "people",
+"start": 4.56,
+"end": 4.88,
+"line": 2
+},
+{
+"w": "you",
+"start": 5.5,
+"end": 5.68,
+"line": 3
+},
+{
+"w": "walk",
+"start": 5.68,
+"end": 5.86,
+"line": 3
+},
+{
+"w": "to",
+"start": 5.86,
+"end": 6.0,
+"line": 3
+},
+{
+"w": "the",
+"start": 6.0,
+"end": 6.12,
+"line": 3
+},
+{
+"w": "kitchen",
+"start": 6.12,
+"end": 6.38,
+"line": 3
+},
+{
+"w": "and",
+"start": 6.38,
+"end": 6.68,
+"line": 3
+},
+{
+"w": "open",
+"start": 6.68,
+"end": 6.84,
+"line": 3
+},
+{
+"w": "the",
+"start": 6.84,
+"end": 7.0,
+"line": 3
+},
+{
+"w": "fridge",
+"start": 7.0,
+"end": 7.28,
+"line": 3
+},
+{
+"w": "fridge",
+"start": 8.18,
+"end": 8.46,
+"line": 4
+},
+{
+"w": "light",
+"start": 8.46,
+"end": 8.7,
+"line": 4
+},
+{
+"w": "free",
+"start": 9.22,
+"end": 9.38,
+"line": 4
+},
+{
+"w": "unlimited",
+"start": 9.62,
+"end": 9.8,
+"line": 4
+},
+{
+"w": "and",
+"start": 10.06,
+"end": 10.1,
+"line": 4
+},
+{
+"w": "only",
+"start": 10.1,
+"end": 10.36,
+"line": 4
+},
+{
+"w": "slightly",
+"start": 10.36,
+"end": 10.68,
+"line": 4
+},
+{
+"w": "cold",
+"start": 10.68,
+"end": 11.06,
+"line": 4
+},
+{
+"w": "there's",
+"start": 11.76,
+"end": 12.1,
+"line": 5
+},
+{
+"w": "just",
+"start": 12.1,
+"end": 12.22,
+"line": 5
+},
+{
+"w": "one",
+"start": 12.22,
+"end": 12.44,
+"line": 5
+},
+{
+"w": "problem",
+"start": 12.44,
+"end": 12.74,
+"line": 5
+},
+{
+"w": "it",
+"start": 13.08,
+"end": 13.2,
+"line": 5
+},
+{
+"w": "only",
+"start": 13.2,
+"end": 13.38,
+"line": 5
+},
+{
+"w": "works",
+"start": 13.38,
+"end": 13.62,
+"line": 5
+},
+{
+"w": "when",
+"start": 13.62,
+"end": 13.88,
+"line": 5
+},
+{
+"w": "the",
+"start": 13.88,
+"end": 13.98,
+"line": 5
+},
+{
+"w": "door",
+"start": 13.98,
+"end": 14.1,
+"line": 5
+},
+{
+"w": "is",
+"start": 14.1,
+"end": 14.24,
+"line": 5
+},
+{
+"w": "open",
+"start": 14.24,
+"end": 14.48,
+"line": 5
+},
+{
+"w": "so",
+"start": 15.48,
+"end": 15.74,
+"line": 6
+},
+{
+"w": "you",
+"start": 15.74,
+"end": 16.08,
+"line": 6
+},
+{
+"w": "do",
+"start": 16.08,
+"end": 16.2,
+"line": 6
+},
+{
+"w": "the",
+"start": 16.2,
+"end": 16.34,
+"line": 6
+},
+{
+"w": "sensible",
+"start": 16.34,
+"end": 16.56,
+"line": 6
+},
+{
+"w": "thing",
+"start": 16.56,
+"end": 16.82,
+"line": 6
+},
+{
+"w": "and",
+"start": 16.82,
+"end": 17.2,
+"line": 6
+},
+{
+"w": "drag",
+"start": 17.2,
+"end": 17.44,
+"line": 6
+},
+{
+"w": "the",
+"start": 17.44,
+"end": 17.62,
+"line": 6
+},
+{
+"w": "entire",
+"start": 17.62,
+"end": 17.84,
+"line": 6
+},
+{
+"w": "fridge",
+"start": 17.84,
+"end": 18.1,
+"line": 6
+},
+{
+"w": "into",
+"start": 18.1,
+"end": 18.3,
+"line": 6
+},
+{
+"w": "your",
+"start": 18.3,
+"end": 18.42,
+"line": 6
+},
+{
+"w": "bedroom",
+"start": 18.42,
+"end": 18.7,
+"line": 6
+},
+{
+"w": "now",
+"start": 19.64,
+"end": 19.88,
+"line": 7
+},
+{
+"w": "the",
+"start": 19.88,
+"end": 20.02,
+"line": 7
+},
+{
+"w": "room",
+"start": 20.02,
+"end": 20.14,
+"line": 7
+},
+{
+"w": "is",
+"start": 20.14,
+"end": 20.34,
+"line": 7
+},
+{
+"w": "bright",
+"start": 20.34,
+"end": 20.6,
+"line": 7
+},
+{
+"w": "the",
+"start": 20.92,
+"end": 20.98,
+"line": 7
+},
+{
+"w": "milk",
+"start": 20.98,
+"end": 21.14,
+"line": 7
+},
+{
+"w": "is",
+"start": 21.14,
+"end": 21.28,
+"line": 7
+},
+{
+"w": "warm",
+"start": 21.28,
+"end": 21.58,
+"line": 7
+},
+{
+"w": "and",
+"start": 21.74,
+"end": 21.9,
+"line": 7
+},
+{
+"w": "the",
+"start": 21.9,
+"end": 21.98,
+"line": 7
+},
+{
+"w": "electricity",
+"start": 21.98,
+"end": 22.32,
+"line": 7
+},
+{
+"w": "meter",
+"start": 22.32,
+"end": 22.7,
+"line": 7
+},
+{
+"w": "is",
+"start": 22.7,
+"end": 22.88,
+"line": 7
+},
+{
+"w": "spinning",
+"start": 22.88,
+"end": 23.18,
+"line": 7
+},
+{
+"w": "like",
+"start": 23.18,
+"end": 23.44,
+"line": 7
+},
+{
+"w": "it",
+"start": 23.44,
+"end": 23.58,
+"line": 7
+},
+{
+"w": "wants",
+"start": 23.58,
+"end": 23.74,
+"line": 7
+},
+{
+"w": "to",
+"start": 23.74,
+"end": 23.92,
+"line": 7
+},
+{
+"w": "take",
+"start": 23.92,
+"end": 24.08,
+"line": 7
+},
+{
+"w": "off",
+"start": 24.08,
+"end": 24.32,
+"line": 7
+},
+{
+"w": "still",
+"start": 25.0,
+"end": 25.48,
+"line": 8
+},
+{
+"w": "not",
+"start": 25.88,
+"end": 26.18,
+"line": 8
+},
+{
+"w": "bright",
+"start": 26.18,
+"end": 26.68,
+"line": 8
+},
+{
+"w": "enough",
+"start": 26.68,
+"end": 26.96,
+"line": 8
+},
+{
+"w": "so",
+"start": 27.4,
+"end": 27.58,
+"line": 9
+},
+{
+"w": "you",
+"start": 27.58,
+"end": 27.68,
+"line": 9
+},
+{
+"w": "go",
+"start": 27.68,
+"end": 27.8,
+"line": 9
+},
+{
+"w": "outside",
+"start": 27.8,
+"end": 28.12,
+"line": 9
+},
+{
+"w": "and",
+"start": 28.12,
+"end": 28.54,
+"line": 9
+},
+{
+"w": "borrow",
+"start": 28.54,
+"end": 28.68,
+"line": 9
+},
+{
+"w": "the",
+"start": 28.68,
+"end": 28.82,
+"line": 9
+},
+{
+"w": "street",
+"start": 28.82,
+"end": 29.0,
+"line": 9
+},
+{
+"w": "lamp",
+"start": 29.0,
+"end": 29.2,
+"line": 9
+},
+{
+"w": "then",
+"start": 29.62,
+"end": 29.72,
+"line": 10
+},
+{
+"w": "the",
+"start": 29.74,
+"end": 29.86,
+"line": 10
+},
+{
+"w": "next",
+"start": 29.86,
+"end": 30.0,
+"line": 10
+},
+{
+"w": "one",
+"start": 30.0,
+"end": 30.2,
+"line": 10
+},
+{
+"w": "then",
+"start": 30.62,
+"end": 30.66,
+"line": 11
+},
+{
+"w": "all",
+"start": 30.66,
+"end": 30.86,
+"line": 11
+},
+{
+"w": "of",
+"start": 30.86,
+"end": 31.0,
+"line": 11
+},
+{
+"w": "them",
+"start": 31.0,
+"end": 31.14,
+"line": 11
+},
+{
+"w": "the",
+"start": 32.3,
+"end": 32.52,
+"line": 12
+},
+{
+"w": "whole",
+"start": 32.52,
+"end": 32.66,
+"line": 12
+},
+{
+"w": "town",
+"start": 32.66,
+"end": 32.88,
+"line": 12
+},
+{
+"w": "goes",
+"start": 32.88,
+"end": 33.12,
+"line": 12
+},
+{
+"w": "dark",
+"start": 33.12,
+"end": 33.42,
+"line": 12
+},
+{
+"w": "except",
+"start": 33.76,
+"end": 33.94,
+"line": 12
+},
+{
+"w": "one",
+"start": 33.94,
+"end": 34.26,
+"line": 12
+},
+{
+"w": "very",
+"start": 34.26,
+"end": 34.64,
+"line": 12
+},
+{
+"w": "confident",
+"start": 34.64,
+"end": 35.08,
+"line": 12
+},
+{
+"w": "bedroom",
+"start": 35.08,
+"end": 35.4,
+"line": 12
+},
+{
+"w": "and",
+"start": 36.8,
+"end": 36.88,
+"line": 13
+},
+{
+"w": "that's",
+"start": 36.88,
+"end": 37.02,
+"line": 13
+},
+{
+"w": "when",
+"start": 37.02,
+"end": 37.12,
+"line": 13
+},
+{
+"w": "you",
+"start": 37.12,
+"end": 37.22,
+"line": 13
+},
+{
+"w": "notice",
+"start": 37.22,
+"end": 37.4,
+"line": 13
+},
+{
+"w": "the",
+"start": 37.4,
+"end": 37.56,
+"line": 13
+},
+{
+"w": "light",
+"start": 37.56,
+"end": 37.74,
+"line": 13
+},
+{
+"w": "switch",
+"start": 37.74,
+"end": 38.0,
+"line": 13
+},
+{
+"w": "it",
+"start": 38.84,
+"end": 38.96,
+"line": 14
+},
+{
+"w": "was",
+"start": 38.96,
+"end": 39.06,
+"line": 14
+},
+{
+"w": "off",
+"start": 39.06,
+"end": 39.28,
+"line": 14
+},
+{
+"w": "it",
+"start": 39.94,
+"end": 40.04,
+"line": 15
+},
+{
+"w": "was",
+"start": 40.04,
+"end": 40.2,
+"line": 15
+},
+{
+"w": "always",
+"start": 40.2,
+"end": 40.52,
+"line": 15
+},
+{
+"w": "off",
+"start": 40.52,
+"end": 40.84,
+"line": 15
+},
+{
+"w": "so",
+"start": 42.0,
+"end": 42.26,
+"line": 16
+},
+{
+"w": "you",
+"start": 42.26,
+"end": 42.36,
+"line": 16
+},
+{
+"w": "put",
+"start": 42.36,
+"end": 42.5,
+"line": 16
+},
+{
+"w": "everything",
+"start": 42.5,
+"end": 42.78,
+"line": 16
+},
+{
+"w": "back",
+"start": 42.78,
+"end": 43.14,
+"line": 16
+},
+{
+"w": "except",
+"start": 43.48,
+"end": 43.8,
+"line": 16
+},
+{
+"w": "the",
+"start": 43.8,
+"end": 44.0,
+"line": 16
+},
+{
+"w": "fridge",
+"start": 44.0,
+"end": 44.24,
+"line": 16
+},
+{
+"w": "the",
+"start": 44.84,
+"end": 44.98,
+"line": 17
+},
+{
+"w": "fridge",
+"start": 44.98,
+"end": 45.2,
+"line": 17
+},
+{
+"w": "stays",
+"start": 45.2,
+"end": 45.56,
+"line": 17
+},
+{
+"w": "you",
+"start": 46.0,
+"end": 46.12,
+"line": 17
+},
+{
+"w": "two",
+"start": 46.12,
+"end": 46.26,
+"line": 17
+},
+{
+"w": "have",
+"start": 46.26,
+"end": 46.38,
+"line": 17
+},
+{
+"w": "been",
+"start": 46.38,
+"end": 46.52,
+"line": 17
+},
+{
+"w": "through",
+"start": 46.52,
+"end": 46.68,
+"line": 17
+},
+{
+"w": "a",
+"start": 46.68,
+"end": 46.82,
+"line": 17
+},
+{
+"w": "lot",
+"start": 46.82,
+"end": 46.96,
+"line": 17
+}
+]

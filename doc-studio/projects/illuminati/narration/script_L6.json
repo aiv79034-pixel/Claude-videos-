@@ -1,0 +1,15 @@
+{
+ "title": "The Illuminati: The Secret Society That Lasted 9 Years (9:16)",
+ "voice": {
+  "ref": "bm_lewis",
+  "exaggeration": 0.3,
+  "cfg_weight": 0.38,
+  "temperature": 0.7
+ },
+ "lines": [
+  {
+   "id": "L6",
+   "text": "Within a few years, it had thousands of members. Nobles, officials, and reportedly, even the poet Goethe."
+  }
+ ]
+}

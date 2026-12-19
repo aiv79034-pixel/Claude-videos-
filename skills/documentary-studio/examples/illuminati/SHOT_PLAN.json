@@ -1,0 +1,163 @@
+{
+ "project": "The Illuminati v3 \u2014 16:9, 1920x1080, 30 fps, 98.0 s",
+ "style": "REF03 documentary grammar + REF02 editing/typography + REF01 maps; no subtitles (as in the references): text is in-scene",
+ "fonts": {
+  "titles/kinetic/chapter": "DM Serif Display",
+  "banners": "DM Serif Display widened 1.3x on red brush",
+  "leader labels": "Poppins SemiBold",
+  "dates": "League Gothic",
+  "straps": "Fjalla One",
+  "giant words": "Anton (texture-filled)",
+  "handwriting": "Covered By Your Grace"
+ },
+ "shots": [
+  {
+   "scene": "A",
+   "start": 0.0,
+   "end": 3.8,
+   "visual": "REF03 opening: grey moving sky, 'Illuminati' + '1776 - 1785' (DM Serif, rules); dark-red cracked Bavaria slab with ember fires; the owl medallion rises from behind the slab; dates pulse red on 'nine years'"
+  },
+  {
+   "scene": "B",
+   "start": 3.8,
+   "end": 7.85,
+   "visual": "REF01 world map, red dots spread; REF02 League Gothic glowing type-on 'MILLIONS STILL BELIEVE / IT CONTROLS THE WORLD?' (letters red -> white)"
+  },
+  {
+   "scene": "C",
+   "start": 7.85,
+   "end": 11.6,
+   "visual": "REF01 settle-flight into Bavaria; crossfade to Merian's 1632 Ingolstadt engraving (REF02 engraved city map) with glowing 'MAY 1ST, 1776' + red 'Ingolstadt, Bavaria'"
+  },
+  {
+   "scene": "D",
+   "start": 11.6,
+   "end": 16.6,
+   "visual": "REF03 ink-brush reveal; B&W cut-out of Weishaupt over Merian's Ingolstadt; red brush painted behind him; tag 'law professor'; banner 'Adam Weishaupt' (widened DM Serif on red brush); kinetic serif line; Illuminati emblem print"
+  },
+  {
+   "scene": "E",
+   "start": 16.6,
+   "end": 23.0,
+   "visual": "REF03 split: red-tinted cracked portrait + brush window onto the forest meeting (reconstruction); kinetic 'A secret network of thinkers'; then two brush windows: Ingolstadt church (Merian) 'the Church' / Karl Theodor 'the monarchy'"
+  },
+  {
+   "scene": "F",
+   "start": 23.0,
+   "end": 28.3,
+   "visual": "REF02 calendar grammar: ledger sheet in perspective with window-blind shadows; typed code names; 'Spartacus' written in red marker and circled"
+  },
+  {
+   "scene": "G",
+   "start": 28.3,
+   "end": 33.0,
+   "visual": "REF02 vault grammar: blueprint background, isometric layers rise (Novice, Minerval, Illuminatus Minor, Higher Degrees) with REF03 leader labels; texture-filled 'SECRET RANKS' slam + flash"
+  },
+  {
+   "scene": "H",
+   "start": 33.0,
+   "end": 38.2,
+   "visual": "REF01 Europe: lodges spread from Ingolstadt; 3D stat card counter '2,000+ \u00b7 est. 2,000-4,000'; NOBLES / OFFICIALS cards"
+  },
+  {
+   "scene": "I",
+   "start": 38.2,
+   "end": 41.0,
+   "visual": "REF03 orange-lit wooden table: Knigge, Ingolstadt and Goethe prints drop in perspective; red tag 'reportedly'; banner"
+  },
+  {
+   "scene": "J",
+   "start": 41.0,
+   "end": 45.0,
+   "visual": "REF03 evidence board: pinned polaroids, red strings, question marks; eye-pyramid censored 'myth' -> authentic owl emblem 'the real symbol'"
+  },
+  {
+   "scene": "K",
+   "start": 45.0,
+   "end": 47.9,
+   "visual": "REF03 FEARED grammar: owl medallion before a giant fire-textured 'MINERVA', embers; kinetic 'the goddess of wisdom'"
+  },
+  {
+   "scene": "L",
+   "start": 47.9,
+   "end": 55.4,
+   "visual": "'1785' glowing type; Karl Theodor cut-out with red brush; banner; 'BANNED' written in red and circled; edict dates; the frame burns (REF03 burn transition)"
+  },
+  {
+   "scene": "M",
+   "start": 55.4,
+   "end": 57.85,
+   "visual": "REF03 torn black paper frame with red splatter; Weishaupt in the dark; smoking question mark"
+  },
+  {
+   "scene": "N",
+   "start": 57.85,
+   "end": 61.65,
+   "visual": "REF01 flight Bavaria -> Paris with dashed route; '1789' glowing type; Hou\u00ebl's Bastille revealed in a red brush window"
+  },
+  {
+   "scene": "O",
+   "start": 61.65,
+   "end": 68.2,
+   "visual": "REF03 table: Barruel and Robison books + Barruel portrait; banners; kinetic line; red brush strike-through + tag 'no real evidence'"
+  },
+  {
+   "scene": "P",
+   "start": 68.2,
+   "end": 72.6,
+   "visual": "REF01 world: dots multiply; 'BLAMED FOR ALMOST EVERYTHING'"
+  },
+  {
+   "scene": "Q",
+   "start": 72.6,
+   "end": 75.9,
+   "visual": "REF03 FEARED->ORDERED: giant texture-filled REVOLUTIONS / ASSASSINATIONS / THE MUSIC INDUSTRY behind the medallion, red leaks, embers"
+  },
+  {
+   "scene": "R",
+   "start": 75.9,
+   "end": 81.9,
+   "visual": "REF03 magnifying-glass sweep over the dollar on the table; lens finds the eye; banner 'The Great Seal \u00b7 1782'; red censor bar + 'not the Illuminati'"
+  },
+  {
+   "scene": "S",
+   "start": 81.9,
+   "end": 85.25,
+   "visual": "REF02 wall: 'NO CREDIBLE EVIDENCE' brush-written inside a red dashed frame"
+  },
+  {
+   "scene": "T",
+   "start": 85.25,
+   "end": 90.95,
+   "visual": "REF03 FEARED: giant 'THE IDEA'; the medallion burns away into embers; kinetic line"
+  },
+  {
+   "scene": "U",
+   "start": 90.95,
+   "end": 98.0,
+   "visual": "REF03 chapter-card ending: red-tinted map pull-out, pulse at Ingolstadt, glitch DM Serif questions, scanlines, fade to black"
+  }
+ ],
+ "transitions": {
+  "3.8": "flash dissolve (REF02)",
+  "11.6": "red ink-brush (REF03)",
+  "16.6": "hard cut",
+  "23.0": "blurred dissolve (REF02)",
+  "28.3": "flash",
+  "33.0": "dip",
+  "38.2": "push-through (REF03)",
+  "41.0": "blurred dissolve",
+  "45.0": "burn",
+  "47.9": "hard cut",
+  "55.4": "slow burn into the torn frame",
+  "57.85": "dip",
+  "61.65": "ink-brush",
+  "68.2": "blurred dissolve",
+  "72.6": "flash",
+  "75.9": "burn",
+  "81.9": "flash",
+  "85.25": "blurred dissolve",
+  "90.95": "burn"
+ },
+ "renderer": "build/film3.py + build/fx3.py; sound: build/sound3.py"
+}

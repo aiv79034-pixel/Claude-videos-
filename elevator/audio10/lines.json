@@ -1,0 +1,50 @@
+[
+ {
+  "i": 0,
+  "s": 0.25,
+  "e": 3.897,
+  "text": "If a coworker says, \"let's grab coffee sometime,\" most people say sure.",
+  "heard": "if a coworker says let's grab coffee sometime most people say sure",
+  "ok": true
+ },
+ {
+  "i": 1,
+  "s": 4.197,
+  "e": 5.135,
+  "text": "That's a mistake.",
+  "heard": "that's a mistake",
+  "ok": true
+ },
+ {
+  "i": 2,
+  "s": 5.435,
+  "e": 6.402,
+  "text": "Say, \"Now.\"",
+  "heard": "say now",
+  "ok": true
+ },
+ {
+  "i": 3,
+  "s": 6.752,
+  "e": 8.152,
+  "text": "Walk them to the machine.",
+  "heard": "walk them to the machine",
+  "ok": true
+ },
+ {
+  "i": 4,
+  "s": 8.452,
+  "e": 9.257,
+  "text": "Don't blink.",
+  "heard": "don't blink",
+  "ok": true
+ },
+ {
+  "i": 5,
+  "s": 9.607,
+  "e": 11.313,
+  "text": "They'll never say \"sometime\" again.",
+  "heard": "they'll never say sometime again",
+  "ok": true
+ }
+]

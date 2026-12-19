@@ -1,0 +1,492 @@
+{
+ "tag": "REF02",
+ "file": "REF02_editing.mp4",
+ "fps": 23.976,
+ "frames": 729,
+ "analysed_size": [
+  480,
+  270
+ ],
+ "crop": null,
+ "cut_threshold": 0.28,
+ "n_shots": 11,
+ "avg_shot": 2.76,
+ "median_shot": 2.75,
+ "gradual_transition_frames": [],
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 4.338,
+   "dur": 4.338,
+   "frames": 104,
+   "camera": "push-in x1.05",
+   "easing": "ease-in (accelerating)",
+   "zoom_total": 1.052,
+   "pan_frac": [
+    -0.023,
+    -0.029
+   ],
+   "roll_deg": 0.05,
+   "peak_speed_px_per_frame_480w": 0.76,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.282,
+   "sat": 0.113,
+   "contrast": 0.243,
+   "sharpness": 1671.7,
+   "grain_hf": 12.72,
+   "palette": [
+    "#312d31",
+    "#171317",
+    "#585357",
+    "#8d888c",
+    "#f1edf1"
+   ],
+   "palette_share": [
+    0.32,
+    0.31,
+    0.16,
+    0.13,
+    0.08
+   ]
+  },
+  {
+   "id": 2,
+   "start": 4.338,
+   "end": 5.631,
+   "dur": 1.293,
+   "frames": 31,
+   "camera": "pull-out x0.95, tilt/crane down 19% of height",
+   "easing": "ease-in (accelerating)",
+   "zoom_total": 0.95,
+   "pan_frac": [
+    0.028,
+    -0.194
+   ],
+   "roll_deg": 0.07,
+   "peak_speed_px_per_frame_480w": 27.18,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.209,
+   "sat": 0.281,
+   "contrast": 0.129,
+   "sharpness": 395.3,
+   "grain_hf": 7.19,
+   "palette": [
+    "#392d2e",
+    "#191317",
+    "#574e4f",
+    "#c52e0b",
+    "#af9b98"
+   ],
+   "palette_share": [
+    0.37,
+    0.33,
+    0.2,
+    0.07,
+    0.03
+   ]
+  },
+  {
+   "id": 3,
+   "start": 5.631,
+   "end": 7.966,
+   "dur": 2.336,
+   "frames": 56,
+   "camera": "pull-out x0.91, pan/track left 4% of width, tilt/crane down 31% of height",
+   "easing": "ease-in-out (peak at 2%)",
+   "zoom_total": 0.913,
+   "pan_frac": [
+    0.045,
+    -0.309
+   ],
+   "roll_deg": -0.06,
+   "peak_speed_px_per_frame_480w": 41.71,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.183,
+   "sat": 0.263,
+   "contrast": 0.147,
+   "sharpness": 348.6,
+   "grain_hf": 6.76,
+   "palette": [
+    "#191315",
+    "#332827",
+    "#594a43",
+    "#8f8179",
+    "#f0eae8"
+   ],
+   "palette_share": [
+    0.41,
+    0.37,
+    0.17,
+    0.03,
+    0.02
+   ]
+  },
+  {
+   "id": 4,
+   "start": 7.966,
+   "end": 10.802,
+   "dur": 2.836,
+   "frames": 68,
+   "camera": "roll -1.9 deg",
+   "easing": "ease-in-out (peak at 14%)",
+   "zoom_total": 0.979,
+   "pan_frac": [
+    0.01,
+    0.036
+   ],
+   "roll_deg": -1.86,
+   "peak_speed_px_per_frame_480w": 6.97,
+   "layer_motion": 0.0,
+   "layer_share": 0.01,
+   "luma": 0.244,
+   "sat": 0.154,
+   "contrast": 0.248,
+   "sharpness": 1352.7,
+   "grain_hf": 12.27,
+   "palette": [
+    "#1d191d",
+    "#d1cdd1",
+    "#958e91",
+    "#504244",
+    "#ba3821"
+   ],
+   "palette_share": [
+    0.71,
+    0.12,
+    0.07,
+    0.07,
+    0.03
+   ]
+  },
+  {
+   "id": 5,
+   "start": 10.802,
+   "end": 10.969,
+   "dur": 0.167,
+   "frames": 4,
+   "camera": "push-in x7.32, pan/track right 246% of width, tilt/crane down 548% of height, roll +9.9 deg",
+   "easing": "static",
+   "zoom_total": 7.317,
+   "pan_frac": [
+    -2.462,
+    -5.478
+   ],
+   "roll_deg": 9.92,
+   "peak_speed_px_per_frame_480w": 2370.79,
+   "layer_motion": 83.08,
+   "layer_share": 0.78,
+   "luma": 0.876,
+   "sat": 0.156,
+   "contrast": 0.11,
+   "sharpness": 64.7,
+   "grain_hf": 2.66,
+   "palette": [
+    "#fbfafd",
+    "#86c5cf",
+    "#ddeaf0",
+    "#b6dbe2",
+    "#8ce5e9"
+   ],
+   "palette_share": [
+    0.39,
+    0.18,
+    0.17,
+    0.14,
+    0.12
+   ]
+  },
+  {
+   "id": 6,
+   "start": 10.969,
+   "end": 12.554,
+   "dur": 1.585,
+   "frames": 38,
+   "camera": "pan/track right 25% of width",
+   "easing": "ease-in (accelerating)",
+   "zoom_total": 0.999,
+   "pan_frac": [
+    -0.246,
+    0.0
+   ],
+   "roll_deg": 0.02,
+   "peak_speed_px_per_frame_480w": 23.12,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.736,
+   "sat": 0.032,
+   "contrast": 0.194,
+   "sharpness": 949.0,
+   "grain_hf": 12.52,
+   "palette": [
+    "#e9e5e8",
+    "#c7c4c7",
+    "#a49ea2",
+    "#7b757c",
+    "#3b383d"
+   ],
+   "palette_share": [
+    0.42,
+    0.22,
+    0.17,
+    0.15,
+    0.04
+   ]
+  },
+  {
+   "id": 7,
+   "start": 12.554,
+   "end": 14.306,
+   "dur": 1.752,
+   "frames": 42,
+   "camera": "pan/track right 14% of width",
+   "easing": "ease-out (decelerating)",
+   "zoom_total": 1.0,
+   "pan_frac": [
+    -0.141,
+    0.0
+   ],
+   "roll_deg": -0.03,
+   "peak_speed_px_per_frame_480w": 12.24,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.593,
+   "sat": 0.09,
+   "contrast": 0.26,
+   "sharpness": 1834.1,
+   "grain_hf": 14.86,
+   "palette": [
+    "#bfbabc",
+    "#eae6e8",
+    "#918b8d",
+    "#64595c",
+    "#392725"
+   ],
+   "palette_share": [
+    0.24,
+    0.24,
+    0.2,
+    0.16,
+    0.15
+   ]
+  },
+  {
+   "id": 8,
+   "start": 14.306,
+   "end": 19.353,
+   "dur": 5.047,
+   "frames": 121,
+   "camera": "locked-off / micro drift",
+   "easing": "ease-in-out (peak at 99%)",
+   "zoom_total": 1.004,
+   "pan_frac": [
+    -0.029,
+    -0.001
+   ],
+   "roll_deg": -0.07,
+   "peak_speed_px_per_frame_480w": 17.29,
+   "layer_motion": 0.0,
+   "layer_share": 0.02,
+   "luma": 0.391,
+   "sat": 0.071,
+   "contrast": 0.192,
+   "sharpness": 511.1,
+   "grain_hf": 8.71,
+   "palette": [
+    "#8e8a8d",
+    "#676467",
+    "#494549",
+    "#1d191e",
+    "#aeaaac"
+   ],
+   "palette_share": [
+    0.24,
+    0.23,
+    0.21,
+    0.19,
+    0.13
+   ]
+  },
+  {
+   "id": 9,
+   "start": 19.353,
+   "end": 22.105,
+   "dur": 2.753,
+   "frames": 66,
+   "camera": "locked-off / micro drift",
+   "easing": "ease-out (decelerating)",
+   "zoom_total": 1.012,
+   "pan_frac": [
+    -0.005,
+    -0.006
+   ],
+   "roll_deg": 0.06,
+   "peak_speed_px_per_frame_480w": 0.35,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.337,
+   "sat": 0.31,
+   "contrast": 0.255,
+   "sharpness": 277.3,
+   "grain_hf": 6.96,
+   "palette": [
+    "#191417",
+    "#473e3a",
+    "#877660",
+    "#ebcd62",
+    "#d9cfce"
+   ],
+   "palette_share": [
+    0.32,
+    0.31,
+    0.21,
+    0.11,
+    0.05
+   ]
+  },
+  {
+   "id": 10,
+   "start": 22.105,
+   "end": 27.152,
+   "dur": 5.047,
+   "frames": 121,
+   "camera": "locked-off / micro drift",
+   "easing": "constant/linear",
+   "zoom_total": 1.038,
+   "pan_frac": [
+    -0.019,
+    -0.019
+   ],
+   "roll_deg": 0.0,
+   "peak_speed_px_per_frame_480w": 0.34,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.464,
+   "sat": 0.204,
+   "contrast": 0.214,
+   "sharpness": 917.9,
+   "grain_hf": 10.15,
+   "palette": [
+    "#b0b8be",
+    "#8d959e",
+    "#686f79",
+    "#1a242f",
+    "#424b56"
+   ],
+   "palette_share": [
+    0.27,
+    0.2,
+    0.19,
+    0.18,
+    0.17
+   ]
+  },
+  {
+   "id": 11,
+   "start": 27.152,
+   "end": 30.405,
+   "dur": 3.253,
+   "frames": 78,
+   "camera": "locked-off / micro drift",
+   "easing": "ease-in-out (peak at 12%)",
+   "zoom_total": 1.016,
+   "pan_frac": [
+    0.0,
+    -0.008
+   ],
+   "roll_deg": 0.11,
+   "peak_speed_px_per_frame_480w": 1.13,
+   "layer_motion": 0.0,
+   "layer_share": 0.0,
+   "luma": 0.27,
+   "sat": 0.153,
+   "contrast": 0.223,
+   "sharpness": 1082.0,
+   "grain_hf": 11.25,
+   "palette": [
+    "#1c171b",
+    "#494448",
+    "#858084",
+    "#ddd5d8",
+    "#a1231d"
+   ],
+   "palette_share": [
+    0.47,
+    0.28,
+    0.14,
+    0.07,
+    0.04
+   ]
+  }
+ ],
+ "audio": {
+  "onsets_s": [
+   0.34,
+   0.65,
+   0.92,
+   3.14,
+   4.53,
+   4.62,
+   4.86,
+   5.4,
+   5.66,
+   8.12,
+   8.34,
+   9.77,
+   10.9,
+   11.24,
+   11.58,
+   11.74,
+   12.79,
+   13.79,
+   14.34,
+   14.51,
+   14.61,
+   14.81,
+   15.48,
+   15.93,
+   17.03,
+   19.12,
+   19.7,
+   20.22,
+   22.16,
+   22.47,
+   22.79,
+   23.97,
+   24.01,
+   24.05,
+   24.26,
+   24.29,
+   25.23,
+   27.5,
+   27.77,
+   28.1,
+   28.14
+  ],
+  "sub_bass_impacts_s": [
+   7.87,
+   7.95,
+   8.01,
+   8.09,
+   8.17,
+   8.35,
+   8.48,
+   8.79,
+   12.25,
+   12.36,
+   12.62,
+   12.76,
+   12.89,
+   17.86
+  ],
+  "speech_median_db": -16.953540802001953,
+  "gaps_median_db": -27.442514419555664,
+  "bed_vs_speech_db": -10.5,
+  "words": 74,
+  "wpm": 146.1
+ },
+ "transcript": "July 16th, 1976, Niss, France. For two months, a crew tunnels eight meters beneath the city, straight into the vault of Soci\u00e9t\u00e9 -G\u00e9n\u00e9ral. Over the Bastille Day weekend, they seal themselves inside. For two days, they crack open more than 400 safety deposit boxes. The hall, tens of millions of francs. On the wall, they leave a note. Without weapons, nor hatred, nor violence. The heist of the century has just become a legend."
+}

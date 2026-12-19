@@ -1,0 +1,254 @@
+{
+ "0": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/000.wav",
+   "text": "Your bedroom light just died.",
+   "score": 1.0,
+   "dur": 1.38
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/000.wav",
+   "text": "Your bedroom light just died.",
+   "score": 1.0,
+   "dur": 1.54
+  }
+ ],
+ "1": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/001.wav",
+   "text": "Normal people would buy a new bulb.",
+   "score": 1.0,
+   "dur": 1.86
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/001.wav",
+   "text": "normal people would buy a new bulb",
+   "score": 1.0,
+   "dur": 1.94
+  }
+ ],
+ "2": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/002.wav",
+   "text": "You are not normal people.",
+   "score": 1.0,
+   "dur": 1.5
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/002.wav",
+   "text": "You are not normal people.",
+   "score": 1.0,
+   "dur": 1.42
+  }
+ ],
+ "3": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/003.wav",
+   "text": "You walk to the kitchen and open the fridge.",
+   "score": 1.0,
+   "dur": 2.02
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/003.wav",
+   "text": "You walk to the kitchen and open the fridge.",
+   "score": 1.0,
+   "dur": 2.1
+  }
+ ],
+ "4": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/004.wav",
+   "text": "Fridge light. Free, unlimited, and only slightly cold.",
+   "score": 1.0,
+   "dur": 3.26
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/004.wav",
+   "text": "Fridge light. Free, unlimited, and only slightly cold.",
+   "score": 1.0,
+   "dur": 3.3
+  }
+ ],
+ "5": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/005.wav",
+   "text": "There's just one problem, it only works when the door is open.",
+   "score": 1.0,
+   "dur": 3.22
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/005.wav",
+   "text": "There's just one problem. It only works when the door is open.",
+   "score": 1.0,
+   "dur": 3.18
+  }
+ ],
+ "6": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/006.wav",
+   "text": "So, you do the sensible thing, and drag the entire fridge into your bedroom.",
+   "score": 1.0,
+   "dur": 3.66
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/006.wav",
+   "text": "So, you do the sensible thing and drag the entire fridge into your bedroom.",
+   "score": 1.0,
+   "dur": 4.94
+  }
+ ],
+ "7": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/007.wav",
+   "text": "Now the room is bright, the milk is warm, and the electricity meter is spinning like  it wants to take off.",
+   "score": 1.0,
+   "dur": 5.26
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/007.wav",
+   "text": "Now the room is bright, the milk is warm, and the electricity meter is spinning like  it wants to take off.",
+   "score": 1.0,
+   "dur": 5.86
+  }
+ ],
+ "8": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/008.wav",
+   "text": "Still, not bright enough.",
+   "score": 1.0,
+   "dur": 2.34
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/008.wav",
+   "text": "Still, not bright enough.",
+   "score": 1.0,
+   "dur": 2.5
+  }
+ ],
+ "9": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/009.wav",
+   "text": "So you go outside and borrow the street lamp.",
+   "score": 1.0,
+   "dur": 2.5
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/009.wav",
+   "text": "So, you go outside and borrow the street lamp.",
+   "score": 1.0,
+   "dur": 2.82
+  }
+ ],
+ "10": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/010.wav",
+   "text": "Then the next one.",
+   "score": 1.0,
+   "dur": 0.94
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/010.wav",
+   "text": "Then the next one.",
+   "score": 1.0,
+   "dur": 1.06
+  }
+ ],
+ "11": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/011.wav",
+   "text": "than all of them.",
+   "score": 0.75,
+   "dur": 1.06
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/011.wav",
+   "text": "than all of them.",
+   "score": 0.75,
+   "dur": 1.06
+  }
+ ],
+ "12": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/012.wav",
+   "text": "The whole town goes dark, except one very confident bedroom.",
+   "score": 1.0,
+   "dur": 4.06
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/012.wav",
+   "text": "The whole town goes dark, except one very confident bedroom.",
+   "score": 1.0,
+   "dur": 3.38
+  }
+ ],
+ "13": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/013.wav",
+   "text": "and that's when you notice the light switch.",
+   "score": 1.0,
+   "dur": 1.82
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/013.wav",
+   "text": "And that's when you notice the light switch.",
+   "score": 1.0,
+   "dur": 1.74
+  }
+ ],
+ "14": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/014.wav",
+   "text": "It was off.",
+   "score": 1.0,
+   "dur": 0.78
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/014.wav",
+   "text": "It was off.",
+   "score": 1.0,
+   "dur": 1.06
+  }
+ ],
+ "15": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/015.wav",
+   "text": "It was always off.",
+   "score": 1.0,
+   "dur": 1.5
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/015.wav",
+   "text": "It was always off.",
+   "score": 1.0,
+   "dur": 1.5
+  }
+ ],
+ "16": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/016.wav",
+   "text": "So you put everything back, except the fridge.",
+   "score": 1.0,
+   "dur": 2.58
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/016.wav",
+   "text": "So you put everything back, except the fridge.",
+   "score": 1.0,
+   "dur": 2.86
+  }
+ ],
+ "17": [
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/017.wav",
+   "text": "The fridge stays. You two have been through a lot.",
+   "score": 1.0,
+   "dur": 2.7
+  },
+  {
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/017.wav",
+   "text": "The fridge stays. You two have been through a lot.",
+   "score": 1.0,
+   "dur": 2.58
+  }
+ ]
+}
