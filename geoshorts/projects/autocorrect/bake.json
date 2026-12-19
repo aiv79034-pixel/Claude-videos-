@@ -1,0 +1,14 @@
+{"project": "autocorrect",
+ "custom": [
+  {"code": "WALES", "admin1": {"adm0": "GBR", "field": "geonunit", "values": ["Wales"]}}
+ ],
+ "shapes": ["PAN", "CRI", "NIC", "HND", "SLV", "GTM", "BLZ", "CUB", "IRN", "TGO", "TCD", "KWT", "NGA", "BEN", "EGY", "GBR"],
+ "regions": [
+  {"name": "wales",    "bbox": [-12, 4, 48.5, 57],  "z": 7},
+  {"name": "camerica", "bbox": [-94, -75, 5, 20],   "z": 6},
+  {"name": "cuba",     "bbox": [-87, -72, 18, 29],  "z": 6},
+  {"name": "gulf",     "bbox": [43, 63, 21, 35],    "z": 6},
+  {"name": "togo",     "bbox": [-4, 10, 3, 13],     "z": 7},
+  {"name": "africa",   "bbox": [-20, 55, -36, 38],  "z": 5},
+  {"name": "kuwait",   "bbox": [45, 50, 27.5, 31.5], "z": 7}
+ ]}

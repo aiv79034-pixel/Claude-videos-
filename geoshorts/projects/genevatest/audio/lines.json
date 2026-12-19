@@ -1,0 +1,100 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "This is Geneva, one of the most famous cities in Switzerland.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 2.341
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "But look at the map.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 2.891,
+  "t1": 3.741
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "It's almost completely surrounded by France.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.081,
+  "t1": 6.001
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Over a hundred kilometres of border with France, and less than five kilometres with the rest of Switzerland.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 6.341,
+  "t1": 10.544
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "So why is it Swiss at all?",
+  "tags": [
+   "question"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 10.884,
+  "t1": 12.207
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "For centuries, Geneva was its own tiny republic.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 12.607,
+  "t1": 14.866
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Then, in 1798, Napoleon simply took it.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 15.206,
+  "t1": 17.602
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "And the moment he lost, Geneva ran straight to the Swiss for protection.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 17.942,
+  "t1": 20.674
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Which is why Switzerland's second-biggest city is still wrapped almost entirely in France.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.014,
+  "t1": 24.747
+ }
+]

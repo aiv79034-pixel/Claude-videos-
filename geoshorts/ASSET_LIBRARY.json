@@ -1,0 +1,306 @@
+{
+ "_doc": "Every asset used by GeoShorts, with source, creator, licence and attribution duty. Check this file before using an asset; add an entry before introducing a new one. Watermarked or non-commercial assets are forbidden.",
+ "imagery": [
+  {
+   "name": "BlueMarble_ShadedRelief_Bathymetry (500 m)",
+   "use": "all satellite globe/map textures",
+   "source": "https://gibs.earthdata.nasa.gov (NASA EOSDIS GIBS WMTS, epsg4326/best)",
+   "creator": "NASA Earth Observatory / NASA EOSDIS",
+   "license": "Public domain (NASA imagery, no copyright)",
+   "attribution": "optional: 'Imagery: NASA Blue Marble / EOSDIS GIBS'",
+   "commercial": true
+  },
+  {
+   "name": "BMNG world.topo.bathy.200412 21600x10800",
+   "use": "reference comparison only (data/raw)",
+   "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/",
+   "creator": "NASA Earth Observatory",
+   "license": "Public domain",
+   "attribution": "optional",
+   "commercial": true
+  },
+  {
+   "name": "Sentinel-2 cloudless 2016 (s2cloudless_3857)",
+   "use": "micro-scale close-ups (Monaco, Vatican, Riviera, Lazio)",
+   "source": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857 (https://s2maps.eu)",
+   "creator": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)",
+   "license": "CC BY 4.0 (the 2016 layer only; later years are non-commercial — do not use them)",
+   "attribution": "REQUIRED in description: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+   "commercial": true
+  }
+ ],
+ "vectors": [
+  {
+   "name": "Natural Earth 10m admin-0 countries, land, lakes, marine polygons",
+   "use": "country/sea overlays, land mask, outlines",
+   "source": "https://www.naturalearthdata.com (via github.com/nvkelso/natural-earth-vector)",
+   "creator": "Natural Earth",
+   "license": "Public domain",
+   "attribution": "not required",
+   "commercial": true
+  },
+  {
+   "name": "geoBoundaries gbOpen ADM0 (VAT, MCO)",
+   "files": "projects/smallest/geo/*_geoboundaries.geojson",
+   "use": "accurate micro-state outlines",
+   "source": "https://github.com/wmgeolab/geoBoundaries",
+   "creator": "geoBoundaries (Runfola et al. 2020)",
+   "license": "CC BY 4.0",
+   "attribution": "REQUIRED in description: Boundaries: geoBoundaries (www.geoboundaries.org), CC BY 4.0",
+   "commercial": true
+  },
+  {
+   "name": "Central Park outline",
+   "use": "true-size comparison ghost",
+   "source": "four corner coordinates (59th St/5th Ave, Columbus Circle, Frederick Douglass Circle, 110th St/5th Ave) typed into projects/smallest/timeline.js",
+   "license": "facts (no copyright)",
+   "commercial": true
+  }
+ ],
+ "flags": [
+  {
+   "name": "Country flags PNG (w1280)",
+   "files": "assets/flags/*.png",
+   "source": "https://flagcdn.com (renders of Wikimedia Commons flag SVGs)",
+   "creator": "Wikimedia Commons contributors",
+   "license": "Public domain (national flags) — flagcdn free to use",
+   "attribution": "not required",
+   "commercial": true,
+   "note": "ch.png padded from 1:1 to 3:2 to match the reference flag characters"
+  }
+ ],
+ "fonts": [
+  {
+   "name": "Lexend",
+   "file": "assets/fonts/Lexend.ttf",
+   "use": "captions, speech labels",
+   "source": "https://github.com/google/fonts/tree/main/ofl/lexend",
+   "license": "SIL OFL 1.1",
+   "commercial": true
+  },
+  {
+   "name": "Playfair Display",
+   "file": "assets/fonts/PlayfairDisplay.ttf",
+   "use": "HUD counter, map labels",
+   "source": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay",
+   "license": "SIL OFL 1.1",
+   "commercial": true
+  },
+  {
+   "name": "Inter, Figtree, DM Sans, Nunito Sans, Poppins SemiBold, Roboto",
+   "files": "assets/fonts/",
+   "use": "caption-match candidates (not used in output)",
+   "license": "SIL OFL 1.1 / Apache 2.0 (Roboto)",
+   "commercial": true
+  }
+ ],
+ "music": [
+  {
+   "name": "Local Forecast - Elevator",
+   "file": "assets/music/Local_Forecast_-_Elevator.mp3",
+   "use": "demo30 bed (closest measured match to the reference bed)",
+   "creator": "Kevin MacLeod",
+   "source": "https://incompetech.com/music/royalty-free/",
+   "license": "Creative Commons Attribution 4.0",
+   "attribution": "REQUIRED in description: \"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/",
+   "commercial": true
+  },
+  {
+   "name": "Other Incompetech candidates",
+   "files": "assets/music/*.mp3",
+   "creator": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "attribution": "required if used",
+   "commercial": true
+  },
+  {
+   "name": "Marty Gots a Plan",
+   "file": "assets/music/Marty_Gots_a_Plan.mp3",
+   "use": "langworld bed (assets/music/langworld_bed.mp3 = crossfade of both)",
+   "creator": "Kevin MacLeod",
+   "source": "https://incompetech.com/music/royalty-free/",
+   "license": "Creative Commons Attribution 4.0",
+   "attribution": "REQUIRED in description: \"Marty Gots a Plan\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/",
+   "commercial": true
+  },
+  {
+   "name": "Jaunty Gumption",
+   "file": "assets/music/Jaunty_Gumption.mp3",
+   "use": "langworld bed (assets/music/langworld_bed.mp3 = crossfade of both)",
+   "creator": "Kevin MacLeod",
+   "source": "https://incompetech.com/music/royalty-free/",
+   "license": "Creative Commons Attribution 4.0",
+   "attribution": "REQUIRED in description: \"Jaunty Gumption\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/",
+   "commercial": true
+  }
+ ],
+ "sfx": [
+  {
+   "name": "Mixkit sound effects (575 files)",
+   "files": "assets/sfx/mixkit/*.mp3",
+   "catalog": "assets/sfx/mixkit/catalog.json (id, title, category, page)",
+   "roles": "assets/sfx/library.json",
+   "creator": "Mixkit (Envato)",
+   "source": "https://mixkit.co/free-sound-effects/",
+   "license": "Mixkit Sound Effects Free License — free for commercial & personal use, no attribution required (https://mixkit.co/license/#sfxFree)",
+   "commercial": true
+  }
+ ],
+ "voice": [
+  {
+   "name": "Kokoro-82M (kokoro-onnx v1.0)",
+   "use": "narration TTS, voice blend am_eric 0.7 + am_fenrir 0.3",
+   "source": "https://github.com/thewh1teagle/kokoro-onnx (model hexgrad/Kokoro-82M)",
+   "license": "Apache 2.0 (model and voices)",
+   "attribution": "not required",
+   "commercial": true
+  },
+  {
+   "name": "User voice-over 'Smallest_contry.mp3'",
+   "use": "projects/smallest narration",
+   "creator": "user",
+   "license": "user-supplied"
+  }
+ ],
+ "characters_backgrounds": [
+  {
+   "name": "Painted characters & environment backgrounds",
+   "files": "assets/characters/, assets/backgrounds/",
+   "creator": "user via ChatGPT image generation from REQUIRED_IMAGE_PROMPTS.md",
+   "license": "user-generated (per OpenAI terms the user owns the outputs)",
+   "status": "pending — not yet supplied; demo30 uses the map fallback",
+   "commercial": true
+  },
+  {
+   "path": "assets/props/confusedswap/*.png",
+   "files": [
+    "kangaroo_hop",
+    "kangaroo_stand",
+    "spider",
+    "snake",
+    "crocodile",
+    "flatpack_box",
+    "screw",
+    "tshirt_austria",
+    "dust_puff"
+   ],
+   "source": "user-supplied, generated by the user with ChatGPT from projects/confusedswap/PROPS_PROMPTS.md (2026-12-17)",
+   "licence": "user-owned",
+   "processing": "chroma key removed (green/magenta/blue), cropped"
+  },
+  {
+   "path": "assets/props/autocorrect/*.png",
+   "source": "user-supplied, generated by the user (ChatGPT/Gemini image) from projects/autocorrect/PROPS_PROMPTS.md (2026-12-18)",
+   "licence": "user-owned",
+   "processing": "chroma key removed, corner sparkle mark removed, cropped; phone screen made transparent (phone_frame.json = screen rect)"
+  }
+ ],
+ "references": [
+  {
+   "name": "R1-R7 reference Shorts",
+   "files": "refs/ (local only, git-ignored)",
+   "use": "analysis only — never composited into output",
+   "license": "third-party; not redistributed"
+  }
+ ],
+ "historical_flags": [
+  {
+   "file": "assets/flags/hist-us1777.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1777%E2%80%931795,_3-2_aspect_ratio).svg",
+   "license": "Public domain",
+   "note": "13-star flag, 3:2"
+  },
+  {
+   "file": "assets/flags/hist-roman.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg",
+   "license": "CC BY 3.0",
+   "author": "Ssolbergj",
+   "attribution_required": true,
+   "note": "Derivative: cloth of the vexillum placed on a 3:2 red field with gold bands. Credit in video description: 'Roman vexillum by Ssolbergj, CC BY 3.0, via Wikimedia Commons (modified)'"
+  },
+  {
+   "file": "assets/flags/hist-mongol.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Mongol_Empire_2.svg",
+   "license": "Public domain",
+   "author": "Nozomi Kariyasu",
+   "note": "Reconstruction (not a reliable historical source); emblem placed on a 3:2 field with serrated edges"
+  },
+  {
+   "file": "assets/flags/hist-qin.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Qin_Dynasty.png",
+   "license": "CC0",
+   "author": "jdjej164",
+   "note": "Black field with seal-script 秦; widened to 3:2"
+  },
+  {
+   "file": "assets/flags/hist-maurya.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Maurya_Empire_Flag_Reconstruction.png",
+   "license": "CC0",
+   "author": "TheK00lK1dUtk4r5h",
+   "note": "Reconstruction after the Arthashastra; re-laid to 3:2. (Avoided File:Flag_of_Maurya_Empire.svg: swastika is misread outside India)"
+  },
+  {
+   "file": "assets/flags/hist-burgundy.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cross_of_Burgundy.svg",
+   "license": "Public domain release by the author (also offered under CC BY-SA 3.0 / GFDL)",
+   "author": "Ningyou",
+   "note": "Cross of Burgundy, banner of Charles V's Habsburg lands; 1280x854 thumbnail"
+  },
+  {
+   "file": "assets/flags/hist-safavid.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Safavid_Flag.svg",
+   "license": "Public domain",
+   "author": "Orange Tuesday (raster), vectorised by Himasaram",
+   "note": "Safavid lion-and-sun flag (Tahmasp I era); 1280x854 thumbnail"
+  }
+ ],
+ "photos": [
+  {
+   "file": "assets/props/roast_turkey.png (+ assets/flags/x-roast-tr.png)",
+   "title": "Juicy Roast Turkey",
+   "author": "Zeetz Jones",
+   "source": "https://www.flickr.com/photos/78695167@N00/306200034",
+   "license": "CC BY 2.0",
+   "attribution_required": true,
+   "credit": "'Juicy Roast Turkey' by Zeetz Jones, CC BY 2.0 (background removed, composited)"
+  },
+  {
+   "file": "assets/props/portrait_charles5.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_V,_Holy_Roman_Emperor,_seated_(1500–1558),_formerly_attributed_to_Titian_(Alte_Pinakothek,_Munich).jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "author": "formerly attributed to Titian, 1548, Alte Pinakothek",
+   "note": "head-and-shoulders crop 3:4"
+  },
+  {
+   "file": "assets/props/portrait_philip2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "author": "Sofonisba Anguissola, 1565, Museo del Prado",
+   "note": "head-and-shoulders crop 3:4"
+  },
+  {
+   "file": "assets/props/moon_lroc.png",
+   "source": "https://svs.gsfc.nasa.gov/4720 (CGI Moon Kit, lroc_color_poles_1k.jpg)",
+   "license": "Public domain (NASA)",
+   "author": "NASA's Scientific Visualization Studio / LRO LROC",
+   "note": "texture projected onto a lit disc"
+  }
+ ],
+ "user_supplied": [
+  {
+   "file": "assets/props/bra_brazil.png",
+   "source": "user, generated with ChatGPT",
+   "note": "background removed (rembg isnet)"
+  },
+  {
+   "file": "assets/props/shark_fin.png",
+   "source": "user, generated with Gemini",
+   "note": "background + watermark removed"
+  },
+  {
+   "file": "assets/props/gigachad_meme.png (+ assets/flags/x-gigachad-td.png)",
+   "source": "user-supplied meme image",
+   "note": "third-party meme photo supplied by the user; user was told it may draw a copyright claim"
+  }
+ ]
+}

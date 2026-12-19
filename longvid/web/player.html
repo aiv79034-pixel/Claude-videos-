@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 1920, H = +q.get('h') || 1080;
+const c = document.getElementById('c'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+const mod = await import('/' + q.get('scene'));
+const scene = await mod.build({ W, H, ctx, image: (u) => new Promise((r, e) => { const i = new Image(); i.onload = () => r(i); i.onerror = e; i.src = u; }) });
+await document.fonts.ready;
+window.LV = { duration: scene.duration, sfx: scene.sfx || [], frame: (t) => { ctx.save(); scene.draw(ctx, t); ctx.restore(); } };
+window.LV_READY = true;
+</script></body></html>

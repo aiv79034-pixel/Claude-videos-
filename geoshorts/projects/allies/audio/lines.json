@@ -1,0 +1,118 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "What if every country united with its oldest ally?",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 0.0,
+  "t1": 2.42
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Well, Britain and Portugal would become one country, thanks to an alliance dating all the way back to 1373.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 3.0,
+  "t1": 7.7
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Which means Britain would finally have somewhere sunny to spend its holidays.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 8.22,
+  "t1": 10.76
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Meanwhile, America would unite with France, which helped the United States gain independence from Britain.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 12.02,
+  "t1": 15.9
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "So Britain might find this new country a little uncomfortable.",
+  "tags": [
+   "amused"
+  ],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 16.42,
+  "t1": 18.62
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Over in Asia, Pakistan and China could unite, giving China direct access to the Arabian Sea.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 19.2,
+  "t1": 23.9
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Meanwhile, Australia and New Zealand could become one enormous country in the Pacific.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 24.98,
+  "t1": 28.66
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But things get a little complicated.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 28.66,
+  "t1": 30.82
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "You see, France and Scotland have an alliance dating back to 1295, long before the United States even existed.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 31.4,
+  "t1": 36.3
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "So if Scotland were independent and joined France too...",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 36.8,
+  "t1": 39.2
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "Britain could end up sharing a land border with America.",
+  "tags": [
+   "amused"
+  ],
+  "engine": "main",
+  "pitch_st": 0.0,
+  "t0": 39.96,
+  "t1": 41.86
+ }
+]

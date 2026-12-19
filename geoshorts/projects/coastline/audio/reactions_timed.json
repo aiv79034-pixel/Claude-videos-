@@ -1,0 +1,74 @@
+[
+ {
+  "index": 0,
+  "country": "Bolivia",
+  "text": "Give us our sea back!",
+  "mood": "angry",
+  "after_line": 2,
+  "t0": 12.785,
+  "t1": 13.995
+ },
+ {
+  "index": 1,
+  "country": "Chile",
+  "text": "No.",
+  "mood": "smug",
+  "after_line": 2,
+  "t0": 14.115,
+  "t1": 14.52
+ },
+ {
+  "index": 2,
+  "country": "DR Congo",
+  "text": "Where's the rest of me?!",
+  "mood": "shocked",
+  "after_line": 4,
+  "t0": 22.432,
+  "t1": 23.568
+ },
+ {
+  "index": 3,
+  "country": "Russia",
+  "text": "Recount.",
+  "mood": "angry",
+  "after_line": 5,
+  "t0": 27.667,
+  "t1": 28.531
+ },
+ {
+  "index": 4,
+  "country": "Canada",
+  "text": "Sorry.",
+  "mood": "nervous",
+  "after_line": 5,
+  "t0": 28.651,
+  "t1": 29.272
+ },
+ {
+  "index": 5,
+  "country": "China",
+  "text": "Excuse me?",
+  "mood": "confused",
+  "after_line": 6,
+  "t0": 34.709,
+  "t1": 35.473
+ },
+ {
+  "index": 6,
+  "country": "Canada",
+  "text": "Can we borrow that ruler?",
+  "mood": "happy",
+  "after_line": 10,
+  "t0": 50.286,
+  "t1": 51.417
+ },
+ {
+  "index": 7,
+  "country": "Norway",
+  "text": "Nei.",
+  "mood": "smug",
+  "after_line": 10,
+  "t0": 51.537,
+  "t1": 52.131
+ }
+]

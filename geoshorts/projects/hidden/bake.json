@@ -1,0 +1,9 @@
+{"project": "hidden",
+ "regions": [
+  {"name": "iberia",   "bbox": [-10.5, 4, 35.5, 44.5],  "z": 7},
+  {"name": "ceu",      "bbox": [-2, 26, 43, 57],        "z": 6},
+  {"name": "scand",    "bbox": [8, 32, 53, 67],         "z": 6},
+  {"name": "samerica", "bbox": [-82, -32, -40, 8],      "z": 5},
+  {"name": "cafrica",  "bbox": [2, 32, 0, 34],          "z": 6},
+  {"name": "turkey",   "bbox": [24, 46, 34, 43],        "z": 7}
+ ]}

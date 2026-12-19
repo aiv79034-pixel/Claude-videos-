@@ -1,0 +1,1001 @@
+[
+{
+"sfx": "1443",
+"at": 0.0,
+"gain": -31,
+"align": "start",
+"event": "film projector bed (archive texture)",
+"fade_in": 0.4,
+"fade_out": 0.8,
+"dur": 30.0,
+"until": 29.6,
+"until_fade": 0.6
+},
+{
+"sfx": "1717",
+"at": 0.0,
+"gain": -7,
+"align": "start",
+"event": "Saturn V roar on the hook",
+"src_from": 20.6,
+"dur": 2.4,
+"fade_out": 1.2
+},
+{
+"sfx": "1143",
+"at": 0.03,
+"gain": -11,
+"align": "peak",
+"event": "low impact on frame 0"
+},
+{
+"sfx": "1457",
+"at": 1.25,
+"gain": -24,
+"align": "start",
+"event": "TV static under live television",
+"dur": 1.4,
+"fade_out": 0.3
+},
+{
+"sfx": "1438",
+"at": 1.25,
+"gain": -17,
+"align": "onset",
+"event": "shutter on cut"
+},
+{
+"sfx": "1365",
+"at": 1.13,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 1.163,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 1.197,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 1.23,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 1.263,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 1.297,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 1.33,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 1.363,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 1.397,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 1.43,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 1.463,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 1.497,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 1.53,
+"gain": -22,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 1.563,
+"gain": -25,
+"align": "onset",
+"event": "date typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1438",
+"at": 2.72,
+"gain": -18,
+"align": "onset",
+"event": "shutter on cut"
+},
+{
+"sfx": "1365",
+"at": 3.25,
+"gain": -20,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 3.292,
+"gain": -23,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 3.333,
+"gain": -20,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 3.375,
+"gain": -23,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 3.417,
+"gain": -20,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 3.458,
+"gain": -23,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 3.5,
+"gain": -20,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 3.542,
+"gain": -23,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 3.583,
+"gain": -20,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 3.625,
+"gain": -23,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 3.667,
+"gain": -20,
+"align": "onset",
+"event": "600,000,000 typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "221",
+"at": 4.81,
+"gain": -20,
+"align": "peak",
+"event": "radio beep: live TV from the Moon"
+},
+{
+"sfx": "1446",
+"at": 4.73,
+"gain": -28,
+"align": "start",
+"event": "radio chatter bed",
+"src_from": 1.0,
+"dur": 2.2,
+"fade_out": 0.4
+},
+{
+"sfx": "2604",
+"at": 6.999,
+"gain": -15,
+"align": "peak",
+"event": "film-burn whoosh into title"
+},
+{
+"sfx": "1143",
+"at": 7.129,
+"gain": -9,
+"align": "peak",
+"event": "title impact"
+},
+{
+"sfx": "1365",
+"at": 7.449,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.474,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.499,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.524,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.549,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.574,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.599,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.624,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.649,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.674,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.699,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.724,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.749,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.774,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.799,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.824,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.849,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.874,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.899,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.924,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 7.949,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 7.974,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 7.999,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 8.024,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 8.049,
+"gain": -24,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 8.074,
+"gain": -27,
+"align": "onset",
+"event": "case line typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1468",
+"at": 9.332,
+"gain": -18,
+"align": "peak",
+"event": "swish into flag footage"
+},
+{
+"sfx": "2182",
+"at": 10.89,
+"gain": -7,
+"align": "onset",
+"event": "CLAIM #1 stamp"
+},
+{
+"sfx": "1438",
+"at": 12.28,
+"gain": -17,
+"align": "onset",
+"event": "shutter: still photo"
+},
+{
+"sfx": "2182",
+"at": 13.37,
+"gain": -7,
+"align": "onset",
+"event": "CLAIM #2 stamp"
+},
+{
+"sfx": "2380",
+"at": 14.46,
+"gain": -14,
+"align": "peak",
+"event": "construction line drawn"
+},
+{
+"sfx": "2380",
+"at": 14.8,
+"gain": -14,
+"align": "peak",
+"event": "construction line drawn"
+},
+{
+"sfx": "2182",
+"at": 15.05,
+"gain": -7,
+"align": "onset",
+"event": "CLAIM #3 stamp"
+},
+{
+"sfx": "1468",
+"at": 15.57,
+"gain": -18,
+"align": "peak",
+"event": "swish into training footage"
+},
+{
+"sfx": "2380",
+"at": 17.63,
+"gain": -16,
+"align": "peak",
+"event": "redaction bar slides off"
+},
+{
+"sfx": "2380",
+"at": 17.75,
+"gain": -16,
+"align": "peak",
+"event": "redaction bar slides off"
+},
+{
+"sfx": "2380",
+"at": 17.87,
+"gain": -16,
+"align": "peak",
+"event": "redaction bar slides off"
+},
+{
+"sfx": "2380",
+"at": 17.99,
+"gain": -16,
+"align": "peak",
+"event": "redaction bar slides off"
+},
+{
+"sfx": "2380",
+"at": 18.11,
+"gain": -16,
+"align": "peak",
+"event": "redaction bar slides off"
+},
+{
+"sfx": "1143",
+"at": 19.033,
+"gain": -13,
+"align": "peak",
+"event": "reverse swell into the evidence turn",
+"reverse": true,
+"fade_in": 0.4
+},
+{
+"sfx": "1143",
+"at": 19.073,
+"gain": -9,
+"align": "peak",
+"event": "evidence impact"
+},
+{
+"sfx": "2182",
+"at": 19.283,
+"gain": -8,
+"align": "onset",
+"event": "EVIDENCE #1 stamp"
+},
+{
+"sfx": "1365",
+"at": 20.26,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 20.337,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 20.414,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 20.491,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 20.568,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 20.645,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 20.722,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 20.798,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 20.875,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 20.952,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 21.029,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 21.106,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 21.183,
+"gain": -24,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 21.26,
+"gain": -27,
+"align": "onset",
+"event": "counter ticks",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "2182",
+"at": 23.53,
+"gain": -8,
+"align": "onset",
+"event": "EVIDENCE #2 stamp"
+},
+{
+"sfx": "221",
+"at": 25.2,
+"gain": -16,
+"align": "peak",
+"event": "laser fired"
+},
+{
+"sfx": "916",
+"at": 25.5,
+"gain": -22,
+"align": "start",
+"event": "laser return pulse",
+"dur": 0.6,
+"fade_out": 0.3
+},
+{
+"sfx": "1143",
+"at": 26.742,
+"gain": -12,
+"align": "peak",
+"event": "low hit into the question"
+},
+{
+"sfx": "490",
+"at": 28.042,
+"gain": -12,
+"align": "peak",
+"event": "single heartbeat"
+},
+{
+"sfx": "1365",
+"at": 29.25,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.272,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 29.294,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 29.317,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.339,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 29.361,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 29.383,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.406,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 29.428,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 29.45,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.472,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 29.494,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 29.517,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.539,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 29.561,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 29.583,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.606,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1369",
+"at": 29.628,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1365",
+"at": 29.65,
+"gain": -26,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+},
+{
+"sfx": "1367",
+"at": 29.672,
+"gain": -29,
+"align": "onset",
+"event": "end slate typed",
+"dur": 0.12,
+"fade_out": 0.04
+}
+]

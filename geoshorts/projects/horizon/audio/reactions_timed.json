@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "country": "Russia",
+  "text": "Moscow?!",
+  "mood": "shocked",
+  "after_line": 1,
+  "t0": 12.787,
+  "t1": 13.585
+ },
+ {
+  "index": 1,
+  "country": "Canada",
+  "text": "Finally, I'm the big one.",
+  "mood": "happy",
+  "after_line": 2,
+  "t0": 20.029,
+  "t1": 21.163
+ },
+ {
+  "index": 2,
+  "country": "North Korea",
+  "text": "Hey! Give it back!",
+  "mood": "angry",
+  "after_line": 3,
+  "t0": 28.136,
+  "t1": 29.708
+ },
+ {
+  "index": 3,
+  "country": "France",
+  "text": "Not nice.",
+  "mood": "angry",
+  "after_line": 4,
+  "t0": 38.446,
+  "t1": 39.676
+ },
+ {
+  "index": 4,
+  "country": "Italy",
+  "text": "Mamma mia.",
+  "mood": "sad",
+  "after_line": 6,
+  "t0": 46.934,
+  "t1": 48.332
+ },
+ {
+  "index": 5,
+  "country": "UAE",
+  "text": "Abu Dhabi?",
+  "mood": "confused",
+  "after_line": 7,
+  "t0": 55.799,
+  "t1": 56.561
+ }
+]
