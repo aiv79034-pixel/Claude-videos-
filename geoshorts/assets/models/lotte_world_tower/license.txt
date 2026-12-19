@@ -1,0 +1,11 @@
+Model Information:
+* title:	Lotte+ World+ Tower
+* source:	https://sketchfab.com/3d-models/lotte-world-tower-feee886152a448a6ab9d8775589c5f82
+* author:	Void (https://sketchfab.com/Void.com)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lotte+ World+ Tower" (https://sketchfab.com/3d-models/lotte-world-tower-feee886152a448a6ab9d8775589c5f82) by Void (https://sketchfab.com/Void.com) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

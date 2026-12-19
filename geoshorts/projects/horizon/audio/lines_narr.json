@@ -1,0 +1,82 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth can only keep the land it sees from the top of its tallest building.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 5.275
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Russia goes first. Its tallest tower is in Saint Petersburg, so Russia shrinks to one city, and loses Moscow.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 5.615,
+  "t1": 12.567
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Across the ocean, America climbs One World Trade Center, and becomes a little circle around New York.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 13.935,
+  "t1": 19.809
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Over in Asia, Seoul's 555-meter tower sees right over the border, so South Korea takes a bite of the North.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.513,
+  "t1": 27.916
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "On the Riviera, Monaco's tallest tower sees all the way to Nice. France's tallest is in Paris, so Nice belongs to Monaco now.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 30.058,
+  "t1": 38.226
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "But the big winner is the Vatican.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 39.787,
+  "t1": 41.558
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Italy's tallest tower is in Milan, so the dome of Saint Peter's swallows all of Rome.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 41.898,
+  "t1": 46.475
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "And the UAE? It has the tallest building on Earth. It sees a hundred kilometers, and still can't see its own capital.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 48.443,
+  "t1": 55.34
+ }
+]

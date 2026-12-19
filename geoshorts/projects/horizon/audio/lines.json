@@ -2,32 +2,32 @@
  {
   "line": 0,
   "speaker": "Narrator",
-  "text": "Imagine that every country on Earth can only keep the land it sees from the tallest thing in its capital.",
+  "text": "Imagine that every country on Earth can only keep the land it sees from the top of its tallest building.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
   "t0": 0.08,
-  "t1": 5.003
+  "t1": 5.275
  },
  {
   "line": 1,
   "speaker": "Narrator",
-  "text": "Russia goes first. From Moscow's TV tower, it sees eighty-three kilometers, and loses ninety-nine point nine percent of Russia.",
+  "text": "Russia goes first. Its tallest tower is in Saint Petersburg, so Russia shrinks to one city, and loses Moscow.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 5.343,
-  "t1": 11.869
+  "t0": 5.615,
+  "t1": 12.567
  },
  {
   "line": 2,
   "speaker": "Narrator",
-  "text": "Across the ocean, America climbs the Washington Monument, and shrinks into a tiny circle around DC.",
+  "text": "Across the ocean, America climbs One World Trade Center, and becomes a little circle around New York.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 12.209,
-  "t1": 17.411
+  "t0": 13.935,
+  "t1": 19.809
  },
  {
   "line": 3,
@@ -36,57 +36,47 @@
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 17.751,
-  "t1": 24.118
+  "t0": 21.513,
+  "t1": 27.916
  },
  {
   "line": 4,
   "speaker": "Narrator",
-  "text": "Down in Africa, Kinshasa and Brazzaville face each other across the same river, and both swallow the other.",
+  "text": "On the Riviera, Monaco's tallest tower sees all the way to Nice. France's tallest is in Paris, so Nice belongs to Monaco now.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 24.458,
-  "t1": 29.759
+  "t0": 30.058,
+  "t1": 38.226
  },
  {
   "line": 5,
-  "speaker": "Narrator",
-  "text": "On the Riviera, Monaco climbs its tallest tower, and takes Nice.",
-  "tags": [],
-  "engine": "main",
-  "pitch_st": 0,
-  "t0": 30.099,
-  "t1": 33.525
- },
- {
-  "line": 6,
   "speaker": "Narrator",
   "text": "But the big winner is the Vatican.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 34.075,
-  "t1": 35.747
+  "t0": 40.026,
+  "t1": 41.797
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Italy's tallest tower is in Milan, so the dome of Saint Peter's swallows all of Rome.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 42.137,
+  "t1": 46.714
  },
  {
   "line": 7,
   "speaker": "Narrator",
-  "text": "From the dome of Saint Peter's, it sees forty kilometers, and swallows all of Rome.",
+  "text": "And the UAE? It has the tallest building on Earth. It sees a hundred kilometers, and still can't see its own capital.",
   "tags": [],
   "engine": "main",
   "pitch_st": 0,
-  "t0": 36.087,
-  "t1": 40.008
- },
- {
-  "line": 8,
-  "speaker": "Narrator",
-  "text": "And Japan? Tokyo's Skytree sees ninety kilometers, but Mount Fuji is so tall it peeks over the horizon. Japan keeps its volcano.",
-  "tags": [],
-  "engine": "main",
-  "pitch_st": 0,
-  "t0": 40.348,
-  "t1": 47.694
+  "t0": 48.682,
+  "t1": 55.579
  }
 ]
