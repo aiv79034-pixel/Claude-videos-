@@ -80,12 +80,12 @@ export async function build(api) {
   // ---------------- camera ----------------
   const cam = api.camera([
     { t: 0, lon: -25, lat: 25, globe: 0.5, drift: { pan: [5, 0] } },
-    { from: S(1) - 0.4, t: S(1) + 0.9, lon: -95, lat: 44, span: 7200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
-    { from: S(3) - 0.4, t: S(3) + 0.9, lon: -62, lat: -14, span: 7600, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
-    { from: S(4) - 0.4, t: S(4) + 0.9, lon: 24, lat: 52, span: 5400, tilt: 10, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(1) - 0.4, t: S(1) + 0.9, lon: -89, lat: 45, span: 5200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(3) - 0.4, t: S(3) + 0.9, lon: -63, lat: -5, span: 5600, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(4) - 0.4, t: S(4) + 0.9, lon: 22, lat: 51, span: 4800, tilt: 10, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
     { from: S(5) - 0.1, t: T.latveria + 0.3, lon: 21.5, lat: 45.6, span: 1500, tilt: 22, ease: 'dive', drift: { zoom: 1.5 } },
-    { from: S(6) - 0.4, t: S(6) + 0.9, lon: 95, lat: 32, span: 10500, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
-    { from: S(7) - 0.4, t: S(7) + 0.9, lon: 22, lat: 3, span: 9200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(6) - 0.4, t: S(6) + 0.9, lon: 95, lat: 29, span: 7400, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(7) - 0.4, t: S(7) + 0.9, lon: 28, lat: 3, span: 7800, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
     { from: S(8) - 0.4, t: S(8) + 1.0, lon: -78, lat: 10, globe: 0.56, ease: 'ref', rho: 1.2, drift: { pan: [1, 0] } },
     { from: S(9) - 0.4, t: S(9) + 1.0, lon: 75, lat: 45, globe: 0.56, ease: 'ref', rho: 1.2, drift: { pan: [1, 0] } },
     { from: S(10) - 0.4, t: S(10) + 1.0, lon: -10, lat: 28, globe: 0.44, ease: 'ref', rho: 1.2, drift: { pan: [1.2, 0] } },
@@ -129,12 +129,105 @@ export async function build(api) {
   const P = (camera, ll) => api.project(camera, ll[0], ll[1]);
   const TR = W * 0.085;   // token radius
   // where a token is drawn (lunges towards its victim just before the kill)
-  function tokenPos(camera, k, t) {
-    const p = P(camera, V[k].seed); let x = p[0], y = p[1];
-    for (const [loser, w] of Object.entries(WIN)) if (w === k) { const tl = OUT[loser], u = clamp((t - (tl - 0.35)) / 0.35) * (1 - clamp((t - tl) / 0.4));
-      if (u > 0) { const q = P(camera, V[loser].seed); x = lerp(x, q[0], 0.55 * smooth(u)); y = lerp(y, q[1], 0.55 * smooth(u)); } }
-    return [x, y, p[2]];
+  function tokenPos(camera, k, t) { return P(camera, V[k].seed); }
+
+  // ---------------- battles: small armies march to the front and trade attacks ----------------
+  const AR = TR * 0.47;
+  const ATK = { goblin: ['pumpkin', '#ff9a1e'], joker: ['card', '#b56bff'], bane: ['rock', '#c98a4a'], venom: ['tendril', '#e8ecf4'],
+    lex: ['laser', '#4fb3ff'], magneto: ['arc', '#ff3048'], loki: ['orb', '#3dff8a'], ultron: ['laser', '#ff3030'],
+    apoc: ['orb', '#6f8bff'], thanos: ['orb', '#d07bff'] };
+  const DUELS = [
+    { a: 'goblin', b: 'joker', t0: T.joker1 + 0.5, w: 'joker', tw: T.pumpkin + 0.3 },
+    { a: 'bane', b: 'venom', t0: T.venom + 0.4, w: 'venom', tw: T.snaps },
+    { a: 'lex', b: 'magneto', t0: T.magneto + 0.4, w: 'magneto', tw: T.metal },
+    { a: 'loki', b: 'ultron', t0: T.ultron + 0.4, w: 'ultron', tw: T.heat },
+    { a: 'apoc', b: 'thanos', t0: T.thanos + 0.4, w: 'thanos', tw: T.close },
+    { a: 'venom', b: 'joker', t0: S(8) + 0.7, w: 'joker', tw: T.done },
+    { a: 'ultron', b: 'magneto', t0: S(9) + 0.7, w: 'magneto', tw: T.maker, turn: T.turns },
+    { a: 'joker', b: 'thanos', t0: T.team + 0.2, w: 'thanos', tw: T.crushes + 0.25, keep: true },
+    { a: 'magneto', b: 'thanos', t0: T.team + 0.2, w: 'thanos', tw: T.crushes + 0.25, keep: true },
+  ];
+  const LAT = [-2, -1, 0, 1, 2, -1.5, -0.5, 0.5, 1.5], DEP = [0, 1, 0, 1, 0, 2, 2, 2, 2];
+  function armyN(k) { return k === 'ultron' ? 9 : 5; }
+  function armySlots(A, B, k, side) {   // front positions of side's army (side 0 = A side)
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const fx = (A[0] + B[0]) / 2, fy = (A[1] + B[1]) / 2, sg = side === 0 ? -1 : 1, n = armyN(k), r = k === 'ultron' ? AR * 0.72 : AR;
+    const res = [];
+    for (let i = 0; i < n; i++) { const dep = AR * 1.25 + DEP[i] * r * 1.75, lat = LAT[i] * r * 2.05;
+      res.push([fx + sg * ux * dep + nx * lat, fy + sg * uy * dep + ny * lat, r]); }
+    return { res, ux: ux * sg, uy: uy * sg };
   }
+  function drawProj(ctx, kind, col, p, q, u, seed) {
+    ctx.save();
+    if (kind === 'laser') { const h = clamp(u * 1.7), tl = clamp(u * 1.7 - 0.7); const x1 = lerp(p[0], q[0], h), y1 = lerp(p[1], q[1], h), x0 = lerp(p[0], q[0], tl), y0 = lerp(p[1], q[1], tl);
+      ctx.lineCap = 'round'; ctx.shadowColor = col; ctx.shadowBlur = AR * 0.6; ctx.strokeStyle = col; ctx.lineWidth = AR * 0.22; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = AR * 0.08; ctx.stroke(); }
+    else if (kind === 'arc') { const h = clamp(u * 1.4), tl = clamp(u * 1.4 - 0.55); const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      ctx.shadowColor = col; ctx.shadowBlur = AR * 0.5; ctx.strokeStyle = col; ctx.lineWidth = AR * 0.18; ctx.lineCap = 'round';
+      for (const ph of [0, Math.PI]) { ctx.beginPath(); for (let i = 0; i <= 24; i++) { const f = lerp(tl, h, i / 24), w = Math.sin(f * 16 + ph + u * 10) * AR * 0.28;
+        const x = p[0] + dx * f + nx * w, y = p[1] + dy * f + ny * w; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } }
+    else if (kind === 'tendril') { const h = u < 0.6 ? u / 0.6 : 1 - (u - 0.6) / 0.4 * 0.6; const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      const bend = (hsh(seed) - 0.5) * L * 0.6; ctx.lineCap = 'round';
+      const path = () => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 1; i <= 16; i++) { const f = h * i / 16, b = Math.sin(f / Math.max(h, 0.01) * Math.PI) * bend * h;
+        ctx.lineTo(p[0] + dx * f + nx * b, p[1] + dy * f + ny * b); } };
+      path(); ctx.strokeStyle = '#e8ecf4'; ctx.lineWidth = AR * 0.32; ctx.stroke(); path(); ctx.strokeStyle = '#111318'; ctx.lineWidth = AR * 0.22; ctx.stroke(); }
+    else { const x = lerp(p[0], q[0], u), y = lerp(p[1], q[1], u) - Math.sin(u * Math.PI) * AR * (kind === 'pumpkin' || kind === 'rock' ? 2.2 : 0.8);
+      ctx.translate(x, y);
+      if (kind === 'pumpkin') { const s = AR * 1.5; ctx.rotate(u * 8); ctx.drawImage(PUMP, -s / 2, -s / 2, s, s); }
+      else if (kind === 'card') { const s = AR * 0.8; ctx.rotate(u * 14); ctx.fillStyle = '#fbfbf6'; ctx.strokeStyle = '#111'; ctx.lineWidth = s * 0.08; ctx.beginPath(); ctx.roundRect(-s * 0.36, -s * 0.5, s * 0.72, s, s * 0.08); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#d2102a'; ctx.font = `${s * 0.6}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('J', 0, s * 0.03); }
+      else if (kind === 'rock') { const s = AR * 0.55; ctx.rotate(u * 6); ctx.fillStyle = col; ctx.strokeStyle = '#2a1a0e'; ctx.lineWidth = s * 0.15; ctx.beginPath();
+        for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, rr = s * (0.75 + 0.35 * hsh(seed + i)); i ? ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      else { const s = AR * 0.42; const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 1.8); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, s * 1.8, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  }
+  function impact(ctx, q, k, col) {
+    if (k <= 0 || k >= 1) return;
+    ctx.save(); ctx.globalAlpha = (1 - k) * 0.9; const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], AR * (0.5 + k)); g.addColorStop(0, '#ffffff'); g.addColorStop(0.4, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], AR * (0.5 + k), 0, 7); ctx.fill(); ctx.restore();
+    burst(ctx, q[0], q[1], AR * 0.55, k, col);
+  }
+  function drawDuel(ctx, camera, t, D, di) {
+    const ta = D.t0 - 0.9, end = D.tw + 1.6; if (t < ta || t > end) return;
+    const A = P(camera, V[D.a].seed), B = P(camera, V[D.b].seed); if (!A[2] || !B[2]) return;
+    const sides = [D.a, D.b], pos = [];
+    for (let s = 0; s < 2; s++) {
+      const k = sides[s], home = s ? B : A, other = s ? A : B, { res, ux, uy } = armySlots(A, B, k, s), lose = k !== D.w, out = [];
+      res.forEach((sl, i) => {
+        const m = smooth(clamp((t - ta - i * 0.07) / 0.8)); let x = lerp(home[0], sl[0], m), y = lerp(home[1], sl[1], m), a = 1, r = sl[2] * (0.5 + 0.5 * m);
+        if (t > D.t0 && t < D.tw) { const push = Math.sin(t * 2.6 + i * 1.3 + di) * AR * 0.22; x -= ux * push; y -= uy * push; }
+        if (t >= D.tw && !lose) { const v = smooth(clamp((t - D.tw - 0.15) / 1.0)); x = lerp(x, other[0] + (sl[0] - (s ? A : B)[0]) * 0, v) + (LAT[i] || 0) * AR * 0.9 * v; y = lerp(y, other[1], v) + (DEP[i] || 0) * AR * 0.5 * v; a = 1 - clamp((t - D.tw - 1.05) / 0.45); }
+        out.push([x, y, r, a, lose ? D.tw + 0.05 + i * 0.11 : null]);
+      });
+      pos.push(out);
+    }
+    // projectiles
+    if (t > D.t0 - 0.1 && t < D.tw + 0.5) {
+      for (let j = 0; ; j++) {
+        const tj = D.t0 + j * 0.2; if (tj > D.tw) break;
+        let s = j % 2; if (D.turn && t > D.turn && s === 0) s = 1;
+        const shooter = sides[s], [kind, col] = ATK[shooter] || ['orb', '#fff'], dur = kind === 'laser' ? 0.26 : kind === 'pumpkin' ? 0.55 : kind === 'tendril' ? 0.45 : 0.4;
+        if (t < tj || t > tj + dur + 0.3) continue;
+        const fa = pos[s], fb = pos[1 - s], i0 = Math.floor(hsh(j * 3.1 + di) * fa.length), i1 = Math.floor(hsh(j * 7.7 + di) * fb.length);
+        const p = fa[i0], q = fb[i1]; if (p[4] && tj > p[4]) continue;
+        const u = (t - tj) / dur; ctx.save(); ctx.globalAlpha = Math.min(p[3], 1);
+        if (u < 1) drawProj(ctx, kind, col, p, q, u, j + di * 50); else if (kind !== 'tendril') impact(ctx, q, (u - 1) * dur / 0.3, col);
+        ctx.restore();
+      }
+    }
+    // army tokens (front rows first so the nearer ones overlap)
+    for (let s = 0; s < 2; s++) {
+      const v = V[sides[s]];
+      pos[s].forEach(([x, y, r, a, die], i) => {
+        if (a <= 0) return;
+        if (die != null && t > die) { if (!(D.keep && false)) { const kk = (t - die) / 0.7; if (kk < 1) { shards(ctx, x, y, r, v, kk); burst(ctx, x, y, r, kk, ATK[D.w][1]); } } return; }
+        const shake = die != null && t > D.tw - 0.5 ? Math.sin(t * 60 + i) * r * 0.12 : 0;
+        token(ctx, x + shake, y + Math.sin(t * 5 + i * 1.7) * r * 0.06, r, v, { a });
+      });
+    }
+  }
+  function drawBattles(ctx, camera, t) { DUELS.forEach((D, i) => drawDuel(ctx, camera, t, D, i)); }
 
   // ---------------- captions: Anton, villain names in their colours ----------------
   const NAMECOL = { joker: V.joker.col, 'green': V.goblin.col, goblin: V.goblin.col, bane: '#ff6b9b', venom: '#c9ced8', lex: '#58a6ff', luthors: '#58a6ff', luthor: '#58a6ff', magneto: '#ff4b5c', doom: '#3fd07c', doctor: '#3fd07c', loki: V.loki.col, lokis: V.loki.col,
@@ -158,6 +251,7 @@ export async function build(api) {
   for (const i of [1, 3, 4, 6, 7, 8, 9, 10]) sfx.push({ t: S(i) - 0.4, s: 'whoosh_light', g: -15 });
   sfx.push({ t: T.snap + 0.2, s: 'impact', g: -11 }, { t: T.grabs, s: 'whoosh_light', g: -13 }, { t: T.latveria - 0.2, s: 'whoosh_soft', g: -14 });
 
+  for (const D of [T.joker1 + 0.5, T.venom + 0.4, T.magneto + 0.4, T.ultron + 0.4, T.thanos + 0.4, S(8) + 0.7, S(9) + 0.7, T.team + 0.2]) sfx.push({ t: D - 0.3, s: 'whoosh_light', g: -18 });
   const CODES = Object.keys(CT).filter((c) => CONT[CT[c].cont]);
   return {
     duration: END, camera: cam, sfx, T,
@@ -210,6 +304,7 @@ export async function build(api) {
           ctx.beginPath(); ctx.arc(x, y, s * (0.6 + ph * 3.2), ang - 0.45, ang + 0.45); ctx.stroke(); }
         ctx.restore();
       }
+      drawBattles(ctx, camera, t);
       // tokens
       for (const k of Object.keys(V)) {
         const t0 = IN[k]; if (t < t0) continue;
@@ -223,7 +318,7 @@ export async function build(api) {
         if (k === 'doom' && t >= T.doom + 0.6) { const j = P(camera, V.joker.seed); token(ctx, j[0] + TR * 1.4, j[1] - TR * 0.4, r * (1 + 0.25 * smooth(clamp((t - T.snap) / 0.5))), V.doom); continue; }
         const shake = (k === 'joker' || k === 'magneto') && t > T.crushes && t < T.crushes + 0.8 ? Math.sin(t * 70) * TR * 0.12 : 0;
         if (out && t > out) { const kk = (t - out) / 0.8; if (kk < 1) { shards(ctx, x, y, r, V[k], kk); burst(ctx, x, y, r, kk); } continue; }
-        token(ctx, x + shake, y, r, V[k]);
+        token(ctx, x + shake, y, r, V[k], { a: clamp((y - H * 0.2) / (H * 0.08)) });
       }
       // Latveria label under Doom while he watches
       if (t > T.latveria - 0.2 && t < S(6) + 0.2) { const p = P(camera, V.doom.seed); if (p[2]) { const fs = W * 0.06, a2 = clamp((t - T.latveria + 0.2) / 0.3) * (1 - clamp((t - S(6)) / 0.2));
