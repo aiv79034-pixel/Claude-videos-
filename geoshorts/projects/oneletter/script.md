@@ -1,34 +1,26 @@
-# oneletter — draft v3 (own wording; facts from a full simulation of the rule on real land borders)
+# oneletter — FINAL v4 (own wording, reference structure; facts from the rule simulation)
 
-Narrator: Imagine that every country lost one letter of its name every single day.
-Narrator: When a name runs out, the country is gone, and its land goes to the neighbour with the longest name.
-Narrator: Day four. Chad hits zero, and the Central African Republic takes it.
-  [Sudan] "Hey, we live next door too!"  [Central African Republic] "With five letters? Cute."
-Narrator: Day five. Sudan, Libya and Niger hit zero, and the Central African Republic swallows the Sahara.
-Narrator: The same day, China and India run out, and the longest name next door is… Afghanistan.
-Narrator: Day six. Russia runs out too.
-  [Russia] "But I'm the biggest country on Earth!"
-Narrator: Not anymore. Now Afghanistan is.
-Narrator: In Europe, France goes to Switzerland, and through French Guiana, Switzerland gets Brazil too.
-  [Switzerland] "I didn't even ask."
-Narrator: In North America, Canada and Mexico fall to the United States.
-  [USA] "Twelve letters. Good luck beating that."  [???] "Twenty-eight."  [USA] "…Who's there?"
-Narrator: Day twenty-two. The Central African Republic, which now owns most of the planet, finally runs out.
-  [Central African Republic] "But I was winning!"
-Narrator: And all of it goes to the Democratic Republic of the Congo.
-  [DR Congo] "Twenty-eight letters. Good luck beating that."  [Saint Vincent and the Grenadines] "Twenty-eight."
-Narrator: For six days, they're the last two countries on Earth. Then on day twenty-eight, they both hit zero.
-  [Penguin] "Finally. Peace."
+Narrator: Imagine every country lost one letter of its name each day.
+Narrator: Zero letters? Country gone. Its land goes to the neighbour with the longest name.
+  [Sudan] "Hey, we're neighbours too!"  [Central African Republic] "With five letters?"
+Narrator: Day five: Sudan runs dry, and the Central African Republic sweeps across the Sahara.
+Narrator: Up in North America, Canada has six letters. The United States has twelve.
+  [USA] "Twelve! Top that!"  [???] "Twenty-eight."  [USA] "…Who's there?"
+Narrator: Same day, on the other side of the pole, the biggest country on Earth runs dry.
+  [Russia] "But I'm massive!"
+Narrator: And the longest name next door? Afghanistan.
+  [Afghanistan] "Wait… all of it?"
+Narrator: Day twenty-two: even the Central African Republic runs dry.
+  [Central African Republic] "I was winning!"
+Narrator: Everything it owns goes to the Democratic Republic of the Congo.
+  [DR Congo] "Twenty-eight! Top that!"  [Saint Vincent and the Grenadines] "Twenty-eight."
+Narrator: Now the two longest names on Earth are the last two countries left: the Democratic Republic of the Congo, and Saint Vincent and the Grenadines. Twenty-eight letters each, and six days to go.
 
-## Fact check — simulated (Natural Earth 10 m borders, common English names, letters only)
-| day | event (simulation output) |
+## Fact check — simulated (Natural Earth 10 m land borders, common English names, letters only)
+| day | event |
 |---|---|
 | 4 | Chad → Central African Republic (22) |
-| 5 | Sudan, Libya, Niger → Central African Republic. China, India → Afghanistan (11: borders China via the Wakhan corridor) |
-| 6 | Russia → Afghanistan (now borders it through China). France → Switzerland (11). Brazil → Switzerland (it borders French Guiana, part of France). Canada, Mexico → United States (12) |
-| 11 | Afghanistan's whole empire → Bosnia and Herzegovina (20) |
-| 12 | United States (with Canada and Mexico) → Central African Republic |
-| 20 | Bosnia and Herzegovina → Central African Republic |
-| 22 | Central African Republic (by now most of the world's land) → Democratic Republic of the Congo (28) |
-| 22–28 | only DR Congo (28) and Saint Vincent and the Grenadines (28, an island with no land neighbours) remain |
-| 28 | both hit zero on the same day |
+| 5 | Sudan, Libya, Niger → Central African Republic. China, India → Afghanistan (11, borders China via the Wakhan corridor) |
+| 6 | Canada, Mexico → United States (12). Russia → Afghanistan (it borders Russia through China) |
+| 22 | Central African Republic (most of the world's land by then) → Democratic Republic of the Congo (28) |
+| 22–28 | only DR Congo (28) and Saint Vincent and the Grenadines (28, an island, no land neighbours) remain |
