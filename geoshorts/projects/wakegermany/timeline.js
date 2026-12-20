@@ -26,14 +26,25 @@ export async function build(api) {
     [0, 6, 49.6, 2300], [2.0, 4.5, 48.8, 2100, 0.6], [P1, 11, 50.5, 3300, 0.45], [P2, 12, 50, 3000, 0.4],
     [P3, 10.4, 50.6, 1500, 0.7], [P4, 12.5, 50.4, 2700, 0.35], [14.4, 17, 50.8, 3300, 1.2],
     [P5, 10.4, 50.8, 1150, 0.22], [18.0, 20, 51.2, 2700, 1.1], [19.6, 21, 51.4, 1900, 0.8], [21.6, 17, 51, 3200, 1.6]];
+  // Camera measured on the reference (ORB affine per frame): every ~0.5 s a snappy "punch" - most of the move in the
+  // first 2-3 frames, then an exponential settle (expo-out, ~0.4 s) - alternating in (~x1.15) and out; big punch
+  // (~x1.4) on key beats; framing moves between speakers use the same expo-out snap.
+  const expo = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(2, -10 * u));
+  const PUNCH = [];   // [time, zoom level]
+  { const add = (t, z) => PUNCH.push([t, z]);
+    for (const id of Object.keys(AT)) { const t0 = AT[id], d = DLG[id].dur; let k = 0; for (let tt = t0; tt < t0 + d + 0.2; tt += 0.52, k++) add(tt, k % 2 ? 1.0 : 1.14); }
+    add(10.0, 0.94); add(P4, 1.18); add(P5, 1.42); add(P5 + 0.5, 1.12);
+    let k = 0; for (let tt = P5 + 1.0; tt < END - 0.3; tt += 60 / 129, k++) add(tt, k % 2 ? 1.0 : 1.1);
+    PUNCH.sort((x, y) => x[0] - y[0]); }
+  function punch(t) { let z = 1, prev = 1; for (const [tp, lv] of PUNCH) { if (tp > t) break; z = lerp(prev, lv, expo((t - tp) / 0.42)); prev = z; } return z; }
   function cam(t) {
     let c = { lon: CK[0][1], lat: CK[0][2], w: CK[0][3] };
     for (let i = 1; i < CK.length; i++) { const [tk, lo, la, w, d] = CK[i]; if (t < tk) break;
-      const u = smooth(clamp((t - tk) / d)); c = { lon: lerp(c.lon, lo, u), lat: lerp(c.lat, la, u), w: Math.exp(lerp(Math.log(c.w), Math.log(w), u)) }; }
-    // slow drift + impact shake
+      const u = expo(clamp((t - tk) / Math.max(0.35, d * 0.8))); c = { lon: lerp(c.lon, lo, u), lat: lerp(c.lat, la, u), w: Math.exp(lerp(Math.log(c.w), Math.log(w), u)) }; }
+    const z = punch(t) * (0.82 + 0.18 * expo(t / 0.4)); c.w /= z;   // opening punch-in at 0
     c.lon += Math.sin(t * 0.35) * c.w * 0.00012; let sx = 0, sy = 0;
     for (const [ti, a] of [[5.62, 1], [6.92, 1], [P5, 0.8], [11.5, 0.5]]) { const k = t - ti; if (k > 0 && k < 0.35) { const e = (1 - k / 0.35) * a; sx += Math.sin(k * 90) * e * W * 0.012; sy += Math.cos(k * 77) * e * W * 0.012; } }
-    const [x, y] = M(c.lon, c.lat); return { x, y, s: W / c.w, sx, sy };
+    const [x, y] = M(c.lon, c.lat); return { x, y, s: W / c.w, sx, sy, z };
   }
   const S = (c, ll, km) => { const [x, y] = km ? ll : M(ll[0], ll[1]); return [(x - c.x) * c.s + W / 2 + c.sx, (y - c.y) * c.s + H * 0.5 + c.sy]; };
 
@@ -95,7 +106,7 @@ export async function build(api) {
 
   // ---------------- cast per frame ----------------
   function cast(c, t) {
-    const B = [], at = (ll) => S(c, ll), Rm = W * 0.17, Rs = W * 0.085;
+    const B = [], at = (ll) => S(c, ll), Rm = W * 0.17 * c.z, Rs = W * 0.085 * c.z;
     if (t < P1 + 0.15) {   // 1914
       const k = t > P1 - 0.1 ? 1 - clamp((t - P1 + 0.1) / 0.25) : 1;
       B.push({ ...xy(at([-1.8, 52.8])), r: Rs, f: 'gb', hats: ['crown'], eyes: 'open', look: 0.6, a: k, seed: 0.3 });
@@ -140,6 +151,21 @@ export async function build(api) {
     return B;
   }
   const xy = (p) => ({ x: p[0], y: p[1] });
+  // gaze: everyone looks at whoever is talking; the talker looks at the nearest big ball
+  const WHO = { ge1: 'empire', fr1: 'fr', de2: 'empire', us1: 'us', su1: 'ussr', de3: 'de', na1: 'nato', na2: 'nato' };
+  function gaze(B, t) {
+    let sp = null; for (const id of Object.keys(L)) if (t > L[id].t0 - 0.2 && t < L[id].t1 + 0.4) sp = WHO[id];
+    const spk = B.filter((b) => b.f === sp).sort((a, b) => b.r - a.r)[0];
+    for (const b of B) {
+      let tg = null;
+      if (spk && b !== spk && b.f !== sp) tg = spk;
+      else { let best = 1e9; for (const o of B) if (o !== b && o.f !== b.f) { const d = Math.hypot(o.x - b.x, o.y - b.y) / Math.max(o.r, 1); if (d < best) { best = d; tg = o; } } }
+      if (!tg) { b.look = 0; continue; }
+      const dx = tg.x - b.x; b.look = Math.abs(dx) < b.r * 0.3 ? 0 : Math.sign(dx) * Math.min(1, 0.55 + Math.abs(dx) / (W * 0.6));
+      if (b.face && b.gun) b.face = Math.sign(dx) || b.face;
+    }
+    return B;
+  }
 
   // ---------------- sound ----------------
   const sfx = [{ t: 0.05, s: 'pop_soft', g: -16 }, { t: P1 - 0.1, s: 'whoosh_light', g: -15 }, { t: 5.55, s: 'impact', g: -12 }, { t: 6.86, s: 'impact', g: -12 },
@@ -150,7 +176,7 @@ export async function build(api) {
     update(t, st) { st.scene = false; },
     drawWorld(t, ctx) {
       const c = cam(t); drawMap(ctx, c, t);
-      const B = cast(c, t); B.sort((a, b) => a.y - b.y); for (const b of B) ball(ctx, b, t);
+      const B = gaze(cast(c, t), t); B.sort((a, b) => a.y - b.y); for (const b of B) ball(ctx, b, t);
       // impact bursts
       for (const [ti, side] of [[5.62, -1], [6.92, 1]]) { const k = (t - ti) / 0.4; if (k > 0 && k < 1) { const g = S(c, [10.5, 51.0]); const x = g[0] + side * W * 0.15, y = g[1];
         ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#fff6c0'; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, rr = (i % 2 ? 0.45 : 1) * W * 0.12 * (0.5 + k); ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.restore(); } }
@@ -166,7 +192,8 @@ export async function build(api) {
     drawHud(t, ctx) {
       const c = cam(t), B = cast(c, t);
       const who = { ge1: 'empire', fr1: 'fr', de2: 'empire', us1: 'us', su1: 'ussr', de3: 'de', na1: 'nato', na2: 'nato' };
-      for (const id of Object.keys(L)) { const l = L[id]; if (t < l.t0 - 0.05 || t > l.t1 + 0.55) continue;
+      const ids = Object.keys(L).sort((a, b) => L[a].t0 - L[b].t0);
+      for (const [n, id] of ids.entries()) { const l = L[id]; const nx = ids[n + 1] ? L[ids[n + 1]].t0 - 0.03 : 99; if (t < l.t0 - 0.05 || t > Math.min(l.t1 + 0.55, nx)) continue;
         let b = B.filter((q) => q.f === who[id]); if (id === 'na2') b = b.slice(1); const q = b.sort((a, b2) => b2.r - a.r)[0]; if (!q) continue;
         speech(ctx, l, q.x, q.y - q.r * 1.25 - W * 0.02, t); }
     },

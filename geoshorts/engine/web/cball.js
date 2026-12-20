@@ -33,8 +33,10 @@ export function makeKit({ W, FL, PROP }) {
   //  bored = flat white bar                                Sweden "a kid?"
   //  closed= thin downward arc
   function eye(ctx, r, sg, mode, look) {
-    const cx = sg * r * 0.31 + look * r * 0.1, w = r * 0.245, lw = r * 0.048;
-    ctx.save(); ctx.translate(cx, 0); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // gaze: both eyes slide towards the side they look at; the eye on that side is foreshortened (turned head)
+    const L = Math.max(-1, Math.min(1, look)), near = sg * L > 0;
+    const cx = sg * r * 0.31 * (1 - 0.22 * Math.abs(L)) + L * r * 0.42, w = r * 0.245, lw = r * 0.048;
+    ctx.save(); ctx.translate(cx, 0); ctx.scale(near ? 1 - 0.28 * Math.abs(L) : 1, 1); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     if (mode === 'closed') { ctx.strokeStyle = INK; ctx.lineWidth = lw * 1.3; ctx.beginPath(); ctx.moveTo(-w, r * 0.24); ctx.quadraticCurveTo(0, r * 0.36, w, r * 0.24); ctx.stroke(); ctx.restore(); return; }
     ctx.beginPath();
     let fill = '#ffffff', y0 = -r * 0.11, y1 = r * 0.22;
