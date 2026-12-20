@@ -33,3 +33,5 @@
 | 28 | PL | Ugh... this is going to get messy. |
 
 Beats: after line 10 the gun fires west -> map: eastern France turns German; line 15 -> map: Belarus/Russia colour pushes into Ukraine; line 20 gun fires again -> map: a corner of south-east England turns German; ending "TO BE CONTINUED...".
+
+Credits for the description: Music "Sneaky Snitch" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Gunshot sound: Mixkit (free licence).
