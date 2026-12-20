@@ -1,32 +1,23 @@
-# villains — "Every supervillain goes to war until only one is left" (draft v1, original villains, own wording)
+# villains — "Every supervillain goes to war until only one is left" (draft v2: the film/comic villains, own wording)
 
-Narrator: What if every supervillain on Earth went to war, until only one was left standing?
-Narrator: North America. The Gremlin King blasts across Canada on his rocket board, until he meets Mister Grin.
-Narrator: Mister Grin is the weakest villain here, but he hands the Gremlin King a gift box… full of his own firecrackers. North America is his.
-  [Mister Grin] "Ha-ha! Surprise!"
-Narrator: South America. El Coloso smashes his way out of Mexico, but Tar, a living ocean of black oil, simply swallows him whole.
-Narrator: Europe. Baron Volt marches west in his billion-dollar mech, until Lodestone raises one hand… and folds the armour like paper.
-  [Baron Volt] "That cost a fortune!"
-Narrator: Asia. Mirage fills the continent with fake armies, and for a while it works. But OMEGA-9's drones scan for body heat. Illusions don't have any.
-Narrator: Africa. Pharaoh Ra-Khan rises from the pyramids, while Titanor lands in the south wearing the Cosmic Crown. One flash, and the Pharaoh is dust.
-Narrator: Round two. Tar attacks Mister Grin, but Mister Grin brought a fire hose of soap. Tar dissolves.
-  [Tar] "Not… the soap…"
-Narrator: Lodestone grabs every drone OMEGA-9 owns, and sends them home at full speed.
-Narrator: Three left. Mister Grin talks Lodestone into one last team-up against Titanor.
-Narrator: Titanor flattens them both, but Lodestone rips the Cosmic Crown off his head.
-Narrator: And before anyone can move, Mister Grin catches it, puts it on… and the weakest villain on Earth rules the world.
-  [Mister Grin] "Told you. Never trust a clown."
+Narrator: What if every supervillain went to war, and only one could be left standing?
+Narrator: North America. Green Goblin rockets across the continent on his glider, until he runs into the Joker.
+Narrator: On paper, Joker doesn't stand a chance. So he cheats. One fake surrender later, the Goblin is caught in his own pumpkin bombs.
+  [Joker] "Hahaha! Trick or treat!"
+Narrator: South America. Bane breaks his way across the continent, until Venom wraps him up and snaps him like a toothpick.
+  [Venom] "We are… hungry."
+Narrator: Europe. Lex Luthor's high-tech armour sweeps in from the west, but Magneto holds the east, and armour is just metal.
+  [Lex Luthor] "That suit cost a billion!"
+Narrator: Asia. Loki floods the map with fake armies, and for a while, it works. But Ultron's machines don't see illusions. They see heat.
+  [Loki] "That's… not fair."
+Narrator: Africa. Apocalypse rises out of Egypt, while Thanos lands in the south. It isn't even close.
+Narrator: Round two. Venom goes after Joker, but Joker came ready with a speaker blasting high-pitched noise. Venom's done.
+Narrator: In Asia, Magneto takes control of Ultron's robot army, and turns every single one against its maker.
+Narrator: Three left. Joker convinces Magneto to team up against Thanos.
+Narrator: Thanos crushes them both, but Magneto tears the Infinity Gauntlet off his hand.
+Narrator: It flies through the air, Joker catches it… and the weakest villain of them all snaps his fingers.
+  [Joker] "Why so serious?"
 
-## Cast (original characters, no Marvel/DC designs or names)
-| villain | home | power | fate |
-|---|---|---|---|
-| Mister Grin | North America (USA) | tricks, gadgets, no superpowers | WINNER |
-| Gremlin King | North America (Canada) | rocket board, firecracker bombs | round 1 |
-| El Coloso | South America (Mexico → south) | giant luchador strength | round 1 |
-| Tar | South America (Brazil) | living black-oil monster | round 2 |
-| Baron Volt | Europe (west) | billionaire in a battle mech | round 1 |
-| Lodestone | Europe (east) | magnetism | finals |
-| Mirage | Asia (India) | illusions, fake armies | round 1 |
-| OMEGA-9 | Asia (east) | rogue AI, drone swarm | round 2 |
-| Pharaoh Ra-Khan | Africa (Egypt) | ancient sand powers | round 1 |
-| Titanor | Africa (south) | cosmic giant with the Cosmic Crown | finals |
+## Notes
+- Characters are Marvel/DC property. Use stylised fan-art (cartoon) designs, NOT real actors' faces; there is a copyright-claim risk on YouTube — the user decides.
+- Battle outcomes follow the reference video's storyline; all sentences are newly written.
