@@ -65,8 +65,8 @@ export async function build(api) {
   // ---------------- camera ----------------
   const cam = api.camera([
     { t: 0, lon: 30, lat: 18, globe: 0.5, drift: { pan: [3, 0] } },
-    { from: 0.5, t: 1.9, lon: 20.5, lat: 13.5, span: 3600, tilt: 10, ease: 'dive', drift: { zoom: 1.0 } },
-    { from: T.day5 - 0.1, t: T.sahara + 0.4, lon: 20, lat: 15, span: 5600, tilt: 8, ease: 'soft', path: 'direct', drift: { zoom: 0.6 } },
+    { from: 0.5, t: 1.9, lon: 21.5, lat: 15.0, span: 2300, tilt: 8, ease: 'dive', drift: { zoom: 1.0 } },
+    { from: T.day5 - 0.1, t: T.sahara + 0.4, lon: 21, lat: 17, span: 3900, tilt: 8, ease: 'soft', path: 'direct', drift: { zoom: 0.6 } },
     { from: S(3) - 0.4, t: T.canada + 0.2, lon: -95, lat: 45, globe: 0.62, ease: 'ref', rho: 1.3, drift: { pan: [-1.0, 0] } },
     { from: T.pole - 0.6, t: T.biggest + 0.4, lon: 90, lat: 58, globe: 0.62, ease: 'ref', rho: 1.2, drift: { pan: [1.2, 0] } },
     { from: S(5) - 0.1, t: T.afghan + 0.3, lon: 75, lat: 42, globe: 0.6, ease: 'soft', path: 'direct', drift: { pan: [0.8, 0] } },
@@ -100,7 +100,7 @@ export async function build(api) {
     const p = api.project(camera, LAB[code][0], LAB[code][1]); if (!p[2]) return;
     const d = code === 'CAF' && t < T.dry6 ? Math.min(dayAt(t), 21) : dayAt(t), txt = shown(N[code], d), prev = shown(N[code], Math.max(0, d - 1));
     const a = clamp((t - t0) / 0.3) * (t > t1 ? 1 - clamp((t - t1) / 0.3) : 1); if (a <= 0) return;
-    const fs = W * 0.072 * mul, ds = code === 'CAF' && d === 22 ? T.dry6 : dayStart(d), age = t - ds;
+    const fs = W * 0.088 * mul, ds = code === 'CAF' && d === 22 ? T.dry6 : dayStart(d), age = t - ds;
     ctx.save(); ctx.globalAlpha = a; ctx.font = `${fs}px Archivo`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const rows = wrap(txt || ''), lh = fs * 1.02;
     rows.forEach((r, i) => { const y = p[1] + (i - (rows.length - 1) / 2) * lh;
@@ -120,15 +120,15 @@ export async function build(api) {
   // ---------------- characters ----------------
   const FC = { TCD: 'td', SDN: 'sd', CAF: 'cf', USA: 'us', CAN: 'ca', RUS: 'ru', AFG: 'af', COD: 'cd', VCT: 'vc', LBY: 'ly', NER: 'ne' };
   const IMG = {}; for (const [k, c] of Object.entries(FC)) IMG[k] = await api.image(`/assets/flags/${c}.png`);
-  let sd = 1; const fc = (o) => new FlagChar(Object.assign({ size: 0.12, seed: sd++ }, o));
+  let sd = 1; const fc = (o) => new FlagChar(Object.assign({ size: 0.19, seed: sd++ }, o, { size: (o.size || 0.12) * 1.6 }));
   const say = (r, extra = 0.45) => (r ? { talk: [[r.t0, r.t1]], label: [{ t0: r.t0, t1: r.t1 + extra, text: r.text }] } : {});
   const sayN = (rs, extra = 0.45) => ({ talk: rs.map((r) => [r.t0, r.t1]), label: rs.map((r) => ({ t0: r.t0, t1: r.t1 + extra, text: r.text })) });
   const rSd = R('Sudan'), rCf = R('Central African Republic'), rUs = R('USA'), rSv = R('Saint Vincent (off-screen)'), rUs2 = R('USA2'),
     rRu = R('Russia'), rAf = R('Afghanistan'), rCf2 = R('Central African Republic 2'), rCd = R('DR Congo'), rSv2 = R('Saint Vincent and the Grenadines');
   const chars = [
-    fc({ img: IMG.TCD, lon: 18.6, lat: 11.6, t0: 1.0, t1: T.gone + 0.2, refSpan: 3600, expr: [[0, 'nervous'], [3.3, 'sad'], [T.gone - 0.8, 'shocked']] }),
-    fc({ img: IMG.SDN, lon: 30.0, lat: 15.5, t0: T.longest, t1: T.sweeps, refSpan: 3600, expr: [[0, 'angry'], [rCf.t1, 'sad']], ...say(rSd) }),
-    fc({ img: IMG.CAF, lon: 21.0, lat: 3.2, t0: T.goes, t1: S(3) - 0.4, refSpan: 3600, expr: [[0, 'happy'], [rCf.t0, 'smug'], [T.sweeps, 'celebrating']], ...say(rCf) }),
+    fc({ img: IMG.TCD, lon: 18.6, lat: 11.6, t0: 1.0, t1: T.gone + 0.2, refSpan: 2300, expr: [[0, 'nervous'], [3.3, 'sad'], [T.gone - 0.8, 'shocked']] }),
+    fc({ img: IMG.SDN, lon: 30.0, lat: 15.5, t0: T.longest, t1: T.sweeps, refSpan: 2300, expr: [[0, 'angry'], [rCf.t1, 'sad']], ...say(rSd) }),
+    fc({ img: IMG.CAF, lon: 21.0, lat: 3.2, t0: T.goes, t1: S(3) - 0.4, refSpan: 2300, expr: [[0, 'happy'], [rCf.t0, 'smug'], [T.sweeps, 'celebrating']], ...say(rCf) }),
     fc({ img: IMG.CAN, lon: -100, lat: 57, t0: T.canada - 0.1, t1: T.twelve, refSpan: 9000, expr: [[0, 'nervous']] }),
     fc({ img: IMG.USA, lon: -112, lat: 34, t0: T.twelve - 0.2, t1: T.pole - 0.3, refSpan: 9000, expr: [[0, 'celebrating'], [rSv.t0, 'confused'], [rUs2.t0, 'nervous']], ...sayN([rUs, rUs2]) }),
     fc({ img: IMG.VCT, lon: -61.2, lat: 13.25, t0: rSv.t0 - 0.1, t1: T.pole - 0.3, size: 0.07, refSpan: 9000, expr: [[0, 'smug']], ...say(rSv) }),
@@ -149,13 +149,13 @@ export async function build(api) {
 
   const CODES = Object.keys(N);
   const FILL_IN = S(0) + 1.0;
-  const F1 = new Set(['TCD', 'LBY', 'NER', 'SDN', 'CAF']), F2 = new Set(['CAN', 'USA', 'MEX']), F3 = new Set(['RUS', 'AFG', 'CHN', 'IND']), F4 = new Set(['COD', 'CAF', 'VCT']);
+  const F1 = new Set(['TCD', 'LBY', 'NER', 'SDN', 'CAF']), F2 = new Set(['USA']), F3 = new Set(['AFG']), F4 = new Set(['COD', 'CAF', 'VCT']);
   const FOCUS = (t) => (t < S(3) - 0.3 ? F1 : t < T.pole - 0.5 ? F2 : t < T.day22 - 0.3 ? F3 : F4);
   return {
     duration: END, camera: cam, sfx, T,
     update(t, st) {
       st.params.baseBorder = 0.5;
-      const fa = 0.8 * smooth(clamp((t - FILL_IN) / 0.6));
+      const fa = 0.74 * smooth(clamp((t - FILL_IN) / 0.6));
       if (fa <= 0) return;
       for (const c of CODES) {
         let id; try { id = api.id(c); } catch (e) { continue; }
@@ -177,7 +177,7 @@ export async function build(api) {
     drawHud(t, ctx) {
       const d = dayAt(t);
       if (d > 0) {
-        const age = t - dayStart(d), pop = 1 + 0.18 * Math.max(0, 1 - age / 0.25), fs = W * 0.085, a = clamp((t - 0.9) / 0.3);
+        const age = t - dayStart(d), pop = 1 + 0.18 * Math.max(0, 1 - age / 0.25), fs = W * 0.062, a = clamp((t - 0.9) / 0.3);
         ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, H * 0.085); ctx.scale(pop, pop); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.font = `800 ${fs}px Playfair`; ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = fs * 0.35; ctx.fillStyle = '#ffffff';
         ctx.fillText(`DAY ${d}`, 0, 0); ctx.restore();
