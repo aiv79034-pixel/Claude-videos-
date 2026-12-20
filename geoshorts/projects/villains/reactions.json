@@ -1,0 +1,53 @@
+{
+ "_doc": "Written above the villain tokens; voiced with Fish Audio library voices (no actor sound-alikes).",
+ "reactions": [
+  {
+   "after_line": 2,
+   "country": "Joker",
+   "text": "Hahaha! Trick or treat!",
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "fish_say": "(laughing) Hahaha! Trick or treat!",
+   "mood": "happy"
+  },
+  {
+   "after_line": 3,
+   "country": "Venom",
+   "text": "We are\u2026 hungry.",
+   "fish": "a1413e509138430c972242c676cd105d",
+   "fish_say": "(whispering) We are... hungry.",
+   "mood": "smug"
+  },
+  {
+   "after_line": 4,
+   "country": "Lex Luthor",
+   "text": "That suit cost a billion!",
+   "fish": "88b18e0d81474a0ca08e2ea6f9df5ff4",
+   "fish_say": "(shocked) That suit cost a billion!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 6,
+   "country": "Loki",
+   "text": "That's\u2026 not fair.",
+   "fish": "29509e20f1a14a8698ffb42134fc944d",
+   "fish_say": "(sighing) That's... not fair.",
+   "mood": "sad"
+  },
+  {
+   "after_line": 12,
+   "country": "Joker2",
+   "text": "Hey! That's mine!",
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "fish_say": "(angry) Hey! That's mine!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 14,
+   "country": "Doom",
+   "text": "Doom always wins.",
+   "fish": "a1413e509138430c972242c676cd105d",
+   "fish_say": "(serious) Doom always wins.",
+   "mood": "smug"
+  }
+ ]
+}
