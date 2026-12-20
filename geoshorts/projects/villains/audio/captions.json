@@ -1,0 +1,584 @@
+[
+ {
+  "text": "Imagine that every",
+  "t0": 0.05,
+  "line": 0,
+  "t1": 1.03
+ },
+ {
+  "text": "supervillain on Earth",
+  "t0": 1.0,
+  "line": 0,
+  "t1": 1.93
+ },
+ {
+  "text": "went to war,",
+  "t0": 1.9,
+  "line": 0,
+  "t1": 2.63
+ },
+ {
+  "text": "until only one",
+  "t0": 2.6,
+  "line": 0,
+  "t1": 3.61
+ },
+ {
+  "text": "was left standing.",
+  "t0": 3.58,
+  "line": 0,
+  "t1": 4.938
+ },
+ {
+  "text": "North America.",
+  "t0": 4.908,
+  "line": 1,
+  "t1": 6.068
+ },
+ {
+  "text": "Green Goblin rockets",
+  "t0": 6.038,
+  "line": 1,
+  "t1": 6.868
+ },
+ {
+  "text": "across the continent",
+  "t0": 6.838,
+  "line": 1,
+  "t1": 7.708
+ },
+ {
+  "text": "on his glider,",
+  "t0": 7.678,
+  "line": 1,
+  "t1": 8.488
+ },
+ {
+  "text": "until he runs",
+  "t0": 8.458,
+  "line": 1,
+  "t1": 9.268
+ },
+ {
+  "text": "into the Joker.",
+  "t0": 9.238,
+  "line": 1,
+  "t1": 10.479
+ },
+ {
+  "text": "On paper,",
+  "t0": 10.449,
+  "line": 2,
+  "t1": 11.129
+ },
+ {
+  "text": "Joker doesn't stand",
+  "t0": 11.099,
+  "line": 2,
+  "t1": 11.949
+ },
+ {
+  "text": "a chance.",
+  "t0": 11.919,
+  "line": 2,
+  "t1": 12.689
+ },
+ {
+  "text": "So he cheats.",
+  "t0": 12.659,
+  "line": 2,
+  "t1": 13.709
+ },
+ {
+  "text": "One fake surrender",
+  "t0": 13.679,
+  "line": 2,
+  "t1": 14.389
+ },
+ {
+  "text": "later,",
+  "t0": 14.359,
+  "line": 2,
+  "t1": 15.029
+ },
+ {
+  "text": "the Goblin is",
+  "t0": 14.999,
+  "line": 2,
+  "t1": 15.689
+ },
+ {
+  "text": "caught in his",
+  "t0": 15.659,
+  "line": 2,
+  "t1": 16.169
+ },
+ {
+  "text": "own pumpkin bombs.",
+  "t0": 16.139,
+  "line": 2,
+  "t1": 17.649
+ },
+ {
+  "text": "South America.",
+  "t0": 18.837,
+  "line": 3,
+  "t1": 20.057
+ },
+ {
+  "text": "Bane breaks his",
+  "t0": 20.027,
+  "line": 3,
+  "t1": 20.557
+ },
+ {
+  "text": "way across the",
+  "t0": 20.527,
+  "line": 3,
+  "t1": 21.677
+ },
+ {
+  "text": "continent, until Venom wraps",
+  "t0": 21.647,
+  "line": 3,
+  "t1": 22.637
+ },
+ {
+  "text": "him up and",
+  "t0": 22.607,
+  "line": 3,
+  "t1": 23.277
+ },
+ {
+  "text": "snaps him like",
+  "t0": 23.247,
+  "line": 3,
+  "t1": 23.897
+ },
+ {
+  "text": "a toothpick.",
+  "t0": 23.867,
+  "line": 3,
+  "t1": 25.117
+ },
+ {
+  "text": "Europe.",
+  "t0": 26.821,
+  "line": 4,
+  "t1": 27.481
+ },
+ {
+  "text": "Lex Luthor's high-tech",
+  "t0": 27.451,
+  "line": 4,
+  "t1": 28.278
+ },
+ {
+  "text": "armour sweeps in",
+  "t0": 28.248,
+  "line": 4,
+  "t1": 29.341
+ },
+ {
+  "text": "from the west,",
+  "t0": 29.311,
+  "line": 4,
+  "t1": 30.141
+ },
+ {
+  "text": "but Magneto holds",
+  "t0": 30.111,
+  "line": 4,
+  "t1": 30.921
+ },
+ {
+  "text": "the east,",
+  "t0": 30.891,
+  "line": 4,
+  "t1": 31.681
+ },
+ {
+  "text": "and armour is",
+  "t0": 31.651,
+  "line": 4,
+  "t1": 32.261
+ },
+ {
+  "text": "just metal.",
+  "t0": 32.231,
+  "line": 4,
+  "t1": 33.301
+ },
+ {
+  "text": "And somewhere in",
+  "t0": 35.019,
+  "line": 5,
+  "t1": 35.759
+ },
+ {
+  "text": "a tiny country",
+  "t0": 35.729,
+  "line": 5,
+  "t1": 36.479
+ },
+ {
+  "text": "called Latveria,",
+  "t0": 36.449,
+  "line": 5,
+  "t1": 37.469
+ },
+ {
+  "text": "Doctor Doom doesn't",
+  "t0": 37.439,
+  "line": 5,
+  "t1": 38.499
+ },
+ {
+  "text": "fight anyone.",
+  "t0": 38.469,
+  "line": 5,
+  "t1": 39.199
+ },
+ {
+  "text": "He just watches.",
+  "t0": 39.169,
+  "line": 5,
+  "t1": 40.404
+ },
+ {
+  "text": "Asia.",
+  "t0": 40.374,
+  "line": 6,
+  "t1": 41.194
+ },
+ {
+  "text": "Loki floods the",
+  "t0": 41.164,
+  "line": 6,
+  "t1": 41.654
+ },
+ {
+  "text": "map with fake",
+  "t0": 41.624,
+  "line": 6,
+  "t1": 42.254
+ },
+ {
+  "text": "armies,",
+  "t0": 42.224,
+  "line": 6,
+  "t1": 42.894
+ },
+ {
+  "text": "and for a",
+  "t0": 42.864,
+  "line": 6,
+  "t1": 43.314
+ },
+ {
+  "text": "while, it works.",
+  "t0": 43.284,
+  "line": 6,
+  "t1": 44.494
+ },
+ {
+  "text": "But Ultron's machines",
+  "t0": 44.464,
+  "line": 6,
+  "t1": 45.374
+ },
+ {
+  "text": "don't see illusions.",
+  "t0": 45.344,
+  "line": 6,
+  "t1": 46.614
+ },
+ {
+  "text": "They see heat.",
+  "t0": 46.584,
+  "line": 6,
+  "t1": 47.834
+ },
+ {
+  "text": "Africa.",
+  "t0": 50.097,
+  "line": 7,
+  "t1": 51.277
+ },
+ {
+  "text": "Apocalypse rises out",
+  "t0": 51.247,
+  "line": 7,
+  "t1": 51.917
+ },
+ {
+  "text": "of Egypt,",
+  "t0": 51.887,
+  "line": 7,
+  "t1": 52.617
+ },
+ {
+  "text": "while Thanos lands",
+  "t0": 52.587,
+  "line": 7,
+  "t1": 53.457
+ },
+ {
+  "text": "in the south.",
+  "t0": 53.427,
+  "line": 7,
+  "t1": 54.317
+ },
+ {
+  "text": "It isn't even",
+  "t0": 54.287,
+  "line": 7,
+  "t1": 55.057
+ },
+ {
+  "text": "close.",
+  "t0": 55.027,
+  "line": 7,
+  "t1": 56.057
+ },
+ {
+  "text": "Round two.",
+  "t0": 56.057,
+  "line": 8,
+  "t1": 57.017
+ },
+ {
+  "text": "Venom goes after",
+  "t0": 56.987,
+  "line": 8,
+  "t1": 57.617
+ },
+ {
+  "text": "Joker,",
+  "t0": 57.587,
+  "line": 8,
+  "t1": 58.237
+ },
+ {
+  "text": "but Joker came",
+  "t0": 58.207,
+  "line": 8,
+  "t1": 58.897
+ },
+ {
+  "text": "ready with a",
+  "t0": 58.867,
+  "line": 8,
+  "t1": 59.417
+ },
+ {
+  "text": "speaker blasting high-pitched",
+  "t0": 59.387,
+  "line": 8,
+  "t1": 60.737
+ },
+ {
+  "text": "noise.",
+  "t0": 60.707,
+  "line": 8,
+  "t1": 61.597
+ },
+ {
+  "text": "Venom's done.",
+  "t0": 61.567,
+  "line": 8,
+  "t1": 62.603
+ },
+ {
+  "text": "In Asia,",
+  "t0": 62.573,
+  "line": 9,
+  "t1": 63.313
+ },
+ {
+  "text": "Magneto takes control",
+  "t0": 63.283,
+  "line": 9,
+  "t1": 64.253
+ },
+ {
+  "text": "of Ultron's robot",
+  "t0": 64.223,
+  "line": 9,
+  "t1": 65.373
+ },
+ {
+  "text": "army,",
+  "t0": 65.343,
+  "line": 9,
+  "t1": 65.713
+ },
+ {
+  "text": "and turns every",
+  "t0": 65.683,
+  "line": 9,
+  "t1": 66.693
+ },
+ {
+  "text": "single one against",
+  "t0": 66.663,
+  "line": 9,
+  "t1": 67.433
+ },
+ {
+  "text": "its maker.",
+  "t0": 67.403,
+  "line": 9,
+  "t1": 68.516
+ },
+ {
+  "text": "Three left.",
+  "t0": 68.486,
+  "line": 10,
+  "t1": 69.486
+ },
+ {
+  "text": "Joker convinces Magneto",
+  "t0": 69.456,
+  "line": 10,
+  "t1": 70.606
+ },
+ {
+  "text": "to team up",
+  "t0": 70.576,
+  "line": 10,
+  "t1": 71.106
+ },
+ {
+  "text": "against Thanos.",
+  "t0": 71.076,
+  "line": 10,
+  "t1": 72.275
+ },
+ {
+  "text": "Thanos crushes them",
+  "t0": 72.245,
+  "line": 11,
+  "t1": 73.185
+ },
+ {
+  "text": "both,",
+  "t0": 73.155,
+  "line": 11,
+  "t1": 73.645
+ },
+ {
+  "text": "but Magneto tears",
+  "t0": 73.615,
+  "line": 11,
+  "t1": 74.505
+ },
+ {
+  "text": "the Infinity Gauntlet",
+  "t0": 74.475,
+  "line": 11,
+  "t1": 75.405
+ },
+ {
+  "text": "off his hand.",
+  "t0": 75.375,
+  "line": 11,
+  "t1": 76.679
+ },
+ {
+  "text": "It flies through",
+  "t0": 76.649,
+  "line": 12,
+  "t1": 77.309
+ },
+ {
+  "text": "the air,",
+  "t0": 77.279,
+  "line": 12,
+  "t1": 77.669
+ },
+ {
+  "text": "and Joker catches",
+  "t0": 77.639,
+  "line": 12,
+  "t1": 78.509
+ },
+ {
+  "text": "it.",
+  "t0": 78.479,
+  "line": 12,
+  "t1": 78.889
+ },
+ {
+  "text": "But before he",
+  "t0": 78.859,
+  "line": 12,
+  "t1": 79.469
+ },
+ {
+  "text": "can snap,",
+  "t0": 79.439,
+  "line": 12,
+  "t1": 80.129
+ },
+ {
+  "text": "a metal hand",
+  "t0": 80.099,
+  "line": 12,
+  "t1": 80.629
+ },
+ {
+  "text": "grabs his wrist.",
+  "t0": 80.599,
+  "line": 12,
+  "t1": 82.009
+ },
+ {
+  "text": "Doctor Doom.",
+  "t0": 83.195,
+  "line": 13,
+  "t1": 84.164
+ },
+ {
+  "text": "He waited the",
+  "t0": 84.134,
+  "line": 13,
+  "t1": 84.644
+ },
+ {
+  "text": "whole war for",
+  "t0": 84.614,
+  "line": 13,
+  "t1": 85.304
+ },
+ {
+  "text": "this moment.",
+  "t0": 85.274,
+  "line": 13,
+  "t1": 86.161
+ },
+ {
+  "text": "One snap\u2026 and",
+  "t0": 86.131,
+  "line": 14,
+  "t1": 87.111
+ },
+ {
+  "text": "the whole world",
+  "t0": 87.081,
+  "line": 14,
+  "t1": 87.791
+ },
+ {
+  "text": "belongs to Doom.",
+  "t0": 87.761,
+  "line": 14,
+  "t1": 89.011
+ },
+ {
+  "text": "Welcome to Doomsday.",
+  "t0": 88.981,
+  "line": 14,
+  "t1": 90.451
+ }
+]

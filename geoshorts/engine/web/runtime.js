@@ -11,6 +11,8 @@ const fontsReady = (async () => {
     ['Caveat', '/assets/fonts/Caveat.ttf', { weight: '400 700' }],
     ['Fell', '/assets/fonts/IMFellEnglishSC.ttf', {}],
     ['Archivo', '/assets/fonts/ArchivoBlack.ttf', {}],
+    ['Anton', '/assets/fonts/Anton-Regular.ttf', {}],
+    ['Bebas', '/assets/fonts/BebasNeue-Regular.ttf', {}],
     ['Roboto', '/assets/fonts/Roboto-Medium.ttf', { weight: '500' }],
     ['Roboto', '/assets/fonts/Roboto-Bold.ttf', { weight: '700' }],
     ['Roboto', '/assets/fonts/Roboto-Black.ttf', { weight: '900' }],

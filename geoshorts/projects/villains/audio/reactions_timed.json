@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "country": "Joker",
+  "text": "Hahaha! Trick or treat!",
+  "mood": "happy",
+  "after_line": 2,
+  "t0": 17.549,
+  "t1": 18.517
+ },
+ {
+  "index": 1,
+  "country": "Venom",
+  "text": "We are… hungry.",
+  "mood": "smug",
+  "after_line": 3,
+  "t0": 24.892,
+  "t1": 26.501
+ },
+ {
+  "index": 2,
+  "country": "Lex Luthor",
+  "text": "That suit cost a billion!",
+  "mood": "shocked",
+  "after_line": 4,
+  "t0": 33.075,
+  "t1": 34.699
+ },
+ {
+  "index": 3,
+  "country": "Loki",
+  "text": "That's… not fair.",
+  "mood": "sad",
+  "after_line": 6,
+  "t0": 47.639,
+  "t1": 49.777
+ },
+ {
+  "index": 4,
+  "country": "Joker2",
+  "text": "Hey! That's mine!",
+  "mood": "angry",
+  "after_line": 12,
+  "t0": 81.775,
+  "t1": 82.844
+ },
+ {
+  "index": 5,
+  "country": "Doom",
+  "text": "Doom always wins.",
+  "mood": "smug",
+  "after_line": 14,
+  "t0": 90.314,
+  "t1": 91.906
+ }
+]
