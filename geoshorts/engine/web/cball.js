@@ -24,41 +24,52 @@ export function makeKit({ W, FL, PROP }) {
     const im = FL[f]; const ar = im.width / im.height, h = 2 * r, w = Math.max(2.3 * r, h * ar);
     ctx.drawImage(im, f === 'us' ? -r * 1.2 : -w / 2, -r, w, h);
   }
-  // one eye; sg = -1 left, +1 right (from the viewer)
+  // one eye; sg = -1 left, +1 right (from the viewer). Shapes measured on the references:
+  //  open  = white dome (round top, flat bottom)          e.g. Russia / Poland "and the Baltic is mine"
+  //  smug  = half-moon (flat top lid, round bottom)       UK / France / Belgium / Germany taunting
+  //  half  = thinner half-moon (sleepy)                    Germany "fine..."
+  //  angry = half-moon whose top lid slopes DOWN to the centre (fang shape)   Germany waking up
+  //  wide  = pale grey-blue round O                        Denmark "w-wait..." (+ sweat)
+  //  bored = flat white bar                                Sweden "a kid?"
+  //  closed= thin downward arc
   function eye(ctx, r, sg, mode, look) {
-    const cx = sg * r * 0.27 + look * r * 0.12, cy = r * 0.2, w = r * 0.22, lw = r * 0.05;
-    ctx.save(); ctx.translate(cx, cy); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    if (mode === 'closed') { ctx.strokeStyle = INK; ctx.lineWidth = lw * 1.2; ctx.beginPath(); ctx.moveTo(-w, -r * 0.02); ctx.quadraticCurveTo(0, r * 0.11, w, -r * 0.02); ctx.stroke(); ctx.restore(); return; }
+    const cx = sg * r * 0.31 + look * r * 0.1, w = r * 0.245, lw = r * 0.048;
+    ctx.save(); ctx.translate(cx, 0); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (mode === 'closed') { ctx.strokeStyle = INK; ctx.lineWidth = lw * 1.3; ctx.beginPath(); ctx.moveTo(-w, r * 0.24); ctx.quadraticCurveTo(0, r * 0.36, w, r * 0.24); ctx.stroke(); ctx.restore(); return; }
     ctx.beginPath();
-    if (mode === 'wide') ctx.ellipse(0, -r * 0.02, w * 0.78, r * 0.17, 0, 0, 7);
+    let fill = '#ffffff', y0 = -r * 0.11, y1 = r * 0.22;
+    if (mode === 'open') { ctx.moveTo(-w, y1); ctx.bezierCurveTo(-w * 0.98, y1 - r * 0.44, w * 0.98, y1 - r * 0.44, w, y1); ctx.closePath(); }
+    else if (mode === 'wide') { ctx.ellipse(0, r * 0.18, r * 0.2, r * 0.2, 0, 0, 7); fill = '#dfe4ec'; y0 = -r * 0.02; y1 = r * 0.38; }
+    else if (mode === 'bored') { ctx.roundRect(-w, r * 0.2, 2 * w, r * 0.1, r * 0.05); y0 = r * 0.2; y1 = r * 0.3; }
     else {
-      const hgt = mode === 'half' ? r * 0.1 : r * 0.15;
-      const inner = mode === 'angry' ? r * 0.07 : mode === 'smug' ? r * 0.02 : 0;   // inner end of the lid drops
-      const yL = sg < 0 ? 0 : inner, yR = sg < 0 ? inner : 0;   // inner side = towards the centre
-      ctx.moveTo(-w, -r * 0.035 + yL); ctx.lineTo(w, -r * 0.035 + yR);
-      ctx.bezierCurveTo(w * 1.0, hgt * 0.9, w * 0.55, hgt * 1.25, 0, hgt * 1.25); ctx.bezierCurveTo(-w * 0.55, hgt * 1.25, -w * 1.0, hgt * 0.9, -w, -r * 0.035 + yL);
-      ctx.closePath();
+      const lid = r * 0.15, dep = mode === 'half' ? r * 0.22 : r * 0.33, inner = mode === 'angry' ? r * 0.13 : 0;
+      const yl = sg < 0 ? 0 : inner, yr = sg < 0 ? inner : 0;
+      ctx.moveTo(-w, lid + yl); ctx.lineTo(w, lid + yr);
+      ctx.bezierCurveTo(w * 1.02, lid + dep * 0.78, w * 0.58, lid + dep, 0, lid + dep); ctx.bezierCurveTo(-w * 0.58, lid + dep, -w * 1.02, lid + dep * 0.78, -w, lid + yl);
+      ctx.closePath(); y0 = lid; y1 = lid + dep;
     }
-    const g = ctx.createLinearGradient(0, -r * 0.05, 0, r * 0.2); g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#f4f6f8'); g.addColorStop(1, '#c9ced6');
+    const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, fill); g.addColorStop(0.6, fill); g.addColorStop(1, '#c0c7d2');
     ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = lw; ctx.stroke();
+    if (mode === 'smug' || mode === 'half' || mode === 'angry') { const inner = mode === 'angry' ? r * 0.13 : 0, yl = sg < 0 ? 0 : inner, yr = sg < 0 ? inner : 0;
+      ctx.lineWidth = lw * 1.7; ctx.beginPath(); ctx.moveTo(-w * 1.06, r * 0.15 + yl); ctx.lineTo(w * 1.06, r * 0.15 + yr); ctx.stroke(); }
     ctx.restore();
   }
   function prop(ctx, name, r, face) {
     const im = PROP[name]; if (!im) return;
     ctx.save();
     if (name.startsWith('rifle')) {   // held across the lower front, muzzle towards `face`
-      ctx.translate(face * r * 0.18, r * 0.86); ctx.rotate(face * -0.06); if (face < 0) ctx.scale(-1, 1);
+      ctx.translate(face * r * 0.18, r * 0.92); ctx.rotate(face * -0.06); if (face < 0) ctx.scale(-1, 1);
       const w = r * (name === 'rifle_ww1' ? 2.2 : 1.7), h = w * im.height / im.width; if (name === 'rifle_ak') ctx.scale(-1, 1);
       ctx.drawImage(im, -w * 0.42, -h / 2, w, h); ctx.restore(); return;
     }
-    const spec = { helmet_steel_grey: [2.05, -0.92, true], helmet_us_green: [2.05, -0.5], helmet_tactical: [1.95, -0.88, true], ushanka: [2.3, -0.58], crown: [0.95, -1.17], sunglasses: [1.2, 0.16] }[name];
+    const spec = { helmet_steel_grey: [2.05, -0.92, true], helmet_us_green: [2.05, -0.5], helmet_tactical: [1.95, -0.88, true], ushanka: [2.3, -0.58], crown: [0.95, -1.17], sunglasses: [1.35, 0.2] }[name];
     const w = r * spec[0], h = w * im.height / im.width; if (spec[2] && face > 0) ctx.scale(-1, 1);
     ctx.drawImage(im, -w / 2, r * spec[1] - h / 2, w, h); ctx.restore();
   }
   // b: {x, y, r, f, eyes, look, face, hats[], gun, gunBack, squash, rot, a, sweat}
   function ball(ctx, b) {
     const { r } = b; if (b.a !== undefined && b.a <= 0) return;
-    const rx = r * 1.08, ry = r * 0.94, face = b.face || 1;
+    const rx = r * 1.12, ry = r * 0.9, face = b.face || 1;
     ctx.save(); ctx.translate(b.x, b.y); ctx.globalAlpha = b.a ?? 1; const sq = b.squash || 0; ctx.translate(0, ry * sq * 0.25); ctx.scale(1 + sq * 0.22, 1 - sq * 0.25); ctx.rotate(b.rot || 0);
     // drop shadow
     ctx.save(); ctx.filter = `blur(${r * 0.08}px)`; ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.ellipse(r * 0.1, r * 0.12, rx, ry, 0, 0, 7); ctx.fill(); ctx.restore();
