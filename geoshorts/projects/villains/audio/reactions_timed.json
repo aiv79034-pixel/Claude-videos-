@@ -6,7 +6,7 @@
   "mood": "happy",
   "after_line": 2,
   "t0": 17.549,
-  "t1": 18.517
+  "t1": 20.335
  },
  {
   "index": 1,
@@ -14,8 +14,8 @@
   "text": "We are… hungry.",
   "mood": "smug",
   "after_line": 3,
-  "t0": 24.892,
-  "t1": 26.501
+  "t0": 26.71,
+  "t1": 28.243
  },
  {
   "index": 2,
@@ -23,8 +23,8 @@
   "text": "That suit cost a billion!",
   "mood": "shocked",
   "after_line": 4,
-  "t0": 33.075,
-  "t1": 34.699
+  "t0": 34.817,
+  "t1": 36.953
  },
  {
   "index": 3,
@@ -32,8 +32,8 @@
   "text": "That's… not fair.",
   "mood": "sad",
   "after_line": 6,
-  "t0": 47.639,
-  "t1": 49.777
+  "t0": 49.893,
+  "t1": 51.797
  },
  {
   "index": 4,
@@ -41,8 +41,8 @@
   "text": "Hey! That's mine!",
   "mood": "angry",
   "after_line": 12,
-  "t0": 81.775,
-  "t1": 82.844
+  "t0": 83.795,
+  "t1": 85.421
  },
  {
   "index": 5,
@@ -50,7 +50,7 @@
   "text": "Doom always wins.",
   "mood": "smug",
   "after_line": 14,
-  "t0": 90.314,
-  "t1": 91.906
+  "t0": 92.891,
+  "t1": 95.306
  }
 ]
