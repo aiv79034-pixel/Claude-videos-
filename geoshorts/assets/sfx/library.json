@@ -164,6 +164,14 @@
    "gain": -4,
    "max": 0.8,
    "use": "country takes a bite out of a neighbour (battleroyale)"
+  },
+  "gunshot": {
+   "file": "mixkit-game-gun-shot-1662.mp3",
+   "max": 0.45,
+   "gain": 0,
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/gun/ (Game gun shot, id 1662)",
+   "trim": 0.08
   }
  }
 }

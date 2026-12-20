@@ -1,0 +1,147 @@
+{
+ "l00": {
+  "dur": 1.027,
+  "match": 1.0,
+  "pitchvar": 0.059
+ },
+ "l01": {
+  "dur": 0.401,
+  "match": 1.0,
+  "pitchvar": 0.023
+ },
+ "l02": {
+  "dur": 2.088,
+  "match": 1.0,
+  "pitchvar": 0.193
+ },
+ "l03": {
+  "dur": 1.042,
+  "match": 1.0,
+  "pitchvar": 0
+ },
+ "l04": {
+  "dur": 0.897,
+  "match": 1.0,
+  "pitchvar": 0.227
+ },
+ "l05": {
+  "dur": 1.022,
+  "match": 0.67,
+  "pitchvar": 0.315
+ },
+ "l06": {
+  "dur": 0.939,
+  "match": 0,
+  "pitchvar": 0
+ },
+ "l07": {
+  "dur": 0.646,
+  "match": 1.0,
+  "pitchvar": 0.39
+ },
+ "l08": {
+  "dur": 2.87,
+  "match": 1.0,
+  "pitchvar": 0.472
+ },
+ "l09": {
+  "dur": 0.362,
+  "match": 1.0,
+  "pitchvar": 0.013
+ },
+ "l10": {
+  "dur": 1.034,
+  "match": 0,
+  "pitchvar": 0
+ },
+ "l11": {
+  "dur": 1.583,
+  "match": 1.0,
+  "pitchvar": 0.18
+ },
+ "l12": {
+  "dur": 2.096,
+  "match": 0.73,
+  "pitchvar": 0.274
+ },
+ "l13": {
+  "dur": 1.964,
+  "match": 0.86,
+  "pitchvar": 0
+ },
+ "l14": {
+  "dur": 2.21,
+  "match": 1.0,
+  "pitchvar": 0.323
+ },
+ "l15": {
+  "dur": 2.707,
+  "match": 0.8,
+  "pitchvar": 0.19
+ },
+ "l16": {
+  "dur": 0.774,
+  "match": 1.0,
+  "pitchvar": 0.233
+ },
+ "l17": {
+  "dur": 1.992,
+  "match": 1.0,
+  "pitchvar": 0.287
+ },
+ "l18": {
+  "dur": 1.904,
+  "match": 1.0,
+  "pitchvar": 0.355
+ },
+ "l19": {
+  "dur": 1.56,
+  "match": 0.73,
+  "pitchvar": 0.12
+ },
+ "l20": {
+  "dur": 0.857,
+  "match": 1.0,
+  "pitchvar": 0.121
+ },
+ "l21": {
+  "dur": 1.31,
+  "match": 1.0,
+  "pitchvar": 0.278
+ },
+ "l22": {
+  "dur": 0.358,
+  "match": 1.0,
+  "pitchvar": 0.311
+ },
+ "l23": {
+  "dur": 2.006,
+  "match": 0.77,
+  "pitchvar": 0.231
+ },
+ "l24": {
+  "dur": 1.286,
+  "match": 1.0,
+  "pitchvar": 0.398
+ },
+ "l25": {
+  "dur": 1.232,
+  "match": 0.8,
+  "pitchvar": 0.152
+ },
+ "l26": {
+  "dur": 1.377,
+  "match": 0.8,
+  "pitchvar": 0.142
+ },
+ "l27": {
+  "dur": 1.701,
+  "match": 1.0,
+  "pitchvar": 0.076
+ },
+ "l28": {
+  "dur": 2.527,
+  "match": 0.86,
+  "pitchvar": 0.342
+ }
+}
