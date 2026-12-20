@@ -72,13 +72,13 @@ export async function build(api) {
     { from: S(5) - 0.1, t: T.afghan + 0.3, lon: 75, lat: 42, globe: 0.6, ease: 'soft', path: 'direct', drift: { pan: [0.8, 0] } },
     { from: R('Afghanistan').t1 - 0.2, t: T.day22 + 0.2, lon: 30, lat: 18, globe: 0.5, ease: 'soft', path: 'direct', drift: { pan: [1.5, 0] } },
     { from: T.goes7 - 0.4, t: T.congo7 + 0.6, lon: 20, lat: 2, globe: 0.56, ease: 'soft', path: 'direct', drift: { pan: [-1.0, 0] } },
-    { from: T.last - 0.4, t: T.saint + 0.4, lon: -22, lat: 8, globe: 0.5, ease: 'soft', path: 'direct', drift: { pan: [-1.5, 0] } },
+    { from: T.last - 0.4, t: T.saint + 0.4, lon: -20, lat: 6, globe: 0.4, ease: 'soft', path: 'direct', drift: { pan: [-1.5, 0] } },
   ]);
 
   // ---------------- name labels ----------------
   const SHOW = [
     // [code, t0, t1, size multiplier]
-    ['TCD', 0.9, T.goes + 0.6, 1.15], ['LBY', 0.9, T.sweeps + 0.3, 0.8], ['NER', 0.9, T.sweeps + 0.3, 0.8], ['SDN', 0.9, T.sweeps + 0.3, 0.8], ['CAF', 0.9, S(3) - 0.4, 0.9],
+    ['TCD', 1.9, T.goes + 0.6, 1.15], ['LBY', 1.9, T.sweeps + 0.3, 0.8], ['NER', 1.9, T.sweeps + 0.3, 0.8], ['SDN', 1.9, T.sweeps + 0.3, 0.8], ['CAF', 1.9, S(3) - 0.4, 0.9],
     ['CAN', S(3), T.pole - 0.4, 0.9], ['USA', S(3), T.pole - 0.4, 0.9], ['VCT', R('Saint Vincent (off-screen)').t0 - 0.1, T.pole - 0.4, 0.45],
     ['RUS', T.pole - 0.3, T.afghan + 0.2, 1.0], ['AFG', T.afghan - 0.1, T.day22 - 0.2, 0.85],
     ['CAF', T.day22 - 0.3, T.goes7 + 0.3, 0.75], ['COD', T.dry6, END + 1, 0.7], ['VCT', T.last - 0.3, END + 1, 0.42],
@@ -128,14 +128,14 @@ export async function build(api) {
   const chars = [
     fc({ img: IMG.TCD, lon: 18.6, lat: 11.6, t0: 1.0, t1: T.gone + 0.2, refSpan: 2300, expr: [[0, 'nervous'], [3.3, 'sad'], [T.gone - 0.8, 'shocked']] }),
     fc({ img: IMG.SDN, lon: 30.0, lat: 15.5, t0: T.longest, t1: T.sweeps, refSpan: 2300, expr: [[0, 'angry'], [rCf.t1, 'sad']], ...say(rSd) }),
-    fc({ img: IMG.CAF, lon: 21.0, lat: 3.2, t0: T.goes, t1: S(3) - 0.4, refSpan: 2300, expr: [[0, 'happy'], [rCf.t0, 'smug'], [T.sweeps, 'celebrating']], ...say(rCf) }),
+    fc({ img: IMG.CAF, lon: 17.6, lat: 10.6, t0: T.goes, t1: S(3) - 0.4, refSpan: 2300, expr: [[0, 'happy'], [rCf.t0, 'smug'], [T.sweeps, 'celebrating']], ...say(rCf) }),
     fc({ img: IMG.CAN, lon: -100, lat: 57, t0: T.canada - 0.1, t1: T.twelve, refSpan: 9000, expr: [[0, 'nervous']] }),
     fc({ img: IMG.USA, lon: -112, lat: 34, t0: T.twelve - 0.2, t1: T.pole - 0.3, refSpan: 9000, expr: [[0, 'celebrating'], [rSv.t0, 'confused'], [rUs2.t0, 'nervous']], ...sayN([rUs, rUs2]) }),
     fc({ img: IMG.VCT, lon: -61.2, lat: 13.25, t0: rSv.t0 - 0.1, t1: T.pole - 0.3, size: 0.07, refSpan: 9000, expr: [[0, 'smug']], ...say(rSv) }),
     fc({ img: IMG.RUS, lon: 95, lat: 62, t0: T.biggest - 0.3, t1: T.afghan + 0.2, refSpan: 9000, expr: [[0, 'happy'], [T.dry4, 'shocked']], ...say(rRu) }),
-    fc({ img: IMG.AFG, lon: 66, lat: 30.5, t0: T.afghan - 0.1, t1: rAf.t1 + 0.6, size: 0.1, refSpan: 9000, expr: [[0, 'shocked']], ...say(rAf) }),
+    fc({ img: IMG.AFG, lon: 63.5, lat: 26.5, t0: T.afghan - 0.1, t1: rAf.t1 + 0.6, size: 0.1, refSpan: 9000, expr: [[0, 'shocked']], ...say(rAf) }),
     fc({ img: IMG.CAF, lon: 21.0, lat: 12.5, t0: T.day22 + 0.2, t1: T.goes7 + 0.4, size: 0.1, refSpan: 11000, expr: [[0, 'celebrating'], [T.dry6, 'sad']], ...say(rCf2) }),
-    fc({ img: IMG.COD, lon: 23.5, lat: -9.0, t0: T.goes7 + 0.2, t1: END + 1, size: 0.1, refSpan: 10000, expr: [[0, 'shocked'], [rCd.t0, 'celebrating'], [rSv2.t0, 'confused']], ...say(rCd) }),
+    fc({ img: IMG.COD, lon: 23.5, lat: -12.0, t0: T.goes7 + 0.2, t1: END + 1, size: 0.1, refSpan: 10000, expr: [[0, 'shocked'], [rCd.t0, 'celebrating'], [rSv2.t0, 'confused']], ...say(rCd) }),
     fc({ img: IMG.VCT, lon: -61.2, lat: 13.25, t0: rSv2.t0 - 0.1, t1: END + 1, size: 0.075, refSpan: 10000, expr: [[0, 'smug']], ...say(rSv2) }),
   ];
   const captions = new Captions(caps);
