@@ -1,34 +1,34 @@
-# oneletter — "Imagine that every country on Earth loses one letter of its name every day, and every letter takes a piece of its land with it." (draft v2, ~130 words)
+# oneletter — draft v3 (own wording; facts from a full simulation of the rule on real land borders)
 
-Narrator: Imagine that every country on Earth loses one letter of its name every day, and every letter takes a piece of its land with it.
-Narrator: Day one. Every country shrinks a little, but Chad loses a whole quarter, because it only has four letters.
-  [Chad] "That's a lot!"
-Narrator: Day four. Chad, Cuba, Iran, Iraq, Peru and Togo are gone. Just gone.
-  [Chile] "Am I next?!"
-Narrator: Day five. Chile, Spain, Italy, Egypt, Japan… and China and India. Almost three billion people, vanished in five days.
-Narrator: Day six. Russia, the biggest country on Earth, disappears in less than a week. Canada and France go with it.
-  [USA] "Ha! Twelve letters!"
-Narrator: Day twelve. The United States is gone too.
-  [Liechtenstein] "Bye, America!"
-Narrator: Day thirteen. Liechtenstein disappears as well.
-Narrator: But the big winners are Saint Vincent and the Grenadines, and the Democratic Republic of the Congo. Twenty-eight letters each, so for two whole weeks, they own the planet.
-  [DR Congo] "Our planet now."
-Narrator: Then, on day twenty-eight, they vanish too. The only thing left is Antarctica, which never had a name to lose.
-  [Penguin] "Finally. Some peace."
+Narrator: Imagine that every country lost one letter of its name every single day.
+Narrator: When a name runs out, the country is gone, and its land goes to the neighbour with the longest name.
+Narrator: Day four. Chad hits zero, and the Central African Republic takes it.
+  [Sudan] "Hey, we live next door too!"  [Central African Republic] "With five letters? Cute."
+Narrator: Day five. Sudan, Libya and Niger hit zero, and the Central African Republic swallows the Sahara.
+Narrator: The same day, China and India run out, and the longest name next door is… Afghanistan.
+Narrator: Day six. Russia runs out too.
+  [Russia] "But I'm the biggest country on Earth!"
+Narrator: Not anymore. Now Afghanistan is.
+Narrator: In Europe, France goes to Switzerland, and through French Guiana, Switzerland gets Brazil too.
+  [Switzerland] "I didn't even ask."
+Narrator: In North America, Canada and Mexico fall to the United States.
+  [USA] "Twelve letters. Good luck beating that."  [???] "Twenty-eight."  [USA] "…Who's there?"
+Narrator: Day twenty-two. The Central African Republic, which now owns most of the planet, finally runs out.
+  [Central African Republic] "But I was winning!"
+Narrator: And all of it goes to the Democratic Republic of the Congo.
+  [DR Congo] "Twenty-eight letters. Good luck beating that."  [Saint Vincent and the Grenadines] "Twenty-eight."
+Narrator: For six days, they're the last two countries on Earth. Then on day twenty-eight, they both hit zero.
+  [Penguin] "Finally. Peace."
 
-## Visual rule
-Each country is cut into as many slices as its name has letters. Every day the name above it loses one letter (pop) and one slice of land
-crumbles into the sea. A big DAY counter sits at the top.
-
-## Fact check
-| claim | check |
+## Fact check — simulated (Natural Earth 10 m borders, common English names, letters only)
+| day | event (simulation output) |
 |---|---|
-| Chad loses a quarter on day 1 | 4 letters → 1/4 per day ✓ |
-| Gone on day 4 | Chad, Cuba, Iran, Iraq, Peru, Togo (also Fiji, Laos, Mali, Oman). No country has fewer than 4 letters ✓ |
-| Gone on day 5 | Chile, Spain, Italy, Egypt, Japan, China, India: 5 letters each ✓ |
-| China + India population | about 1.41 B + 1.44 B ≈ 2.85 B → "almost three billion" ✓ |
-| Russia, Canada, France | 6 letters → day 6. Russia is the largest country ✓ |
-| United States | United (6) + States (6) = 12 → day 12 ✓ |
-| Liechtenstein | 13 letters → day 13 ✓ |
-| Winners | Saint Vincent and the Grenadines = 28 and Democratic Republic of the Congo = 28, the longest common country names. Alone from day 14 to day 28 = two weeks ✓ |
-| Antarctica | not a country (Antarctic Treaty) ✓ |
+| 4 | Chad → Central African Republic (22) |
+| 5 | Sudan, Libya, Niger → Central African Republic. China, India → Afghanistan (11: borders China via the Wakhan corridor) |
+| 6 | Russia → Afghanistan (now borders it through China). France → Switzerland (11). Brazil → Switzerland (it borders French Guiana, part of France). Canada, Mexico → United States (12) |
+| 11 | Afghanistan's whole empire → Bosnia and Herzegovina (20) |
+| 12 | United States (with Canada and Mexico) → Central African Republic |
+| 20 | Bosnia and Herzegovina → Central African Republic |
+| 22 | Central African Republic (by now most of the world's land) → Democratic Republic of the Congo (28) |
+| 22–28 | only DR Congo (28) and Saint Vincent and the Grenadines (28, an island with no land neighbours) remain |
+| 28 | both hit zero on the same day |
