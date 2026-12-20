@@ -254,7 +254,7 @@ export async function build(api) {
       const ra = clamp((t - 0.6) / 0.4) * (1 - clamp((t - T.snap - 1.2) / 0.5));
       if (ra > 0) keys.forEach((k, i) => { const x = W / 2 + (i - (keys.length - 1) / 2) * gap; const out = OUT[k] && t > OUT[k];
         token(ctx, x, y0, r, V[k], { a: ra, grey: out, cross: out, mystery: k === 'doom' && t < T.latveria }); });
-      // headline: kicker + "LAST VILLAIN / STANDING" slam-in with shine
+      // headline: kicker + "EVERY SUPERVILLAIN / WENT TO WAR" slam-in with shine
       if (t < E(0) + 0.35) {
         const a = t > E(0) ? 1 - clamp((t - E(0)) / 0.35) : 1;
         const slam = (d) => { const u = clamp((t - d) / 0.28); return { a: clamp(u * 2) * a, s: 1 + 0.9 * Math.pow(1 - u, 3) }; };
@@ -265,20 +265,20 @@ export async function build(api) {
         ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
         // kicker
         { const k = slam(0.15), fs = W * 0.046; ctx.save(); ctx.globalAlpha = k.a; ctx.translate(W / 2, H * 0.05); ctx.font = `${fs}px Bebas`; ctx.letterSpacing = `${fs * 0.25}px`;
-          const txt = '11 VILLAINS  \u2022  1 PLANET', w = ctx.measureText(txt).width;
+          const txt = 'IMAGINE IF\u2026', w = ctx.measureText(txt).width;
           ctx.fillStyle = 'rgba(10,6,14,0.78)'; ctx.beginPath(); ctx.roundRect(-w / 2 - fs * 0.6, -fs * 0.62, w + fs * 1.2, fs * 1.24, fs * 0.2); ctx.fill();
           ctx.fillStyle = '#ff3b4e'; ctx.fillRect(-w / 2 - fs * 0.6, -fs * 0.62, fs * 0.22, fs * 1.24); ctx.fillRect(w / 2 + fs * 0.38, -fs * 0.62, fs * 0.22, fs * 1.24);
           ctx.fillStyle = '#ffffff'; ctx.fillText(txt, fs * 0.12, fs * 0.04); ctx.restore(); }
         // LAST VILLAIN
         { const k = slam(0.3), fs = W * 0.1; ctx.save(); ctx.globalAlpha = k.a; ctx.translate(W / 2, H * 0.1); ctx.scale(k.s, k.s); ctx.font = `${fs}px Anton`; ctx.letterSpacing = `${fs * 0.03}px`;
-          ctx.lineWidth = fs * 0.16; ctx.strokeStyle = '#08060c'; ctx.strokeText('LAST VILLAIN', 0, 0);
+          ctx.lineWidth = fs * 0.16; ctx.strokeStyle = '#08060c'; ctx.strokeText('EVERY SUPERVILLAIN', 0, 0);
           const g = ctx.createLinearGradient(0, -fs / 2, 0, fs / 2); g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#e6e9f0'); g.addColorStop(1, '#9aa3b5');
-          ctx.fillStyle = g; ctx.fillText('LAST VILLAIN', 0, 0); shine(fs, 'LAST VILLAIN'); ctx.restore(); }
+          ctx.fillStyle = g; ctx.fillText('EVERY SUPERVILLAIN', 0, 0); shine(fs, 'EVERY SUPERVILLAIN'); ctx.restore(); }
         // STANDING (fiery)
         { const k = slam(0.55), fs = W * 0.13; ctx.save(); ctx.globalAlpha = k.a; ctx.translate(W / 2, H * 0.165); ctx.scale(k.s, k.s); ctx.font = `${fs}px Anton`; ctx.letterSpacing = `${fs * 0.05}px`;
-          ctx.lineWidth = fs * 0.15; ctx.strokeStyle = '#08060c'; ctx.shadowColor = 'rgba(255,60,30,0.85)'; ctx.shadowBlur = fs * 0.35; ctx.strokeText('STANDING', 0, 0); ctx.shadowColor = 'transparent';
+          ctx.lineWidth = fs * 0.15; ctx.strokeStyle = '#08060c'; ctx.shadowColor = 'rgba(255,60,30,0.85)'; ctx.shadowBlur = fs * 0.35; ctx.strokeText('WENT TO WAR', 0, 0); ctx.shadowColor = 'transparent';
           const g = ctx.createLinearGradient(0, -fs / 2, 0, fs / 2); g.addColorStop(0, '#ffe76a'); g.addColorStop(0.5, '#ff8a1e'); g.addColorStop(1, '#e0122e');
-          ctx.fillStyle = g; ctx.fillText('STANDING', 0, 0); shine(fs, 'STANDING'); ctx.restore(); }
+          ctx.fillStyle = g; ctx.fillText('WENT TO WAR', 0, 0); shine(fs, 'WENT TO WAR'); ctx.restore(); }
         ctx.restore(); }
       // finale title
       if (t > T.doomsday) { const a = clamp((t - T.doomsday) / 0.3), fs = W * 0.16, sc = 1 + 0.3 * (1 - ease((t - T.doomsday) / 0.5));
