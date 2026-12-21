@@ -112,6 +112,30 @@ export async function build(api) {
     F.border(ctx, cam, t, { key: ['US48', 'AK', 'HI'], t0: T.so - 0.1, t1: 99, run: 1.8, heads: 3 });
     F.tint(ctx, cam, t, { key: ['US48', 'AK', 'HI'], t0: T.fifty, t1: 99, colors: ['rgba(80,160,255,0.95)', 'rgba(40,110,255,0.3)'], alpha: 0.45, dir: [1, 0] });
 
+    // ---- pencil place names (user rule: place names in pencil font, highlighter colours, write on letter by letter) ----
+    const place = (text, ll, t0, t1, color, size = 0.03) => {
+      if (t < t0 || t > t1 + 0.3) return; const p = api.project(cam, ll[0], ll[1]); if (!p[2]) return;
+      const k = clamp((t - t0) / 0.45), n = Math.ceil(text.length * k), fade = 1 - clamp((t - t1) / 0.3);
+      F.pencilText(ctx, text.slice(0, n), p[0], p[1], Math.round(size * api.H), color, { alpha: fade });
+    };
+    st.forEach(([k, t0], i) => {
+      const mk = eIO((t - (T.comb + 0.1 + i * 0.12)) / 1.0), at = [lerp(C[k][0], LAND[k][0], mk), lerp(C[k][1], LAND[k][1], mk)];
+      place(['Texas', 'California', 'Montana'][i], at, t0 + 0.1, 5.65, [HL.pink, HL.yellow, HL.cyan][i], 0.032);
+    });
+    place('Russia', [166, 66.5], T.russia, 15.2, HL.yellow, 0.034);
+    place('Alaska', [-152, 63.2], T.bought, 15.2, HL.cyan, 0.034);
+    place('Utah', [-111.6, 38.0], T.four, 37.6, HL.pink, 0.032);
+    place('Colorado', [-105.6, 38.0], T.four + 0.15, 37.6, HL.yellow, 0.032);
+    place('Arizona', [-111.7, 34.3], T.four + 0.3, 37.6, HL.cyan, 0.032);
+    place('New Mexico', [-106.1, 34.4], T.four + 0.45, 37.6, HL.yellow, 0.032);
+    place('Superior', [-87.6, 47.6], T.lakes + 0.2, 41.9, HL.yellow, 0.024);
+    place('Michigan', [-87.0, 43.6], T.lakes + 0.35, 41.9, HL.pink, 0.024);
+    place('Huron', [-82.3, 44.8], T.lakes + 0.5, 41.9, HL.yellow, 0.024);
+    place('Erie', [-81.3, 42.2], T.lakes + 0.65, 41.9, HL.pink, 0.024);
+    place('Ontario', [-77.9, 43.65], T.lakes + 0.8, 41.9, HL.yellow, 0.024);
+    place('Hawaii', [-157.2, 17.6], T.hawaii + 0.2, 51.3, HL.yellow, 0.034);
+    place('San Francisco', [-118.6, 36.4], T.m2400 + 0.3, 51.3, HL.cyan, 0.03);
+
     // ---- words out of the camera / counters (drawn last = on top) ----
     F.flyWord(ctx, cam, t, { text: 'Alaska', lon: -151, lat: 64.5, t0: T.alaska - 0.05, t1: T.texas - 0.15, glow: FC.glowBlue, size: 0.075, rz: -4 });
     F.flyWord(ctx, cam, t, { text: 'Combined?', lon: -151, lat: 71.2, t0: T.comb - 0.05, t1: T.rhode - 0.4, glow: FC.glowRed, size: 0.066, rz: -3, dy: -0.02 });
