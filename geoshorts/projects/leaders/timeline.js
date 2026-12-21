@@ -221,7 +221,7 @@ export async function build(api) {
       emoji(ctx, '1f5ff', ...xyOff(pos('parmelin'), TR * 1.0, -TR * 0.9), TR * 0.6, inWin(t, T.parmelin, END));
       // world-space stamps
       const st = (k, txt, col, t0, life, fs = W * 0.09, dx = 0, dy = -TR * 1.6) => { const p = pos(k); if (p[2]) stamp(ctx, txt, p[0] + dx, p[1] + dy, fs, col, t - t0, -0.12, life); };
-      st('carney', '+100%', '#ef4444', T.tariff, S(3) - T.tariff); st('trump', '+100%', '#f97316', T.back, S(3) - T.back);
+      st('carney', '+100%', '#ef4444', T.tariff, T.car - 0.75 - T.tariff); st('trump', '+100%', '#f97316', T.back, T.car - 0.75 - T.back);
       st('lula', '4/4 ✓', '#22c55e', T.four, S(6) - T.four); st('meloni', 'W', '#22c55e', T.countries, S(9) - T.countries, W * 0.16);
       st('putin', 'LATE', '#ef4444', T.late, S(13) - T.late, W * 0.12); st('xi', 'W', '#22c55e', T.xiwins, T.friend - T.xiwins, W * 0.12);
       st('milei', 'BRRRRR', '#f59e0b', T.chainsaw, 1.4, W * 0.075, 0, TR * 1.7);
@@ -230,8 +230,8 @@ export async function build(api) {
     },
     drawHud(t, ctx) {
       // maple syrup = car
-      if (t > T.car - 0.6 && t < S(3)) { const a = t - (T.car - 0.6); emoji(ctx, '1f341', W * 0.28, H * 0.3, W * 0.2, a); stamp(ctx, '>', W * 0.5, H * 0.3, W * 0.14, '#fff', t - T.car + 0.3, 0);
-        emoji(ctx, '1f697', W * 0.72, H * 0.3, W * 0.2, t - T.car); emoji(ctx, '1f4b8', W * 0.5, H * 0.2, W * 0.12, t - T.car - 0.2); }
+      if (t > T.car - 0.7 && t < S(3) + 0.3) { const a = t - (T.car - 0.7); emoji(ctx, '1f341', W * 0.24, H * 0.17, W * 0.26, a); stamp(ctx, '>', W * 0.5, H * 0.17, W * 0.18, '#fff', t - T.car + 0.35, 0);
+        emoji(ctx, '1f697', W * 0.76, H * 0.17, W * 0.26, t - T.car + 0.1); emoji(ctx, '1f4b8', W * 0.5, H * 0.07, W * 0.14, t - T.car - 0.1); }
       // seven-hour meeting clock
       if (t > T.seven && t < T.skipped) { const hrs = Math.min(7, Math.floor((t - T.seven) * 6)), m = Math.floor(((t - T.seven) * 360) % 60);
         stamp(ctx, `MEETING ${hrs}:${String(m).padStart(2, '0')}:00`, W / 2, H * 0.2, W * 0.085, '#facc15', t - T.seven, 0); }
