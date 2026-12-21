@@ -13,6 +13,7 @@
 //  tint      translucent gradient fill (strong on one side, fading across), fades in 0.35 s.
 //  stat      big Poppins number counting up, vertical gradient fill + same-colour glow, person icons pop in.
 //  captions  Roboto Medium white, ~0.021 H, centred at 0.81 H, chunk fades in over 0.12 s.
+export const HL = { yellow: '#ffe83d', cyan: '#3ff0ff', pink: '#ff5fd2', lime: '#9dff4a', orange: '#ffa630' };   // pencil highlight colours
 export const FC = {
   orange: ['#ffb347', '#f07a12'], cyan: ['#7ff3ff', '#17bfff'], yellow: ['#fff36a', '#ffd400'],
   red: ['#ff6b6b', '#ff2d3d'], green: ['#b6ff6a', '#39d353'], white: ['#ffffff', '#e8eef7'],
@@ -258,7 +259,7 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     ctx.save(); ctx.globalAlpha = 1 - out; ctx.translate(x, y); ctx.rotate((o.rz || 0) * Math.PI / 180); ctx.scale(pop, pop);
     if (spr.gc) { ctx.globalAlpha = (1 - out) * 0.85; ctx.drawImage(spr.gc, -spr.w / 2, -spr.h / 2); ctx.globalAlpha = 1 - out; }
     ctx.drawImage(spr.tc, -spr.w / 2, -spr.h / 2);
-    if (o.sub) { const tr = ctx.getTransform(); pencilText(ctx, o.sub, 0, spr.h * 0.36, Math.round(0.03 * H), '#fff', { m: [tr.a, tr.b, tr.c, tr.d, tr.e, tr.f], alpha: 1 - out }); }
+    if (o.sub) { const tr = ctx.getTransform(); mainText(ctx, o.sub, 0, spr.h * 0.36, Math.round(0.026 * H), o.subColor || HL.yellow, { m: [tr.a, tr.b, tr.c, tr.d, tr.e, tr.f], alpha: 1 - out }); }
     ctx.restore();
     if (o.icons) {
       const n = o.icons, ih = (o.iconH || 0.03) * H, gap = ih * 0.42, x0 = x - ((n - 1) * gap) / 2, yy = y + (o.size || 0.06) * H * 0.95;
@@ -295,7 +296,7 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
   function handCircle(ctx, cam, t, o) {
     const t1 = o.t1 ?? 1e9; if (t < o.t0 || t > t1 + 0.3) return;
     const pl = plane(cam, o.lon, o.lat); if (!pl.ok) return;
-    const fade = 1 - clamp((t - t1) / 0.3), col = o.color || '#f6f6f2';
+    const fade = 1 - clamp((t - t1) / 0.3), col = o.color || HL.yellow;
     const pass = (x, k, seed, wMul, a0, ov) => {
       const end = k * (2 * Math.PI + ov), n = 110;
       let prev = null;
@@ -320,8 +321,17 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     }, 0.55 * fade + 0.0);
   }
 
+  // main-font text (facts / data): Roboto, coloured, soft shadow, never a box behind it
+  function mainText(ctx, text, x, y, fs, color, o = {}) {
+    ctx.save(); ctx.setTransform(...(o.m || [1, 0, 0, 1, 0, 0])); ctx.globalAlpha = o.alpha ?? 1;
+    ctx.font = `${o.weight || 900} ${fs}px Roboto`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = fs * 0.18; ctx.shadowOffsetY = fs * 0.04; ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
+  }
   // pencil text (small side labels): Gochi Hand with graphite grain
   function pencilText(ctx, text, x, y, fs, color = '#fff', o = {}) {
+    ctx.save(); ctx.setTransform(...(o.m || [1, 0, 0, 1, 0, 0])); ctx.font = `${fs}px Gochi`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle';
+    ctx.globalAlpha = (o.alpha ?? 1) * 0.7; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = fs * 0.12; ctx.lineJoin = 'round';
+    ctx.lineWidth = fs * 0.06; ctx.strokeStyle = 'rgba(10,15,25,0.45)'; ctx.strokeText(text, x, y); ctx.restore();   // soft dark bed: readable on any ground
     pencil(ctx, (c) => {
       c.setTransform(...(o.m || [1, 0, 0, 1, 0, 0]));
       c.font = `${fs}px Gochi`; c.textAlign = o.align || 'center'; c.textBaseline = 'middle'; c.fillStyle = color;
@@ -369,7 +379,7 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
       ctx.translate(m[0], m[1]); ctx.rotate(ang); ctx.translate(0, side); ctx.scale(pop, pop);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8 * u; ctx.fillStyle = '#fff';
       ctx.font = `900 ${fs}px Roboto`; ctx.fillText(o.label, 0, 0);
-      if (o.sub) { const tr = ctx.getTransform(); pencilText(ctx, o.sub, 0, fs * 0.78, Math.round(fs * 0.62), '#fff', { m: [tr.a, tr.b, tr.c, tr.d, tr.e, tr.f], alpha: fade }); }
+      if (o.sub) { const tr = ctx.getTransform(); mainText(ctx, o.sub, 0, fs * 0.78, Math.round(fs * 0.5), o.subColor || HL.yellow, { m: [tr.a, tr.b, tr.c, tr.d, tr.e, tr.f], alpha: fade }); }
     }
     ctx.restore();
   }
@@ -387,11 +397,12 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(lerp(p[0], lx, clamp(k)), lerp(p[1], ly + pf * 0.55, clamp(k))); ctx.stroke();
     ctx.font = `${pf}px Gochi`; const tw = ctx.measureText(o.text).width;
     const m = [k, 0, 0, k, lx, ly];   // label transform (pop scale)
-    if (o.chip) { ctx.setTransform(...m); const w = tw + pf * 0.6; ctx.fillStyle = o.chip; ctx.beginPath(); ctx.roundRect(-w / 2, -pf * 0.62, w, pf * 1.24, pf * 0.2); ctx.fill(); }
+    // no chip / box behind labels (user rule 2026-12-21: text never sits on a background)
     ctx.restore();
     if (k <= 0) return;
-    pencilText(ctx, o.text, 0, 0, pf, o.color || '#fff', { m, alpha: fade });
-    if (o.sub) pencilText(ctx, o.sub, 0, pf * 0.95, Math.round(pf * 0.72), '#ffe14d', { m, alpha: fade });
+    if (o.main) mainText(ctx, o.text, 0, 0, Math.round(fs * 0.95), o.color || HL.yellow, { m, alpha: fade });
+    else pencilText(ctx, o.text, 0, 0, pf, o.color || HL.yellow, { m, alpha: fade });   // place names: pencil
+    if (o.sub) mainText(ctx, o.sub, 0, pf * 0.95, Math.round(fs * 0.7), o.subColor || o.color || HL.yellow, { m, alpha: fade, weight: 800 });
   }
 
   // ---------- label lying flat in the map plane (Rocky Mountains style) ----------
@@ -402,7 +413,7 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     const fs = 100, a = (o.angle || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), sc = o.km / fs;
     const ex = (pl.ex * c - pl.nx * s) * sc, ey = (pl.ey * c - pl.ny * s) * sc, nx = (-pl.ex * s - pl.nx * c) * sc, ny = (-pl.ey * s - pl.ny * c) * sc;
     const k = clamp((t - o.t0) / 0.5), fade = 1 - clamp((t - t1) / 0.3);
-    if (o.pencil) { const txt = o.text.slice(0, Math.ceil(o.text.length * eOut2(k))); pencilText(ctx, txt, 0, 0, fs * 1.3, o.fill || '#fff', { m: [ex, ey, nx, ny, pl.x, pl.y], alpha: fade, grain: 0.3 }); return; }
+    if (o.pencil) { const txt = o.text.slice(0, Math.ceil(o.text.length * eOut2(k))); pencilText(ctx, txt, 0, 0, fs * 1.3, o.fill || HL.yellow, { m: [ex, ey, nx, ny, pl.x, pl.y], alpha: fade, grain: 0.3 }); return; }
     ctx.save(); ctx.globalAlpha = fade; ctx.setTransform(ex, ey, nx, ny, pl.x, pl.y);
     ctx.font = `${o.font || '900'} ${fs}px Roboto`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const txt = o.text.slice(0, Math.ceil(o.text.length * eOut2(k)));
@@ -434,5 +445,5 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
   }
 
   return { W, H, u, clamp, lerp, eOut2, eOut3, eIO, back, life, plane, ppk, tracePath, textSprite, card3d,
-    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, line, pin, mapLabel, prop, captions, gcPts };
+    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, line, pin, mapLabel, prop, captions, gcPts };
 }
