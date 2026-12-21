@@ -23,8 +23,7 @@ what if world leaders went to war, world leaders battle, melodi, modi meloni, tr
 
 **Disclaimer + credits (paste at the end of the description):**
 Parody / satire for entertainment. All events and lines are fictional and do not represent the views or actions of the people shown. No endorsement by any person or government is implied.
-Music: "Sneaky Snitch" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/).
-Sound effects: Mixkit. Emoji: Twemoji by Twitter/X and contributors, CC BY 4.0.
+Music: "Epical Drums 01" (Mixkit Stock Music Free License). Emoji: Twemoji by Twitter/X and contributors, CC BY 4.0.
 Photos (cropped):
 - Donald Trump: The White House, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg)
 - Mark Carney: Bryan Berlin, CC BY-SA 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Mark_Carney_Argentina_v_Spain_19_July_2026-303_(3x4_close_up_cropped).jpg)
