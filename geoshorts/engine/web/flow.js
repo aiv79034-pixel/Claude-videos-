@@ -373,7 +373,7 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     };
     if (o.arrows && vis.length > 2) { head(vis[vis.length - 1], vis[vis.length - 3]); if (o.arrows === 2) head(vis[0], vis[2]); }
     if (o.label && k > 0.6) {   // label rides the middle of the line, rotated with it
-      const m = pts[Math.floor(pts.length / 2)], m2 = pts[Math.floor(pts.length / 2) + 1];
+      const mi = Math.max(0, Math.floor((pts.length - 1) / 2)), m2 = pts[mi + 1] || pts[mi], m = pts.length === 2 ? [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2] : pts[mi];
       let ang = Math.atan2(m2[1] - m[1], m2[0] - m[0]); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
       const pop = back((t - o.t0 - (o.dur || 0.6) * 0.6) / 0.25), fs = Math.round((o.labelSize || 0.04) * H), side = (o.side ?? -1) * fs * 0.75;
       ctx.translate(m[0], m[1]); ctx.rotate(ang); ctx.translate(0, side); ctx.scale(pop, pop);
@@ -432,6 +432,91 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 14 * u; ctx.shadowOffsetY = 6 * u; ctx.drawImage(img, -w / 2, -h, w, h); ctx.restore();
   }
 
+  // ---------- path helpers (lon/lat polylines) ----------
+  function pathLen(path) { const L = [0]; for (let i = 1; i < path.length; i++) { const c = Math.cos(path[i][1] * Math.PI / 180); L.push(L[i - 1] + Math.hypot((path[i][0] - path[i - 1][0]) * c, path[i][1] - path[i - 1][1]) * 111.2); } return L; }
+  function pathAt(path, L, d) {   // point + direction at distance d (km)
+    d = clamp(d, 0, L[L.length - 1]); let i = 1; while (i < L.length - 1 && L[i] < d) i++;
+    const k = (d - L[i - 1]) / Math.max(L[i] - L[i - 1], 1e-9), a = path[i - 1], b = path[i];
+    return { ll: [lerp(a[0], b[0], k), lerp(a[1], b[1], k)], dir: [(b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), b[1] - a[1]] };
+  }
+  function offsetPath(path, km) {   // parallel polyline, + = left of travel direction
+    return path.map((p, i) => {
+      const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], c = Math.cos(p[1] * Math.PI / 180);
+      const dx = (b[0] - a[0]) * c, dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
+      return [p[0] + (-dy / n) * km / 111.2 / c, p[1] + (dx / n) * km / 111.2];
+    });
+  }
+
+  // ---------- ships (or any top-down sprite) sailing along a path, nose along the travel direction ----------
+  // o: {img, path, t0, t1, n, gapKm, speed (km/s), km (length), minPx, phase (km), fadeIn}
+  function ships(ctx, cam, t, o) {
+    const img = typeof o.img === 'string' ? images[o.img] : o.img; if (!img && !o.imgs) return;
+    const t1 = o.t1 ?? 1e9; if (t < o.t0 || t > t1 + 0.4) return;
+    const L = pathLen(o.path), tot = L[L.length - 1], fade = clamp((t - o.t0) / (o.fadeIn || 0.4)) * (1 - clamp((t - t1) / 0.4));
+    const imgs = Array.isArray(o.imgs) ? o.imgs.map((k) => (typeof k === 'string' ? images[k] : k)) : null;
+    for (let i = 0; i < (o.n || 6); i++) {
+      const d = ((o.phase || 0) + (t - o.t0) * (o.speed || 3) + i * (o.gapKm || tot / (o.n || 6))) % tot;
+      const q = pathAt(o.path, L, d), p = P(cam, q.ll[0], q.ll[1]); if (!p[2]) continue;
+      const ahead = pathAt(o.path, L, Math.min(tot, d + 0.5)), p2 = P(cam, ahead.ll[0], ahead.ll[1]);
+      const ang = Math.atan2(p2[1] - p[1], p2[0] - p[0]) + Math.PI / 2;   // sprite nose points up
+      const len = Math.max((o.km || 6) * ppk(cam, q.ll[0], q.ll[1]), (o.minPx || 18) * u), im = imgs ? imgs[i % imgs.length] : img;
+      const w = len * im.width / im.height, edge = clamp(d / 6) * clamp((tot - d) / 6);
+      ctx.save(); ctx.globalAlpha = fade * edge; ctx.translate(p[0], p[1]); ctx.rotate(ang);
+      ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = len * 0.08; ctx.shadowOffsetX = len * 0.04; ctx.shadowOffsetY = len * 0.04;
+      ctx.drawImage(im, -w / 2, -len / 2, w, len); ctx.restore();
+      if (o.wake !== false) {   // white wake behind the stern
+        const st = pathAt(o.path, L, Math.max(0, d - (o.km || 6) * 0.5)), pw = P(cam, st.ll[0], st.ll[1]), wl = pathAt(o.path, L, Math.max(0, d - (o.km || 6) * 1.6)), pw2 = P(cam, wl.ll[0], wl.ll[1]);
+        const g = ctx.createLinearGradient(pw[0], pw[1], pw2[0], pw2[1]); g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save(); ctx.globalAlpha = fade * edge; ctx.strokeStyle = g; ctx.lineCap = 'round'; ctx.lineWidth = w * 0.7; ctx.beginPath(); ctx.moveTo(pw[0], pw[1]); ctx.lineTo(pw2[0], pw2[1]); ctx.stroke(); ctx.restore();
+      }
+    }
+  }
+
+  // ---------- lane band: translucent band of a given width in km along a path, with flowing chevrons ----------
+  // o: {path, t0, t1, km (width), color, alpha, chevrons (true), flow (km/s), dir (1|-1), draw (s, draw-on time)}
+  function lane(ctx, cam, t, o) {
+    const t1 = o.t1 ?? 1e9; if (t < o.t0 || t > t1 + 0.4) return;
+    const fade = 1 - clamp((t - t1) / 0.4), k = eIO((t - o.t0) / (o.draw || 0.8));
+    const path = o.dir === -1 ? [...o.path].reverse() : o.path, L = pathLen(path), tot = L[L.length - 1], upto = tot * k;
+    const pts = []; for (let d = 0; d <= upto; d += Math.max(tot / 80, 0.3)) { const q = pathAt(path, L, d); const p = P(cam, q.ll[0], q.ll[1]); if (p[2]) pts.push(p); }
+    if (pts.length < 2) return;
+    const mid = path[Math.floor(path.length / 2)], wpx = o.km * ppk(cam, mid[0], mid[1]);
+    ctx.save(); ctx.globalAlpha = (o.alpha ?? 0.55) * fade; ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+    const stroke = () => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke(); };
+    ctx.shadowColor = o.color; ctx.shadowBlur = 18 * u; ctx.strokeStyle = o.color; ctx.lineWidth = wpx; stroke();
+    ctx.shadowBlur = 0; ctx.globalAlpha = 0.9 * fade; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2.2 * u; ctx.setLineDash([14 * u, 10 * u]);
+    for (const sd of [-0.5, 0.5]) {   // dashed edges
+      const op = offsetPath(path, sd * o.km), Lo = pathLen(op), e = []; for (let d = 0; d <= Lo[Lo.length - 1] * k; d += Math.max(tot / 80, 0.3)) { const q = pathAt(op, Lo, d); const p = P(cam, q.ll[0], q.ll[1]); if (p[2]) e.push(p); }
+      ctx.beginPath(); e.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    if (o.chevrons !== false) {   // flowing chevrons
+      const step = o.km * 2.2, sh = ((t - o.t0) * (o.flow || 2.5)) % step;
+      for (let d = sh; d < upto - 0.5; d += step) {
+        const q = pathAt(path, L, d), p = P(cam, q.ll[0], q.ll[1]), q2 = pathAt(path, L, d + 0.4), p2 = P(cam, q2.ll[0], q2.ll[1]); if (!p[2]) continue;
+        const ang = Math.atan2(p2[1] - p[1], p2[0] - p[0]), s2 = wpx * 0.32;
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(ang); ctx.globalAlpha = 0.85 * fade * clamp(d / step) * clamp((upto - d) / step);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, wpx * 0.12); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(-s2 * 0.6, -s2); ctx.lineTo(s2 * 0.6, 0); ctx.lineTo(-s2 * 0.6, s2); ctx.stroke(); ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  // ---------- camera wrapper: adds a decaying shake at given times ----------
+  function shake(track, hits) {   // hits: [{t, dur, amp (deg of lon/lat at span 1000 km scale), roll}]
+    return { at(t) {
+      const s = { ...track.at(t) };
+      for (const h of hits) {
+        const k = (t - h.t) / (h.dur || 0.6); if (k < 0 || k > 1) continue;
+        const a = (1 - k) ** 2, f = 38;
+        const sc = (s.span || 1000) / 1000 * (h.amp || 0.08);
+        s.lon += Math.sin(t * f) * sc * a; s.lat += Math.cos(t * f * 1.3) * sc * a; s.roll = (s.roll || 0) + Math.sin(t * f * 0.9) * (h.roll ?? 2) * a;
+      }
+      return s;
+    } };
+  }
+
   // ---------- captions ----------
   function captions(chunks, o = {}) {
     const y = (o.y ?? 0.81) * H, fs = Math.round((o.size ?? 0.0215) * H);
@@ -445,5 +530,5 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
   }
 
   return { W, H, u, clamp, lerp, eOut2, eOut3, eIO, back, life, plane, ppk, tracePath, textSprite, card3d,
-    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, line, pin, mapLabel, prop, captions, gcPts };
+    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, ships, lane, shake, pathLen, pathAt, offsetPath, line, pin, mapLabel, prop, captions, gcPts };
 }
