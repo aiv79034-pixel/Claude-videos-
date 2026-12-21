@@ -1,0 +1,102 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine if every country on Earth was exactly as big as its population.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 3.715
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Russia, the biggest country in the world, instantly loses eighty-six percent of its land,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.055,
+  "t1": 8.235
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "and ends up smaller than Bangladesh.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 8.375,
+  "t1": 10.093
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Canada shrinks to the size of Afghanistan,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 10.433,
+  "t1": 12.616
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "and Australia becomes as small as Sweden.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 12.756,
+  "t1": 14.614
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Meanwhile, India explodes across Asia and becomes bigger than Russia is today.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 15.164,
+  "t1": 19.416
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Nigeria grows bigger than India is right now,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 19.756,
+  "t1": 22.263
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Mongolia shrinks to the size of Croatia,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 22.403,
+  "t1": 24.493
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "and Greenland, all fifty-six thousand people of it, ends up smaller than Hong Kong.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 24.633,
+  "t1": 28.952
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "But the big winner is Bangladesh, which goes from tiny to bigger than Argentina.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 29.502,
+  "t1": 33.635
+ }
+]

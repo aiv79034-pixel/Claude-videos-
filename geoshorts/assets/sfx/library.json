@@ -172,6 +172,70 @@
    "license": "Mixkit Free License",
    "source": "https://mixkit.co/free-sound-effects/gun/ (Game gun shot, id 1662)",
    "trim": 0.08
+  },
+  "sadtrombone": {
+   "file": "mixkit-sfx-471.mp3",
+   "gain": 0,
+   "use": "big loser reveal",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Sad game over trombone, id 471)",
+   "max": 3.0
+  },
+  "trombone": {
+   "file": "mixkit-sfx-744.mp3",
+   "gain": 0,
+   "use": "disappointment",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Trombone disappoint, id 744)",
+   "max": 2.690612
+  },
+  "win": {
+   "file": "mixkit-sfx-2060.mp3",
+   "gain": 0,
+   "use": "winner / number goes up",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Winning an extra bonus, id 2060)",
+   "max": 1.593469
+  },
+  "levelup": {
+   "file": "mixkit-sfx-2059.mp3",
+   "gain": 0,
+   "use": "level up / growth",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Game level completed, id 2059)",
+   "max": 3.0
+  },
+  "laugh": {
+   "file": "mixkit-sfx-424.mp3",
+   "gain": 0,
+   "use": "meme punchline",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Crowd laugh, id 424)",
+   "max": 3.0
+  },
+  "squeak": {
+   "file": "mixkit-sfx-2813.mp3",
+   "gain": 0,
+   "use": "tiny thing appears",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Funny squeaky toy hits, id 2813)",
+   "max": 1.123265
+  },
+  "wrong": {
+   "file": "mixkit-sfx-946.mp3",
+   "gain": 0,
+   "use": "fail / wrong",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Wrong answer fail notification, id 946)",
+   "max": 1.985306
+  },
+  "popslide": {
+   "file": "mixkit-sfx-2363.mp3",
+   "gain": 0,
+   "use": "quick pop slide",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Game blood pop slide, id 2363)",
+   "max": 2.925714
   }
  }
 }
