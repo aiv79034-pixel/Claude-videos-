@@ -73,15 +73,15 @@ export async function build(api) {
   // ---------------- camera ----------------
   const cam = api.camera([
     { t: 0, lon: 10, lat: 25, globe: 0.5, drift: { pan: [6, 0] } },
-    { from: S(1) - 0.5, t: S(1) + 0.8, lon: -96, lat: 45, span: 7000, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(1) - 0.5, t: S(1) + 0.8, lon: -96, lat: 45, span: 5600, tilt: 10, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
     { from: S(3) - 0.2, t: S(3) + 0.7, lon: -96, lat: 38, span: 9000, tilt: 8, ease: 'soft', drift: { zoom: 0.6 } },
-    { from: S(4) - 0.4, t: S(4) + 0.8, lon: -60, lat: -22, span: 7200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
-    { from: S(6) - 0.4, t: S(6) + 0.8, lon: 4, lat: 50, span: 3000, tilt: 10, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
-    { from: S(8) - 0.2, t: S(8) + 0.6, lon: 8, lat: 47, span: 3700, tilt: 10, ease: 'soft', drift: { zoom: 0.6 } },
-    { from: S(9) - 0.4, t: S(9) + 0.9, lon: 89, lat: 29, span: 6200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
-    { from: S(11) - 0.2, t: S(11) + 0.8, lon: 118, lat: 30, span: 7000, tilt: 8, ease: 'soft', drift: { zoom: 0.6 } },
-    { from: S(12) - 0.3, t: S(12) + 1.0, lon: 85, lat: 56, span: 11000, tilt: 8, ease: 'ref', rho: 1.2, drift: { zoom: 0.6 } },
-    { from: S(13) - 0.4, t: S(13) + 0.9, lon: 134, lat: -26, span: 6200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(4) - 0.4, t: S(4) + 0.8, lon: -58, lat: -25, span: 5600, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(6) - 0.4, t: S(6) + 0.8, lon: 3, lat: 49.5, span: 2400, tilt: 10, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(8) - 0.2, t: S(8) + 0.6, lon: 7, lat: 47, span: 3000, tilt: 10, ease: 'soft', drift: { zoom: 0.6 } },
+    { from: S(9) - 0.4, t: S(9) + 0.9, lon: 89, lat: 28, span: 5000, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
+    { from: S(11) - 0.2, t: S(11) + 0.8, lon: 116, lat: 29, span: 6000, tilt: 8, ease: 'soft', drift: { zoom: 0.6 } },
+    { from: S(12) - 0.3, t: S(12) + 1.0, lon: 95, lat: 58, span: 9000, tilt: 8, ease: 'ref', rho: 1.2, drift: { zoom: 0.6 } },
+    { from: S(13) - 0.4, t: S(13) + 0.9, lon: 134, lat: -26, span: 5200, tilt: 8, ease: 'ref', rho: 1.3, drift: { zoom: 0.8 } },
     { from: S(14) - 0.4, t: S(14) + 1.0, lon: 45, lat: 33, span: 10000, tilt: 8, ease: 'ref', rho: 1.2, drift: { zoom: 0.6 } },
     { from: S(18) - 0.3, t: S(18) + 0.9, lon: 0, lat: 22, globe: 0.48, ease: 'ref', rho: 1.2, drift: { pan: [1, 0] } },
     { from: T.swiss - 0.2, t: T.swiss + 0.8, lon: 8.2, lat: 46.8, span: 1400, tilt: 20, ease: 'dive' },
@@ -120,6 +120,91 @@ export async function build(api) {
   }
   const hsh = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
+  // ---------------- battles: small armies march to the fronts and trade attacks (villains system) ----------------
+  const AR = TR * 0.5;
+  function shards(ctx, x, y, r, v, k) {
+    for (let i = 0; i < 6; i++) { const a0 = i / 6 * Math.PI * 2, a1 = a0 + Math.PI / 3, am = (a0 + a1) / 2, d = k * r * 1.6, rot = (hsh(i) - 0.5) * 3 * k;
+      ctx.save(); ctx.globalAlpha = 1 - k; ctx.translate(x + Math.cos(am) * d, y + Math.sin(am) * d + k * k * r); ctx.rotate(rot);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a0, a1); ctx.closePath(); ctx.clip(); ctx.fillStyle = v.col; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.drawImage(v.im, -r * 0.9, -r * 0.9, r * 1.8, r * 1.8); ctx.restore(); }
+  }
+  const ATK = { trump: ['tariff', '#22c55e'], carney: ['tariff', '#f4a261'], milei: ['saw', '#f59e0b'], lula: ['orb', '#facc15'], macron: ['coffee'], merz: ['coffee'], burnham: ['coffee'],
+    meloni: ['orb', '#34d399'], modi: ['orb', '#ff9933'], xi: ['orb', '#fb7185'], sheinbaum: ['orb', '#4ade80'] };
+  const DUELS = [
+    { a: 'trump', b: 'carney', t0: T.tariff, tw: T.continent, w: 'sheinbaum', n: 5 },
+    { a: 'milei', b: 'lula', t0: T.chainsaw - 0.3, tw: T.gone, w: 'lula', n: 5 },
+    { a: 'macron', b: 'merz', t0: T.seven - 0.2, tw: T.countries, w: 'meloni', n: 3 },
+    { a: 'burnham', b: 'macron', t0: T.seven + 0.1, tw: T.countries, w: 'meloni', n: 3, off: 1 },
+    { a: 'modi', b: 'xi', t0: T.eyes, tw: S(12) - 0.2, w: null, n: 5, stare: true },
+  ];
+  const LAT = [-2, -1, 0, 1, 2], DEP = [0, 1, 0, 1, 0];
+  function slots(A, B, n, side, off = 0) {
+    const dx = B[0] - A[0], dy = B[1] - A[1], Ln = Math.hypot(dx, dy) || 1, ux = dx / Ln, uy = dy / Ln, nx = -uy, ny = ux;
+    const fx = (A[0] + B[0]) / 2, fy = (A[1] + B[1]) / 2, sg = side === 0 ? -1 : 1, res = [];
+    for (let i = 0; i < n; i++) { const li = n === 3 ? [-1, 0, 1][i] : LAT[i], dep = AR * 1.25 + (n === 3 ? 0 : DEP[i]) * AR * 1.75, lat = li * AR * 2.05 + off * AR * 3;
+      res.push([fx + sg * ux * dep + nx * lat, fy + sg * uy * dep + ny * lat]); }
+    return { res, ux: ux * sg, uy: uy * sg };
+  }
+  function drawProj(ctx, kind, col, p, q, u, seed) {
+    ctx.save();
+    if (kind === 'saw') { const h = clamp(u * 1.4), tl = clamp(u * 1.4 - 0.55), dx = q[0] - p[0], dy = q[1] - p[1], Ln = Math.hypot(dx, dy) || 1, nx = -dy / Ln, ny = dx / Ln;
+      ctx.shadowColor = col; ctx.shadowBlur = AR * 0.5; ctx.strokeStyle = col; ctx.lineWidth = AR * 0.16; ctx.lineCap = 'round'; ctx.beginPath();
+      for (let i = 0; i <= 20; i++) { const f = lerp(tl, h, i / 20), w = ((i % 2) ? 1 : -1) * AR * 0.25; const x = p[0] + dx * f + nx * w, y = p[1] + dy * f + ny * w; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+    else { const x = lerp(p[0], q[0], u), y = lerp(p[1], q[1], u) - Math.sin(u * Math.PI) * AR * (kind === 'orb' ? 0.8 : 2.0); ctx.translate(x, y);
+      if (kind === 'tariff') { const sz = AR * 0.85; ctx.rotate(u * 7); ctx.fillStyle = '#b7791f'; ctx.strokeStyle = '#3b2410'; ctx.lineWidth = sz * 0.08; ctx.beginPath(); ctx.roundRect(-sz / 2, -sz / 2, sz, sz, sz * 0.1); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = `${sz * 0.7}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, sz * 0.04); }
+      else if (kind === 'coffee') { const sz = AR * 0.9; ctx.rotate(u * 9); ctx.drawImage(EM['2615'], -sz / 2, -sz / 2, sz, sz); }
+      else { const sz = AR * 0.42, g = ctx.createRadialGradient(0, 0, 0, 0, 0, sz * 1.8); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, sz * 1.8, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  }
+  function impact(ctx, q, k, col) {
+    if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = (1 - k) * 0.9; const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], AR * (0.5 + k)); g.addColorStop(0, '#ffffff'); g.addColorStop(0.4, col || '#fff'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], AR * (0.5 + k), 0, 7); ctx.fill(); ctx.restore(); burst(ctx, q[0], q[1], AR * 0.55, k, col || '#fff');
+  }
+  function drawDuel(ctx, camera, t, D, di) {
+    const ta = D.t0 - 0.9, end = D.tw + 1.0; if (t < ta || t > end) return;
+    const A = P(camera, L[D.a].seed), B = P(camera, L[D.b].seed); if (!A[2] || !B[2]) return;
+    const sides = [D.a, D.b], pos = [];
+    for (let sd = 0; sd < 2; sd++) {
+      const k = sides[sd], home = sd ? B : A, { res, ux, uy } = slots(A, B, D.n, sd, D.off || 0), lose = D.w !== k, out = [];
+      res.forEach((sl, i) => { const m = smooth(clamp((t - ta - i * 0.07) / 0.8)); let x = lerp(home[0], sl[0], m), y = lerp(home[1], sl[1], m), r = AR * (0.5 + 0.5 * m);
+        if (t > D.t0 && t < D.tw && !D.stare) { const push = Math.sin(t * 2.6 + i * 1.3 + di) * AR * 0.22; x -= ux * push; y -= uy * push; }
+        const die = D.w && lose ? D.tw + 0.05 + i * 0.1 : null, a = D.w ? 1 : 1 - clamp((t - D.tw) / 0.5); out.push([x, y, r, a, die]); });
+      pos.push(out);
+    }
+    if (!D.stare && t > D.t0 - 0.1 && t < D.tw + 0.5) for (let j = 0; ; j++) {
+      const tj = D.t0 + j * 0.22; if (tj > D.tw) break; const sd = j % 2, [kind, col] = ATK[sides[sd]], dur = kind === 'saw' ? 0.35 : 0.5;
+      if (t < tj || t > tj + dur + 0.3) continue; const fa = pos[sd], fb = pos[1 - sd], p0 = fa[Math.floor(hsh(j * 3.1 + di) * fa.length)], q0 = fb[Math.floor(hsh(j * 7.7 + di) * fb.length)];
+      const u = (t - tj) / dur; if (u < 1) drawProj(ctx, kind, col, p0, q0, u, j + di * 50); else impact(ctx, q0, (u - 1) * dur / 0.3, col);
+    }
+    for (let sd = 0; sd < 2; sd++) { const v = L[sides[sd]];
+      pos[sd].forEach(([x, y, r, a, die], i) => { if (a <= 0) return;
+        if (die != null && t > die) { const kk = (t - die) / 0.7; if (kk < 1) { shards(ctx, x, y, r, v, kk); burst(ctx, x, y, r, kk, (L[D.w] || {}).col || '#fff'); } return; }
+        const shake = die != null && t > D.tw - 0.5 ? Math.sin(t * 60 + i) * r * 0.12 : 0;
+        token(ctx, x + shake, y + Math.sin(t * 5 + i * 1.7) * r * 0.06, r, v, { a, name: false }); }); }
+  }
+  // sweeping armies: a winner's army runs across the map
+  const SWEEPS = [
+    { k: 'sheinbaum', from: [-102, 23.5], to: [-98, 48], t0: T.continent - 0.3, t1: T.continent + 1.6, n: 7 },
+    { k: 'meloni', from: [12.6, 42.6], to: [4, 50], t0: T.countries - 0.3, t1: T.countries + 1.4, n: 6 },
+    { k: 'takaichi', from: [96, 26], to: [128, 30], t0: T.strolls - 0.2, t1: T.coast + 1.2, n: 6, line: true },
+    { k: 'putin', from: [150, 63], to: [70, 58], t0: T.putin, t1: T.late, n: 8, late: true },
+  ];
+  function drawSweeps(ctx, camera, t) {
+    for (const sw of SWEEPS) { if (t < sw.t0 || t > sw.t1 + 0.5) continue; const u = smooth(clamp((t - sw.t0) / (sw.t1 - sw.t0))), fade = 1 - clamp((t - sw.t1) / 0.5);
+      for (let i = 0; i < sw.n; i++) { const lag = i * 0.06, uu = clamp(u * 1.25 - lag), row = i % 3 - 1, col = Math.floor(i / 3);
+        const ll = [lerp(sw.from[0], sw.to[0], uu) + row * 2.2 - col * 1.4, lerp(sw.from[1], sw.to[1], uu) + row * 1.6 + col * 0.8]; const p = P(camera, ll); if (!p[2]) continue;
+        token(ctx, p[0], p[1] + Math.abs(Math.sin(t * 9 + i)) * -AR * 0.25, AR * 0.9, L[sw.k], { a: fade, name: false }); } }
+  }
+  function drawBattles(ctx, camera, t) { DUELS.forEach((D, i) => drawDuel(ctx, camera, t, D, i)); }
+  // the final charge: four armies converge and explode
+  function drawFinal(ctx, camera, t) {
+    if (t < T.final - 0.2 || t > T.knocked + 0.05) return;
+    const u = smooth(clamp((t - T.final + 0.2) / (T.knocked - T.final + 0.2)));
+    for (const [k, from] of [['meloni', [12, 42]], ['modi', [78, 22]], ['xi', [100, 34]], ['sheinbaum', [-80, 22]]]) for (let i = 0; i < 5; i++) {
+      const ll = [lerp(from[0], 20, u) + (i - 2) * 2.5 * (1 - u * 0.6), lerp(from[1], 20, u) + ((i % 2) - 0.5) * 3 * (1 - u * 0.6)]; const p = P(camera, ll); if (!p[2]) continue;
+      token(ctx, p[0], p[1], AR * 0.85, L[k], { name: false }); }
+  }
+
   // ---------------- captions (Anton, names coloured) ----------------
   const NAMECOL = { trump: L.trump.col, carney: L.carney.col, sheinbaum: '#4ade80', milei: L.milei.col, lula: L.lula.col, lulas: L.lula.col, macron: '#60a5fa', merz: '#d1d5db', burnham: '#f87171',
     meloni: '#34d399', modi: L.modi.col, xi: '#fb7185', takaichi: '#c084fc', putin: '#60a5fa', albanese: L.albanese.col, erdogan: '#f87171', parmelin: '#ff4d4d', melodi: MELODI, switzerlands: '#ff4d4d' };
@@ -135,7 +220,7 @@ export async function build(api) {
 
   // ---------------- sound: dense meme SFX ----------------
   const sfx = [];
-  const add = (t, s, g = -12) => sfx.push({ t, s, g });
+  const add = () => {};   // user: no SFX, music only
   add(0.2, 'riser', -16); add(1.0, 'boing', -14); add(S(0) + 4.3, 'shock', -12);
   for (const i of [1, 4, 6, 9, 12, 13, 14, 18]) add(S(i) - 0.45, 'whoosh_light', -14);
   for (const [k, [a]] of Object.entries(VIS)) add(a, 'pop', -14);
@@ -171,6 +256,7 @@ export async function build(api) {
     },
     drawWorld(t, ctx, camera) {
       const pos = (k) => P(camera, L[k].seed);
+      drawBattles(ctx, camera, t); drawSweeps(ctx, camera, t); drawFinal(ctx, camera, t);
       // tokens
       const shown = (k) => { const a = VIS[k], b = VIS2[k]; return (t >= a[0] && t < a[1]) ? a[0] : (b && t >= b[0] && t < b[1]) ? b[0] : null; };
       // final charge: melodi pair, xi, sheinbaum converge to a centre point
