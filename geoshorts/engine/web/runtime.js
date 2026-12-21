@@ -17,6 +17,10 @@ const fontsReady = (async () => {
     ['Roboto', '/assets/fonts/Roboto-Bold.ttf', { weight: '700' }],
     ['Roboto', '/assets/fonts/Roboto-Black.ttf', { weight: '900' }],
     ['Roboto', '/assets/fonts/RobotoItalicVar.ttf', { weight: '100 900', style: 'italic' }],
+    ['Poppins', '/assets/fonts/Poppins-SemiBold.ttf', { weight: '600' }],
+    ['Poppins', '/assets/fonts/Poppins-Bold.ttf', { weight: '700' }],
+    ['Poppins', '/assets/fonts/Poppins-ExtraBold.ttf', { weight: '800' }],
+    ['Poppins', '/assets/fonts/Poppins-Black.ttf', { weight: '900' }],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
 })();
