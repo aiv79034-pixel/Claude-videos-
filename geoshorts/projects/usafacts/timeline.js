@@ -132,5 +132,22 @@ export async function build(api) {
   function drawHud(t, ctx) { caps.draw(ctx, t); }
 
   // SFX cue sheet is added once the reference-matched sound library is in (see projects/usafacts/AUDIO_NOTES.md)
-  return { duration: 56.4, camera, sfx: [], T, update() {}, drawWorld, drawHud };
+  // SFX (Mixkit library roles; the references' own sounds are not in Mixkit - see REF_ANALYSIS.md)
+  const C_ = (t, s, g) => ({ t, s, g });
+  const sfx = [
+    // words flying out of the camera
+    ...[T.alaska, T.comb, T.y1867, T.cents, T.corners, T.isnt, T.country].map((t) => C_(t - 0.08, 'whoosh_soft', -13)),
+    // numbers / letter type-ons / labels popping in
+    ...[T.n400, T.m72, T.fifth, T.fifty].map((t) => C_(t - 0.15, 'pop', -14)),
+    ...[T.rhode, wt('lower'), T.isolated].map((t) => C_(t - 0.05, 'popslide', -16)),
+    ...[T.north, T.west, T.east, T.whitney, T.lowest + 1.4, T.dc - 0.25].map((t) => C_(t, 'pop_soft', -17)),
+    // borders lighting up
+    ...[0.15, T.russia - 0.2, T.four - 0.2, T.lakes - 0.2, T.capital + 0.3, T.so - 0.1].map((t) => C_(t, 'sparkle', -20)),
+    // shapes / lines landing
+    C_(T.comb + 1.0, 'land', -16), C_(T.russia + 0.1, 'slide', -18), C_(T.merid - 0.2, 'slide', -18),
+    C_(T.miles85 - 0.5, 'slide', -17), C_(T.m2400 - 0.35, 'slide', -17), C_(T.single - 0.05, 'tick', -16),
+    // big camera moves
+    ...[1.45, 7.7, 22.9, 31.1, 37.6, 41.9, 45.4, 51.3].map((t) => C_(t, 'whoosh_light', -19)),
+  ];
+  return { duration: 56.4, camera, sfx, T, update() {}, drawWorld, drawHud };
 }
