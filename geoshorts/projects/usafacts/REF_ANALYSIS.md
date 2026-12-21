@@ -53,3 +53,11 @@ All are far below the control, so the SFX are **not Mixkit files**.
 **Music:** at most 2 of 14 chunks are consistent against 1,341 Mixkit tracks (a real match gives 10). The music is **not Mixkit**.
 
 These channels most likely use a paid library (Epidemic Sound, Artlist or Envato). The exact files can only be found from the music/SFX credits in the reference videos' descriptions.
+
+## BGM choice (2026-12-21)
+The user rejected "Investigations". I compared every Mixkit track with a CLAP model (laion/clap-htsat-unfused), using two scores:
+- similarity to the refs' voice-removed music stems;
+- match to the text "upbeat modern electronic background music for an educational explainer video", with a penalty for "elevator jazz".
+
+**Chosen:** Mixkit #667, starting at 3 s (it has a quiet intro), mixed at −27 dB.
+**Alternatives:** #564 is the closest to the refs; #616 is also a good fit.
