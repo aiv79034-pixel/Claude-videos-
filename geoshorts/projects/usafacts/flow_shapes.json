@@ -1,0 +1,150 @@
+{
+ "AK": {
+  "states": [
+   "US-AK"
+  ],
+  "tol": 0.04,
+  "minArea": 0.05,
+  "clip": [
+   -180,
+   50,
+   -129,
+   72
+  ]
+ },
+ "AKW": {
+  "states": [
+   "US-AK"
+  ],
+  "tol": 0.03,
+  "minArea": 0.003,
+  "clip": [
+   170,
+   50,
+   180,
+   56
+  ]
+ },
+ "TX": {
+  "states": [
+   "US-TX"
+  ],
+  "tol": 0.03,
+  "minArea": 0.05
+ },
+ "CA": {
+  "states": [
+   "US-CA"
+  ],
+  "tol": 0.03,
+  "minArea": 0.05
+ },
+ "MT": {
+  "states": [
+   "US-MT"
+  ],
+  "tol": 0.03
+ },
+ "RI": {
+  "states": [
+   "US-RI"
+  ],
+  "tol": 0.005,
+  "minArea": 0.005
+ },
+ "UT": {
+  "states": [
+   "US-UT"
+  ],
+  "tol": 0.01
+ },
+ "CO": {
+  "states": [
+   "US-CO"
+  ],
+  "tol": 0.01
+ },
+ "AZ": {
+  "states": [
+   "US-AZ"
+  ],
+  "tol": 0.01
+ },
+ "NM": {
+  "states": [
+   "US-NM"
+  ],
+  "tol": 0.01
+ },
+ "HI": {
+  "states": [
+   "US-HI"
+  ],
+  "tol": 0.01,
+  "minArea": 0.01
+ },
+ "US48": {
+  "country": "USA",
+  "tol": 0.04,
+  "minArea": 0.3,
+  "clip": [
+   -126,
+   24,
+   -66,
+   50
+  ]
+ },
+ "LAKES": {
+  "lakes": [
+   "Lake Superior",
+   "Lake Michigan",
+   "Lake Huron",
+   "Lake Erie",
+   "Lake Ontario"
+  ],
+  "tol": 0.02
+ },
+ "DC": {
+  "states": [
+   "US-DC"
+  ],
+  "tol": 0.001,
+  "minArea": 0.0001
+ },
+ "RU1": {
+  "country": "RUS",
+  "tol": 0.04,
+  "minArea": 0.05,
+  "clip": [
+   155,
+   55,
+   180,
+   72
+  ]
+ },
+ "RU2": {
+  "country": "RUS",
+  "tol": 0.03,
+  "minArea": 0.01,
+  "clip": [
+   -180,
+   60,
+   -168,
+   72
+  ]
+ },
+ "MD": {
+  "states": [
+   "US-MD"
+  ],
+  "tol": 0.01,
+  "minArea": 0.003
+ },
+ "VA": {
+  "states": [
+   "US-VA"
+  ],
+  "tol": 0.01,
+  "minArea": 0.003
+ }
+}

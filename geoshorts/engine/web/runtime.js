@@ -21,6 +21,7 @@ const fontsReady = (async () => {
     ['Poppins', '/assets/fonts/Poppins-Bold.ttf', { weight: '700' }],
     ['Poppins', '/assets/fonts/Poppins-ExtraBold.ttf', { weight: '800' }],
     ['Poppins', '/assets/fonts/Poppins-Black.ttf', { weight: '900' }],
+    ['Gochi', '/assets/fonts/GochiHand-Regular.ttf', {}],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
 })();
