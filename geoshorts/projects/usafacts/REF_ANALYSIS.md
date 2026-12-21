@@ -61,3 +61,17 @@ The user rejected "Investigations". I compared every Mixkit track with a CLAP mo
 
 **Chosen:** Mixkit #667, starting at 3 s (it has a quiet intro), mixed at −27 dB.
 **Alternatives:** #564 is the closest to the refs; #616 is also a good fit.
+
+## User rules (GeoFlow style, 2026-12-21)
+- **Never show the Earth from outside.**
+  - Start directly on the map (as the refs do) and end on the map.
+  - Wide shots stay at span ≤ about 4,200 km with tilt 0, so the globe's edge never shows.
+- **Text style**
+  - Place names use the pencil font (Gochi Hand) in highlighter colours.
+  - Facts and data use the main font (Roboto/Poppins), coloured.
+  - Never a background or box behind any text.
+  - Pencil circles are highlighter-coloured, never white.
+- **"You see"** appears in scripts (the refs' voice). Never drop it.
+- **Production:** after the first test the user does not want a stills sheet. Render the video directly, but self-QC the stills.
+- **Close-ups:** high-res EOX regions at z11 or above, sized generously so tilted views never reach the region's edge.
+- **Highlights:** vivid tints with alpha around 0.62–0.66.

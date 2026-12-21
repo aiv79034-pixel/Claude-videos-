@@ -25,19 +25,19 @@ export async function build(api) {
   const D = (z, r = 0, pan) => ({ zoom: z, roll: r, pan });
   const S0 = [56.32, 26.6];   // strait centre
   const track = api.camera([
-    { t: 0, lon: 53, lat: 25.5, span: 9500, tilt: 0, roll: 0, drift: D(-2, 0.2) },
-    { from: 0.5, t: 3.0, lon: S0[0], lat: S0[1], span: 230, tilt: 30, roll: -8, ease: 'dive', drift: D(1.5, 0.4) },
+    { t: 0, lon: 55.2, lat: 26.3, span: 1400, tilt: 14, roll: -4, drift: D(2.5, 0.6) },
+    { from: 0.4, t: 2.8, lon: S0[0], lat: S0[1], span: 230, tilt: 30, roll: -8, ease: 'dive', drift: D(1.5, 0.4) },
     { from: 4.6, t: 6.0, lon: 56.35, lat: 26.65, span: 170, tilt: 34, roll: -4, ease: 'soft', drift: D(1.2, 0.3) },
     { from: 6.6, t: 7.8, lon: 56.4, lat: 26.7, span: 280, tilt: 26, roll: 3, ease: 'ref', drift: D(1.4, -0.3) },
     { from: 9.4, t: 10.9, lon: 53.6, lat: 26.4, span: 1200, tilt: 16, roll: -3, ease: 'ref', drift: D(1.2, 0.2) },
-    { from: 13.3, t: 14.4, lon: 52, lat: 24, span: 9000, tilt: 0, roll: 0, ease: 'dive', drift: D(1.0, 0.2) },
+    { from: 13.3, t: 14.4, lon: 53, lat: 26, span: 3800, tilt: 0, roll: 2, ease: 'dive', drift: D(1.0, 0.2) },
     { from: 15.9, t: 17.0, lon: 51.0, lat: 26.8, span: 2050, tilt: 16, roll: 5, ease: 'dive', drift: D(1.0, -0.3) },
     { from: 21.6, t: 22.6, lon: S0[0], lat: 26.55, span: 320, tilt: 26, roll: -6, ease: 'dive', drift: D(1.5, 0.3) },
     { from: 23.6, t: 25.2, lon: 56.5, lat: 26.3, span: 135, tilt: 40, roll: 35, ease: 'ref', drift: D(1.0, -0.4, [-0.01, 0.006]) },
     { from: 32.9, t: 34.1, lon: 56.4, lat: 26.75, span: 175, tilt: 32, roll: -10, ease: 'ref', drift: D(1.2, 0.5) },
-    { from: 37.4, t: 38.3, lon: 55, lat: 25, span: 12000, tilt: 0, roll: 0, ease: 'out', drift: D(0.8, 0.2) },
+    { from: 37.4, t: 38.3, lon: 54.5, lat: 26, span: 3900, tilt: 0, roll: 0, ease: 'out', drift: D(0.8, 0.2) },
     { from: 38.9, t: 40.4, lon: 47.5, lat: 24.6, span: 2300, tilt: 20, roll: -4, ease: 'ref', drift: D(1.2, 0.3) },
-    { from: 45.8, t: 47.6, lon: 78, lat: 30, span: 12500, tilt: 0, roll: 0, ease: 'ref', drift: D(1.6, 0.3) },
+    { from: 45.8, t: 47.4, lon: 58.5, lat: 27.5, span: 4100, tilt: 0, roll: 0, ease: 'ref', drift: D(1.0, 0.3) },
   ]);
   const camera = F.shake(track, [{ t: T.explode - 0.05, dur: 0.8, amp: 0.05, roll: 2.5 }]);
 
@@ -49,8 +49,8 @@ export async function build(api) {
   const PIPE_HF = [[53.7, 23.83], [54.6, 24.1], [55.5, 24.55], [56.05, 24.95], [56.33, 25.13]];
   const TERM = { SAU: [50.16, 26.64], IRQ: [48.8, 29.7], KWT: [48.2, 29.0], ARE: [52.7, 24.2], QAT: [51.55, 25.93] };
   const viaGulf = (a) => [a, [lerp(a[0], 54.8, 0.5), lerp(a[1], 26.6, 0.5) + 0.25], [55.6, 26.55], [56.35, 26.62]];
-  const DEST = [['Europe', [10, 50]], ['India', [78, 22]], ['China', [112, 33]], ['Japan', [139, 36]]];
-  const arc = (a, b, n = 40, lift = 0.18) => F.gcPts(a, b, n).map((p, i) => [p[0], p[1] + Math.sin(Math.PI * i / n) * lift * Math.hypot(b[0] - a[0], b[1] - a[1])]);
+  const DEST = [['Europe', [10, 50]], ['India', [78, 22]], ['China & Japan', [118, 34]]];
+  const arc = (a, b, n = 40, lift = 0.07) => F.gcPts(a, b, n).map((p, i) => [p[0], p[1] + Math.sin(Math.PI * i / n) * lift * Math.hypot(b[0] - a[0], b[1] - a[1])]);
 
   // ---------- colours (vivid highlights) ----------
   const COLS = {
@@ -111,10 +111,11 @@ export async function build(api) {
     place('Fujairah', [57.4, 24.7], T.uae2 + 1.0, 45.9, HL.yellow, 0.028);
     place('Red Sea', [37.0, 21.8], T.pipelines + 1.3, 45.9, HL.cyan, 0.026);
     // ---- 14-15. the whole world depends on it ----
-    DEST.forEach(([name, ll], i) => {
-      F.line(ctx, cam, t, { path: arc([56.35, 26.6], ll), t0: T.world + i * 0.2, t1: 99, dur: 0.9, color: '#ffe36a', glow: '#ffb000', width: 0.8 });
-      place(name, [ll[0], ll[1] - 2.8], T.world + 0.7 + i * 0.2, 99, HL.yellow, 0.028);
-      F.prop(ctx, cam, t, { img: 'eye', lon: ll[0], lat: ll[1] + 1.5, t0: T.everyone + i * 0.12, t1: 99, h: 0.055 });
+    DEST.forEach(([name, ll], i) => {   // routes leave the frame toward each buyer; eye + name ride the route ~1,000 km out
+      const path = arc([56.35, 26.6], ll), L = F.pathLen(path), q = F.pathAt(path, L, Math.min(L[L.length - 1] * 0.9, 1050)).ll;
+      F.line(ctx, cam, t, { path, t0: T.world + i * 0.2, t1: 99, dur: 0.9, color: '#ffe36a', glow: '#ffb000', width: 0.9, arrows: 1 });
+      place('→ ' + name, [q[0], q[1] - 2.2], T.world + 0.6 + i * 0.2, 99, HL.yellow, 0.032);
+      F.prop(ctx, cam, t, { img: 'eye', lon: q[0], lat: q[1] + 0.8, t0: T.everyone + i * 0.12, t1: 99, h: 0.06 });
     });
 
     // ---- fly-in words / stats (on top) ----
@@ -123,9 +124,9 @@ export async function build(api) {
     F.stat(ctx, cam, t, { lon: 53.2, lat: 29.6, t0: T.m20 - 0.1, t1: T.fifth - 0.4, from: 0, to: 20000000, dur: 1.4, colors: FC.orange, glow: '#ff8a00', size: 0.055, sub: 'barrels of oil every day', subColor: HL.yellow });
     F.typeWord(ctx, cam, t, { text: 'ONE GAP', lon: 56.35, lat: 26.62, dy: -0.15, t0: T.gap + 0.1, t1: T.tighter - 0.3, glow: FC.glowRed, size: 0.06, rz: -5, halo: 'rgba(255,40,60,0.5)' });
     F.flyWord(ctx, cam, t, { text: 'CLOSED?', lon: 56.31, lat: 26.62, dy: -0.12, t0: T.close - 0.05, t1: T.ifh + 0.4, glow: FC.glowRed, size: 0.085, rz: -5 });
-    F.flyWord(ctx, cam, t, { text: 'EXPLODE', lon: 55, lat: 25, dy: 0.12, t0: T.explode - 0.05, t1: 38.85, glow: FC.glowRed, size: 0.09, rz: -4, family: 'Poppins', font: '900' });
+    F.flyWord(ctx, cam, t, { text: 'EXPLODE', lon: 54.5, lat: 26, dy: 0.12, t0: T.explode - 0.05, t1: 38.85, glow: FC.glowRed, size: 0.09, rz: -4, family: 'Poppins', font: '900' });
     F.flyWord(ctx, cam, t, { text: 'PIPELINES', lon: 46, lat: 26.5, dy: -0.06, t0: T.pipelines - 0.05, t1: T.small - 0.5, glow: '#ff9d00', fill: '#fff3b0', size: 0.07, rz: -4 });
-    F.flyWord(ctx, cam, t, { text: 'WATCHING', lon: 78, lat: 30, dy: 0.2, t0: T.watching - 0.1, t1: 99, glow: FC.glowRed, size: 0.085, rz: -4 });
+    F.flyWord(ctx, cam, t, { text: 'WATCHING', lon: 58.5, lat: 27.5, dy: 0.2, t0: T.watching - 0.1, t1: 99, glow: FC.glowRed, size: 0.085, rz: -4 });
   }
 
   // ---------- HUD: one-fifth drops, price chart, pipeline bars, red flash ----------
