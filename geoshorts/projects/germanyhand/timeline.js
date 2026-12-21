@@ -44,7 +44,7 @@ export async function build(api) {
     if (id.startsWith('M:')) { const m = MAPS[id.slice(2)]; SH.push({ t0: t, t1: t + m.dur, map: id.slice(2) }); t += m.dur; continue; }
     const l = LN[id], d = DLG[id].dur, gun = id === 'l10' || id === 'l20';
     const extra = gun ? 0.5 : 0; const prev = SH[SH.length - 1];
-    const sh = { t0: t, t1: t + d + extra + 0.07, id, who: l.who, text: l.text, v0: t + (id === 'l20' ? 0 : 0), d, gun };
+    const sh = { t0: t, t1: t + d + extra + 0.03, id, who: l.who, text: l.text, v0: t + (id === 'l20' ? 0 : 0), d, gun };
     if (prev && prev.who === l.who && !prev.map) sh.same = true;   // same speaker continues: no new open-zoom
     SH.push(sh); t = sh.t1;
   }

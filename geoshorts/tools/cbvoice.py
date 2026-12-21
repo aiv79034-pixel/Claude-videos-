@@ -23,16 +23,22 @@ meta = json.load(open(os.path.join(P, 'audio', 'dlg.json'))) if os.path.exists(o
 td = tempfile.mkdtemp()
 for l in L:
     if ONLY and l['id'] not in ONLY: continue
-    best = None
-    for k, temp in enumerate([0.8, 0.9, 1.0]):
+    best = None; fallback = None
+    TEMPS = [0.7, 0.8, 0.9, 1.0, 0.85][:int(sys.argv[sys.argv.index('--takes') + 1]) if '--takes' in sys.argv else 3]
+    for k, temp in enumerate(TEMPS):
         raw = os.path.join(td, f"{l['id']}_{k}r.wav"); tmp = os.path.join(td, f"{l['id']}_{k}.wav")
         open(raw, 'wb').write(tts(l['say'], l['fish'], temp))
         # trim silence at both ends, mono 44.1k
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', 'highpass=f=60,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ac', '1', '-ar', '44100', tmp])
         var, m, heard = score(tmp, l['text'])
-        print(f"{l['id']:4s} take{k} var {var:.3f} match {m:.2f} \"{heard.strip()}\"", flush=True)
-        if m >= 0.6 and (best is None or var > best[0]): best = (var, tmp, m)
-    if best is None: best = (0, tmp, 0)
+        # natural flow: penalise long internal pauses (the user disliked stop-start delivery)
+        sil = subprocess.run(['ffmpeg', '-i', tmp, '-af', 'silencedetect=noise=-38dB:d=0.1', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        gaps = [float(x) for x in re.findall(r'silence_duration: ([0-9.]+)', sil)]
+        flow = var - 0.6 * (max(gaps) if gaps else 0)
+        print(f"{l['id']:4s} take{k} var {var:.3f} maxgap {max(gaps) if gaps else 0:.2f} match {m:.2f} \"{heard.strip()}\"", flush=True)
+        if m >= 0.6 and (best is None or (m >= 0.85) > (best[2] >= 0.85) or ((m >= 0.85) == (best[2] >= 0.85) and flow > best[0])): best = (flow, tmp, m)
+        if fallback is None or m > fallback[2]: fallback = (flow, tmp, m)
+    if best is None: best = fallback
     dst = os.path.join(A, l['id'] + '.wav'); shutil.copy(best[1], dst)
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst]))
     meta[l['id']] = {'dur': round(dur, 3), 'match': round(best[2], 2), 'pitchvar': round(best[0], 3)}

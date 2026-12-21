@@ -32,3 +32,11 @@ description: Make a vertical countryball dialogue Short (flat colour Europe/worl
 3. Timeline: copy projects/wakegermany/timeline.js (AT = line start times, phases, cam keys, colour(), cast()).
 4. Stills 540x960 -> look -> send stills + audio preview (voice_raw.wav + music_bed.wav via tools/mix.py, music-db ~-27,
    music -7 dB under dialogue, full in the music-only ending) -> on OK render 1080x1920 (+ small copy <20 MB).
+
+## Voice flow (user feedback 2026-12-21: no stop-start delivery)
+- Write each line to be said in ONE breath: commas instead of full stops/"!" between clauses, contractions ("won't", "you're").
+- Do NOT put Fish emotion tags in `say` for these voices (German/Polish/French voices read "(panicked)" etc. aloud); plain text only.
+- `tools/cbvoice.py projects/<p> --takes 5` picks the take Whisper understands (>=0.85) with the best expressiveness minus the longest pause.
+- Then `python3 tools/tightvoice.py projects/<p>`: every internal pause >90 ms becomes 50 ms, then cartoon pitch +3 st / x1.25 -> audio/dlgfx.
+- Gap between lines 0.03 s; a hard-to-say word can be respelled only in `say` (e.g. "Rusha" for Russia with the Polish voice).
+- Vivid style (reference v4 "Germany's hand"): engine/web/cball4.js + projects/germanyhand/timeline.js as the template.

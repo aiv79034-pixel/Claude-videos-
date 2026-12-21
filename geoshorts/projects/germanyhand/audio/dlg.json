@@ -10,14 +10,14 @@
   "pitchvar": 0.023
  },
  "l02": {
-  "dur": 2.088,
+  "dur": 2.057,
   "match": 1.0,
-  "pitchvar": 0.193
+  "pitchvar": 0.012
  },
  "l03": {
-  "dur": 1.042,
+  "dur": 1.395,
   "match": 1.0,
-  "pitchvar": 0
+  "pitchvar": 0.149
  },
  "l04": {
   "dur": 0.897,
@@ -30,9 +30,9 @@
   "pitchvar": 0.315
  },
  "l06": {
-  "dur": 0.939,
-  "match": 0,
-  "pitchvar": 0
+  "dur": 0.698,
+  "match": 0.5,
+  "pitchvar": -0.053
  },
  "l07": {
   "dur": 0.646,
@@ -40,9 +40,9 @@
   "pitchvar": 0.39
  },
  "l08": {
-  "dur": 2.87,
+  "dur": 1.676,
   "match": 1.0,
-  "pitchvar": 0.472
+  "pitchvar": 0.243
  },
  "l09": {
   "dur": 0.362,
@@ -60,39 +60,39 @@
   "pitchvar": 0.18
  },
  "l12": {
-  "dur": 2.096,
-  "match": 0.73,
-  "pitchvar": 0.274
+  "dur": 1.345,
+  "match": 1.0,
+  "pitchvar": 0.105
  },
  "l13": {
-  "dur": 1.964,
-  "match": 0.86,
-  "pitchvar": 0
+  "dur": 1.425,
+  "match": 1.0,
+  "pitchvar": 0.124
  },
  "l14": {
-  "dur": 2.21,
+  "dur": 2.129,
   "match": 1.0,
-  "pitchvar": 0.323
+  "pitchvar": 0.239
  },
  "l15": {
-  "dur": 2.707,
-  "match": 0.8,
-  "pitchvar": 0.19
+  "dur": 2.093,
+  "match": 0.89,
+  "pitchvar": 0.16
  },
  "l16": {
-  "dur": 0.774,
+  "dur": 0.443,
   "match": 1.0,
-  "pitchvar": 0.233
+  "pitchvar": 0.087
  },
  "l17": {
-  "dur": 1.992,
+  "dur": 1.695,
   "match": 1.0,
-  "pitchvar": 0.287
+  "pitchvar": 0.142
  },
  "l18": {
-  "dur": 1.904,
+  "dur": 1.647,
   "match": 1.0,
-  "pitchvar": 0.355
+  "pitchvar": 0.243
  },
  "l19": {
   "dur": 1.56,
@@ -115,14 +115,14 @@
   "pitchvar": 0.311
  },
  "l23": {
-  "dur": 2.006,
-  "match": 0.77,
-  "pitchvar": 0.231
+  "dur": 2.004,
+  "match": 1.0,
+  "pitchvar": 0.083
  },
  "l24": {
-  "dur": 1.286,
+  "dur": 1.304,
   "match": 1.0,
-  "pitchvar": 0.398
+  "pitchvar": 0.343
  },
  "l25": {
   "dur": 1.232,
@@ -130,18 +130,18 @@
   "pitchvar": 0.152
  },
  "l26": {
-  "dur": 1.377,
-  "match": 0.8,
-  "pitchvar": 0.142
+  "dur": 0.525,
+  "match": 1.0,
+  "pitchvar": 0.139
  },
  "l27": {
-  "dur": 1.701,
+  "dur": 1.118,
   "match": 1.0,
-  "pitchvar": 0.076
+  "pitchvar": 0.066
  },
  "l28": {
-  "dur": 2.527,
-  "match": 0.86,
-  "pitchvar": 0.342
+  "dur": 1.464,
+  "match": 0.91,
+  "pitchvar": 0.094
  }
 }
