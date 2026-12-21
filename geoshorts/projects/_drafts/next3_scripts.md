@@ -1,13 +1,13 @@
 # Next video scripts (drafts, 2026-12-21): pick one
 
-Style: hook question, then "You see," right after the main point (never "Look"), about 170 words, about 55–60 s in our narrator's voice.
+Style: the refs' voice (hook question, "Look,", "You see,"), about 170 words, about 55–60 s in our narrator's voice.
 **Bold** = fly-in word or number on screen.
 
 ---
 
 ## 4. Why the US wants to buy Greenland (~172 words)
 Why does the United States keep trying to buy **Greenland**?
-You see, on most maps it looks as big as **Africa**.
+Look, on most maps it looks as big as **Africa**.
 But it's actually **fourteen times smaller**.
 Still, it's the **largest island** on Earth, with only about **56,000 people**.
 And here's the thing: it belongs to **Denmark**,
@@ -17,11 +17,11 @@ Denmark said no.
 In **2019**, Trump tried again. And in **2025**, again.
 The answer? **"Not for sale."**
 So why does America want it so badly?
-First, the US already has a **space base** up here,
+You see, the US already has a **space base** up here,
 watching for missiles coming over the **North Pole**.
-Second, under the ice lie some of the world's biggest deposits of **rare earth metals**,
+Under the ice lie some of the world's biggest deposits of **rare earth metals**,
 the stuff inside every phone and electric car.
-And third, as the ice melts, **new shipping routes** are opening across the Arctic.
+And as the ice melts, **new shipping routes** are opening across the Arctic.
 So Greenland isn't just a big piece of ice.
 It might be the most **valuable island** on the planet.
 
@@ -40,7 +40,7 @@ It might be the most **valuable island** on the planet.
 
 ## 7. The strait that can crash the world economy (~170 words)
 What if I told you a strip of sea just **33 kilometres** wide could crash the world economy?
-You see, this is the **Strait of Hormuz**.
+Look, this is the **Strait of Hormuz**.
 On one side, **Iran**. On the other, **Oman**.
 And every single day, about **20 million barrels** of oil pass through here.
 That's roughly **one fifth** of all the oil the world uses.
@@ -66,10 +66,10 @@ and everyone is watching it.
 
 ## 8. Why planes avoid flying over Tibet (~168 words)
 Why do so many planes avoid flying over **Tibet**?
-You see, this is the **Tibetan Plateau**, the **Roof of the World**.
+Look, this is the **Tibetan Plateau**, the **Roof of the World**.
 Its average height is over **4,500 metres**, higher than most mountains in Europe.
 And that's a problem.
-If a plane suddenly loses **cabin pressure**,
+You see, if a plane suddenly loses **cabin pressure**,
 the oxygen masks only last about **15 minutes**.
 In that time, pilots must dive down to around **3,000 metres**, where people can breathe.
 But over Tibet, the ground itself is **higher than that**.
