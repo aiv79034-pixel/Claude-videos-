@@ -96,7 +96,7 @@ export class FlagChar {
     this.drawFace(ctx, E, ename, fw, fh, fy, t, te);
     ctx.restore();
     // speech label
-    for (const L of this.label) if (t >= L.t0 && t <= L.t1) drawSpeech(ctx, L.text, x, y + by - fh / 2 - fh * 0.15, fh, t - L.t0, L.t1 - t, W);
+    for (const L of this.label) if (t >= L.t0 && t <= L.t1) drawSpeech(ctx, L.text, x, y + by - fh / 2 - fh * 0.15, fh, t - L.t0, L.t1 - t, W, L.color);
   }
   drawArms(ctx, pose, fw, fh, lw, t, te) {
     ctx.save(); ctx.strokeStyle = '#111'; ctx.lineWidth = lw * 0.75; ctx.lineCap = 'round';
@@ -179,7 +179,20 @@ export class FlagChar {
 
 // ============================ SPEECH LABEL (character line) ============================
 // Reference: small bold white sans text with dark outline, a thin vertical tick down to the speaker.
-export function drawSpeech(ctx, text, x, y, fh, age, left, W) {   // x may be shifted to keep the label on screen
+// speech-label look: 'pill' (default, Lexend on a dark pill) or 'flow' (user rule 2026-12-22: Roboto Black in a
+// highlighter colour, soft shadow, never a box behind text). Set from a timeline: SPEECH.style = 'flow'.
+export const SPEECH = { style: 'pill', colors: ['#ffe83d', '#3ff0ff', '#ff5fd2', '#9dff4a', '#ffa630'] };
+function drawSpeechFlow(ctx, text, x, y, fh, age, left, W, color) {
+  const a = clamp(age / 0.1) * clamp(left / 0.1), n = Math.max(1, Math.ceil(clamp(age / 0.35) * text.length));
+  const fs = W * 0.045, pop = 1 + 0.25 * Math.max(0, 1 - age / 0.18);
+  ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${fs}px Roboto`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const tw = ctx.measureText(text).width, ty = y - fh * 0.45, x0 = x; x = Math.min(Math.max(x, tw / 2 + W * 0.04), W * 0.96 - tw / 2);
+  ctx.translate(x, ty); ctx.scale(pop, pop); const s = text.slice(0, n);
+  ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = fs * 0.3; ctx.lineWidth = fs * 0.14; ctx.strokeStyle = 'rgba(10,12,20,0.75)'; ctx.strokeText(s, 0, 0);
+  ctx.shadowColor = color; ctx.shadowBlur = fs * 0.35; ctx.fillStyle = color; ctx.fillText(s, 0, 0); ctx.restore();
+}
+export function drawSpeech(ctx, text, x, y, fh, age, left, W, color) {   // x may be shifted to keep the label on screen
+  if (SPEECH.style === 'flow') return drawSpeechFlow(ctx, text, x, y, fh, age, left, W, color || SPEECH.colors[0]);
   const a = clamp(age / 0.1) * clamp(left / 0.1);
   const n = Math.max(1, Math.ceil(clamp(age / 0.35) * text.length));     // typed in over 0.35 s
   const fs = W * 0.030;

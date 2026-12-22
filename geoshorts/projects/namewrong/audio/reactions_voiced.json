@@ -1,0 +1,136 @@
+[
+ {
+  "after_line": 1,
+  "country": "Scotland",
+  "text": "We're NOT England!",
+  "fish": "602d0b3ea71248f7b982b3b81c28e77b",
+  "mood": "angry",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 1.44,
+  "engine": "fish"
+ },
+ {
+  "after_line": 1,
+  "country": "England",
+  "text": "You are now.",
+  "fish": "beb44e5fac1e4b33a15dfcdcc2a9421d",
+  "mood": "smug",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.67,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Belgium",
+  "text": "Get off!",
+  "fish": "bf75c2e80b0e441485eeec20330a75fa",
+  "mood": "angry",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 0.7,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Netherlands",
+  "text": "Say it right first.",
+  "fish": "7afb6bd8e930445db9bbab33eabefceb",
+  "mood": "smug",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 1.24,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "China",
+  "text": "Actually, I'm Zhongguo.",
+  "fish": "654f19c7820c4c26a0ac74c0fbfeb70e",
+  "fish_say": "Actually, I'm Jong-gwo.",
+  "mood": "confused",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 1.65,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Japan",
+  "text": "Too late.",
+  "fish": "fd6df5d0e54b4b3dbf018647c85a231a",
+  "mood": "smug",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.81,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "France",
+  "text": "Allemagne!",
+  "fish": "29509e20f1a14a8698ffb42134fc944d",
+  "fish_say": "Al-mahn-yuh!",
+  "mood": "shocked",
+  "index": 6,
+  "file": "audio/reactions/r_06.wav",
+  "dur": 0.86,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "Germany",
+  "text": "Wrong again.",
+  "fish": "88b18e0d81474a0ca08e2ea6f9df5ff4",
+  "mood": "smug",
+  "index": 7,
+  "file": "audio/reactions/r_07.wav",
+  "dur": 0.71,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "Austria",
+  "text": "No kangaroos here!",
+  "fish": "90042f762dbf49baa2e7776d011eee6b",
+  "mood": "angry",
+  "index": 8,
+  "file": "audio/reactions/r_08.wav",
+  "dur": 1.21,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "Australia",
+  "text": "Now there are.",
+  "fish": "4c26db2c00a346f687aa8ed984c418b5",
+  "mood": "happy",
+  "index": 9,
+  "file": "audio/reactions/r_09.wav",
+  "dur": 0.93,
+  "engine": "fish"
+ },
+ {
+  "after_line": 8,
+  "country": "Brazil",
+  "text": "We're America too!",
+  "fish": "c59fb5d2c57042b788e32144c244e123",
+  "mood": "angry",
+  "index": 10,
+  "file": "audio/reactions/r_10.wav",
+  "dur": 1.53,
+  "engine": "fish"
+ },
+ {
+  "after_line": 8,
+  "country": "USA",
+  "text": "Not anymore.",
+  "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+  "mood": "celebrating",
+  "index": 11,
+  "file": "audio/reactions/r_11.wav",
+  "dur": 0.76,
+  "engine": "fish"
+ }
+]

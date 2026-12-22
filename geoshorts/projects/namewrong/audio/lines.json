@@ -1,0 +1,102 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth grew every time someone got its name wrong.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 4.118
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "England goes first. The whole world calls the UK \"England\", so England swallows Scotland, Wales and Northern Ireland.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.458,
+  "t1": 11.03
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Across the water, everyone calls the Netherlands \"Holland\", so it puffs up and sits right on Belgium.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 13.827,
+  "t1": 18.554
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Over in Asia, Japan calls itself Nippon. So every tourist who says \"Japan\" makes it grow, right into China.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.182,
+  "t1": 27.266
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Back in Europe, Germany has a different name in every language: Deutschland, Allemagne, Alemania.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 30.41,
+  "t1": 35.456
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Everyone is wrong, so it grows in every direction at once.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 35.796,
+  "t1": 38.717
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Down under, every time someone mixes up Austria and Australia, Australia grows, all the way to Vienna.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 40.976,
+  "t1": 46.456
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "But the big winner is the USA. Every time someone says \"America\" and only means the US,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 49.281,
+  "t1": 53.827
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "it grows, from Canada all the way down to Brazil.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 53.967,
+  "t1": 56.659
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "So now, when anyone says \"America\", they are finally right.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 59.634,
+  "t1": 62.904
+ }
+]

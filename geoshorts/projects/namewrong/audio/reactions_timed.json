@@ -1,0 +1,110 @@
+[
+ {
+  "index": 0,
+  "country": "Scotland",
+  "text": "We're NOT England!",
+  "mood": "angry",
+  "after_line": 1,
+  "t0": 11.25,
+  "t1": 12.691
+ },
+ {
+  "index": 1,
+  "country": "England",
+  "text": "You are now.",
+  "mood": "smug",
+  "after_line": 1,
+  "t0": 12.811,
+  "t1": 13.477
+ },
+ {
+  "index": 2,
+  "country": "Belgium",
+  "text": "Get off!",
+  "mood": "angry",
+  "after_line": 2,
+  "t0": 18.774,
+  "t1": 19.474
+ },
+ {
+  "index": 3,
+  "country": "Netherlands",
+  "text": "Say it right first.",
+  "mood": "smug",
+  "after_line": 2,
+  "t0": 19.594,
+  "t1": 20.832
+ },
+ {
+  "index": 4,
+  "country": "China",
+  "text": "Actually, I'm Zhongguo.",
+  "mood": "confused",
+  "after_line": 3,
+  "t0": 27.486,
+  "t1": 29.134
+ },
+ {
+  "index": 5,
+  "country": "Japan",
+  "text": "Too late.",
+  "mood": "smug",
+  "after_line": 3,
+  "t0": 29.254,
+  "t1": 30.06
+ },
+ {
+  "index": 6,
+  "country": "France",
+  "text": "Allemagne!",
+  "mood": "shocked",
+  "after_line": 5,
+  "t0": 38.937,
+  "t1": 39.793
+ },
+ {
+  "index": 7,
+  "country": "Germany",
+  "text": "Wrong again.",
+  "mood": "smug",
+  "after_line": 5,
+  "t0": 39.913,
+  "t1": 40.626
+ },
+ {
+  "index": 8,
+  "country": "Austria",
+  "text": "No kangaroos here!",
+  "mood": "angry",
+  "after_line": 6,
+  "t0": 46.676,
+  "t1": 47.884
+ },
+ {
+  "index": 9,
+  "country": "Australia",
+  "text": "Now there are.",
+  "mood": "happy",
+  "after_line": 6,
+  "t0": 48.004,
+  "t1": 48.931
+ },
+ {
+  "index": 10,
+  "country": "Brazil",
+  "text": "We're America too!",
+  "mood": "angry",
+  "after_line": 8,
+  "t0": 56.879,
+  "t1": 58.404
+ },
+ {
+  "index": 11,
+  "country": "USA",
+  "text": "Not anymore.",
+  "mood": "celebrating",
+  "after_line": 8,
+  "t0": 58.524,
+  "t1": 59.284
+ }
+]
