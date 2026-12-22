@@ -1,0 +1,13 @@
+{
+ "ENG": {"geonunit": ["England"], "tol": 0.02, "minArea": 0.05},
+ "SCO": {"geonunit": ["Scotland"], "tol": 0.02, "minArea": 0.05},
+ "WLS": {"geonunit": ["Wales"], "tol": 0.01, "minArea": 0.05},
+ "NIR": {"geonunit": ["Northern Ireland"], "tol": 0.01, "minArea": 0.05},
+ "NLD": {"country": "NLD", "tol": 0.01, "minArea": 0.02, "clip": [3, 50.5, 7.5, 54]},
+ "BEL": {"country": "BEL", "tol": 0.01, "minArea": 0.02},
+ "JPN": {"country": "JPN", "tol": 0.03, "minArea": 0.3},
+ "DEU": {"country": "DEU", "tol": 0.02, "minArea": 0.05},
+ "AUS": {"country": "AUS", "tol": 0.06, "minArea": 1.0},
+ "AUT": {"country": "AUT", "tol": 0.01},
+ "USA": {"country": "USA", "tol": 0.06, "minArea": 1.0, "clip": [-126, 24, -66, 50]}
+}

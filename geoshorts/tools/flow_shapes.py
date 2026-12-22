@@ -12,6 +12,7 @@ ST, CO, LK = load('ne_10m_admin_1_states_provinces.geojson'), load('ne_10m_admin
 out = {}
 for key, s in spec.items():
     if 'states' in s: geoms = [shape(f['geometry']) for f in ST if f['properties']['iso_3166_2'] in s['states']]
+    elif 'geonunit' in s: geoms = [shape(f['geometry']) for f in ST if f['properties'].get('adm0_a3') == s.get('adm0', 'GBR') and f['properties'].get('geonunit') in s['geonunit']]
     elif 'country' in s: geoms = [shape(f['geometry']) for f in CO if f['properties']['ADM0_A3'] == s['country']]
     else: geoms = [shape(f['geometry']) for f in LK if f['properties'].get('name') in s['lakes']]
     g = unary_union(geoms).buffer(0)

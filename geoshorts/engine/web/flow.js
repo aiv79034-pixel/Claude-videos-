@@ -223,7 +223,7 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
   function tint(ctx, cam, t, o) {
     const t1 = o.t1 ?? 1e9; if (t < o.t0 || t > t1 + 0.4) return;
     const a = (o.alpha ?? 0.62) * life(t, o.t0, t1, o.fi || 0.35, 0.4); if (a <= 0) return;
-    const rings = ringsOf(o.key);
+    const rings = o.rings || ringsOf(o.key);
     ctx.save(); if (!tracePath(ctx, cam, rings)) { ctx.restore(); return; }
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const r of rings) for (const [lo, la] of r) { const p = P(cam, lo, la); if (!p[2]) continue; x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
@@ -517,6 +517,36 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     } };
   }
 
+  // ---------- liftShape: a country picked up off the map (flag-textured), moved / inflated / squashed, put down ----------
+  // o: {rings | key, img, center [lon,lat] (pivot, usually the centroid), t0, t1,
+  //     keys: [{t, at:[lon,lat], sx, sy, lift (0..1), rot (deg)}]  interpolated with ease-in-out, extra keys = bounces}
+  function liftShape(ctx, cam, t, o) {
+    const t1 = o.t1 ?? 1e9; if (t < o.t0 || t > t1 + 0.3) return;
+    const img = typeof o.img === 'string' ? images[o.img] : o.img, rings = o.rings || ringsOf(o.key), K = o.keys;
+    let i = 0; while (i < K.length - 1 && K[i + 1].t <= t) i++;
+    const a = K[i], b = K[Math.min(i + 1, K.length - 1)], k = b === a ? 0 : (b.ease === 'out' ? eOut3 : b.ease === 'back' ? (x) => back(x, 1.6) : eIO)(clamp((t - a.t) / Math.max(b.t - a.t, 1e-6)));
+    const L = (p, q) => lerp(p ?? 1, q ?? p ?? 1, k);
+    const at = [lerp(a.at[0], b.at[0], k), lerp(a.at[1], b.at[1], k)], sx = L(a.sx, b.sx), sy = L(a.sy, b.sy), lift = lerp(a.lift || 0, b.lift ?? a.lift ?? 0, k), rot = lerp(a.rot || 0, b.rot ?? a.rot ?? 0, k) * Math.PI / 180;
+    const c = o.center, cc = Math.cos(c[1] * Math.PI / 180), cr = Math.cos(rot), sr = Math.sin(rot);
+    const fade = clamp((t - o.t0) / 0.2) * (1 - clamp((t - t1) / 0.3));
+    const pts = rings.map((r) => r.map(([lo, la]) => {
+      let ex = (lo - c[0]) * cc * sx, ny = (la - c[1]) * sy; const ex2 = ex * cr - ny * sr, ny2 = ex * sr + ny * cr;
+      const nl = at[1] + ny2, p = P(cam, at[0] + ex2 / Math.cos(nl * Math.PI / 180), nl); return p;
+    }));
+    { let n = 0, bad = 0; for (const r of pts) for (const p of r) { n++; if (!p[2]) bad++; } if (bad > n * 0.35) return; }   // tolerate a few points past the globe's limb
+    const up = lift * 0.03 * H;
+    const path = (dx, dy) => { ctx.beginPath(); for (const r of pts) { r.forEach((p, j) => (j ? ctx.lineTo(p[0] + dx, p[1] + dy) : ctx.moveTo(p[0] + dx, p[1] + dy))); ctx.closePath(); } };
+    ctx.save(); ctx.globalAlpha = fade;
+    if (lift > 0.01) { ctx.save(); ctx.filter = `blur(${Math.round(6 * u + lift * 14 * u)}px)`; ctx.fillStyle = `rgba(0,0,0,${0.25 + 0.3 * lift})`; path(up * 0.5, up * 0.35); ctx.fill('evenodd'); ctx.restore(); }
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const r of pts) for (const p of r) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+    ctx.save(); path(0, -up); ctx.clip('evenodd');
+    if (img) ctx.drawImage(img, x0, y0 - up, Math.max(1, x1 - x0), Math.max(1, y1 - y0)); else { ctx.fillStyle = o.color || '#f2c21b'; ctx.fillRect(x0, y0 - up, x1 - x0, y1 - y0); }
+    const g = ctx.createLinearGradient(0, y0 - up, 0, y1 - up); g.addColorStop(0, 'rgba(255,255,255,0.22)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.18)');
+    ctx.fillStyle = g; ctx.fillRect(x0, y0 - up, x1 - x0, y1 - y0); ctx.restore();
+    path(0, -up); ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 3.2 * u; ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 6 * u; ctx.stroke();
+    ctx.restore();
+  }
+
   // ---------- captions ----------
   function captions(chunks, o = {}) {
     const y = (o.y ?? 0.81) * H, fs = Math.round((o.size ?? 0.0215) * H);
@@ -530,5 +560,5 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
   }
 
   return { W, H, u, clamp, lerp, eOut2, eOut3, eIO, back, life, plane, ppk, tracePath, textSprite, card3d,
-    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, ships, lane, shake, pathLen, pathAt, offsetPath, line, pin, mapLabel, prop, captions, gcPts };
+    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, ships, lane, shake, pathLen, pathAt, offsetPath, liftShape, line, pin, mapLabel, prop, captions, gcPts };
 }
