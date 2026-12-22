@@ -22,12 +22,35 @@ nar, sr = sf.read(os.path.join(A, 'narration_only.wav'), dtype='float32')
 lines = json.load(open(os.path.join(A, 'lines_narr.json')))
 reacts = json.load(open(os.path.join(A, 'reactions_voiced.json')))
 out, t, new_lines, timed = [], 0.0, [], []
+# Whisper word ends are often early: cut only in real silence (user: the narrator was clipped before each quip).
+hop = int(0.01 * sr); env = np.sqrt(np.convolve(nar ** 2, np.ones(hop) / hop, 'same')); quiet = env.max() * 10 ** (-38 / 20)
+def silence_after(s, limit):   # first point >= s where 60 ms are below the noise floor
+    k = s
+    while k < limit:
+        if env[k:k + int(0.06 * sr)].max(initial=0) < quiet: return k + int(0.03 * sr)
+        k += hop
+    return limit
+def silence_before(s, limit):   # last point <= s with 60 ms of silence before it
+    k = s
+    while k > limit:
+        if env[max(0, k - int(0.06 * sr)):k].max(initial=0) < quiet: return k - int(0.02 * sr)
+        k -= hop
+    return limit
+def fade(x, n_in, n_out):
+    x = x.copy()
+    if n_in: x[:n_in] *= np.linspace(0, 1, n_in)
+    if n_out: x[-n_out:] *= np.linspace(1, 0, n_out)
+    return x
+cut_prev = False
 for i, ln in enumerate(lines):
     a = int(ln['t0'] * sr) if i else 0
+    if i and cut_prev: a = max(0, silence_before(a, max(int(lines[i - 1]['t1'] * sr), a - int(0.4 * sr))))
     b = int(lines[i + 1]['t0'] * sr) if i + 1 < len(lines) else len(nar)
-    seg_speech_end = int(ln['t1'] * sr)
     rs = [r for r in reacts if r['after_line'] == i]
-    seg = nar[a:b] if not rs else nar[a:seg_speech_end]
+    seg_speech_end = silence_after(int(ln['t1'] * sr), min(b, int(ln['t1'] * sr) + int(0.7 * sr))) if rs else int(ln['t1'] * sr)
+    seg = nar[a:b] if not rs else fade(nar[a:seg_speech_end], int(0.01 * sr) if cut_prev else 0, int(0.03 * sr))
+    if not rs and cut_prev: seg = fade(seg, int(0.01 * sr), 0)
+    cut_prev = bool(rs)
     nl = dict(ln); nl['t0'] = round(t + (ln['t0'] * sr - a) / sr, 3); nl['t1'] = round(t + (seg_speech_end - a) / sr, 3)
     new_lines.append(nl); out.append(seg); t += len(seg) / sr
     if rs:
