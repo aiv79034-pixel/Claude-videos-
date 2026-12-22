@@ -1,17 +1,93 @@
 {
- "_doc": "Flag-character quips: written above the characters and voiced with Fish library voices (generic, no real people). Plain text only (no Fish tags).",
+ "_doc": "Flag-character quips: written above the characters and voiced with generic Fish library voices (no real people). Plain text only. tools/quipvoice.py picks the best of 4 takes.",
  "reactions": [
-  {"after_line": 1, "country": "Scotland", "text": "We're NOT England!", "fish": "602d0b3ea71248f7b982b3b81c28e77b", "mood": "angry"},
-  {"after_line": 1, "country": "England", "text": "You are now.", "fish": "beb44e5fac1e4b33a15dfcdcc2a9421d", "mood": "smug"},
-  {"after_line": 2, "country": "Belgium", "text": "Get off!", "fish": "bf75c2e80b0e441485eeec20330a75fa", "mood": "angry"},
-  {"after_line": 2, "country": "Netherlands", "text": "Say it right first.", "fish": "7afb6bd8e930445db9bbab33eabefceb", "mood": "smug"},
-  {"after_line": 3, "country": "China", "text": "Actually, I'm Zhongguo.", "fish": "654f19c7820c4c26a0ac74c0fbfeb70e", "fish_say": "Actually, I'm Jong-gwo.", "mood": "confused"},
-  {"after_line": 3, "country": "Japan", "text": "Too late.", "fish": "fd6df5d0e54b4b3dbf018647c85a231a", "mood": "smug"},
-  {"after_line": 5, "country": "France", "text": "Allemagne!", "fish": "29509e20f1a14a8698ffb42134fc944d", "fish_say": "Al-mahn-yuh!", "mood": "shocked"},
-  {"after_line": 5, "country": "Germany", "text": "Wrong again.", "fish": "88b18e0d81474a0ca08e2ea6f9df5ff4", "mood": "smug"},
-  {"after_line": 6, "country": "Austria", "text": "No kangaroos here!", "fish": "90042f762dbf49baa2e7776d011eee6b", "mood": "angry"},
-  {"after_line": 6, "country": "Australia", "text": "Now there are.", "fish": "4c26db2c00a346f687aa8ed984c418b5", "mood": "happy"},
-  {"after_line": 8, "country": "Brazil", "text": "We're America too!", "fish": "c59fb5d2c57042b788e32144c244e123", "mood": "angry"},
-  {"after_line": 8, "country": "USA", "text": "Not anymore.", "fish": "802e3bc2b27e49c2995d23ef70e6ac89", "mood": "celebrating"}
+  {
+   "after_line": 1,
+   "country": "Scotland",
+   "text": "We're NOT England!",
+   "fish": "99d04b0bd5d7420cba8ba4c61f7dfa76",
+   "mood": "angry"
+  },
+  {
+   "after_line": 1,
+   "country": "England",
+   "text": "You are now.",
+   "fish": "8d21b053e2804e2a890e1cf62f267b6f",
+   "mood": "smug"
+  },
+  {
+   "after_line": 2,
+   "country": "Belgium",
+   "text": "Get off!",
+   "fish": "e9b134e4c0b547a3894793be502314f1",
+   "mood": "angry"
+  },
+  {
+   "after_line": 2,
+   "country": "Netherlands",
+   "text": "Say it right first.",
+   "fish": "711cf3ed00ab441a8f54a45058047b7a",
+   "mood": "smug"
+  },
+  {
+   "after_line": 3,
+   "country": "China",
+   "text": "Actually, I'm Zhongguo.",
+   "fish": "9a9cf47702da476aa4629e2506d4a857",
+   "fish_say": "Actually, I'm Jong-gwo.",
+   "mood": "confused",
+   "check": "Actually, I'm"
+  },
+  {
+   "after_line": 3,
+   "country": "Japan",
+   "text": "Too late.",
+   "fish": "15742afadec44b82bf52f7bb62b83f83",
+   "mood": "smug"
+  },
+  {
+   "after_line": 5,
+   "country": "France",
+   "text": "Allemagne!",
+   "fish": "933563129e564b19a115bedd57b7406a",
+   "fish_say": "Allemagne!",
+   "mood": "shocked",
+   "foreign": true
+  },
+  {
+   "after_line": 5,
+   "country": "Germany",
+   "text": "Wrong again.",
+   "fish": "9259a7392c454a1eb6436141abb5a558",
+   "mood": "smug"
+  },
+  {
+   "after_line": 6,
+   "country": "Austria",
+   "text": "No kangaroos here!",
+   "fish": "f48d143a59a946ab87c0130fd081f349",
+   "mood": "angry"
+  },
+  {
+   "after_line": 6,
+   "country": "Australia",
+   "text": "Now there are.",
+   "fish": "906b8b47c30d4ba2a7f1287773e8a3ed",
+   "mood": "happy"
+  },
+  {
+   "after_line": 8,
+   "country": "Brazil",
+   "text": "We're America too!",
+   "fish": "59e9dc1cb20c452584788a2690c80970",
+   "mood": "angry"
+  },
+  {
+   "after_line": 8,
+   "country": "USA",
+   "text": "Not anymore.",
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "mood": "celebrating"
+  }
  ]
 }
