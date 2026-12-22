@@ -8,10 +8,12 @@ The user's rules:
 
 ---
 
-## #10 What if every country grew every time someone got its name wrong? (~130 words)
+## #10 What if every country grew every time someone got its name wrong? (~145 words)
 Imagine that every country on Earth grew every time someone got its name wrong.
 England goes first. The whole world calls the UK "England", so England swallows Scotland, Wales and Northern Ireland.
   [Scotland: "We're NOT England!"] [England: "You are now."]
+Across the water, everyone calls the Netherlands "Holland", so it puffs up and sits right on Belgium.
+  [Belgium: "Get off!"] [Netherlands: "Say it right first."]
 Over in Asia, Japan calls itself Nippon. So every tourist who says "Japan" makes it grow, right into China.
   [China: "Actually, I'm Zhongguo."] [Japan: "Too late."]
 Back in Europe, Germany has a different name in every language: Deutschland, Allemagne, Alemania.
