@@ -9,7 +9,7 @@ import sys, os, re, json, subprocess, difflib, urllib.request, msgpack, numpy as
 P = sys.argv[1]; TAKES = int(sys.argv[sys.argv.index('--takes') + 1]) if '--takes' in sys.argv else 3
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = os.path.join(P, 'audio'); os.makedirs(A, exist_ok=True)
 cfg = json.load(open(os.path.join(P, 'voice.json')))
-KEY = open('/root/.secrets/fish_key').read().strip()
+KEY = (os.environ.get('FISH_API_KEY') or open(os.path.expanduser('~/.secrets/fish_key')).read()).strip()
 REF = (os.path.join(ROOT, 'assets', 'voice', 'fish_ref.wav'), open(os.path.join(ROOT, 'assets', 'voice', 'fish_ref.txt')).read().strip())
 lines = [l.split(':', 1)[1].strip() for l in open(os.path.join(P, 'script.txt')) if l.strip()]
 def say(s):

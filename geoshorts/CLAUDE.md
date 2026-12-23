@@ -1,5 +1,8 @@
 # GeoShorts — permanent production system for "Imagine that every country…" geography Shorts
 
+> **Newer rules (Dec 2026) are in `../.claude/skills/geoflow-shorts/SKILL.md` and win over this file** (fonts, voice tools,
+> music, text without boxes). This file stays the reference for the engine and bake.
+
 When the user gives a new topic, script or voice-over: produce with THIS system automatically, in the style of
 the 7 reference Shorts (REFERENCE_ANALYSIS.md). Do not ask the user to re-explain the style. Do not simplify the
 visuals. Do not change the artistic direction without approval.

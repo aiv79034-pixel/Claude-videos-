@@ -6,7 +6,7 @@ assets/voice/fish_ref.wav (+ fish_ref.txt), characters = Fish library voices (re
   python3 tools/fishvoice.py projects/<p> chars [--only 2]         -> audio/reactions/r_XX.wav + reactions_voiced.json
         then python3 tools/assemble_voice.py projects/<p>
 
-API key: /root/.secrets/fish_key (never in the repo). Model header: voice.json "fish_model" (default s1).
+API key: ~/.secrets/fish_key (never in the repo). Model header: voice.json "fish_model" (default s1).
 Narrator text goes through voice.json "respell" (times/years/hard names); captions keep the script spelling.
 voice.json "fish_marks" {"<line>": "(excited) "} sets a line's Fish emotion markers; "fish_temp" (default 0.7) its variation.
 Script tags map to Fish emotion markers: [excited] -> (excited), [curious]/[question] -> (curious), [punchline] -> (confident),
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P, MODE = sys.argv[1], sys.argv[2]
 ONLY = {int(x) for x in sys.argv[sys.argv.index('--only') + 1].split(',')} if '--only' in sys.argv else None
 cfg = json.load(open(os.path.join(P, 'voice.json'))) if os.path.exists(os.path.join(P, 'voice.json')) else {}
-KEY = open('/root/.secrets/fish_key').read().strip()
+KEY = (os.environ.get('FISH_API_KEY') or open(os.path.expanduser('~/.secrets/fish_key')).read()).strip()
 MODEL = cfg.get('fish_model', 's1')
 TAGMAP = {'excited': '(excited)', 'curious': '(curious)', 'question': '(curious)', 'punchline': '(confident)',
           'shocked': '(surprised)', 'calm': '(relaxed)'}

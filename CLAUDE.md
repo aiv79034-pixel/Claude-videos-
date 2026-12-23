@@ -1,5 +1,8 @@
 # Claude-videos
 
+## CURRENT style for all new map Shorts
+Read `.claude/skills/geoflow-shorts/SKILL.md` first; it wins over everything below. New computer: `geoshorts/MAC_SETUP.md`.
+
 ## Geography Shorts ("Imagine that every country on Earth…", satellite globe + flag characters)
 Use the GeoShorts production system: **read `geoshorts/CLAUDE.md` first** and follow it automatically for any
 new geography topic, script or voice-over. Style benchmark: the 7 reference Shorts analysed in

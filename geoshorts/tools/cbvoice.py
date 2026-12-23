@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Countryball dialogue voices: 3 Fish takes per line (temps 0.8/0.9/1.0), keep the most expressive one
 (highest pitch variance) that Whisper still understands. Input projects/<p>/lines.json, output audio/dlg/<id>.wav
-+ audio/dlg.json. Key: /root/.secrets/fish_key (never in the repo)."""
++ audio/dlg.json. Key: ~/.secrets/fish_key (never in the repo)."""
 import sys, os, json, subprocess, urllib.request, msgpack, numpy as np, librosa, difflib, re, tempfile, shutil
 P = sys.argv[1]; ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
-K = open('/root/.secrets/fish_key').read().strip(); A = os.path.join(P, 'audio', 'dlg'); os.makedirs(A, exist_ok=True)
+K = (os.environ.get('FISH_API_KEY') or open(os.path.expanduser('~/.secrets/fish_key')).read()).strip(); A = os.path.join(P, 'audio', 'dlg'); os.makedirs(A, exist_ok=True)
 from faster_whisper import WhisperModel
 wh = WhisperModel('small', device='cpu', compute_type='int8')
 def tts(text, rid, temp):

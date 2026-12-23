@@ -6,7 +6,7 @@ usage: python3 tools/quipvoice.py projects/<p> [--takes 4] [--only 0,3]"""
 import sys, os, json, re, subprocess, difflib, urllib.request, msgpack, tempfile, shutil, numpy as np, librosa
 P = sys.argv[1]; TAKES = int(sys.argv[sys.argv.index('--takes') + 1]) if '--takes' in sys.argv else 4
 ONLY = {int(x) for x in sys.argv[sys.argv.index('--only') + 1].split(',')} if '--only' in sys.argv else None
-KEY = open('/root/.secrets/fish_key').read().strip(); A = os.path.join(P, 'audio', 'reactions'); os.makedirs(A, exist_ok=True)
+KEY = (os.environ.get('FISH_API_KEY') or open(os.path.expanduser('~/.secrets/fish_key')).read()).strip(); A = os.path.join(P, 'audio', 'reactions'); os.makedirs(A, exist_ok=True)
 RX = json.load(open(os.path.join(P, 'reactions.json')))['reactions']
 OUTF = os.path.join(P, 'audio', 'reactions_voiced.json')
 prev = {r['index']: r for r in json.load(open(OUTF))} if os.path.exists(OUTF) else {}
