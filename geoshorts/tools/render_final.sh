@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Full render: parallel segments -> join -> mix -> deliver/<p>_final.mp4 + deliver/<p>_small.mp4 (< 20 MB).
 # usage: bash tools/render_final.sh <project>     (bake, voice and stills must be done first)
-# env: JOBS=4  W=1080 H=1920  END=<sec, short test>  MUSIC=assets/music/mixkit_667.mp3 MUSIC_OFFSET=3 MUSIC_DB=-28
+# env: JOBS=4 (fewer on Linux when memory is short: one part needs up to 5 GB)  W=1080 H=1920  END=<sec, short test>  MUSIC=assets/music/mixkit_667.mp3 MUSIC_OFFSET=3 MUSIC_DB=-28
 set -euo pipefail
 cd "$(dirname "$0")/.."
-P=$1; JOBS=${JOBS:-4}; W=${W:-1080}; H=${H:-1920}; B=build/$P; S=$B/seg
+P=$1
+if [ -z "${JOBS:-}" ]; then
+  JOBS=4
+  [ -r /proc/meminfo ] && JOBS=$(awk '/^MemTotal/{n=int($2/5000000); print n<1?1:(n>4?4:n)}' /proc/meminfo)
+fi
+W=${W:-1080}; H=${H:-1920}; B=build/$P; S=$B/seg
 [ -f "$B/tex/manifest.json" ] || python3 -m engine.bake.bake "projects/$P/bake.json"
 mkdir -p "$S" deliver; rm -f "$S"/s*.mp4.video.mp4
 # duration comes from the timeline itself (cues.json is written when the renderer boots)

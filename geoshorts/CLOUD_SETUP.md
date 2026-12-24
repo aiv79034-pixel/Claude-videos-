@@ -3,7 +3,9 @@
 **In a cloud session:** `bash geoshorts/tools/setup_cloud.sh` (add `--voice` to make new voices). The project needs downloads from
 raw.githubusercontent.com, assets.mixkit.co, gibs.earthdata.nasa.gov, tiles.maps.eox.at, PyPI, npm and, for voices,
 download.pytorch.org and huggingface.co. If one is blocked, the environment's network access has to allow it.
-The script was written on the Mac and has not run in a cloud session yet: fix problems in it, then commit.
+Tested in a cloud session on 2026-12-24 (4 cores, 15 GB): setup, bake (about 4 min) and stills of tinyeats work with nothing blocked.
+`--voice` has not been run there yet. 1080p rendering takes about 2.5 s per frame and part. `render_final.sh` picks 3 parts at 15 GB
+(4 parts ran out of memory), so a 50 s Short should take about 25 minutes: run it in the background.
 
 **Not in git (rebuilt on demand):** `data/`, `build/`, `deliver/`, `.venv*`, `node_modules/`. Finished videos never go through git:
 send them to the user. A project can be rendered again with
