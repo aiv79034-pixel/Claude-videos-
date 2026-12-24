@@ -1,0 +1,147 @@
+{
+ "IRL": {
+  "country": "IRL",
+  "tol": 0.01,
+  "minArea": 0.01
+ },
+ "KOR": {
+  "country": "KOR",
+  "tol": 0.008,
+  "minArea": 0.01
+ },
+ "GRC": {
+  "country": "GRC",
+  "tol": 0.008,
+  "minArea": 0.006
+ },
+ "TUR": {
+  "country": "TUR",
+  "tol": 0.02,
+  "minArea": 0.02
+ },
+ "PRT": {
+  "country": "PRT",
+  "tol": 0.01,
+  "minArea": 0.05,
+  "clip": [
+   -10,
+   36,
+   -6,
+   43
+  ]
+ },
+ "FRA": {
+  "country": "FRA",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   -6,
+   41,
+   10,
+   52
+  ]
+ },
+ "JPN": {
+  "country": "JPN",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   128,
+   30,
+   146,
+   46
+  ]
+ },
+ "IND": {
+  "country": "IND",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   67,
+   6,
+   98,
+   36
+  ]
+ },
+ "AUS": {
+  "country": "AUS",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   112,
+   -44,
+   154,
+   -10
+  ]
+ },
+ "BRA": {
+  "country": "BRA",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   -75,
+   -35,
+   -34,
+   6
+  ]
+ },
+ "ZAF": {
+  "country": "ZAF",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   16,
+   -35,
+   33,
+   -22
+  ]
+ },
+ "ITA": {
+  "country": "ITA",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   6,
+   36,
+   19,
+   48
+  ]
+ },
+ "MEX": {
+  "country": "MEX",
+  "tol": 0.12,
+  "minArea": 0.6
+ },
+ "USA": {
+  "country": "USA",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   -126,
+   24,
+   -66,
+   50
+  ]
+ },
+ "EGY": {
+  "country": "EGY",
+  "tol": 0.12,
+  "minArea": 0.6
+ },
+ "GBR": {
+  "country": "GBR",
+  "tol": 0.12,
+  "minArea": 0.6,
+  "clip": [
+   -9,
+   49,
+   3,
+   61
+  ]
+ },
+ "DEU": {
+  "country": "DEU",
+  "tol": 0.12,
+  "minArea": 0.6
+ }
+}

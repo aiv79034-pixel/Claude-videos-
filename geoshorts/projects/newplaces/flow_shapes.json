@@ -1,0 +1,59 @@
+{
+ "NM": {
+  "states": [
+   "US-NM"
+  ],
+  "tol": 0.02
+ },
+ "NS": {
+  "states": [
+   "CA-NS"
+  ],
+  "tol": 0.01,
+  "minArea": 0.01
+ },
+ "SCO": {
+  "geonunit": [
+   "Scotland"
+  ],
+  "tol": 0.02,
+  "minArea": 0.05
+ },
+ "ZEE": {
+  "states": [
+   "NL-ZE"
+  ],
+  "tol": 0.003,
+  "minArea": 0.001
+ },
+ "NCL": {
+  "country": "NCL",
+  "tol": 0.01,
+  "minArea": 0.01
+ },
+ "PNG": {
+  "country": "PNG",
+  "tol": 0.02,
+  "minArea": 0.05
+ },
+ "GIN": {
+  "country": "GIN",
+  "tol": 0.02
+ },
+ "MEX": {
+  "country": "MEX",
+  "tol": 0.04,
+  "minArea": 0.3
+ },
+ "NZL": {
+  "country": "NZL",
+  "tol": 0.02,
+  "minArea": 0.05,
+  "clip": [
+   165,
+   -48,
+   180,
+   -33
+  ]
+ }
+}

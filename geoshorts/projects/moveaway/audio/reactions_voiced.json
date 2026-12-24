@@ -1,0 +1,57 @@
+[
+ {
+  "after_line": 1,
+  "country": "UK",
+  "text": "Was it the weather?",
+  "cb": "bm_george",
+  "mood": "sad",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 0.65,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 2,
+  "country": "North Korea",
+  "text": "Take me with you!",
+  "cb": "am_michael",
+  "mood": "nervous",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.71,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 3,
+  "country": "Greece",
+  "text": "Oh, come on!",
+  "cb": "em_alex",
+  "mood": "angry",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 0.49,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 4,
+  "country": "Brazil",
+  "text": "Dad?!",
+  "cb": "pm_alex",
+  "mood": "shocked",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 0.76,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 6,
+  "country": "Antarctica",
+  "text": "We're moving.",
+  "cb": "am_puck",
+  "mood": "annoyed",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 0.64,
+  "engine": "chatterbox"
+ }
+]

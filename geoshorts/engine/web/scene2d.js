@@ -141,7 +141,7 @@ export class FlagChar {
       ctx.lineWidth = lw * 1.6; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
     }
     // mouth
-    const my = ey + er * 1.55, mw = fh * 0.14;
+    const my = ey + er * 1.55, mw = fh * 0.14 * (E.mouth === 'chomp' ? this.mouthScale || 1 : 1);
     const talking = this.talk.some(([a, b]) => t >= a && t <= b);
     let m = E.mouth; if (talking) m = (Math.sin(t * 22) > 0) ? 'O' : 'smile0';
     ctx.save(); ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.strokeStyle = '#111'; ctx.fillStyle = '#111';
@@ -191,7 +191,19 @@ function drawSpeechFlow(ctx, text, x, y, fh, age, left, W, color) {
   ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = fs * 0.3; ctx.lineWidth = fs * 0.14; ctx.strokeStyle = 'rgba(10,12,20,0.75)'; ctx.strokeText(s, 0, 0);
   ctx.shadowColor = color; ctx.shadowBlur = fs * 0.35; ctx.fillStyle = color; ctx.fillText(s, 0, 0); ctx.restore();
 }
+// 'round' (user rule 2026-12-23): rounded bold white, thick black outline, appears word by word, two lines when long.
+function drawSpeechRound(ctx, text, x, y, fh, age, left, W) {
+  const words = text.split(' '), n = Math.max(1, Math.ceil(clamp(age / 0.45) * words.length)), fs = W * 0.052, half = Math.ceil(words.length / 2);
+  const rows = text.length > 16 ? [words.slice(0, half), words.slice(half)] : [words];
+  ctx.save(); ctx.globalAlpha = clamp(age / 0.08) * clamp(left / 0.1); ctx.font = `700 ${fs}px "Arial Rounded MT Bold", Lexend`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  ctx.lineWidth = fs * 0.26; ctx.strokeStyle = '#111'; ctx.fillStyle = '#fff'; const tws = rows.map((r) => ctx.measureText(r.join(' ')).width), tw = Math.max(...tws);
+  x = Math.min(Math.max(x, tw / 2 + W * 0.05), W * 0.95 - tw / 2); let k = 0;
+  rows.forEach((r, i) => { const s = r.slice(0, Math.max(0, n - k)).join(' '); k += r.length; if (!s) return;
+    const tx = x - tws[i] / 2, ty = y - fh * 0.28 - (rows.length - 1 - i) * fs * 1.08; ctx.strokeText(s, tx, ty); ctx.fillText(s, tx, ty); });
+  ctx.restore();
+}
 export function drawSpeech(ctx, text, x, y, fh, age, left, W, color) {   // x may be shifted to keep the label on screen
+  if (SPEECH.style === 'round') return drawSpeechRound(ctx, text, x, y, fh, age, left, W);
   if (SPEECH.style === 'flow') return drawSpeechFlow(ctx, text, x, y, fh, age, left, W, color || SPEECH.colors[0]);
   const a = clamp(age / 0.1) * clamp(left / 0.1);
   const n = Math.max(1, Math.ceil(clamp(age / 0.35) * text.length));     // typed in over 0.35 s

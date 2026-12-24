@@ -18,8 +18,9 @@ uniform sampler2D gTex; uniform highp usampler2D gOv;
 uniform sampler2D rTex0, rTex1, rTex2, rTex3; uniform highp usampler2D rOv0, rOv1, rOv2, rOv3;
 uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; uniform vec2 gSize;
 uniform highp sampler2D pal; uniform sampler2DArray flags;
-uniform float baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
+uniform float tintMax, baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
 uniform vec3 bgTop, bgMid, bgBot, haloCol, rimCol;
+uniform vec4 bites[16]; uniform int nBites;   // bite marks: unit vector + radius (radians)
 uniform vec4 band; uniform vec3 bandE, bandW;   // band: lon of dividing meridian, fill alpha, line alpha, line px
 const float PI = 3.14159265358979;
 
@@ -147,7 +148,7 @@ void main(){
     if (take.a > 0.) { c4.rgb = mix(c4.rgb, take.rgb, gm * step(0.0, grow.z)); c4.a = mix(c4.a, take.a, gm); }
     else c4.a *= gm;
     // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
-    vec3 tint = c4.rgb * (0.50 + 0.48 * baseL / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
+    vec3 tint = c4.rgb * (0.50 + 0.48 * min(baseL, tintMax) / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
     float a = c4.a * inside * fillMix;
     // flag fill: flag cut to the country, flowing in via the growth mask, waving like cloth.
     //   fl = (flagIndex, opacity, wave strength (1 = subtle R5, 2-3 = clearly waving), terrain show-through 0..1)
@@ -198,6 +199,31 @@ void main(){
         if (!real) line = 0.;
       }
       col = mix(col, vec3(0.97), line * bA * 0.92);
+    }
+    // land that is really gone (lifted off or bitten away): open sea instead of the old ground. hl = (amount, bite mode, refill radius km)
+    vec4 hl = P(id, 7);
+    if (hl.x > 0.) {
+      float m = hl.x, sdKm = 1e6, crust = 0.;
+      if (hl.y > 0.5) {
+        float sd = -1e9;
+        for (int i = 0; i < 16; i++) { if (i >= nBites) break; vec3 bc = bites[i].xyz; float br = bites[i].w; if (br <= 0.) continue;
+          vec3 ee = normalize(vec3(bc.z, 0., -bc.x) + vec3(1e-6)), nn = cross(bc, ee); vec3 q3 = p - bc;
+          float an = atan(dot(q3, nn), dot(q3, ee)), ds = 2. * asin(clamp(length(q3) * 0.5, 0., 1.));
+          sd = max(sd, br * (0.93 + 0.07 * abs(sin(an * 6.0 + float(i) * 1.7))) - ds); }   // scalloped edge = tooth marks
+        sdKm = sd * 6371.0; float px = sdKm / max(kmPerPx, 1e-6);
+        m *= smoothstep(-0.7, 0.7, px); crust = smoothstep(-6.5 * borderPx, -5.5 * borderPx, px) * (1. - smoothstep(-0.7, 0.7, px)) * hl.x;
+      }
+      float keep = 0.;
+      if (hl.z >= 0.) { vec3 sp = vec3(cos(radians(fx.w))*sin(radians(fx.z)), sin(radians(fx.w)), cos(radians(fx.w))*cos(radians(fx.z)));
+        float gd = acos(clamp(dot(sp, p), -1., 1.)) * 6371.0; keep = smoothstep(hl.z + kmPerPx * 3., hl.z - kmPerPx * 3., gd); }
+      if (hl.w > 0.5) { vec3 tk = take.rgb * (0.50 + 0.48 * min(baseL, tintMax) / 0.36); float ln = hl.y > 0.5 && hl.w < 1.5 ? smoothstep(-borderPx * 1.3 - 1., -borderPx * 1.3, sdKm / max(kmPerPx, 1e-6)) * (1. - smoothstep(0., 1., sdKm / max(kmPerPx, 1e-6))) : 0.;
+        col = mix(col, mix(base, tk, take.a), clamp(m, 0., 1.)); col = mix(col, vec3(0.97), ln * hl.x); }
+      else {
+      float shore = min(dl, max(sdKm, 0.)) / max(kmPerPx, 1e-6);
+      vec3 sea = mix(vec3(0.115, 0.43, 0.53), vec3(0.055, 0.285, 0.385), smoothstep(0., 90., shore));
+      sea *= 0.90 + 0.20 * fbm(vec2(lonD, latD) * clamp(260. / max(kmPerPx * 111., 1.), 0.25, 60.));
+      col = mix(col, vec3(0.93, 0.80, 0.60), crust * (1. - keep) * 0.95);   // crumbly bread-like bite edge
+      col = mix(col, sea, clamp(m, 0., 1.) * (1. - keep)); }
     }
   }
   // ---------------- meridian band (e.g. Treaty of Tordesillas): two half-world tints + glowing line ----------------
@@ -391,10 +417,13 @@ export class GlobeRenderer {
     if (!this.flagTex) { this.flagTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.flagTex);
       gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, 1, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
     this.bindTex(11, gl.TEXTURE_2D_ARRAY, this.flagTex, u.flags);
-    gl.uniform1f(u.baseBorder, P.baseBorder); gl.uniform1f(u.borderPx, P.borderPx * this.W / 1080);
+    gl.uniform1f(u.baseBorder, P.baseBorder); gl.uniform1f(u.tintMax, P.tintMax ?? 9); gl.uniform1f(u.borderPx, P.borderPx * this.W / 1080);
     gl.uniform1f(u.fillMix, P.fillMix); gl.uniform1f(u.exposure, P.exposure); gl.uniform1f(u.vignette, P.vignette);
     gl.uniform3fv(u.bgTop, hex(P.bgTop)); gl.uniform3fv(u.bgMid, hex(P.bgMid)); gl.uniform3fv(u.bgBot, hex(P.bgBot));
     gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
+    const bt = new Float32Array(64), bl = (P.bites || []).slice(0, 16), D = Math.PI / 180;
+    bl.forEach((b, i) => bt.set([Math.cos(b.lat * D) * Math.sin(b.lon * D), Math.sin(b.lat * D), Math.cos(b.lat * D) * Math.cos(b.lon * D), b.km / 6371], i * 4));
+    gl.uniform4fv(u.bites, bt); gl.uniform1i(u.nBites, bl.length);
     const B = P.band || { lon: 0, fill: 0, line: 0, px: 2, east: '#2e8b57', west: '#d4a017' };
     gl.uniform4f(u.band, B.lon, B.fill, B.line, (B.px || 2) * this.W / 1080);
     gl.uniform3fv(u.bandE, hex(B.east || '#2e8b57')); gl.uniform3fv(u.bandW, hex(B.west || '#d4a017'));

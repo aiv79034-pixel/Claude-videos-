@@ -1,0 +1,40 @@
+{
+ "_doc": "Flag-character quips; free Chatterbox voices from generic Kokoro samples (\"cb\").",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "Mexico",
+   "text": "Welcome home!",
+   "mood": "celebrating",
+   "cb": "em_alex"
+  },
+  {
+   "after_line": 1,
+   "country": "USA",
+   "text": "Hey!",
+   "mood": "angry",
+   "cb": "am_puck"
+  },
+  {
+   "after_line": 3,
+   "country": "Scotland",
+   "text": "How many of you are there?",
+   "mood": "shocked",
+   "cb": "bm_george"
+  },
+  {
+   "after_line": 4,
+   "country": "Guinea",
+   "text": "Ouch!",
+   "mood": "shocked",
+   "cb": "am_onyx"
+  },
+  {
+   "after_line": 6,
+   "country": "New Zealand",
+   "text": "Can I go back?",
+   "mood": "nervous",
+   "cb": "am_michael"
+  }
+ ]
+}

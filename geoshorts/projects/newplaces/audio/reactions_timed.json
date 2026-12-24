@@ -1,0 +1,47 @@
+[
+ {
+  "index": 0,
+  "country": "Mexico",
+  "text": "Welcome home!",
+  "mood": "celebrating",
+  "after_line": 1,
+  "t0": 8.34,
+  "t1": 9.072
+ },
+ {
+  "index": 1,
+  "country": "USA",
+  "text": "Hey!",
+  "mood": "angry",
+  "after_line": 1,
+  "t0": 9.192,
+  "t1": 9.948
+ },
+ {
+  "index": 2,
+  "country": "Scotland",
+  "text": "How many of you are there?",
+  "mood": "shocked",
+  "after_line": 3,
+  "t0": 21.908,
+  "t1": 23.283
+ },
+ {
+  "index": 3,
+  "country": "Guinea",
+  "text": "Ouch!",
+  "mood": "shocked",
+  "after_line": 4,
+  "t0": 27.243,
+  "t1": 27.693
+ },
+ {
+  "index": 4,
+  "country": "New Zealand",
+  "text": "Can I go back?",
+  "mood": "nervous",
+  "after_line": 6,
+  "t0": 36.983,
+  "t1": 37.754
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "_doc": "Flag-character quips; free Chatterbox voices from generic Kokoro samples (cb).",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "USA",
+   "text": "Is this about the wall?",
+   "mood": "nervous",
+   "cb": "am_onyx",
+   "wait": 0.7
+  },
+  {
+   "after_line": 2,
+   "country": "Ireland",
+   "text": "Delicious.",
+   "mood": "smug",
+   "cb": "bm_george",
+   "wait": 1.5
+  },
+  {
+   "after_line": 3,
+   "country": "France",
+   "text": "By WHO?!",
+   "mood": "shocked",
+   "cb": "em_alex",
+   "wait": 1.95,
+   "say": "By who?!",
+   "check": "By who?!"
+  },
+  {
+   "after_line": 4,
+   "country": "Estonia",
+   "text": "I'm so full.",
+   "mood": "tired",
+   "cb": "am_puck",
+   "wait": 0.9
+  },
+  {
+   "after_line": 5,
+   "country": "India",
+   "text": "But we were friends!",
+   "mood": "sad",
+   "cb": "am_adam",
+   "wait": 0.9
+  },
+  {
+   "after_line": 6,
+   "country": "North Korea",
+   "text": "Hello.",
+   "mood": "smug",
+   "cb": "am_michael",
+   "wait": 0.5
+  }
+ ]
+}

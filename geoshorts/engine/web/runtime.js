@@ -36,7 +36,7 @@ export async function boot(projectName, W, H, FPS) {
   await R.load(base, manifest);
   const reg = manifest.registry;
   const api = {
-    W, H, FPS, EASE, S2, R_KM, project, pxPerKm, gcDistKm,
+    projectName, W, H, FPS, EASE, S2, R_KM, project, pxPerKm, gcDistKm,
     id(code) { const c = reg.countries[code] || reg.seas[code] || (reg.custom || {})[code]; if (!c) throw new Error('unknown feature ' + code); return c.id; },
     country(code) { return reg.countries[code]; },
     camera(keys) { return new CameraTrack(keys, W, H); },
@@ -58,7 +58,7 @@ export async function boot(projectName, W, H, FPS) {
   // overlay state helper handed to timeline.update each sub-frame
   const hexRGB = (h) => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   function makeState() {
-    R.resetPalette(); R.params.band = null;
+    R.resetPalette(); R.params.band = null; R.params.bites = null;
     const st = {
       scene: true, radial: 0, radialC: [0.5, 0.5], blur: 0,
       fill(code, color, alpha = 0.72) { const id = api.id(code); R.setPal(id, 0, [...hexRGB(color), alpha]); return st; },
@@ -72,6 +72,11 @@ export async function boot(projectName, W, H, FPS) {
         R.setPal(id, 3, color ? [...hexRGB(color), alpha] : [0, 0, 0, 0]);
         const o = (6 * 4096 + id) * 4; R.palData[o] = freq; R.palData[o + 1] = feather; return st;
       },
+      // the ground of `code` is gone: open sea there. bites: only inside params.bites; refill {lon, lat, km}: land is back inside that circle
+      sea(code, a = 1, { bites = 0, refill = null } = {}) { const id = api.id(code); R.setPal(id, 7, [a, bites ? 1 : 0, refill ? refill.km : -1, 0]);
+        if (refill) { const o = (6 * 4096 + id) * 4; R.palData[o + 2] = refill.lon; R.palData[o + 3] = refill.lat; } return st; },
+      // bitten part (params.bites; or all of it with bites = 0) belongs to the eater now: its flat colour, tooth-mark edge
+      bitten(code, color, alpha = 0.78, bites = 1, line = 1) { const id = api.id(code); R.setPal(id, 3, [...hexRGB(color), alpha]); R.setPal(id, 7, [1, bites, -1, line ? 1 : 2]); return st; },
       flagFill(code, index, alpha = 1, ripple = 1, bbox, terrain = 0) {
         const id = api.id(code); R.setPal(id, 4, [index, alpha, ripple, terrain]);
         R.setPal(id, 5, bbox); return st;

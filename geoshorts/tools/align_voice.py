@@ -10,7 +10,7 @@ y, _ = librosa.load(os.path.join(P, 'audio', 'voice_raw.wav'), sr=16000)
 m = WhisperModel('small.en', device='cpu', compute_type='int8')
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 clean = os.path.join(P, 'audio', 'script_clean.txt')
-lines = [l.strip() for l in open(clean if os.path.exists(clean) else os.path.join(P, 'script.txt')) if l.strip()]
+lines = [re.sub(r'^Narrator:\s*', '', l.strip()) for l in open(clean if os.path.exists(clean) else os.path.join(P, 'script.txt')) if l.strip()]
 prev = {s['line']: s for s in json.load(open(os.path.join(P, 'audio', 'lines.json')))} if os.path.exists(os.path.join(P, 'audio', 'lines.json')) else {}
 # Synthesized narration (narrate.py wrote exact per-line spans): transcribe each line on its own, so one
 # misheard line (sound tags, foreign words) can never shift its neighbours; keep the exact spans.

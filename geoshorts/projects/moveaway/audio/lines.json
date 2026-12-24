@@ -1,0 +1,72 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country could pack up and move away from its worst neighbour.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 3.4
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Ireland goes first. It lifts its anchor and sails off into the Atlantic, as far from Britain as it can get.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 4.34,
+  "t1": 9.55
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "South Korea is basically an island already, so it just snaps off the last bit and floats away.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 10.931,
+  "t1": 15.821
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Greece grabs all of its islands and runs from Turkey. Turkey runs from Greece. And they both pick the same spot.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 17.399,
+  "t1": 22.999
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Portugal only has one neighbour. So it lets go of Spain and drifts all the way to Brazil, where everybody already speaks Portuguese.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 24.116,
+  "t1": 30.086
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "But the big winner is Antarctica. It has no neighbours at all, so everybody moves there.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 31.436,
+  "t1": 36.076
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "And by morning, everybody is living next to everybody again.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 36.636,
+  "t1": 39.806
+ }
+]

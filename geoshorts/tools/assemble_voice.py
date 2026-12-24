@@ -21,6 +21,7 @@ if not os.path.exists(os.path.join(A, 'narration_only.wav')) or os.path.getmtime
 nar, sr = sf.read(os.path.join(A, 'narration_only.wav'), dtype='float32')
 lines = json.load(open(os.path.join(A, 'lines_narr.json')))
 reacts = json.load(open(os.path.join(A, 'reactions_voiced.json')))
+WAIT = {i: r.get('wait', 0) for i, r in enumerate(json.load(open(os.path.join(P, 'reactions.json')))['reactions'])} if os.path.exists(os.path.join(P, 'reactions.json')) else {}
 out, t, new_lines, timed = [], 0.0, [], []
 # Whisper word ends are often early: cut only in real silence (user: the narrator was clipped before each quip).
 hop = int(0.01 * sr); env = np.sqrt(np.convolve(nar ** 2, np.ones(hop) / hop, 'same')); quiet = env.max() * 10 ** (-38 / 20)
@@ -54,7 +55,8 @@ for i, ln in enumerate(lines):
     nl = dict(ln); nl['t0'] = round(t + (ln['t0'] * sr - a) / sr, 3); nl['t1'] = round(t + (seg_speech_end - a) / sr, 3)
     new_lines.append(nl); out.append(seg); t += len(seg) / sr
     if rs:
-        out.append(np.zeros(int(GAP * sr), np.float32)); t += GAP
+        w = GAP + sum(WAIT.get(r['index'], 0) for r in rs)   # reactions.json "wait": extra silent seconds for a visual before the quip
+        out.append(np.zeros(int(w * sr), np.float32)); t += int(w * sr) / sr
         for j, r in enumerate(rs):
             clip, csr = sf.read(os.path.join(P, r['file']), dtype='float32')
             if csr != sr:

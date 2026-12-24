@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "country": "USA",
+  "text": "Is this about the wall?",
+  "mood": "nervous",
+  "after_line": 1,
+  "t0": 11.53,
+  "t1": 12.547
+ },
+ {
+  "index": 1,
+  "country": "Ireland",
+  "text": "Delicious.",
+  "mood": "smug",
+  "after_line": 2,
+  "t0": 18.977,
+  "t1": 19.527
+ },
+ {
+  "index": 2,
+  "country": "France",
+  "text": "By WHO?!",
+  "mood": "shocked",
+  "after_line": 3,
+  "t0": 25.967,
+  "t1": 26.477
+ },
+ {
+  "index": 3,
+  "country": "Estonia",
+  "text": "I'm so full.",
+  "mood": "tired",
+  "after_line": 4,
+  "t0": 31.957,
+  "t1": 32.898
+ },
+ {
+  "index": 4,
+  "country": "India",
+  "text": "But we were friends!",
+  "mood": "sad",
+  "after_line": 5,
+  "t0": 43.458,
+  "t1": 44.526
+ },
+ {
+  "index": 5,
+  "country": "North Korea",
+  "text": "Hello.",
+  "mood": "smug",
+  "after_line": 6,
+  "t0": 50.796,
+  "t1": 51.291
+ }
+]

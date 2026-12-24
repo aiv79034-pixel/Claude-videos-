@@ -1,0 +1,68 @@
+[
+ {
+  "after_line": 1,
+  "country": "USA",
+  "text": "Is this about the wall?",
+  "cb": "am_onyx",
+  "mood": "nervous",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 1.02,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 2,
+  "country": "Ireland",
+  "text": "Delicious.",
+  "cb": "bm_george",
+  "mood": "smug",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.55,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 3,
+  "country": "France",
+  "text": "By WHO?!",
+  "cb": "em_alex",
+  "mood": "shocked",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 0.51,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 4,
+  "country": "Estonia",
+  "text": "I'm so full.",
+  "cb": "am_puck",
+  "mood": "tired",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 0.94,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 5,
+  "country": "India",
+  "text": "But we were friends!",
+  "cb": "am_adam",
+  "mood": "sad",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 1.07,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 6,
+  "country": "North Korea",
+  "text": "Hello.",
+  "cb": "am_michael",
+  "mood": "smug",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.49,
+  "engine": "chatterbox"
+ }
+]

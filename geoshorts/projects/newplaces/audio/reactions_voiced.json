@@ -1,0 +1,57 @@
+[
+ {
+  "after_line": 1,
+  "country": "Mexico",
+  "text": "Welcome home!",
+  "cb": "em_alex",
+  "mood": "celebrating",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 0.73,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 1,
+  "country": "USA",
+  "text": "Hey!",
+  "cb": "am_puck",
+  "mood": "angry",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.76,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 3,
+  "country": "Scotland",
+  "text": "How many of you are there?",
+  "cb": "bm_george",
+  "mood": "shocked",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 1.38,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 4,
+  "country": "Guinea",
+  "text": "Ouch!",
+  "cb": "am_onyx",
+  "mood": "shocked",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 0.45,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 6,
+  "country": "New Zealand",
+  "text": "Can I go back?",
+  "cb": "am_michael",
+  "mood": "nervous",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 0.77,
+  "engine": "chatterbox"
+ }
+]

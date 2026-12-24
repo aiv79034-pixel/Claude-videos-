@@ -1,0 +1,14 @@
+{
+ "speakers": {
+  "Narrator": 0
+ },
+ "engine": "chatterbox",
+ "tempo": 1.0,
+ "max_inner_pause": 0.22,
+ "respell": {
+  "Nova Scotia": "Nova Skosha"
+ },
+ "ref": "narrator_ref.wav",
+ "ref_text": "And the United Kingdom would become part of Ireland. Well, that's one way to reverse British colonization. But things would get even crazier in Asia. North Korea would inherit all of Russia. And Kim Jong-un would finally have enough space to test his missiles without annoying Japan.",
+ "cb_ex": 0.7
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "index": 0,
+  "country": "UK",
+  "text": "Was it the weather?",
+  "mood": "sad",
+  "after_line": 1,
+  "t0": 9.77,
+  "t1": 10.421
+ },
+ {
+  "index": 1,
+  "country": "North Korea",
+  "text": "Take me with you!",
+  "mood": "nervous",
+  "after_line": 2,
+  "t0": 16.041,
+  "t1": 16.749
+ },
+ {
+  "index": 2,
+  "country": "Greece",
+  "text": "Oh, come on!",
+  "mood": "angry",
+  "after_line": 3,
+  "t0": 23.219,
+  "t1": 23.706
+ },
+ {
+  "index": 3,
+  "country": "Brazil",
+  "text": "Dad?!",
+  "mood": "shocked",
+  "after_line": 4,
+  "t0": 30.306,
+  "t1": 31.066
+ },
+ {
+  "index": 4,
+  "country": "Antarctica",
+  "text": "We're moving.",
+  "mood": "annoyed",
+  "after_line": 6,
+  "t0": 40.026,
+  "t1": 40.662
+ }
+]

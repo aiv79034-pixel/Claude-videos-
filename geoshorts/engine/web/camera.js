@@ -188,6 +188,9 @@ export function interpState(s0, s1, f, opt = {}) {
   if (opt.path === 'direct') {
     [lon, lat] = slerpLL([s0.lon, s0.lat], [s1.lon, s1.lat], f);
     span = Math.exp(lerp(Math.log(s0.span), Math.log(s1.span)));
+  } else if (opt.path === 'level') {   // very long flights: north stays up (a great circle near the pole makes the globe spin)
+    const vw = vanWijk(s0, s1, opt.rho || 1.35), { u, w } = vw.at(f), k = vw.u1 > 0 ? u / vw.u1 : f, d = ((s1.lon - s0.lon + 540) % 360) - 180;
+    lon = s0.lon + d * k; lat = s0.lat + (s1.lat - s0.lat) * k; span = w;
   } else {
     const vw = vanWijk(s0, s1, opt.rho || 1.35);
     const { u, w } = vw.at(f);

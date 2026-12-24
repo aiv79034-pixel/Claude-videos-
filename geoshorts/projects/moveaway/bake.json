@@ -1,0 +1,1 @@
+{"project": "moveaway", "custom": [], "regions": [{"name": "atlantic", "bbox": [-34, 6, 42, 62], "z": 6}, {"name": "britain", "bbox": [-13, 5, 49, 60], "z": 7}, {"name": "korea", "bbox": [118, 146, 28, 46], "z": 6}, {"name": "aegean", "bbox": [8, 48, 27, 46], "z": 6}, {"name": "iberia", "bbox": [-22, 8, 32, 48], "z": 6}, {"name": "brazil", "bbox": [-76, -20, -32, 8], "z": 5}]}

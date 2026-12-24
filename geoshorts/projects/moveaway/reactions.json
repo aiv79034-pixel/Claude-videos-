@@ -1,0 +1,40 @@
+{
+ "_doc": "Flag-character quips; free Chatterbox voices from generic Kokoro samples (\"cb\"). Antarctica = penguin.",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "UK",
+   "text": "Was it the weather?",
+   "mood": "sad",
+   "cb": "bm_george"
+  },
+  {
+   "after_line": 2,
+   "country": "North Korea",
+   "text": "Take me with you!",
+   "mood": "nervous",
+   "cb": "am_michael"
+  },
+  {
+   "after_line": 3,
+   "country": "Greece",
+   "text": "Oh, come on!",
+   "mood": "angry",
+   "cb": "em_alex"
+  },
+  {
+   "after_line": 4,
+   "country": "Brazil",
+   "text": "Dad?!",
+   "mood": "shocked",
+   "cb": "pm_alex"
+  },
+  {
+   "after_line": 6,
+   "country": "Antarctica",
+   "text": "We're moving.",
+   "mood": "annoyed",
+   "cb": "am_puck"
+  }
+ ]
+}

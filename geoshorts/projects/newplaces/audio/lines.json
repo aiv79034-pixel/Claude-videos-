@@ -1,0 +1,72 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every place called \"New\" had to move back in with the old one.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 3.78
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "New Mexico goes first, and slides straight across the border into Mexico.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 4.32,
+  "t1": 8.12
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Up in Canada, Nova Scotia is just Latin for New Scotland, so it sails across the Atlantic and parks next to Glasgow.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 10.328,
+  "t1": 16.468
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "But New Caledonia also means New Scotland, so it floats in all the way from the Pacific.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 16.888,
+  "t1": 21.688
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Papua New Guinea drifts halfway around the planet and lands on Guinea.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 23.823,
+  "t1": 27.023
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "But the big winner is Zeeland, a tiny Dutch province. New Zealand is about a hundred times bigger, and it lands right on top.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 28.063,
+  "t1": 34.243
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "And a lot of Zeeland sits below sea level.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 34.603,
+  "t1": 36.763
+ }
+]

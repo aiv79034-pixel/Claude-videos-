@@ -1,0 +1,72 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country got eaten by its smallest neighbour.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 2.58
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "America only has two neighbours, and the smaller one is Mexico. So Mexico opens wide, and swallows all fifty states.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 3.84,
+  "t1": 10.61
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Britain only borders one country. Ireland has waited a very long time for this.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 13.127,
+  "t1": 17.257
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "France gets eaten by Monaco, a country smaller than Central Park.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 20.057,
+  "t1": 23.797
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Russia is the biggest country on Earth, and it disappears inside Estonia.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 26.977,
+  "t1": 30.837
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "But the big winner is Bhutan. It's India's smallest neighbour, and China's smallest neighbour. So it eats them both, and now a third of all humans live in Bhutan.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 33.268,
+  "t1": 42.338
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "There's just one problem. Bhutan needs a smallest neighbour too. And now, it's North Korea.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 45.006,
+  "t1": 50.076
+ }
+]

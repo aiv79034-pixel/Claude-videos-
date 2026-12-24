@@ -13,6 +13,7 @@
 //  tint      translucent gradient fill (strong on one side, fading across), fades in 0.35 s.
 //  stat      big Poppins number counting up, vertical gradient fill + same-colour glow, person icons pop in.
 //  captions  Roboto Medium white, ~0.021 H, centred at 0.81 H, chunk fades in over 0.12 s.
+import { pose } from './camera.js';
 export const HL = { yellow: '#ffe83d', cyan: '#3ff0ff', pink: '#ff5fd2', lime: '#9dff4a', orange: '#ffa630' };   // pencil highlight colours
 export const FC = {
   orange: ['#ffb347', '#f07a12'], cyan: ['#7ff3ff', '#17bfff'], yellow: ['#fff36a', '#ffd400'],
@@ -547,6 +548,34 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
     ctx.restore();
   }
 
+  // ---------- a country that flies (user rule 2026-12-23: never stutter) ----------
+  // One minimum-jerk curve in SCREEN space from its old to its new place, so it stays smooth however fast the camera moves.
+  // o: {rings, center, to, track (CameraTrack), tl (lift), t0, t1 (flight = the camera move), color}
+  function flight(o) {
+    const c = o.center, cc = Math.cos(c[1] * Math.PI / 180), sm = (x) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+    const dst = ([lo, la]) => { const nl = o.to[1] + la - c[1]; return [o.to[0] + (lo - c[0]) * cc / Math.cos(nl * Math.PI / 180), nl]; };
+    let pa, pb; const camA = () => (pa = pa || pose(o.track.at(o.t0), W, H)), camB = () => (pb = pb || pose(o.track.at(o.t1), W, H));
+    const raw = (t, cam, ll) => { const e = sm((t - o.t0) / (o.t1 - o.t0)), d = dst(ll);
+      if (e <= 0) return P(cam, ll[0], ll[1]); if (e >= 1) return P(cam, d[0], d[1]);
+      const a = P(camA(), ll[0], ll[1]), b = P(camB(), d[0], d[1]); return [lerp(a[0], b[0], e), lerp(a[1], b[1], e), true]; };
+    const lift = (t) => sm((t - o.tl) / 0.4) * (1 - sm((t - o.t1 + 0.25) / 0.33));
+    const form = (t) => { const e = sm((t - o.t0) / (o.t1 - o.t0)), L = lift(t), q = Math.max(0, t - o.t1 - 0.04), w = 0.1 * Math.sin(15 * q) * Math.exp(-6 * q), z = 1 + 0.1 * L + 0.1 * Math.sin(Math.PI * e);
+      return { L, sx: z * (1 + w), sy: z * (1 - w), up: (0.03 * L + 0.035 * Math.sin(Math.PI * e)) * H, rot: -0.09 * Math.sin(Math.PI * e) }; };
+    const at = (t, cam, ll = c) => { const m = raw(t, cam, c), p = raw(t, cam, ll), f = form(t), x = (p[0] - m[0]) * f.sx, y = (p[1] - m[1]) * f.sy, cr = Math.cos(f.rot), sr = Math.sin(f.rot);
+      return [m[0] + x * cr - y * sr, m[1] + x * sr + y * cr - f.up, p[2]]; };
+    const draw = (ctx, cam, t, t0, t1) => {
+      if (t < t0 || t > t1 + 0.3 || !raw(t, cam, c)[2]) return; const f = form(t), R = o.rings.map((r) => r.map((ll) => at(t, cam, ll))); let y0 = 1e9, y1 = -1e9; for (const r of R) for (const p of r) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+      const path = (dx, dy) => { ctx.beginPath(); for (const r of R) { r.forEach((p, i) => (i ? ctx.lineTo(p[0] + dx, p[1] + dy) : ctx.moveTo(p[0] + dx, p[1] + dy))); ctx.closePath(); } };
+      ctx.save(); ctx.globalAlpha = (o.ground ? 1 : eOut2((t - t0) / 0.25)) * (1 - clamp((t - t1) / 0.3));
+      if (f.L > 0.01) { ctx.save(); ctx.filter = `blur(${(6 + f.L * 14) * u}px)`; ctx.fillStyle = `rgba(0,0,0,${0.45 * f.L})`; path(f.up * 0.5, f.up * 1.35); ctx.fill('evenodd'); ctx.restore(); }
+      if (o.ground) { o.ground(ctx, (ll) => at(t, cam, ll)); ctx.restore(); return; }   // real satellite ground (munch.js piece) instead of a flat colour
+      path(0, 0); ctx.fillStyle = o.color; ctx.fill('evenodd');
+      const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(255,255,255,0.2)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.16)'); ctx.fillStyle = g; ctx.fill('evenodd');
+      ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 3.2 * u; ctx.stroke(); ctx.restore();
+    };
+    return { at, draw, land: o.t1 + 0.05, tl: o.tl };
+  }
+
   // ---------- captions ----------
   function captions(chunks, o = {}) {
     const y = (o.y ?? 0.81) * H, fs = Math.round((o.size ?? 0.0215) * H);
@@ -560,5 +589,5 @@ export function makeFlow(api, { shapes = {}, images = {} } = {}) {
   }
 
   return { W, H, u, clamp, lerp, eOut2, eOut3, eIO, back, life, plane, ppk, tracePath, textSprite, card3d,
-    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, ships, lane, shake, pathLen, pathAt, offsetPath, liftShape, line, pin, mapLabel, prop, captions, gcPts };
+    flyWord, typeWord, border, tint, stat, handCircle, pencil, pencilText, mainText, ships, lane, shake, pathLen, pathAt, offsetPath, liftShape, line, pin, mapLabel, prop, captions, gcPts, flight };
 }

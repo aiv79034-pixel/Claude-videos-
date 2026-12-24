@@ -49,3 +49,5 @@ node_modules/
 assets/props/villains/
 .venv/
 package-lock.json
+.venv-cb/
+.DS_Store

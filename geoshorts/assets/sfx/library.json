@@ -236,6 +236,42 @@
    "license": "Mixkit Free License",
    "source": "https://mixkit.co/free-sound-effects/ (Game blood pop slide, id 2363)",
    "max": 2.925714
+  },
+  "crunch_a": {
+   "file": "eating_and_biting_crunchy_food_118.mp3",
+   "gain": 0,
+   "max": 0.55,
+   "use": "bite: crunchy"
+  },
+  "crunch_b": {
+   "file": "human_eating_delicious_crispy_food_115.mp3",
+   "gain": 0,
+   "max": 0.55,
+   "use": "bite: crispy"
+  },
+  "crunch_big": {
+   "file": "eating_crunchy_food_with_mouth_open_120.mp3",
+   "gain": 0,
+   "max": 0.9,
+   "use": "one giant bite"
+  },
+  "gulp": {
+   "file": "swallowing_a_water_drink_in_the_throat_150.mp3",
+   "gain": 0,
+   "max": 0.9,
+   "use": "swallow"
+  },
+  "slurp": {
+   "file": "mouth_sipping_a_hot_small_drink_153.mp3",
+   "gain": 0,
+   "max": 1.5,
+   "use": "noodle slurp"
+  },
+  "inhale": {
+   "file": "cartoon_air_blow_2656.mp3",
+   "gain": 0,
+   "max": 1.7,
+   "use": "vacuum / inhale"
   }
  }
 }
