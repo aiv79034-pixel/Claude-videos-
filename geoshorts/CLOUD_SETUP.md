@@ -4,7 +4,7 @@
 raw.githubusercontent.com, assets.mixkit.co, gibs.earthdata.nasa.gov, tiles.maps.eox.at, PyPI, npm and, for voices,
 download.pytorch.org and huggingface.co. If one is blocked, the environment's network access has to allow it.
 Tested in a cloud session on 2026-12-24 (4 cores, 15 GB): setup, bake (about 4 min) and stills of tinyeats work with nothing blocked.
-`--voice` has not been run there yet. 1080p rendering takes about 2.5 s per frame and part. `render_final.sh` picks 3 parts at 15 GB
+`--voice` works too: narrator and quips took about 15 minutes. 1080p rendering takes about 2.5 s per frame and part. `render_final.sh` picks 3 parts at 15 GB
 (4 parts ran out of memory), so a 50 s Short should take about 25 minutes: run it in the background.
 
 **Not in git (rebuilt on demand):** `data/`, `build/`, `deliver/`, `.venv*`, `node_modules/`. Finished videos never go through git:
@@ -20,7 +20,7 @@ Voices are in git (`projects/P/audio/`), so a render does not need `--voice`.
 | Project | State |
 |---|---|
 | newplaces, moveaway, tinyeats | finished and delivered (`YOUTUBE.md` holds the upload text) |
-| blocked | script written, nothing else |
+| blocked | finished and delivered on 2026-12-25, rendered in the cloud (`YOUTUBE.md` holds the upload text) |
 | animalwar, nosegrow | scripts the user rejected |
 | _brand | approved Geovexia logo, banner and channel text in `final/` (`compose.py`, `brand.html`: rejected designs) |
 
