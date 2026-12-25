@@ -1,0 +1,72 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country could block one neighbour, and whoever gets blocked disappears from the map.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 4.62
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "North Korea goes first and blocks the South. But the South pressed the button at the exact same second, so they're both gone.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 5.14,
+  "t1": 10.92
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "India and Pakistan don't even need to think about it. Two taps, two holes, and Nepal suddenly has a beach.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 11.3,
+  "t1": 16.92
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Canada stares at America for a while, feels terrible about it, and blocks it anyway.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 17.42,
+  "t1": 21.04
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Russia has fourteen neighbours. Well, thirteen now. And most of them reach for the same button, so the whole top of the map goes dark.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 21.62,
+  "t1": 27.98
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "But the big winner is New Zealand. Nobody blocked it.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 28.0,
+  "t1": 31.0
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Not because they like it. Somebody just forgot to draw it on the map.",
+  "tags": [],
+  "engine": "chatterbox",
+  "pitch_st": 0,
+  "t0": 31.04,
+  "t1": 33.66
+ }
+]

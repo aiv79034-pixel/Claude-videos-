@@ -1,0 +1,68 @@
+[
+ {
+  "after_line": 1,
+  "country": "South Korea",
+  "text": "Wait, me too?!",
+  "cb": "am_puck",
+  "mood": "shocked",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 1.1,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 2,
+  "country": "Nepal",
+  "text": "Surf's up!",
+  "cb": "am_michael",
+  "mood": "happy",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.58,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 3,
+  "country": "Canada",
+  "text": "Sorry!",
+  "cb": "am_adam",
+  "mood": "sad",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 0.36,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 4,
+  "country": "Russia",
+  "text": "All of you?!",
+  "cb": "am_onyx",
+  "mood": "shocked",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 0.7,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 5,
+  "country": "New Zealand",
+  "text": "We won!",
+  "cb": "bm_george",
+  "mood": "happy",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 0.71,
+  "engine": "chatterbox"
+ },
+ {
+  "after_line": 6,
+  "country": "New Zealand",
+  "text": "Hello?",
+  "cb": "bm_george",
+  "mood": "nervous",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.31,
+  "engine": "chatterbox"
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "country": "South Korea",
+  "text": "Wait, me too?!",
+  "mood": "shocked",
+  "after_line": 1,
+  "t0": 11.89,
+  "t1": 12.993
+ },
+ {
+  "index": 1,
+  "country": "Nepal",
+  "text": "Surf's up!",
+  "mood": "happy",
+  "after_line": 2,
+  "t0": 20.153,
+  "t1": 20.729
+ },
+ {
+  "index": 2,
+  "country": "Canada",
+  "text": "Sorry!",
+  "mood": "sad",
+  "after_line": 3,
+  "t0": 25.799,
+  "t1": 26.163
+ },
+ {
+  "index": 3,
+  "country": "Russia",
+  "text": "All of you?!",
+  "mood": "shocked",
+  "after_line": 4,
+  "t0": 34.163,
+  "t1": 34.86
+ },
+ {
+  "index": 4,
+  "country": "New Zealand",
+  "text": "We won!",
+  "mood": "happy",
+  "after_line": 5,
+  "t0": 39.09,
+  "t1": 39.797
+ },
+ {
+  "index": 5,
+  "country": "New Zealand",
+  "text": "Hello?",
+  "mood": "nervous",
+  "after_line": 6,
+  "t0": 43.857,
+  "t1": 44.165
+ }
+]
