@@ -1,0 +1,1 @@
+CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (free for all uses; funded by NSF EIA-0196217). BVH conversion by Bruce Hahne (cgspeed), copy from github.com/una-dinosauria/cmu-mocap.
