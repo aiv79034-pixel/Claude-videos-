@@ -35,11 +35,13 @@ const EXPR = {
   sleepy:      { brow: [0.1, 0.1], lid: 0.6, mouth: 'flat', arms: 'down' },
   chomp:       { brow: [-0.45, -0.45], lid: 0.05, mouth: 'chomp', arms: 'fists', eyeScale: 1.08 },   // eating a neighbour (R2 'takes a bite')
 };
+// flags that are not rectangles: outline in unit coordinates, face centre and scale, shift of the right arm (fractions of width, height)
+const SHAPES = { nepal: { poly: [[0, 0], [0.95, 0.49], [0.345, 0.49], [0.96, 1], [0, 1]], aspect: 1280 / 1560, face: [0.275, 0.355, 0.54], arm: [-0.09, -0.08], armScale: 0.72 } };
 export class FlagChar {
   // opts: {img, lon, lat, size (fraction of W, flag width), aspect, t0 (appear), t1 (disappear),
   //        expr: [[t, name], ...], moves: [{t0, t1, lon, lat, arc}], talk: [[t0, t1]], bounce: [t...],
   //        label: [{t0, t1, text}], anchor: [ax, ay] screen fraction when lon is null (screen-locked)}
-  constructor(o) { Object.assign(this, { size: 0.15, aspect: 1.5, t0: 0, t1: 1e9, expr: [[0, 'neutral']], moves: [], talk: [], bounce: [], label: [], zoomGain: 0.18, refSpan: null }, o); }
+  constructor(o) { Object.assign(this, { size: 0.15, aspect: 1.5, t0: 0, t1: 1e9, expr: [[0, 'neutral']], moves: [], talk: [], bounce: [], label: [], zoomGain: 0.18, refSpan: null }, o); this.sh = SHAPES[o.shape]; if (this.sh) this.aspect = this.sh.aspect; }
   exprAt(t) { let e = this.expr[0][1], te = this.expr[0][0]; for (const [tt, n] of this.expr) if (t >= tt) { e = n; te = tt; } return [EXPR[e] || EXPR.neutral, te, e]; }
   posAt(t) {
     let lon = this.lon, lat = this.lat;
@@ -72,11 +74,15 @@ export class FlagChar {
     const lw = Math.max(1.5, fh * 0.055);
     // shadow
     ctx.save(); ctx.filter = `blur(${(fh * 0.08).toFixed(1)}px)`; ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.fillRect(-fw / 2 + fh * 0.06, -fh / 2 + fh * 0.12, fw, fh); ctx.restore();
+    const outline = () => {   // shaped flags: finely sampled so that it follows the wave
+      const P = this.sh.poly; ctx.beginPath();
+      P.forEach((a, i) => { const b = P[(i + 1) % P.length]; for (let k = 0; k < 16; k++) { const u = lerp(a[0], b[0], k / 16), v = lerp(a[1], b[1], k / 16); ctx.lineTo(-fw / 2 + u * fw, -fh / 2 + v * fh + Math.sin(t * 4.2 - u * 5.5) * fh * 0.028 * u); } }); ctx.closePath(); };
+    if (this.sh) { ctx.translate(fh * 0.06, fh * 0.12); outline(); ctx.fill(); } else ctx.fillRect(-fw / 2 + fh * 0.06, -fh / 2 + fh * 0.12, fw, fh); ctx.restore();
     // arms (behind flag)
     this.drawArms(ctx, E.arms, fw, fh, lw, t, te);
     // cloth: draw in vertical strips with a travelling sine for wave + shading
     const strips = 24, amp = fh * 0.028;
+    if (this.sh) { outline(); ctx.lineJoin = 'round'; ctx.lineWidth = lw * 1.9; ctx.strokeStyle = '#111'; ctx.stroke(); ctx.save(); outline(); ctx.clip(); }   // black edge outside, so the flag's own blue border stays visible
     for (let i = 0; i < strips; i++) {
       const u0 = i / strips, u1 = (i + 1) / strips;
       const ph = t * 4.2 - u0 * 5.5, dy = Math.sin(ph) * amp * u0;
@@ -86,14 +92,16 @@ export class FlagChar {
       ctx.fillStyle = sh > 0 ? `rgba(255,255,255,${sh})` : `rgba(0,0,0,${-sh})`;
       ctx.fillRect(-fw / 2 + u0 * fw, -fh / 2 + dy, (u1 - u0) * fw + 0.6, fh);
     }
+    if (this.sh) ctx.restore();
     // outline following the wave
     ctx.beginPath();
-    for (let i = 0; i <= strips; i++) { const u = i / strips; ctx.lineTo(-fw / 2 + u * fw, -fh / 2 + Math.sin(t * 4.2 - u * 5.5) * amp * u); }
-    for (let i = strips; i >= 0; i--) { const u = i / strips; ctx.lineTo(-fw / 2 + u * fw, fh / 2 + Math.sin(t * 4.2 - u * 5.5) * amp * u); }
-    ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = '#111'; ctx.stroke();
+    if (this.sh) outline(); else for (let i = 0; i <= strips; i++) { const u = i / strips; ctx.lineTo(-fw / 2 + u * fw, -fh / 2 + Math.sin(t * 4.2 - u * 5.5) * amp * u); }
+    if (!this.sh) for (let i = strips; i >= 0; i--) { const u = i / strips; ctx.lineTo(-fw / 2 + u * fw, fh / 2 + Math.sin(t * 4.2 - u * 5.5) * amp * u); }
+    ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = '#111'; if (!this.sh) ctx.stroke();
     // face (centred, slightly above middle, rides the wave at u=0.5)
     const fy = Math.sin(t * 4.2 - 0.5 * 5.5) * amp * 0.5;
-    this.drawFace(ctx, E, ename, fw, fh, fy, t, te);
+    if (this.sh) { const [u, v, k] = this.sh.face; ctx.save(); ctx.translate((u - 0.5) * fw, (v - 0.5) * fh); ctx.scale(k, k); this.drawFace(ctx, E, ename, fw, fh, fy, t, te); ctx.restore(); }
+    else this.drawFace(ctx, E, ename, fw, fh, fy, t, te);
     ctx.restore();
     // speech label
     for (const L of this.label) if (t >= L.t0 && t <= L.t1) drawSpeech(ctx, L.text, x, y + by - fh / 2 - fh * 0.15, fh, t - L.t0, L.t1 - t, W, L.color);
@@ -103,6 +111,7 @@ export class FlagChar {
     const wig = Math.sin(t * 6) * 0.06;
     for (const side of [-1, 1]) {
       const sx = side * fw / 2, sy = fh * 0.05;
+      ctx.save(); if (this.sh) { if (side > 0) ctx.translate(this.sh.arm[0] * fw, this.sh.arm[1] * fh); ctx.translate(sx, sy); ctx.scale(this.sh.armScale, this.sh.armScale); ctx.translate(-sx, -sy); }
       let c1, e;
       switch (pose) {
         case 'cheer': c1 = [side * fw * 0.70, -fh * 0.20]; e = [side * fw * 0.66, -fh * (0.78 + wig)]; break;
@@ -114,7 +123,7 @@ export class FlagChar {
         default: c1 = [side * fw * 0.62, fh * 0.28]; e = [side * fw * 0.64 + side * wig * fw * 0.1, fh * 0.62];
       }
       ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(c1[0], c1[1], e[0], e[1]); ctx.stroke();
-      ctx.beginPath(); ctx.fillStyle = '#111'; ctx.arc(e[0], e[1], lw * 0.75, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.fillStyle = '#111'; ctx.arc(e[0], e[1], lw * 0.75, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
     ctx.restore();
   }

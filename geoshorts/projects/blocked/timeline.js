@@ -49,11 +49,11 @@ export async function build(api) {
     fc({ img: IMG.kp, lon: 126.6, lat: 40.3, size: 0.19, t0: T.nk - 0.05, t1: G.PRK + 0.25, expr: [[0, 'smug'], [T.blk1 - 0.1, 'angry'], [T.but + 0.3, 'confused'], [T.sec, 'shocked']] }),
     fc({ img: IMG.in, lon: 79, lat: 21.5, size: 0.2, t0: T.ind, t1: G.IND + 0.25, expr: [[0, 'smug'], [T.taps - 0.5, 'angry'], [G.IND - 0.2, 'shocked']] }),
     fc({ img: IMG.pk, lon: 68.3, lat: 29.8, size: 0.17, t0: T.pak, t1: G.PAK + 0.25, expr: [[0, 'smug'], [T.taps - 0.5, 'angry'], [G.PAK - 0.2, 'shocked']] }),
-    fc({ img: IMG.np, lon: 84.1, lat: 28.3, size: 0.17, aspect: 0.95, t0: T.nep, t1: A(2) + 0.1, expr: [[0, 'confused'], [T.beach - 0.05, 'celebrating']], talk: [[qN.t0, qN.t1]] }),
+    fc({ img: IMG.np, lon: 84.1, lat: 28.3, size: 0.23, shape: 'nepal', t0: T.nep, t1: A(2) + 0.1, expr: [[0, 'confused'], [T.beach - 0.05, 'celebrating']], talk: [[qN.t0, qN.t1]] }),
     fc({ img: IMG.ca, lon: -104, lat: 57, size: 0.2, t0: T.can, t1: A(3) + 0.05, expr: [[0, 'happy'], [T.us - 0.2, 'confused'], [T.ter - 0.4, 'sad'], [T.blk3 - 0.05, 'nervous'], [qC.t0, 'sad']], talk: [[qC.t0, qC.t1]] }),
     fc({ img: IMG.us, lon: -98, lat: 40, size: 0.2, t0: T.us, t1: G.USA + 0.25, expr: [[0, 'happy'], [T.ter, 'smug'], [G.USA - HIT, 'shocked']] }),
-    fc({ img: IMG.nz, lon: 172.4, lat: -42.2, size: 0.2, t0: T.nz + 0.1, t1: 1e9, expr: [[0, 'confused'], [T.nob, 'happy'], [qZ.t0 - 0.15, 'celebrating'], [S(6), 'confused'], [T.forgot, 'nervous'], [G.NZL, 'shocked'], [qH.t0 - 0.1, 'sad']], talk: [[qZ.t0, qZ.t1], [qH.t0, qH.t1]] }),
-    fc({ img: IMG.au, lon: 135, lat: -25.5, size: 0.17, t0: T.forgot - 0.35, t1: 1e9, expr: [[0, 'smug'], [G.NZL + 0.3, 'confused']] }),
+    fc({ img: IMG.nz, lon: 172.4, lat: -42.2, size: 0.2, t0: T.nz + 0.1, t1: 1e9, expr: [[0, 'confused'], [T.nob, 'happy'], [qZ.t0 - 0.15, 'celebrating'], [S(6), 'confused'], [T.forgot, 'nervous'], [G.NZL, 'shocked'], [qH.t0 - 0.1, 'sad']], talk: [[qZ.t0, qZ.t1], [qH.t0, qH.t1]], moves: [{ t0: S(6) - 0.05, t1: S(6) + 0.75, lon: 161.5, lat: -45, arc: 0.03 }] }),
+    fc({ img: IMG.au, lon: 144, lat: -26, size: 0.17, t0: T.forgot - 0.35, t1: 1e9, expr: [[0, 'smug'], [G.NZL + 0.3, 'confused']] }),
     ...[['pl', 19, 50.5], ['fi', 24, 66], ['kz', 66, 46], ['mn', 104, 44.5], ['cn', 122, 36]].map(([c, lo, la], i) => fc({ img: IMG[c], lon: lo, lat: la, size: 0.115, t0: T.four + 0.1 + i * 0.13, t1: A(4) + 0.1, expr: [[0, 'happy'], [T.reach - 0.2 + i * 0.05, 'angry'], [G.RUS + 0.4, 'celebrating']] })),
   ];
   // two that stay for one more line after their land is gone: they hang over the sea
@@ -86,10 +86,10 @@ export async function build(api) {
     { text: 'SOUTH KOREA', ll: [128, 35.9], dy: 0.078, t0: T.nk + 0.35, t1: T.sec - 0.2, size: 0.032 },
     { text: 'INDIA', ll: [79, 21.5], dy: 0.078, t0: T.ind + 0.05, t1: G.PAK - 0.25, size: 0.038 },
     { text: 'PAKISTAN', ll: [68.3, 29.8], dx: 0.03, dy: 0.062, t0: T.pak + 0.05, t1: G.PAK - 0.25, size: 0.03 },
-    { text: 'NEPAL', ll: [84.1, 28.3], dy: 0.115, t0: T.nep + 0.1, t1: A(2) - 0.05, size: 0.05, pop: 1 },
+    { text: 'NEPAL', ll: [84.1, 28.3], dy: 0.135, t0: T.nep + 0.1, t1: A(2) - 0.05, size: 0.05, pop: 1 },
     { text: 'CANADA', ll: [-104, 57], dy: 0.078, t0: T.can + 0.05, t1: T.blk3, size: 0.04 },
     { text: 'AMERICA', ll: [-98, 40], dy: 0.078, t0: T.us + 0.05, t1: G.USA - HIT, size: 0.04 },
-    { text: 'RUSSIA', ll: [96, 62], dy: 0.078, t0: T.rus + 0.2, t1: T.reach, size: 0.04 },
+    { text: 'RUSSIA', ll: [96, 62], dy: -0.072, t0: T.rus + 0.2, t1: T.reach, size: 0.04 },
     { text: '14 NEIGHBOURS', xy: [W / 2, H * 0.135], t0: T.four, t1: T.thir - 0.2, size: 0.044, pop: 1, rz: 0 },
     { text: '13 NEIGHBOURS', xy: [W / 2, H * 0.135], t0: T.thir, t1: T.button, size: 0.044, coral: 1, pop: 1, rz: 0 },
     { text: 'NEW ZEALAND', ll: [172.4, -42.2], dy: 0.105, t0: T.nz + 0.15, t1: S(6) - 0.1, size: 0.044 },
@@ -107,8 +107,8 @@ export async function build(api) {
       M.piece(ctx, L[k], (ll) => { const p = P(c, ...ll), u = p[0] - m[0], v = p[1] - m[1]; return [m[0] + u * ca - v * sa, m[1] + u * sa + v * ca]; }, { n: 16, shadow: 0.5 * Math.sin(Math.PI * x), line: 2.4 }); }
     for (const k of chars) k.draw(ctx, t, c);
     for (const s of STAMP) stamp(ctx, c, t, s);
-    say(ctx, t, qK, [128, 35.9], 0.18, 1.5, qK.t1 + 0.15, c); say(ctx, t, qN, [84.1, 28.3], 0.17, 0.95, A(2) + 0.1, c); say(ctx, t, qC, [-104, 57], 0.2, 1.5, A(3) + 0.05, c);
-    say(ctx, t, qR, [96, 62], 0.22, 1.5, qR.t1 + 0.15, c); say(ctx, t, qZ, [172.4, -42.2], 0.2, 1.5, A(5) + 0.05, c); say(ctx, t, qH, [172.4, -42.2], 0.2, 1.5, END + 1, c);
+    say(ctx, t, qK, [128, 35.9], 0.18, 1.5, qK.t1 + 0.15, c); say(ctx, t, qN, [84.1, 28.3], 0.23, 0.8, A(2) + 0.1, c); say(ctx, t, qC, [-104, 57], 0.2, 1.5, A(3) + 0.05, c);
+    say(ctx, t, qR, [96, 62], 0.22, 1.5, qR.t1 + 0.15, c); say(ctx, t, qZ, [172.4, -42.2], 0.2, 1.5, A(5) + 0.05, c); say(ctx, t, qH, [161.5, -45], 0.2, 1.5, END + 1, c);
     for (const n of NAMES) name(ctx, c, t, n);
   }
   function drawHud(t, ctx) {
