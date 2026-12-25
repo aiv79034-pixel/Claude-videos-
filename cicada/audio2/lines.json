@@ -1,0 +1,74 @@
+[
+{
+"i": 0,
+"s": 0.227,
+"e": 3.691,
+"text": "On January fourth, twenty twelve, an image appeared on 4chan.",
+"heard": "on january th an image appeared on chan",
+"ok": false
+},
+{
+"i": 1,
+"s": 3.964,
+"e": 5.863,
+"text": "Hidden inside it was a message.",
+"heard": "hidden inside it was a message",
+"ok": true
+},
+{
+"i": 2,
+"s": 6.09,
+"e": 8.967,
+"text": "And whoever posted it wasn't looking for ordinary people.",
+"heard": "and whoever posted it wasn't looking for ordinary people",
+"ok": true
+},
+{
+"i": 3,
+"s": 9.376,
+"e": 12.668,
+"text": "Here's how one post became the internet's strangest mystery.",
+"heard": "here's how one post became the internet's strangest mystery",
+"ok": true
+},
+{
+"i": 4,
+"s": 12.986,
+"e": 15.524,
+"text": "The image asked for highly intelligent individuals.",
+"heard": "the image asked for highly intelligent individuals",
+"ok": true
+},
+{
+"i": 5,
+"s": 15.796,
+"e": 21.544,
+"text": "Its hidden code led to another clue. Then a phone number. Then posters, in cities around the world.",
+"heard": "it's hidden code led to another clue then a phone number then posters in cities around the world",
+"ok": false
+},
+{
+"i": 6,
+"s": 21.907,
+"e": 23.831,
+"text": "Every answer opened a new puzzle.",
+"heard": "every answer opened a new puzzle",
+"ok": true
+},
+{
+"i": 7,
+"s": 24.195,
+"e": 26.237,
+"text": "To this day, nobody knows who built it.",
+"heard": "to this day nobody knows who built it",
+"ok": true
+},
+{
+"i": 8,
+"s": 26.919,
+"e": 28.133,
+"text": "Or... why?",
+"heard": "or why",
+"ok": true
+}
+]

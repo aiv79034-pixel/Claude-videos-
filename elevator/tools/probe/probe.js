@@ -1,0 +1,20 @@
+import * as THREE from 'three';
+import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 540, H = +q.get('h') || 960;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); document.body.appendChild(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+const s = new THREE.Scene(); s.background = new THREE.Color(0x8899aa);
+s.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.5)); const d = new THREE.DirectionalLight(0xffffff, 2.5); d.position.set(2, 4, 3); s.add(d);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.01, 5000);
+const url = q.get('m');
+const done = (obj) => {
+  s.add(obj); const box = new THREE.Box3().setFromObject(obj); const sz = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const info = { size: sz.toArray(), morphs: [], bones: [], mats: [] };
+  obj.traverse((o) => { if (o.morphTargetDictionary) info.morphs.push([o.name, Object.keys(o.morphTargetDictionary)]); if (o.isBone) { const w = new THREE.Vector3(); o.getWorldPosition(w); info.bones.push([o.name, o.parent && o.parent.name, w.toArray().map((v) => +v.toFixed(3))]); } if (o.isMesh) { const bb = new THREE.Box3().setFromObject(o); info.meshes = info.meshes || []; info.meshes.push([o.name, bb.min.toArray().map((v) => +v.toFixed(2)), bb.max.toArray().map((v) => +v.toFixed(2)), o.geometry.attributes.position.count]); } if (o.material) [].concat(o.material).forEach((m) => info.mats.push([o.name, m.type, m.name, !!m.map])); });
+  window.info = info; window.obj = obj; window.box = [c.toArray(), sz.toArray()];
+  window.shot = (fx, fy, fz, lx, ly, lz) => { cam.position.set(fx, fy, fz); cam.lookAt(lx, ly, lz); r.render(s, cam); return r.domElement.toDataURL('image/jpeg', 0.9); };
+  window.ready = true;
+};
+if (url.endsWith('.fbx')) new FBXLoader().load(url, done); else new GLTFLoader().load(url, (g) => done(g.scene));

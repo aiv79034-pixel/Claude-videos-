@@ -1,0 +1,1 @@
+{"name":"elevator","private":true,"version":"1.0.0","scripts":{"build":"esbuild src/main.js --bundle --format=iife --outfile=dist/app.js --loader:.json=json"},"dependencies":{"esbuild":"^0.28.2","three":"^0.187.0","three-gpu-pathtracer":"^0.0.27","three-mesh-bvh":"^0.10.1"}}

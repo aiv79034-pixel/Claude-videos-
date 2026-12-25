@@ -1,0 +1,131 @@
+{
+ "duration": 49.219,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Your bedroom light just died.",
+   "start": 0.6,
+   "end": 1.677,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/000.wav"
+  },
+  {
+   "i": 1,
+   "text": "Normal people would buy a new bulb.",
+   "start": 2.127,
+   "end": 3.611,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/001.wav"
+  },
+  {
+   "i": 2,
+   "text": "You are not normal people.",
+   "start": 3.911,
+   "end": 4.993,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/002.wav"
+  },
+  {
+   "i": 3,
+   "text": "You walk to the kitchen, and open the fridge.",
+   "start": 5.593,
+   "end": 7.398,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/003.wav"
+  },
+  {
+   "i": 4,
+   "text": "Fridge light. Free, unlimited, and only slightly cold.",
+   "start": 8.248,
+   "end": 11.187,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/004.wav"
+  },
+  {
+   "i": 5,
+   "text": "There's just one problem. It only works when the door is open.",
+   "start": 11.737,
+   "end": 14.582,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/005.wav"
+  },
+  {
+   "i": 6,
+   "text": "So you do the sensible thing, and drag the entire fridge into your bedroom.",
+   "start": 15.532,
+   "end": 18.834,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/006.wav"
+  },
+  {
+   "i": 7,
+   "text": "Now the room is bright, the milk is warm, and the electricity meter is spinning like it wants to take off.",
+   "start": 19.735,
+   "end": 24.379,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/007.wav"
+  },
+  {
+   "i": 8,
+   "text": "Still. Not. Bright enough.",
+   "start": 25.179,
+   "end": 27.066,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/008.wav"
+  },
+  {
+   "i": 9,
+   "text": "So you go outside, and borrow the street lamp.",
+   "start": 27.466,
+   "end": 29.311,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/009.wav"
+  },
+  {
+   "i": 10,
+   "text": "Then the next one.",
+   "start": 29.611,
+   "end": 30.294,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/010.wav"
+  },
+  {
+   "i": 11,
+   "text": "Then all of them.",
+   "start": 30.544,
+   "end": 31.237,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/011.wav"
+  },
+  {
+   "i": 12,
+   "text": "The whole town goes dark, except one very confident bedroom.",
+   "start": 32.437,
+   "end": 35.534,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/012.wav"
+  },
+  {
+   "i": 13,
+   "text": "And that's when you notice the light switch.",
+   "start": 36.784,
+   "end": 38.211,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/013.wav"
+  },
+  {
+   "i": 14,
+   "text": "It was off.",
+   "start": 38.861,
+   "end": 39.428,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/014.wav"
+  },
+  {
+   "i": 15,
+   "text": "It was always off.",
+   "start": 39.928,
+   "end": 40.933,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/015.wav"
+  },
+  {
+   "i": 16,
+   "text": "So you put everything back. Except the fridge.",
+   "start": 42.133,
+   "end": 44.486,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_a/016.wav"
+  },
+  {
+   "i": 17,
+   "text": "The fridge stays. You two have been through a lot.",
+   "start": 44.886,
+   "end": 47.019,
+   "take": "/tmp/claude-0/s/950189618286/scratchpad/takes_b/017.wav"
+  }
+ ]
+}

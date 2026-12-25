@@ -1,0 +1,98 @@
+[
+ {
+  "i": 0,
+  "s": 0.25,
+  "e": 3.897,
+  "text": "If a coworker says, \"let's grab coffee sometime,\" most people say sure.",
+  "heard": "if a coworker says let's grab coffee sometime most people say sure",
+  "ok": true
+ },
+ {
+  "i": 1,
+  "s": 4.297,
+  "e": 5.235,
+  "text": "That's a mistake.",
+  "heard": "that's a mistake",
+  "ok": true
+ },
+ {
+  "i": 2,
+  "s": 5.585,
+  "e": 6.552,
+  "text": "Say, \"Now.\"",
+  "heard": "say now",
+  "ok": true
+ },
+ {
+  "i": 3,
+  "s": 7.002,
+  "e": 8.402,
+  "text": "Walk them to the machine.",
+  "heard": "walk them to the machine",
+  "ok": true
+ },
+ {
+  "i": 4,
+  "s": 8.802,
+  "e": 9.607,
+  "text": "Don't blink.",
+  "heard": "don't blink",
+  "ok": true
+ },
+ {
+  "i": 5,
+  "s": 10.207,
+  "e": 12.124,
+  "text": "Press the button slowly, like it's a bomb.",
+  "heard": "press the button slowly like it's a bomb",
+  "ok": true
+ },
+ {
+  "i": 6,
+  "s": 12.924,
+  "e": 14.795,
+  "text": "The machine will make a noise like it's dying.",
+  "heard": "the machine will make a noise like it's dying",
+  "ok": true
+ },
+ {
+  "i": 7,
+  "s": 15.095,
+  "e": 15.797,
+  "text": "That's normal.",
+  "heard": "that's normal",
+  "ok": true
+ },
+ {
+  "i": 8,
+  "s": 16.497,
+  "e": 18.893,
+  "text": "Now stand there in total silence while it pours.",
+  "heard": "now stand there in total silence while it pours",
+  "ok": true
+ },
+ {
+  "i": 9,
+  "s": 19.493,
+  "e": 21.345,
+  "text": "Twelve seconds. It will feel like a year.",
+  "heard": "seconds it will feel like a year",
+  "ok": false
+ },
+ {
+  "i": 10,
+  "s": 22.045,
+  "e": 24.358,
+  "text": "When it's done, smile and say, \"Same time tomorrow?\"",
+  "heard": "when it's done smile and say same time tomorrow",
+  "ok": true
+ },
+ {
+  "i": 11,
+  "s": 24.958,
+  "e": 26.664,
+  "text": "They'll never say \"sometime\" again.",
+  "heard": "they'll never say sometime again",
+  "ok": true
+ }
+]

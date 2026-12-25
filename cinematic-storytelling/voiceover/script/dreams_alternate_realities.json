@@ -1,0 +1,13 @@
+{
+  "voice": {"ref": "bm_fable", "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.75},
+  "lines": [
+    {"id": "L1", "text": "What if your dreams aren't just dreams... but glimpses into another version of your life?"},
+    {"id": "L2", "text": "Think about it."},
+    {"id": "L3", "text": "You've probably visited places in your dreams that you've never seen before, or met people you've never known."},
+    {"id": "L4", "text": "Scientists believe dreams are created by the brain."},
+    {"id": "L5", "text": "But there's a fascinating idea that they could be windows into alternate realities."},
+    {"id": "L6", "text": "There's no scientific evidence for it."},
+    {"id": "L7", "text": "But imagine if it were true."},
+    {"id": "L8", "text": "Which version of your life would you choose to wake up in?"}
+  ]
+}
