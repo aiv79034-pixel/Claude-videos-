@@ -1,0 +1,6 @@
+{"project": "blocked", "custom": [], "regions": [
+ {"name": "korea", "bbox": [112, 146, 26, 48], "z": 6},
+ {"name": "southasia", "bbox": [56, 104, 2, 42], "z": 6},
+ {"name": "na", "bbox": [-170, -50, 12, 74], "z": 5},
+ {"name": "russia", "bbox": [18, 180, 38, 82], "z": 5},
+ {"name": "nz", "bbox": [140, 180, -52, -22], "z": 6}]}

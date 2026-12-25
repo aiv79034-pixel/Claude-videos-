@@ -1,0 +1,53 @@
+{
+ "_doc": "Flag-character quips; free Chatterbox voices from generic Kokoro samples (cb).",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "South Korea",
+   "text": "Wait, me too?!",
+   "mood": "shocked",
+   "cb": "am_puck",
+   "wait": 0.7
+  },
+  {
+   "after_line": 2,
+   "country": "Nepal",
+   "text": "Surf's up!",
+   "mood": "happy",
+   "cb": "am_michael",
+   "wait": 0.7
+  },
+  {
+   "after_line": 3,
+   "country": "Canada",
+   "text": "Sorry!",
+   "mood": "sad",
+   "cb": "am_adam",
+   "wait": 0.5
+  },
+  {
+   "after_line": 4,
+   "country": "Russia",
+   "text": "All of you?!",
+   "mood": "shocked",
+   "cb": "am_onyx",
+   "wait": 0.9
+  },
+  {
+   "after_line": 5,
+   "country": "New Zealand",
+   "text": "We won!",
+   "mood": "happy",
+   "cb": "bm_george",
+   "wait": 0.6
+  },
+  {
+   "after_line": 6,
+   "country": "New Zealand",
+   "text": "Hello?",
+   "mood": "nervous",
+   "cb": "bm_george",
+   "wait": 0.8
+  }
+ ]
+}

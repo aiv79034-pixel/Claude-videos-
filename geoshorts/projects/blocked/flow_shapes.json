@@ -1,0 +1,4 @@
+{"PRK":{"country":"PRK","tol":0.01,"minArea":0.01},"KOR":{"country":"KOR","tol":0.01,"minArea":0.01},
+"IND":{"country":"IND","tol":0.03,"minArea":0.04},"PAK":{"country":"PAK","tol":0.02,"minArea":0.02},
+"USA":{"country":"USA","tol":0.04,"minArea":0.1,"clip":[-170,18,-60,72]},"RUS":{"country":"RUS","tol":0.06,"minArea":0.3},
+"NZL":{"country":"NZL","tol":0.02,"minArea":0.05,"clip":[160,-50,180,-32]}}
