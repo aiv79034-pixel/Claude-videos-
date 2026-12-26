@@ -1,7 +1,51 @@
-{"project": "oneline",
- "regions": [
-  {"name": "sam", "bbox": [-96, -26, -60, 22], "z": 6},
-  {"name": "guianas", "bbox": [-64, -47, -3, 10], "z": 7},
-  {"name": "europe", "bbox": [-14, 32, 34, 60], "z": 6}
+{
+ "project": "oneline",
+ "custom": [
+  {
+   "code": "GUF",
+   "admin1": {
+    "adm0": "FRA",
+    "field": "iso_3166_2",
+    "values": [
+     "FR-GF"
+    ]
+   },
+   "within": "FRA"
+  }
  ],
- "grade": {"ocean_deep": [1, 46, 72], "ocean_mid": [3, 82, 110], "ocean_shallow": [9, 126, 148], "land_gain": 1.16, "land_sat": 1.18, "land_gamma": 0.88, "land_warm": [1.0, 1.03, 0.92], "land_local_contrast": 0.42}}
+ "regions": [
+  {
+   "name": "sam",
+   "bbox": [
+    -104,
+    -22,
+    -60,
+    30
+   ],
+   "z": 6
+  },
+  {
+   "name": "guianas",
+   "bbox": [
+    -64,
+    -47,
+    -3,
+    10
+   ],
+   "z": 7
+  },
+  {
+   "name": "europe",
+   "bbox": [
+    -14,
+    32,
+    34,
+    60
+   ],
+   "z": 6
+  }
+ ],
+ "grade": {
+  "lut": "assets/grade/mapclean.json"
+ }
+}

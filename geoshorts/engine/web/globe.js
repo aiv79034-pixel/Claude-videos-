@@ -20,6 +20,7 @@ uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; u
 uniform highp sampler2D pal; uniform sampler2DArray flags;
 uniform float baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
 uniform vec3 bgTop, bgMid, bgBot, haloCol, rimCol;
+uniform vec4 paper; uniform float paperPx, dim; uniform vec2 vigTB;   // paper: lon, lat, radius km of the satellite reveal, on
 uniform vec4 band; uniform vec3 bandE, bandW;   // band: lon of dividing meridian, fill alpha, line alpha, line px
 const float PI = 3.14159265358979;
 
@@ -124,6 +125,24 @@ void main(){
   else ovAt(gOv, ovSz, ovTc, id, dk);
   float dl = ovSrc == 0 ? distLin(rOv0, ovSz, ovTc) : ovSrc == 1 ? distLin(rOv1, ovSz, ovTc) : ovSrc == 2 ? distLin(rOv2, ovSz, ovTc) : ovSrc == 3 ? distLin(rOv3, ovSz, ovTc) : distLin(gOv, ovSz, ovTc);
   float kmPerPx = foot * 6371.0;
+  // ---------------- paper atlas look (pencil-hatched sea, cream land), satellite revealed inside a radius ----------------
+  float pk = 0., hatch = 0., litA = 0.;
+  if (paper.w > 0.) {
+    vec3 sp = vec3(cos(radians(paper.y))*sin(radians(paper.x)), sin(radians(paper.y)), cos(radians(paper.y))*cos(radians(paper.x)));
+    float gd = acos(clamp(dot(sp, p), -1., 1.)) * 6371.0;
+    pk = paper.w * smoothstep(paper.z - 90., paper.z + 90., gd + (fbm(vec2(lonD, latD) * 0.35) - 0.5) * 700.);
+    vec2 m = vec2(lon, log(tan(0.7853982 + lat * 0.5))) * paperPx;             // map pixels: the strokes stick to the map
+    vec2 h1 = vec2(m.x * 0.80 + m.y * 0.60, -m.x * 0.60 + m.y * 0.80);
+    hatch = noise(vec2(h1.x * 0.018, h1.y * 0.30)) * 0.62 + noise(vec2(h1.x * 0.05, h1.y * 0.62) + 9.) * 0.38;
+    float grain = noise(m * 0.55) * 0.5 + noise(m * 1.1) * 0.5;
+    bool isLand = id > 0 && id < 1000 || id >= 1900;
+    vec3 sea = vec3(0.545, 0.773, 0.827) * (0.93 + 0.14 * hatch) + (grain - 0.5) * 0.05;
+    vec3 land = vec3(0.880, 0.850, 0.765) * (0.975 + 0.05 * grain);
+    vec3 pc = isLand ? land : sea;
+    vec2 gl = abs(fract(vec2(lonD, latD) / 10. + 0.5) - 0.5) * 10. * 111.32 / max(kmPerPx, 1e-6);
+    pc *= 1. - 0.10 * (1. - smoothstep(0.4, 1.6, min(gl.x * cos(lat), gl.y)));   // faint graticule
+    col = mix(col, pc, pk);
+  }
   vec3 base = col;
   float baseL = dot(base, vec3(0.299, 0.587, 0.114));
   if (id > 0) {
@@ -148,6 +167,7 @@ void main(){
     else c4.a *= gm;
     // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
     vec3 tint = c4.rgb * (0.50 + 0.48 * baseL / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
+    tint = mix(tint, c4.rgb * (0.84 + 0.34 * hatch), pk);
     float a = c4.a * inside * fillMix;
     // flag fill: flag cut to the country, flowing in via the growth mask, waving like cloth.
     //   fl = (flagIndex, opacity, wave strength (1 = subtle R5, 2-3 = clearly waving), terrain show-through 0..1)
@@ -171,7 +191,7 @@ void main(){
       tint = mix(tint, fcol, 1.0);
       a = max(a, fl.y * inside * gm);
     }
-    col = mix(col, tint, clamp(a, 0., 1.));
+    col = mix(col, tint, clamp(a, 0., 1.)); litA = clamp(a, 0., 1.);
     // white silhouette flash (polygon appearance)
     col = mix(col, vec3(0.96, 0.97, 0.98), p1.y * inside * max(gm, 0.0));
     // borders: thin white line at the (shrunk) edge if this feature has a visible owner border
@@ -197,7 +217,7 @@ void main(){
         }
         if (!real) line = 0.;
       }
-      col = mix(col, vec3(0.97), line * bA * 0.92);
+      col = mix(col, mix(vec3(0.80, 0.86, 0.90), vec3(0.20, 0.19, 0.17), pk), line * mix(bA, 0.85, pk) * 0.92);
     }
   }
   // ---------------- meridian band (e.g. Treaty of Tordesillas): two half-world tints + glowing line ----------------
@@ -218,6 +238,8 @@ void main(){
   vec3 haze = vec3(0.30, 0.62, 0.78);
   lit = mix(lit, haze, globeness * pow(1. - mu, 3.0) * 0.45);
   lit *= exposure;
+  lit *= 1.0 - dim * (1.0 - litA);
+  lit *= 1.0 - vigTB.x * clamp(uv.y - 0.65, 0., 1.) - vigTB.y * clamp(0.30 - uv.y, 0., 1.);
   // map vignette (very light)
   vec2 q = uv - 0.5; lit *= 1.0 - vignette * dot(q, q) * 1.6;
   o = vec4(lit, 1.);
@@ -395,6 +417,8 @@ export class GlobeRenderer {
     gl.uniform1f(u.fillMix, P.fillMix); gl.uniform1f(u.exposure, P.exposure); gl.uniform1f(u.vignette, P.vignette);
     gl.uniform3fv(u.bgTop, hex(P.bgTop)); gl.uniform3fv(u.bgMid, hex(P.bgMid)); gl.uniform3fv(u.bgBot, hex(P.bgBot));
     gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
+    const pp = P.paper || { lon: 0, lat: 0, r: 0, on: 0, px: 1000 }; gl.uniform4f(u.paper, pp.lon, pp.lat, pp.r, pp.on); gl.uniform1f(u.paperPx, pp.px);
+    gl.uniform1f(u.dim, P.dim || 0); gl.uniform2fv(u.vigTB, P.vigTB || [0, 0]);
     const B = P.band || { lon: 0, fill: 0, line: 0, px: 2, east: '#2e8b57', west: '#d4a017' };
     gl.uniform4f(u.band, B.lon, B.fill, B.line, (B.px || 2) * this.W / 1080);
     gl.uniform3fv(u.bandE, hex(B.east || '#2e8b57')); gl.uniform3fv(u.bandW, hex(B.west || '#d4a017'));

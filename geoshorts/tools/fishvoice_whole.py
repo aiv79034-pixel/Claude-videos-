@@ -33,7 +33,9 @@ n = lambda s: re.findall(r"[a-z0-9']+", s.lower())
 script_w = [(w, i) for i, l in enumerate(lines) for w in n(say(l))]
 best = None
 for k in range(TAKES):
-    raw = os.path.join(A, f'narr_take{k}.wav'); open(raw + '.tmp', 'wb').write(tts([0.7, 0.75, 0.8][k % 3]))
+    raw = os.path.join(A, f'narr_take{k}.wav')
+    # --file x.wav: use an already recorded / chosen take instead of synthesising
+    open(raw + '.tmp', 'wb').write(open(sys.argv[sys.argv.index('--file') + 1], 'rb').read() if '--file' in sys.argv else tts([0.7, 0.75, 0.8][k % 3]))
     subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', raw + '.tmp', '-af', 'highpass=f=60', '-ar', '24000', '-ac', '1', raw]); os.remove(raw + '.tmp')
     ws = words_of(raw); heard = [x for w in ws for x in n(w[0])]
     sc = difflib.SequenceMatcher(None, [w for w, _ in script_w], heard).ratio()

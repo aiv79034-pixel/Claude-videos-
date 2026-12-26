@@ -19,7 +19,31 @@ def _lum(a):
     return a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
 
 
+def grade_lut(rgb, land, path, px_scale=1.0):
+    """Fitted look (tools: SIFT-aligned reference frames, robust regression): separate polynomial colour transforms
+    for sea and land, then a land-only local contrast boost. Same imagery in, same colours out."""
+    import json, os
+    j = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', path)))
+    out = np.empty(rgb.shape, np.uint8); n = 512
+    Ms, Ml = np.array(j['sea'], np.float32), np.array(j['land'], np.float32)
+    for y0 in range(0, rgb.shape[0], n):
+        x = rgb[y0:y0 + n].reshape(-1, 3).astype(np.float32) / 255; r, gg, b = x.T; sq = np.sqrt(x); sl = np.sqrt(_lum(x))
+        F = np.stack([np.ones_like(r), r, gg, b, sq[:, 0], sq[:, 1], sq[:, 2], r * r, gg * gg, b * b, r * gg, gg * b, r * b, sl * r, sl * b], 1)
+        w = land[y0:y0 + n].reshape(-1, 1)
+        out[y0:y0 + n] = ((np.clip(F @ Ms, 0, 1) * (1 - w) + np.clip(F @ Ml, 0, 1) * w) * 255 + 0.5).astype(np.uint8).reshape(-1, rgb.shape[1], 3)
+    L = _lum(out.astype(np.float32)); d = np.zeros_like(L)
+    a, b = (ndimage.gaussian_filter(L, s * px_scale) for s in (1.2, 5.0))
+    d = j['detail'][0] * (L - a) + j['detail'][1] * (a - b)
+    k = 1 + np.clip(d / np.maximum(L, 24), -0.5, 0.6) * np.clip(land, 0, 1)   # multiplicative: keeps the hue
+    return np.clip(out * k[..., None], 0, 255).astype(np.uint8)
+
+
 def grade(rgb, land, g=GRADE, px_scale=1.0):
+    if g.get('lut'): return grade_lut(rgb, land, g['lut'], px_scale)
+    return _grade(rgb, land, g, px_scale)
+
+
+def _grade(rgb, land, g=GRADE, px_scale=1.0):
     """rgb uint8 HxWx3, land float HxW (1 = land, AA edges). px_scale: texels per ~1 km/px ref (sigma scaling)."""
     a = rgb.astype(np.float32) / 255.0
     L = _lum(a)

@@ -32,6 +32,8 @@ assets/music/*.mp3
 !assets/sfx/mixkit/cinematic_wind_swoosh_1471.mp3
 !assets/sfx/mixkit/bubble_pop_up_alert_notification_2357.mp3
 !assets/sfx/mixkit/boing_hit_sound_2894.mp3
+!assets/sfx/mixkit/writing_pencil_3194.mp3
+!assets/sfx/mixkit/short_pencil_writing_2376.mp3
 !assets/music/Local_Forecast_-_Elevator.mp3
 !projects/*/audio/voice_raw.wav
 projects/*/audio/lines_raw/

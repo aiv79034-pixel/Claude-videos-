@@ -7,7 +7,7 @@
   "engine": "fish_whole",
   "pitch_st": 0,
   "t0": 0.0,
-  "t1": 3.68
+  "t1": 3.14
  },
  {
   "line": 1,
@@ -16,28 +16,28 @@
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 3.94,
-  "t1": 8.54
+  "t0": 3.5,
+  "t1": 7.9
  },
  {
   "line": 2,
   "speaker": "Narrator",
-  "text": "So you start in Brazil, because it's huge, and it touches almost everybody.",
+  "text": "So you start in Brazil, because it's huge and it touches almost everybody.",
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 8.9,
-  "t1": 12.74
+  "t0": 8.26,
+  "t1": 11.86
  },
  {
   "line": 3,
   "speaker": "Narrator",
-  "text": "You go to Peru, Ecuador, Colombia, Venezuela, Guyana, Suriname, French Guiana, and now, you're stuck.",
+  "text": "You go to Peru, then Ecuador, then Colombia, then across Venezuela, Guyana and Suriname to French Guiana, and now you're stuck.",
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 13.26,
-  "t1": 20.02
+  "t0": 12.3,
+  "t1": 19.36
  },
  {
   "line": 4,
@@ -46,18 +46,18 @@
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 20.32,
-  "t1": 22.72
+  "t0": 19.58,
+  "t1": 21.64
  },
  {
   "line": 5,
   "speaker": "Narrator",
-  "text": "You see, there are two traps on this map. Uruguay only touches Argentina and Brazil. And French Guiana only touches Suriname and Brazil.",
+  "text": "You see, there are two traps on this map. Uruguay only touches Argentina and Brazil, and French Guiana only touches Suriname and Brazil.",
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 23.06,
-  "t1": 30.92
+  "t0": 21.96,
+  "t1": 29.06
  },
  {
   "line": 6,
@@ -66,28 +66,28 @@
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 31.46,
-  "t1": 35.18
+  "t0": 29.08,
+  "t1": 32.92
  },
  {
   "line": 7,
   "speaker": "Narrator",
-  "text": "So go to French Guiana first. Then Suriname, Guyana, Venezuela, Colombia, Ecuador, Peru, Chile, Bolivia, Paraguay, Argentina, and Uruguay.",
+  "text": "So go to French Guiana first, then Suriname, Guyana and Venezuela, then down through Colombia, Ecuador and Peru, then Chile, Bolivia and Paraguay, then Argentina, and finally Uruguay.",
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 35.36,
-  "t1": 44.52
+  "t0": 33.22,
+  "t1": 43.5
  },
  {
   "line": 8,
   "speaker": "Narrator",
-  "text": "And look where you are. Right back next to Brazil. It's a perfect loop, and it's the only one that exists.",
+  "text": "And look where you are, right back next to Brazil. It's a perfect loop, and it's the only one that exists.",
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 44.92,
-  "t1": 50.92
+  "t0": 44.0,
+  "t1": 48.86
  },
  {
   "line": 9,
@@ -96,17 +96,17 @@
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 51.36,
-  "t1": 55.72
+  "t0": 49.32,
+  "t1": 53.1
  },
  {
   "line": 10,
   "speaker": "Narrator",
-  "text": "So the only way around South America, is through Europe.",
+  "text": "So the only way around South America is through Europe.",
   "tags": [],
   "engine": "fish_whole",
   "pitch_st": 0,
-  "t0": 58.1,
-  "t1": 61.24
+  "t0": 53.38,
+  "t1": 55.92
  }
 ]

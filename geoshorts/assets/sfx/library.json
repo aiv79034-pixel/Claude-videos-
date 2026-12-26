@@ -236,6 +236,16 @@
    "license": "Mixkit Free License",
    "source": "https://mixkit.co/free-sound-effects/ (Game blood pop slide, id 2363)",
    "max": 2.925714
+  },
+  "pencil": {
+   "file": "writing_pencil_3194.mp3",
+   "gain": -3,
+   "use": "pencil drawing on the map"
+  },
+  "pencil_short": {
+   "file": "short_pencil_writing_2376.mp3",
+   "gain": -3,
+   "use": "short pencil stroke, circle"
   }
  }
 }

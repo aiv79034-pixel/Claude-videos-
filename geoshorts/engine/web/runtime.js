@@ -21,6 +21,10 @@ const fontsReady = (async () => {
     ['Poppins', '/assets/fonts/Poppins-Bold.ttf', { weight: '700' }],
     ['Poppins', '/assets/fonts/Poppins-ExtraBold.ttf', { weight: '800' }],
     ['Poppins', '/assets/fonts/Poppins-Black.ttf', { weight: '900' }],
+    ['Franklin', '/assets/fonts/LibreFranklin.ttf', { weight: '100 900' }],
+    ['Montserrat', '/assets/fonts/Montserrat.ttf', { weight: '100 900' }],
+    ['Montserrat', '/assets/fonts/MontserratItalic.ttf', { weight: '100 900', style: 'italic' }],
+    ['RobotoV', '/assets/fonts/RobotoVar.ttf', { weight: '100 900' }],
     ['Gochi', '/assets/fonts/GochiHand-Regular.ttf', {}],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
@@ -58,7 +62,7 @@ export async function boot(projectName, W, H, FPS) {
   // overlay state helper handed to timeline.update each sub-frame
   const hexRGB = (h) => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   function makeState() {
-    R.resetPalette(); R.params.band = null;
+    R.resetPalette(); R.params.band = null; R.params.paper = null; R.params.dim = 0;
     const st = {
       scene: true, radial: 0, radialC: [0.5, 0.5], blur: 0,
       fill(code, color, alpha = 0.72) { const id = api.id(code); R.setPal(id, 0, [...hexRGB(color), alpha]); return st; },
