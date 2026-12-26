@@ -24,6 +24,7 @@ const fontsReady = (async () => {
     ['Franklin', '/assets/fonts/LibreFranklin.ttf', { weight: '100 900' }],
     ['Montserrat', '/assets/fonts/Montserrat.ttf', { weight: '100 900' }],
     ['Montserrat', '/assets/fonts/MontserratItalic.ttf', { weight: '100 900', style: 'italic' }],
+    ['Rubik', '/assets/fonts/Rubik.ttf', { weight: '300 900' }],
     ['RobotoV', '/assets/fonts/RobotoVar.ttf', { weight: '100 900' }],
     ['Gochi', '/assets/fonts/GochiHand-Regular.ttf', {}],
   ];
@@ -88,6 +89,7 @@ export async function boot(projectName, W, H, FPS) {
   function camAt(t) { return pose(tl.camera.at(t), W, H); }
   let lastZoomDominant = false;
   function subframes(t) {
+    if (tl.sharp) { lastZoomDominant = false; return 1; }   // reference channel has no camera motion blur
     const dt = 1 / FPS;
     const a = tl.camera.at(t - dt * 0.5), b = tl.camera.at(t + dt * 0.5);
     const ca = pose(a, W, H);

@@ -1,7 +1,9 @@
 # Claude-videos
 
-## CURRENT style for all new map Shorts
-Read `.claude/skills/geoflow-shorts/SKILL.md` first; it wins over everything below. For "I bet you can't..." map puzzles / the pencil style use `.claude/skills/atlas-shorts/SKILL.md`. New computer: `geoshorts/MAC_SETUP.md`.
+## CURRENT style for all new map Shorts (since 26 Dec 2026)
+Default: `.claude/skills/globetales-shorts/SKILL.md`. Read it first; it wins over everything below.
+Only when the user asks for them: `atlas-shorts` ("I bet you can't..." pencil puzzles), `geoflow-shorts` (its voice, mix and render
+commands are still used by every style). New computer: `geoshorts/MAC_SETUP.md`.
 
 ## Geography Shorts ("Imagine that every country on Earth…", satellite globe + flag characters)
 Use the GeoShorts production system: **read `geoshorts/CLAUDE.md` first** and follow it automatically for any

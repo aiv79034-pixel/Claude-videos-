@@ -48,7 +48,7 @@ export function makeAtlas(api, { shapes = {}, images = {} } = {}) {
     const a = life(t, o.t0, o.t1, 0.12, o.fo ?? 0.3); if (a <= 0) return;
     const r = o.r * out3((t - o.t0) / (o.dur ?? 0.7)) * 1.12;
     if (o.flag !== undefined) st.flagFill(o.code, o.flag, 0.96 * a, 1.0, o.bbox, 0.35); else st.fill(o.code, colAt(o.color, t), (o.alpha ?? 0.92) * a);
-    st.grow(o.code, { seed: o.seed, radius: r, noise: o.r * 0.05, feather: o.r * 0.11 });
+    st.grow(o.code, { seed: o.seed, radius: r, noise: o.r * 0.05, feather: o.r * (o.soft ?? 0.11) });
   }
   // 2D part: drop shadow outside the shape + glow + edge. o: {key, t0, t1, glow, edge, w, lift}
   function edge(ctx, cam, t, o) {
@@ -58,6 +58,7 @@ export function makeAtlas(api, { shapes = {}, images = {} } = {}) {
       ctx.save(); path(ctx, cam, o.key); ctx.rect(-50, -50, W + 100, H + 100); ctx.clip('evenodd');
       ctx.globalAlpha = a; ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 22 * u; ctx.shadowOffsetX = 5 * u; ctx.shadowOffsetY = 12 * u * (o.lift ?? 1); path(ctx, cam, o.key); ctx.fillStyle = '#000'; ctx.fill(); ctx.restore();
     }
+    if (o.paint) { ctx.save(); ctx.globalAlpha = a * 0.8; ctx.fillStyle = o.paint; path(ctx, cam, o.key); ctx.fill('evenodd'); ctx.restore(); }
     const w = (o.w ?? 4) * u; if (o.glow) o = { ...o, glow: colAt(o.glow, t) };
     if (o.glow) { ctx.globalAlpha = a * 0.85; ctx.shadowColor = o.glow; ctx.shadowBlur = 26 * u; ctx.strokeStyle = o.glow; ctx.lineWidth = w * 1.9; path(ctx, cam, o.key); ctx.stroke(); ctx.shadowBlur = 12 * u; ctx.stroke(); }
     ctx.globalAlpha = a; ctx.shadowColor = o.glow || 'rgba(255,255,255,0.5)'; ctx.shadowBlur = 5 * u; ctx.strokeStyle = o.edge || '#fff'; ctx.lineWidth = w; path(ctx, cam, o.key); ctx.stroke();

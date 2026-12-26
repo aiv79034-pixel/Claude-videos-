@@ -1,0 +1,29 @@
+[
+ {
+  "index": 0,
+  "country": "Switzerland",
+  "text": "Umm, don't look at me.",
+  "mood": "smug",
+  "after_line": 5,
+  "t0": 36.03,
+  "t1": 36.971
+ },
+ {
+  "index": 1,
+  "country": "Uzbekistan",
+  "text": "Seriously? None of you?",
+  "mood": "angry",
+  "after_line": 6,
+  "t0": 42.281,
+  "t1": 43.809
+ },
+ {
+  "index": 2,
+  "country": "Uzbekistan",
+  "text": "I just bought a boat!",
+  "mood": "angry",
+  "after_line": 7,
+  "t0": 50.779,
+  "t1": 52.215
+ }
+]
