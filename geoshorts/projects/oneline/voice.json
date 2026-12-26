@@ -1,0 +1,9 @@
+{
+ "engine": "fish",
+ "fish_model": "s1",
+ "speakers": {
+  "Narrator": 0
+ },
+ "tempo": 1.0,
+ "respell": {}
+}

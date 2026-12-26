@@ -1,0 +1,92 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine every country lost one letter of its name each day.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 3.434
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Zero letters? Country gone. Its land goes to the neighbour with the longest name.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 3.774,
+  "t1": 7.951
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Day five: Sudan runs dry, and the Central African Republic sweeps across the Sahara.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 11.467,
+  "t1": 15.949
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Up in North America, Canada has six letters. The United States has twelve.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 16.289,
+  "t1": 20.286
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Same day, on the other side of the pole, the biggest country on Earth runs dry.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 24.186,
+  "t1": 28.04
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "And the longest name next door? Afghanistan.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 29.895,
+  "t1": 32.315
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Day twenty-two: even the Central African Republic runs dry.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 34.516,
+  "t1": 37.84
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Everything it owns goes to the Democratic Republic of the Congo.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 39.399,
+  "t1": 42.511
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Now the two longest names on Earth are the last two countries left: the Democratic Republic of the Congo, and Saint Vincent and the Grenadines. Twenty-eight letters each, and six days to go.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 45.995,
+  "t1": 55.131
+ }
+]

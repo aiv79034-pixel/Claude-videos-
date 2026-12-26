@@ -1,0 +1,92 @@
+[
+ {
+  "index": 0,
+  "country": "Spain",
+  "text": "¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!",
+  "mood": "furious",
+  "after_line": 1,
+  "t0": 13.484,
+  "t1": 15.209
+ },
+ {
+  "index": 1,
+  "country": "Portugal",
+  "text": "Ha! Finally! Revenge!",
+  "mood": "celebrating",
+  "after_line": 1,
+  "t0": 15.329,
+  "t1": 18.073
+ },
+ {
+  "index": 2,
+  "country": "Germany",
+  "text": "Relax, it's just a little cold!",
+  "mood": "smug",
+  "after_line": 2,
+  "t0": 24.249,
+  "t1": 26.583
+ },
+ {
+  "index": 9,
+  "country": "Poland",
+  "text": "Oh no. Not again!",
+  "mood": "shocked",
+  "after_line": 2,
+  "t0": 26.703,
+  "t1": 28.601
+ },
+ {
+  "index": 3,
+  "country": "Sweden",
+  "text": "Is that... a fin?!",
+  "mood": "nervous",
+  "after_line": 3,
+  "t0": 34.915,
+  "t1": 37.022
+ },
+ {
+  "index": 4,
+  "country": "Brazil",
+  "text": "Stop spelling me!",
+  "mood": "angry",
+  "after_line": 4,
+  "t0": 44.698,
+  "t1": 45.861
+ },
+ {
+  "index": 5,
+  "country": "Argentina",
+  "text": "I'm not looking!",
+  "mood": "nervous",
+  "after_line": 4,
+  "t0": 45.981,
+  "t1": 48.9
+ },
+ {
+  "index": 6,
+  "country": "Chad",
+  "text": "Hey there, neighbours.",
+  "mood": "smug",
+  "after_line": 5,
+  "t0": 54.491,
+  "t1": 55.767
+ },
+ {
+  "index": 7,
+  "country": "Libya",
+  "text": "How is his jawline that sharp?!",
+  "mood": "shocked",
+  "after_line": 5,
+  "t0": 55.887,
+  "t1": 58.481
+ },
+ {
+  "index": 8,
+  "country": "Turkey",
+  "text": "Please... don't look at me.",
+  "mood": "nervous",
+  "after_line": 6,
+  "t0": 65.383,
+  "t1": 67.176
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth got its name autocorrected.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 3.514
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Wales goes first. It turns into Whales, and swims off into the Atlantic.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 3.854,
+  "t1": 7.755
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Down in Central America, Panama becomes Pajama, and the whole region goes to bed.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 9.824,
+  "t1": 14.386
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Across the Caribbean, Cuba becomes a Cube, and rolls straight into Florida.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 16.304,
+  "t1": 20.003
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Over in the Middle East, Iran becomes Iron, and irons the Persian Gulf completely flat.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.31,
+  "t1": 26.182
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "In Africa, Togo becomes To Go, gets packed into a takeaway box and delivered to Nigeria.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 28.439,
+  "t1": 33.589
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "But the big winner is Chad.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 35.364,
+  "t1": 36.897
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Chad becomes Chat, adds all fifty-four African countries to one group, and makes itself admin.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 37.237,
+  "t1": 42.191
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "And Kuwait? It becomes Wait. It's still loading.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 43.723,
+  "t1": 45.846
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "_doc": "Flag-character reactions: written above the character AND voiced (user request for this video) with their own natural voices: Kokoro voice -> reference sample -> Chatterbox (main / Turbo for [laugh] [gasp] [sigh] [chuckle] [sarcastic] / multilingual for [es] etc). after_line = narration line index.",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "Spain",
+   "voice": "em_alex",
+   "sex": "m",
+   "text": "¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!",
+   "say": "[es] ¡Ay! ¡Ay! ¡Ay! ¡Mi dedo!",
+   "mood": "furious"
+  },
+  {
+   "after_line": 1,
+   "country": "Portugal",
+   "voice": "pm_alex",
+   "sex": "m",
+   "text": "Ha! Finally! Revenge!",
+   "say": "[laugh] Ha! Finally! Revenge!",
+   "mood": "celebrating"
+  },
+  {
+   "after_line": 2,
+   "country": "Germany",
+   "voice": "bm_george",
+   "sex": "m",
+   "text": "Relax, it's just a little cold!",
+   "say": "[sarcastic] Relax, it's just a little cold!",
+   "mood": "smug"
+  },
+  {
+   "after_line": 3,
+   "country": "Sweden",
+   "voice": "bf_emma",
+   "sex": "f",
+   "text": "Is that... a fin?!",
+   "say": "[gasp] Is that... a fin?!",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 4,
+   "country": "Brazil",
+   "voice": "pf_dora",
+   "sex": "f",
+   "text": "Stop spelling me!",
+   "say": "[angry] Stop spelling me!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 4,
+   "country": "Argentina",
+   "voice": "em_santa",
+   "sex": "m",
+   "text": "I'm not looking!",
+   "say": "[chuckle] I'm not looking! I'm not looking!",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 5,
+   "country": "Chad",
+   "voice": "am_onyx",
+   "sex": "m",
+   "text": "Hey there, neighbours.",
+   "say": "[chuckle] Hey there, neighbours.",
+   "mood": "smug"
+  },
+  {
+   "after_line": 5,
+   "country": "Libya",
+   "voice": "am_adam",
+   "sex": "m",
+   "text": "How is his jawline that sharp?!",
+   "say": "[gasp] How is his jawline that sharp?!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 6,
+   "country": "Turkey",
+   "voice": "am_puck",
+   "sex": "m",
+   "text": "Please... don't look at me.",
+   "say": "[fear] Please... don't look at me.",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 2,
+   "country": "Poland",
+   "voice": "am_michael",
+   "sex": "m",
+   "text": "Oh no. Not again!",
+   "say": "[gasp] Oh no. Not again!",
+   "mood": "shocked"
+  }
+ ]
+}

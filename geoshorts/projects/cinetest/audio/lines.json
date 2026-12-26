@@ -1,0 +1,66 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "This tiny piece of Russia is stuck right in the middle of Europe.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 2.467
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "It's called Kaliningrad.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 2.807,
+  "t1": 3.935
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "And it doesn't even touch the rest of Russia.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.275,
+  "t1": 5.883
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Poland on one side, Lithuania on the other.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 6.223,
+  "t1": 8.355
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "So how did Russia end up with it?",
+  "tags": [
+   "question"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 8.695,
+  "t1": 10.123
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "To find out, we have to go back to 1945.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 10.523,
+  "t1": 13.006
+ }
+]

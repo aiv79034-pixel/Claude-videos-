@@ -1,0 +1,10 @@
+{
+ "project": "hormuz",
+ "shapes": [],
+ "regions": [
+  {"name": "me", "bbox": [25, 80, 5, 45], "z": 5},
+  {"name": "saudi", "bbox": [34, 60, 14, 33], "z": 6},
+  {"name": "gulf", "bbox": [46, 60, 22, 31], "z": 7},
+  {"name": "hormuz", "bbox": [55.0, 58.2, 24.6, 27.6], "z": 11, "source": "eox", "match_gibs": true}
+ ]
+}

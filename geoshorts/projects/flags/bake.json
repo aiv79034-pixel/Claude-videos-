@@ -1,0 +1,14 @@
+{"project": "flags",
+ "custom": [
+  {"code": "MCO_GB", "geojson": "projects/flags/geo/monaco_geoboundaries.geojson", "export": true}
+ ],
+ "regions": [
+  {"name": "weu",     "bbox": [-12, 12, 34, 61],    "z": 6},
+  {"name": "ceu",     "bbox": [8, 32, 40, 54],      "z": 6},
+  {"name": "wafrica", "bbox": [-18, 26, -2, 26],    "z": 6},
+  {"name": "russia",  "bbox": [26, 180, 40, 78],    "z": 5},
+  {"name": "sea",     "bbox": [92, 143, -12, 9],    "z": 6},
+  {"name": "oceania", "bbox": [110, 180, -50, -8],  "z": 5},
+  {"name": "riviera", "bbox": [5.5, 9.5, 42.9, 44.9], "z": 12, "source": "eox"},
+  {"name": "monaco",  "bbox": [7.3, 7.56, 43.66, 43.82], "z": 15, "source": "eox"}
+ ]}

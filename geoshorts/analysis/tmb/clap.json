@@ -1,0 +1,7338 @@
+[
+ {
+  "t": 0.0,
+  "rms": -19.1,
+  "sfx": [
+   [
+    "laughter",
+    0.144
+   ],
+   [
+    "bell",
+    0.137
+   ],
+   [
+    "bull snort",
+    0.13
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.09
+   ],
+   [
+    "comedic music",
+    0.074
+   ]
+  ]
+ },
+ {
+  "t": 1.5,
+  "rms": -19.1,
+  "sfx": [
+   [
+    "laughter",
+    0.136
+   ],
+   [
+    "bull snort",
+    0.072
+   ],
+   [
+    "bell",
+    0.07
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.164
+   ],
+   [
+    "comedic music",
+    0.138
+   ]
+  ]
+ },
+ {
+  "t": 3.0,
+  "rms": -19.6,
+  "sfx": [
+   [
+    "drum hit",
+    0.095
+   ],
+   [
+    "sword slash",
+    0.082
+   ],
+   [
+    "sword unsheathe",
+    0.078
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.191
+   ],
+   [
+    "percussion war drums",
+    0.121
+   ]
+  ]
+ },
+ {
+  "t": 4.5,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "drum hit",
+    0.085
+   ],
+   [
+    "sword slash",
+    0.082
+   ],
+   [
+    "bull snort",
+    0.082
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.179
+   ],
+   [
+    "percussion war drums",
+    0.115
+   ]
+  ]
+ },
+ {
+  "t": 6.0,
+  "rms": -23.1,
+  "sfx": [
+   [
+    "bull snort",
+    0.107
+   ],
+   [
+    "whoosh",
+    0.069
+   ],
+   [
+    "laughter",
+    0.049
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.067
+   ],
+   [
+    "comedic music",
+    0.038
+   ]
+  ]
+ },
+ {
+  "t": 7.5,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.103
+   ],
+   [
+    "cartoon boing",
+    0.09
+   ],
+   [
+    "whoosh",
+    0.077
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.011
+   ],
+   [
+    "dark ambient drone",
+    0.003
+   ]
+  ]
+ },
+ {
+  "t": 9.0,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.08
+   ],
+   [
+    "comedic sting",
+    0.06
+   ],
+   [
+    "bull snort",
+    0.054
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.137
+   ],
+   [
+    "comedic music",
+    0.125
+   ]
+  ]
+ },
+ {
+  "t": 10.5,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "sword slash",
+    0.118
+   ],
+   [
+    "laughter",
+    0.088
+   ],
+   [
+    "comedic sting",
+    0.088
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.201
+   ],
+   [
+    "lo-fi music",
+    0.181
+   ]
+  ]
+ },
+ {
+  "t": 12.0,
+  "rms": -19.8,
+  "sfx": [
+   [
+    "sword slash",
+    0.139
+   ],
+   [
+    "comedic sting",
+    0.093
+   ],
+   [
+    "drum hit",
+    0.082
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.186
+   ],
+   [
+    "lo-fi music",
+    0.145
+   ]
+  ]
+ },
+ {
+  "t": 13.5,
+  "rms": -20.3,
+  "sfx": [
+   [
+    "sword slash",
+    0.139
+   ],
+   [
+    "sword unsheathe",
+    0.108
+   ],
+   [
+    "bull snort",
+    0.094
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.185
+   ],
+   [
+    "comedic music",
+    0.147
+   ]
+  ]
+ },
+ {
+  "t": 15.0,
+  "rms": -20.6,
+  "sfx": [
+   [
+    "bull snort",
+    0.134
+   ],
+   [
+    "laughter",
+    0.108
+   ],
+   [
+    "sword slash",
+    0.067
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.115
+   ],
+   [
+    "comedic music",
+    0.115
+   ]
+  ]
+ },
+ {
+  "t": 16.5,
+  "rms": -20.2,
+  "sfx": [
+   [
+    "laughter",
+    0.133
+   ],
+   [
+    "bell",
+    0.078
+   ],
+   [
+    "bull snort",
+    0.059
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.157
+   ],
+   [
+    "lo-fi music",
+    0.143
+   ]
+  ]
+ },
+ {
+  "t": 18.0,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "laughter",
+    0.124
+   ],
+   [
+    "sword unsheathe",
+    0.119
+   ],
+   [
+    "bull snort",
+    0.099
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.166
+   ],
+   [
+    "lo-fi music",
+    0.144
+   ]
+  ]
+ },
+ {
+  "t": 19.5,
+  "rms": -19.8,
+  "sfx": [
+   [
+    "bull snort",
+    0.138
+   ],
+   [
+    "laughter",
+    0.112
+   ],
+   [
+    "sword slash",
+    0.094
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.129
+   ],
+   [
+    "lo-fi music",
+    0.094
+   ]
+  ]
+ },
+ {
+  "t": 21.0,
+  "rms": -19.9,
+  "sfx": [
+   [
+    "sword slash",
+    0.118
+   ],
+   [
+    "laughter",
+    0.1
+   ],
+   [
+    "comedic sting",
+    0.066
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.118
+   ],
+   [
+    "comedic music",
+    0.108
+   ]
+  ]
+ },
+ {
+  "t": 22.5,
+  "rms": -20.4,
+  "sfx": [
+   [
+    "laughter",
+    0.161
+   ],
+   [
+    "bull snort",
+    0.094
+   ],
+   [
+    "sword slash",
+    0.094
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.131
+   ],
+   [
+    "comedic music",
+    0.108
+   ]
+  ]
+ },
+ {
+  "t": 24.0,
+  "rms": -20.4,
+  "sfx": [
+   [
+    "comedic sting",
+    0.133
+   ],
+   [
+    "sword slash",
+    0.126
+   ],
+   [
+    "laughter",
+    0.119
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.218
+   ],
+   [
+    "heroic brass music",
+    0.21
+   ]
+  ]
+ },
+ {
+  "t": 25.5,
+  "rms": -19.7,
+  "sfx": [
+   [
+    "comedic sting",
+    0.193
+   ],
+   [
+    "sword slash",
+    0.176
+   ],
+   [
+    "impact hit",
+    0.162
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.247
+   ],
+   [
+    "comedic music",
+    0.231
+   ]
+  ]
+ },
+ {
+  "t": 27.0,
+  "rms": -20.1,
+  "sfx": [
+   [
+    "laughter",
+    0.229
+   ],
+   [
+    "bell",
+    0.108
+   ],
+   [
+    "bull snort",
+    0.096
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.157
+   ],
+   [
+    "heroic brass music",
+    0.148
+   ]
+  ]
+ },
+ {
+  "t": 28.5,
+  "rms": -20.8,
+  "sfx": [
+   [
+    "laughter",
+    0.184
+   ],
+   [
+    "bull snort",
+    0.111
+   ],
+   [
+    "bell",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.102
+   ],
+   [
+    "heroic brass music",
+    0.077
+   ]
+  ]
+ },
+ {
+  "t": 30.0,
+  "rms": -20.4,
+  "sfx": [
+   [
+    "laughter",
+    0.116
+   ],
+   [
+    "bell",
+    0.079
+   ],
+   [
+    "bull snort",
+    0.079
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.18
+   ],
+   [
+    "heroic brass music",
+    0.162
+   ]
+  ]
+ },
+ {
+  "t": 31.5,
+  "rms": -19.5,
+  "sfx": [
+   [
+    "comedic sting",
+    0.07
+   ],
+   [
+    "laughter",
+    0.069
+   ],
+   [
+    "bell",
+    0.058
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.145
+   ],
+   [
+    "playful pizzicato music",
+    0.143
+   ]
+  ]
+ },
+ {
+  "t": 33.0,
+  "rms": -19.8,
+  "sfx": [
+   [
+    "laughter",
+    0.125
+   ],
+   [
+    "comedic sting",
+    0.1
+   ],
+   [
+    "bell",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.16
+   ],
+   [
+    "playful pizzicato music",
+    0.154
+   ]
+  ]
+ },
+ {
+  "t": 34.5,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.11
+   ],
+   [
+    "bell",
+    0.097
+   ],
+   [
+    "comedic sting",
+    0.078
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.17
+   ],
+   [
+    "playful pizzicato music",
+    0.157
+   ]
+  ]
+ },
+ {
+  "t": 36.0,
+  "rms": -19.5,
+  "sfx": [
+   [
+    "laughter",
+    0.13
+   ],
+   [
+    "bull snort",
+    0.128
+   ],
+   [
+    "sword slash",
+    0.083
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.136
+   ],
+   [
+    "percussion war drums",
+    0.058
+   ]
+  ]
+ },
+ {
+  "t": 37.5,
+  "rms": -20.1,
+  "sfx": [
+   [
+    "bull snort",
+    0.168
+   ],
+   [
+    "laughter",
+    0.147
+   ],
+   [
+    "sword slash",
+    0.061
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.159
+   ],
+   [
+    "comedic music",
+    0.112
+   ]
+  ]
+ },
+ {
+  "t": 39.0,
+  "rms": -20.3,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.123
+   ],
+   [
+    "bull snort",
+    0.113
+   ],
+   [
+    "sword slash",
+    0.089
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.197
+   ],
+   [
+    "lo-fi music",
+    0.175
+   ]
+  ]
+ },
+ {
+  "t": 40.5,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.108
+   ],
+   [
+    "sword slash",
+    0.096
+   ],
+   [
+    "bull snort",
+    0.05
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.162
+   ],
+   [
+    "comedic music",
+    0.15
+   ]
+  ]
+ },
+ {
+  "t": 42.0,
+  "rms": -20.6,
+  "sfx": [
+   [
+    "sword slash",
+    0.148
+   ],
+   [
+    "sword unsheathe",
+    0.147
+   ],
+   [
+    "bull snort",
+    0.038
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.171
+   ],
+   [
+    "comedic music",
+    0.163
+   ]
+  ]
+ },
+ {
+  "t": 43.5,
+  "rms": -20.7,
+  "sfx": [
+   [
+    "bull snort",
+    0.12
+   ],
+   [
+    "sword unsheathe",
+    0.051
+   ],
+   [
+    "sword slash",
+    0.048
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.086
+   ],
+   [
+    "comedic music",
+    0.08
+   ]
+  ]
+ },
+ {
+  "t": 45.0,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "bull snort",
+    0.055
+   ],
+   [
+    "horn",
+    0.047
+   ],
+   [
+    "gong",
+    0.042
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.087
+   ],
+   [
+    "comedic music",
+    0.084
+   ]
+  ]
+ },
+ {
+  "t": 46.5,
+  "rms": -19.3,
+  "sfx": [
+   [
+    "horn",
+    0.107
+   ],
+   [
+    "sword slash",
+    0.107
+   ],
+   [
+    "comedic sting",
+    0.097
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.185
+   ],
+   [
+    "comedic music",
+    0.166
+   ]
+  ]
+ },
+ {
+  "t": 48.0,
+  "rms": -19.7,
+  "sfx": [
+   [
+    "bell",
+    0.173
+   ],
+   [
+    "gong",
+    0.144
+   ],
+   [
+    "laughter",
+    0.138
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.198
+   ],
+   [
+    "heroic brass music",
+    0.195
+   ]
+  ]
+ },
+ {
+  "t": 49.5,
+  "rms": -20.2,
+  "sfx": [
+   [
+    "bell",
+    0.127
+   ],
+   [
+    "laughter",
+    0.117
+   ],
+   [
+    "horn",
+    0.087
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.156
+   ],
+   [
+    "comedic music",
+    0.144
+   ]
+  ]
+ },
+ {
+  "t": 51.0,
+  "rms": -21.2,
+  "sfx": [
+   [
+    "laughter",
+    0.125
+   ],
+   [
+    "gong",
+    0.077
+   ],
+   [
+    "bell",
+    0.037
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.163
+   ],
+   [
+    "comedic music",
+    0.144
+   ]
+  ]
+ },
+ {
+  "t": 52.5,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "laughter",
+    0.138
+   ],
+   [
+    "horn",
+    0.069
+   ],
+   [
+    "gong",
+    0.067
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.171
+   ],
+   [
+    "ancient greek lyre music",
+    0.138
+   ]
+  ]
+ },
+ {
+  "t": 54.0,
+  "rms": -20.6,
+  "sfx": [
+   [
+    "laughter",
+    0.185
+   ],
+   [
+    "gong",
+    0.058
+   ],
+   [
+    "comedic sting",
+    0.048
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.162
+   ],
+   [
+    "ancient greek lyre music",
+    0.146
+   ]
+  ]
+ },
+ {
+  "t": 55.5,
+  "rms": -20.7,
+  "sfx": [
+   [
+    "laughter",
+    0.213
+   ],
+   [
+    "comedic sting",
+    0.045
+   ],
+   [
+    "gong",
+    0.041
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.153
+   ],
+   [
+    "choir music",
+    0.099
+   ]
+  ]
+ },
+ {
+  "t": 57.0,
+  "rms": -20.8,
+  "sfx": [
+   [
+    "laughter",
+    0.207
+   ],
+   [
+    "comedic sting",
+    0.023
+   ],
+   [
+    "bull snort",
+    0.02
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.134
+   ],
+   [
+    "ancient greek lyre music",
+    0.127
+   ]
+  ]
+ },
+ {
+  "t": 58.5,
+  "rms": -21.1,
+  "sfx": [
+   [
+    "laughter",
+    0.222
+   ],
+   [
+    "cow moo",
+    0.044
+   ],
+   [
+    "bull snort",
+    0.037
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.135
+   ],
+   [
+    "dark ambient drone",
+    0.087
+   ]
+  ]
+ },
+ {
+  "t": 60.0,
+  "rms": -20.1,
+  "sfx": [
+   [
+    "laughter",
+    0.143
+   ],
+   [
+    "gong",
+    0.109
+   ],
+   [
+    "bell",
+    0.058
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.073
+   ],
+   [
+    "ancient greek lyre music",
+    0.068
+   ]
+  ]
+ },
+ {
+  "t": 61.5,
+  "rms": -19.1,
+  "sfx": [
+   [
+    "bull snort",
+    0.113
+   ],
+   [
+    "laughter",
+    0.092
+   ],
+   [
+    "sword slash",
+    0.076
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.167
+   ],
+   [
+    "comedic music",
+    0.095
+   ]
+  ]
+ },
+ {
+  "t": 63.0,
+  "rms": -19.3,
+  "sfx": [
+   [
+    "sword slash",
+    0.148
+   ],
+   [
+    "bull snort",
+    0.108
+   ],
+   [
+    "whoosh",
+    0.107
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.173
+   ],
+   [
+    "comedic music",
+    0.133
+   ]
+  ]
+ },
+ {
+  "t": 64.5,
+  "rms": -18.7,
+  "sfx": [
+   [
+    "sword slash",
+    0.102
+   ],
+   [
+    "bell",
+    0.098
+   ],
+   [
+    "gong",
+    0.096
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.059
+   ],
+   [
+    "dark ambient drone",
+    0.05
+   ]
+  ]
+ },
+ {
+  "t": 66.0,
+  "rms": -18.6,
+  "sfx": [
+   [
+    "bell",
+    0.123
+   ],
+   [
+    "horn",
+    0.096
+   ],
+   [
+    "bull snort",
+    0.082
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.099
+   ],
+   [
+    "heroic brass music",
+    0.095
+   ]
+  ]
+ },
+ {
+  "t": 67.5,
+  "rms": -18.7,
+  "sfx": [
+   [
+    "bell",
+    0.078
+   ],
+   [
+    "bull snort",
+    0.072
+   ],
+   [
+    "horn",
+    0.043
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.093
+   ],
+   [
+    "dark ambient drone",
+    0.085
+   ]
+  ]
+ },
+ {
+  "t": 69.0,
+  "rms": -19.0,
+  "sfx": [
+   [
+    "bull snort",
+    0.109
+   ],
+   [
+    "rumble",
+    0.093
+   ],
+   [
+    "bell",
+    0.09
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.204
+   ],
+   [
+    "comedic music",
+    0.178
+   ]
+  ]
+ },
+ {
+  "t": 70.5,
+  "rms": -19.6,
+  "sfx": [
+   [
+    "bull snort",
+    0.125
+   ],
+   [
+    "comedic sting",
+    0.095
+   ],
+   [
+    "cow moo",
+    0.085
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.234
+   ],
+   [
+    "comedic music",
+    0.22
+   ]
+  ]
+ },
+ {
+  "t": 72.0,
+  "rms": -18.6,
+  "sfx": [
+   [
+    "rumble",
+    0.094
+   ],
+   [
+    "horn",
+    0.092
+   ],
+   [
+    "bell",
+    0.089
+   ]
+  ],
+  "music": [
+   [
+    "dark ambient drone",
+    0.154
+   ],
+   [
+    "heroic brass music",
+    0.144
+   ]
+  ]
+ },
+ {
+  "t": 73.5,
+  "rms": -18.6,
+  "sfx": [
+   [
+    "horn",
+    0.114
+   ],
+   [
+    "bell",
+    0.104
+   ],
+   [
+    "cow moo",
+    0.068
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.108
+   ],
+   [
+    "heroic brass music",
+    0.101
+   ]
+  ]
+ },
+ {
+  "t": 75.0,
+  "rms": -18.6,
+  "sfx": [
+   [
+    "bell",
+    0.102
+   ],
+   [
+    "bull snort",
+    0.087
+   ],
+   [
+    "cow moo",
+    0.08
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.135
+   ],
+   [
+    "ancient greek lyre music",
+    0.108
+   ]
+  ]
+ },
+ {
+  "t": 76.5,
+  "rms": -19.0,
+  "sfx": [
+   [
+    "bull snort",
+    0.129
+   ],
+   [
+    "laughter",
+    0.115
+   ],
+   [
+    "cow moo",
+    0.101
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.164
+   ],
+   [
+    "comedic music",
+    0.138
+   ]
+  ]
+ },
+ {
+  "t": 78.0,
+  "rms": -19.8,
+  "sfx": [
+   [
+    "laughter",
+    0.126
+   ],
+   [
+    "sword slash",
+    0.104
+   ],
+   [
+    "comedic sting",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.195
+   ],
+   [
+    "comedic music",
+    0.155
+   ]
+  ]
+ },
+ {
+  "t": 79.5,
+  "rms": -20.3,
+  "sfx": [
+   [
+    "laughter",
+    0.123
+   ],
+   [
+    "bull snort",
+    0.085
+   ],
+   [
+    "bell",
+    0.058
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.121
+   ],
+   [
+    "heroic brass music",
+    0.117
+   ]
+  ]
+ },
+ {
+  "t": 81.0,
+  "rms": -20.7,
+  "sfx": [
+   [
+    "laughter",
+    0.117
+   ],
+   [
+    "bull snort",
+    0.071
+   ],
+   [
+    "quill writing",
+    0.03
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.053
+   ],
+   [
+    "comedic music",
+    0.043
+   ]
+  ]
+ },
+ {
+  "t": 82.5,
+  "rms": -20.4,
+  "sfx": [
+   [
+    "laughter",
+    0.07
+   ],
+   [
+    "bell",
+    0.048
+   ],
+   [
+    "bull snort",
+    0.033
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.017
+   ],
+   [
+    "dark ambient drone",
+    -0.003
+   ]
+  ]
+ },
+ {
+  "t": 84.0,
+  "rms": -21.1,
+  "sfx": [
+   [
+    "laughter",
+    0.153
+   ],
+   [
+    "bull snort",
+    0.117
+   ],
+   [
+    "bell",
+    0.091
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.098
+   ],
+   [
+    "lo-fi music",
+    0.094
+   ]
+  ]
+ },
+ {
+  "t": 85.5,
+  "rms": -22.0,
+  "sfx": [
+   [
+    "laughter",
+    0.153
+   ],
+   [
+    "bull snort",
+    0.107
+   ],
+   [
+    "bell",
+    0.096
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.182
+   ],
+   [
+    "heroic brass music",
+    0.131
+   ]
+  ]
+ },
+ {
+  "t": 87.0,
+  "rms": -22.3,
+  "sfx": [
+   [
+    "laughter",
+    0.145
+   ],
+   [
+    "bull snort",
+    0.144
+   ],
+   [
+    "sword unsheathe",
+    0.133
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.16
+   ],
+   [
+    "lo-fi music",
+    0.14
+   ]
+  ]
+ },
+ {
+  "t": 88.5,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.137
+   ],
+   [
+    "laughter",
+    0.124
+   ],
+   [
+    "sword unsheathe",
+    0.1
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.041
+   ],
+   [
+    "lo-fi music",
+    0.003
+   ]
+  ]
+ },
+ {
+  "t": 90.0,
+  "rms": -21.0,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.134
+   ],
+   [
+    "bull snort",
+    0.107
+   ],
+   [
+    "laughter",
+    0.105
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.078
+   ],
+   [
+    "lo-fi music",
+    0.043
+   ]
+  ]
+ },
+ {
+  "t": 91.5,
+  "rms": -22.2,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.18
+   ],
+   [
+    "splash",
+    0.143
+   ],
+   [
+    "bull snort",
+    0.131
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.156
+   ],
+   [
+    "lo-fi music",
+    0.083
+   ]
+  ]
+ },
+ {
+  "t": 93.0,
+  "rms": -20.6,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.161
+   ],
+   [
+    "laughter",
+    0.102
+   ],
+   [
+    "sword slash",
+    0.09
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.113
+   ],
+   [
+    "percussion war drums",
+    0.031
+   ]
+  ]
+ },
+ {
+  "t": 94.5,
+  "rms": -20.3,
+  "sfx": [
+   [
+    "sword slash",
+    0.11
+   ],
+   [
+    "sword unsheathe",
+    0.106
+   ],
+   [
+    "laughter",
+    0.067
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.07
+   ],
+   [
+    "percussion war drums",
+    0.058
+   ]
+  ]
+ },
+ {
+  "t": 96.0,
+  "rms": -20.8,
+  "sfx": [
+   [
+    "laughter",
+    0.1
+   ],
+   [
+    "bull snort",
+    0.06
+   ],
+   [
+    "sword unsheathe",
+    0.047
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.031
+   ],
+   [
+    "lo-fi music",
+    0.001
+   ]
+  ]
+ },
+ {
+  "t": 97.5,
+  "rms": -20.7,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.105
+   ],
+   [
+    "laughter",
+    0.063
+   ],
+   [
+    "bull snort",
+    0.058
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.083
+   ],
+   [
+    "comedic music",
+    0.05
+   ]
+  ]
+ },
+ {
+  "t": 99.0,
+  "rms": -20.2,
+  "sfx": [
+   [
+    "bull snort",
+    0.171
+   ],
+   [
+    "sword unsheathe",
+    0.095
+   ],
+   [
+    "laughter",
+    0.087
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.083
+   ],
+   [
+    "comedic music",
+    0.035
+   ]
+  ]
+ },
+ {
+  "t": 100.5,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "bull snort",
+    0.169
+   ],
+   [
+    "sword slash",
+    0.121
+   ],
+   [
+    "laughter",
+    0.085
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.12
+   ],
+   [
+    "comedic music",
+    0.082
+   ]
+  ]
+ },
+ {
+  "t": 102.0,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.115
+   ],
+   [
+    "laughter",
+    0.11
+   ],
+   [
+    "sword unsheathe",
+    0.11
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.067
+   ],
+   [
+    "percussion war drums",
+    0.05
+   ]
+  ]
+ },
+ {
+  "t": 103.5,
+  "rms": -20.7,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.223
+   ],
+   [
+    "sword slash",
+    0.21
+   ],
+   [
+    "bull snort",
+    0.11
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.176
+   ],
+   [
+    "percussion war drums",
+    0.147
+   ]
+  ]
+ },
+ {
+  "t": 105.0,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.256
+   ],
+   [
+    "sword slash",
+    0.194
+   ],
+   [
+    "bull snort",
+    0.105
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.147
+   ],
+   [
+    "playful pizzicato music",
+    0.093
+   ]
+  ]
+ },
+ {
+  "t": 106.5,
+  "rms": -19.4,
+  "sfx": [
+   [
+    "bull snort",
+    0.242
+   ],
+   [
+    "laughter",
+    0.173
+   ],
+   [
+    "sword slash",
+    0.11
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.109
+   ],
+   [
+    "lo-fi music",
+    0.056
+   ]
+  ]
+ },
+ {
+  "t": 108.0,
+  "rms": -17.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.249
+   ],
+   [
+    "laughter",
+    0.127
+   ],
+   [
+    "cow moo",
+    0.12
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.164
+   ],
+   [
+    "dark ambient drone",
+    0.129
+   ]
+  ]
+ },
+ {
+  "t": 109.5,
+  "rms": -19.1,
+  "sfx": [
+   [
+    "bull snort",
+    0.22
+   ],
+   [
+    "comedic sting",
+    0.1
+   ],
+   [
+    "drum hit",
+    0.099
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.194
+   ],
+   [
+    "ancient greek lyre music",
+    0.151
+   ]
+  ]
+ },
+ {
+  "t": 111.0,
+  "rms": -21.1,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.144
+   ],
+   [
+    "sword slash",
+    0.136
+   ],
+   [
+    "gong",
+    0.076
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.191
+   ],
+   [
+    "comedic music",
+    0.087
+   ]
+  ]
+ },
+ {
+  "t": 112.5,
+  "rms": -21.1,
+  "sfx": [
+   [
+    "splash",
+    0.205
+   ],
+   [
+    "sword unsheathe",
+    0.172
+   ],
+   [
+    "sword slash",
+    0.138
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.073
+   ],
+   [
+    "percussion war drums",
+    0.058
+   ]
+  ]
+ },
+ {
+  "t": 114.0,
+  "rms": -19.8,
+  "sfx": [
+   [
+    "bull snort",
+    0.396
+   ],
+   [
+    "laughter",
+    0.341
+   ],
+   [
+    "comedic sting",
+    0.15
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.152
+   ],
+   [
+    "ancient greek lyre music",
+    0.114
+   ]
+  ]
+ },
+ {
+  "t": 115.5,
+  "rms": -20.8,
+  "sfx": [
+   [
+    "bull snort",
+    0.412
+   ],
+   [
+    "laughter",
+    0.31
+   ],
+   [
+    "gasp",
+    0.207
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.257
+   ],
+   [
+    "heroic brass music",
+    0.198
+   ]
+  ]
+ },
+ {
+  "t": 117.0,
+  "rms": -28.4,
+  "sfx": [
+   [
+    "gasp",
+    0.386
+   ],
+   [
+    "laughter",
+    0.364
+   ],
+   [
+    "bull snort",
+    0.314
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.156
+   ],
+   [
+    "ancient greek lyre music",
+    0.118
+   ]
+  ]
+ },
+ {
+  "t": 118.5,
+  "rms": -24.2,
+  "sfx": [
+   [
+    "laughter",
+    0.455
+   ],
+   [
+    "gasp",
+    0.252
+   ],
+   [
+    "bull snort",
+    0.219
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.051
+   ],
+   [
+    "comedic music",
+    0.038
+   ]
+  ]
+ },
+ {
+  "t": 120.0,
+  "rms": -23.8,
+  "sfx": [
+   [
+    "laughter",
+    0.405
+   ],
+   [
+    "gasp",
+    0.137
+   ],
+   [
+    "bull snort",
+    0.088
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.034
+   ],
+   [
+    "heroic brass music",
+    -0.002
+   ]
+  ]
+ },
+ {
+  "t": 121.5,
+  "rms": -26.5,
+  "sfx": [
+   [
+    "laughter",
+    0.186
+   ],
+   [
+    "gasp",
+    0.13
+   ],
+   [
+    "comedic sting",
+    0.086
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.115
+   ],
+   [
+    "comedic music",
+    0.104
+   ]
+  ]
+ },
+ {
+  "t": 123.0,
+  "rms": -29.6,
+  "sfx": [
+   [
+    "comedic sting",
+    0.214
+   ],
+   [
+    "bell",
+    0.183
+   ],
+   [
+    "laughter",
+    0.153
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.235
+   ],
+   [
+    "comedic music",
+    0.18
+   ]
+  ]
+ },
+ {
+  "t": 124.5,
+  "rms": -31.9,
+  "sfx": [
+   [
+    "clock ticking",
+    0.204
+   ],
+   [
+    "laughter",
+    0.195
+   ],
+   [
+    "heartbeat",
+    0.166
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.295
+   ],
+   [
+    "comedic music",
+    0.24
+   ]
+  ]
+ },
+ {
+  "t": 126.0,
+  "rms": -26.9,
+  "sfx": [
+   [
+    "bull snort",
+    0.337
+   ],
+   [
+    "cow moo",
+    0.325
+   ],
+   [
+    "laughter",
+    0.247
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.148
+   ],
+   [
+    "comedic music",
+    0.133
+   ]
+  ]
+ },
+ {
+  "t": 127.5,
+  "rms": -25.1,
+  "sfx": [
+   [
+    "cow moo",
+    0.341
+   ],
+   [
+    "bull snort",
+    0.339
+   ],
+   [
+    "laughter",
+    0.282
+   ]
+  ],
+  "music": [
+   [
+    "tense suspense music",
+    0.161
+   ],
+   [
+    "comedic music",
+    0.139
+   ]
+  ]
+ },
+ {
+  "t": 129.0,
+  "rms": -28.2,
+  "sfx": [
+   [
+    "gasp",
+    0.386
+   ],
+   [
+    "laughter",
+    0.284
+   ],
+   [
+    "bull snort",
+    0.207
+   ]
+  ],
+  "music": [
+   [
+    "tense suspense music",
+    0.14
+   ],
+   [
+    "mysterious celtic music",
+    0.125
+   ]
+  ]
+ },
+ {
+  "t": 130.5,
+  "rms": -30.9,
+  "sfx": [
+   [
+    "footsteps",
+    0.264
+   ],
+   [
+    "clock ticking",
+    0.25
+   ],
+   [
+    "horn",
+    0.202
+   ]
+  ],
+  "music": [
+   [
+    "tense suspense music",
+    0.251
+   ],
+   [
+    "heroic brass music",
+    0.249
+   ]
+  ]
+ },
+ {
+  "t": 132.0,
+  "rms": -28.5,
+  "sfx": [
+   [
+    "gasp",
+    0.421
+   ],
+   [
+    "laughter",
+    0.347
+   ],
+   [
+    "bull snort",
+    0.217
+   ]
+  ],
+  "music": [
+   [
+    "mysterious celtic music",
+    0.237
+   ],
+   [
+    "sad piano music",
+    0.232
+   ]
+  ]
+ },
+ {
+  "t": 133.5,
+  "rms": -26.0,
+  "sfx": [
+   [
+    "laughter",
+    0.321
+   ],
+   [
+    "cartoon boing",
+    0.171
+   ],
+   [
+    "comedic sting",
+    0.149
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.219
+   ],
+   [
+    "gentle harp music",
+    0.165
+   ]
+  ]
+ },
+ {
+  "t": 135.0,
+  "rms": -25.1,
+  "sfx": [
+   [
+    "sword slash",
+    0.388
+   ],
+   [
+    "cartoon boing",
+    0.321
+   ],
+   [
+    "whoosh",
+    0.287
+   ]
+  ],
+  "music": [
+   [
+    "playful pizzicato music",
+    0.113
+   ],
+   [
+    "percussion war drums",
+    0.106
+   ]
+  ]
+ },
+ {
+  "t": 136.5,
+  "rms": -26.7,
+  "sfx": [
+   [
+    "sword slash",
+    0.272
+   ],
+   [
+    "whoosh",
+    0.201
+   ],
+   [
+    "comedic sting",
+    0.173
+   ]
+  ],
+  "music": [
+   [
+    "playful pizzicato music",
+    0.193
+   ],
+   [
+    "tense suspense music",
+    0.186
+   ]
+  ]
+ },
+ {
+  "t": 138.0,
+  "rms": -23.7,
+  "sfx": [
+   [
+    "laughter",
+    0.251
+   ],
+   [
+    "comedic sting",
+    0.181
+   ],
+   [
+    "bull snort",
+    0.126
+   ]
+  ],
+  "music": [
+   [
+    "gentle harp music",
+    0.224
+   ],
+   [
+    "comedic music",
+    0.201
+   ]
+  ]
+ },
+ {
+  "t": 139.5,
+  "rms": -22.8,
+  "sfx": [
+   [
+    "laughter",
+    0.229
+   ],
+   [
+    "gong",
+    0.151
+   ],
+   [
+    "bell",
+    0.127
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.046
+   ],
+   [
+    "lo-fi music",
+    0.009
+   ]
+  ]
+ },
+ {
+  "t": 141.0,
+  "rms": -25.7,
+  "sfx": [
+   [
+    "laughter",
+    0.171
+   ],
+   [
+    "comedic sting",
+    0.164
+   ],
+   [
+    "bell",
+    0.102
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.228
+   ],
+   [
+    "ancient greek lyre music",
+    0.222
+   ]
+  ]
+ },
+ {
+  "t": 142.5,
+  "rms": -22.8,
+  "sfx": [
+   [
+    "sword slash",
+    0.111
+   ],
+   [
+    "sword unsheathe",
+    0.105
+   ],
+   [
+    "comedic sting",
+    0.095
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.172
+   ],
+   [
+    "heroic brass music",
+    0.166
+   ]
+  ]
+ },
+ {
+  "t": 144.0,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "bell",
+    0.145
+   ],
+   [
+    "horn",
+    0.077
+   ],
+   [
+    "sword unsheathe",
+    0.071
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.08
+   ],
+   [
+    "comedic music",
+    0.035
+   ]
+  ]
+ },
+ {
+  "t": 145.5,
+  "rms": -22.0,
+  "sfx": [
+   [
+    "bell",
+    0.066
+   ],
+   [
+    "sword unsheathe",
+    0.057
+   ],
+   [
+    "laughter",
+    0.049
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.076
+   ],
+   [
+    "comedic music",
+    0.034
+   ]
+  ]
+ },
+ {
+  "t": 147.0,
+  "rms": -21.9,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.124
+   ],
+   [
+    "laughter",
+    0.073
+   ],
+   [
+    "sword slash",
+    0.069
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.084
+   ],
+   [
+    "heroic brass music",
+    0.073
+   ]
+  ]
+ },
+ {
+  "t": 148.5,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "laughter",
+    0.119
+   ],
+   [
+    "sword unsheathe",
+    0.109
+   ],
+   [
+    "bell",
+    0.068
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.094
+   ],
+   [
+    "heroic brass music",
+    0.094
+   ]
+  ]
+ },
+ {
+  "t": 150.0,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.114
+   ],
+   [
+    "laughter",
+    0.088
+   ],
+   [
+    "sword slash",
+    0.058
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.16
+   ],
+   [
+    "comedic music",
+    0.141
+   ]
+  ]
+ },
+ {
+  "t": 151.5,
+  "rms": -21.8,
+  "sfx": [
+   [
+    "laughter",
+    0.103
+   ],
+   [
+    "bell",
+    0.098
+   ],
+   [
+    "sword unsheathe",
+    0.096
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.134
+   ],
+   [
+    "heroic brass music",
+    0.133
+   ]
+  ]
+ },
+ {
+  "t": 153.0,
+  "rms": -21.9,
+  "sfx": [
+   [
+    "laughter",
+    0.098
+   ],
+   [
+    "sword unsheathe",
+    0.088
+   ],
+   [
+    "bell",
+    0.079
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.177
+   ],
+   [
+    "lo-fi music",
+    0.159
+   ]
+  ]
+ },
+ {
+  "t": 154.5,
+  "rms": -23.7,
+  "sfx": [
+   [
+    "bell",
+    0.125
+   ],
+   [
+    "laughter",
+    0.101
+   ],
+   [
+    "sword slash",
+    0.094
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.209
+   ],
+   [
+    "comedic music",
+    0.194
+   ]
+  ]
+ },
+ {
+  "t": 156.0,
+  "rms": -26.8,
+  "sfx": [
+   [
+    "comedic sting",
+    0.227
+   ],
+   [
+    "drum hit",
+    0.196
+   ],
+   [
+    "sword unsheathe",
+    0.158
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.328
+   ],
+   [
+    "heroic brass music",
+    0.307
+   ]
+  ]
+ },
+ {
+  "t": 157.5,
+  "rms": -28.1,
+  "sfx": [
+   [
+    "clock ticking",
+    0.31
+   ],
+   [
+    "drum hit",
+    0.25
+   ],
+   [
+    "comedic sting",
+    0.214
+   ]
+  ],
+  "music": [
+   [
+    "mysterious celtic music",
+    0.335
+   ],
+   [
+    "tense suspense music",
+    0.328
+   ]
+  ]
+ },
+ {
+  "t": 159.0,
+  "rms": -24.4,
+  "sfx": [
+   [
+    "laughter",
+    0.306
+   ],
+   [
+    "bull snort",
+    0.236
+   ],
+   [
+    "gasp",
+    0.221
+   ]
+  ],
+  "music": [
+   [
+    "sad piano music",
+    0.147
+   ],
+   [
+    "lo-fi music",
+    0.121
+   ]
+  ]
+ },
+ {
+  "t": 160.5,
+  "rms": -21.7,
+  "sfx": [
+   [
+    "laughter",
+    0.263
+   ],
+   [
+    "bull snort",
+    0.152
+   ],
+   [
+    "gong",
+    0.068
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    -0.024
+   ],
+   [
+    "dark ambient drone",
+    -0.037
+   ]
+  ]
+ },
+ {
+  "t": 162.0,
+  "rms": -23.5,
+  "sfx": [
+   [
+    "whoosh",
+    0.122
+   ],
+   [
+    "sword slash",
+    0.098
+   ],
+   [
+    "horn",
+    0.083
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.053
+   ],
+   [
+    "comedic music",
+    0.032
+   ]
+  ]
+ },
+ {
+  "t": 163.5,
+  "rms": -26.1,
+  "sfx": [
+   [
+    "drum hit",
+    0.175
+   ],
+   [
+    "sword slash",
+    0.163
+   ],
+   [
+    "sword unsheathe",
+    0.142
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.175
+   ],
+   [
+    "comedic music",
+    0.13
+   ]
+  ]
+ },
+ {
+  "t": 165.0,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.147
+   ],
+   [
+    "gong",
+    0.141
+   ],
+   [
+    "sword unsheathe",
+    0.131
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.153
+   ],
+   [
+    "comedic music",
+    0.081
+   ]
+  ]
+ },
+ {
+  "t": 166.5,
+  "rms": -21.9,
+  "sfx": [
+   [
+    "laughter",
+    0.182
+   ],
+   [
+    "bull snort",
+    0.158
+   ],
+   [
+    "gong",
+    0.151
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.15
+   ],
+   [
+    "comedic music",
+    0.056
+   ]
+  ]
+ },
+ {
+  "t": 168.0,
+  "rms": -21.3,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.147
+   ],
+   [
+    "sword slash",
+    0.144
+   ],
+   [
+    "bull snort",
+    0.112
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.109
+   ],
+   [
+    "no music",
+    0.02
+   ]
+  ]
+ },
+ {
+  "t": 169.5,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "sword slash",
+    0.13
+   ],
+   [
+    "sword unsheathe",
+    0.124
+   ],
+   [
+    "bull snort",
+    0.065
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.0
+   ],
+   [
+    "percussion war drums",
+    -0.013
+   ]
+  ]
+ },
+ {
+  "t": 171.0,
+  "rms": -21.6,
+  "sfx": [
+   [
+    "laughter",
+    0.104
+   ],
+   [
+    "cartoon boing",
+    0.103
+   ],
+   [
+    "bull snort",
+    0.093
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.001
+   ],
+   [
+    "comedic music",
+    -0.013
+   ]
+  ]
+ },
+ {
+  "t": 172.5,
+  "rms": -20.8,
+  "sfx": [
+   [
+    "bull snort",
+    0.141
+   ],
+   [
+    "laughter",
+    0.133
+   ],
+   [
+    "sword unsheathe",
+    0.055
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.01
+   ],
+   [
+    "comedic music",
+    -0.009
+   ]
+  ]
+ },
+ {
+  "t": 174.0,
+  "rms": -20.2,
+  "sfx": [
+   [
+    "bull snort",
+    0.169
+   ],
+   [
+    "laughter",
+    0.121
+   ],
+   [
+    "sword unsheathe",
+    0.077
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    -0.012
+   ],
+   [
+    "comedic music",
+    -0.053
+   ]
+  ]
+ },
+ {
+  "t": 175.5,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.149
+   ],
+   [
+    "sword slash",
+    0.123
+   ],
+   [
+    "laughter",
+    0.08
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.151
+   ],
+   [
+    "comedic music",
+    0.082
+   ]
+  ]
+ },
+ {
+  "t": 177.0,
+  "rms": -20.3,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.104
+   ],
+   [
+    "sword slash",
+    0.086
+   ],
+   [
+    "bull snort",
+    0.079
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.158
+   ],
+   [
+    "comedic music",
+    0.113
+   ]
+  ]
+ },
+ {
+  "t": 178.5,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "sword slash",
+    0.113
+   ],
+   [
+    "sword unsheathe",
+    0.082
+   ],
+   [
+    "laughter",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.116
+   ],
+   [
+    "comedic music",
+    0.067
+   ]
+  ]
+ },
+ {
+  "t": 180.0,
+  "rms": -21.3,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.078
+   ],
+   [
+    "bull snort",
+    0.071
+   ],
+   [
+    "laughter",
+    0.07
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.06
+   ],
+   [
+    "comedic music",
+    0.014
+   ]
+  ]
+ },
+ {
+  "t": 181.5,
+  "rms": -22.2,
+  "sfx": [
+   [
+    "bull snort",
+    0.249
+   ],
+   [
+    "laughter",
+    0.177
+   ],
+   [
+    "door creak",
+    0.15
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.057
+   ],
+   [
+    "comedic music",
+    0.051
+   ]
+  ]
+ },
+ {
+  "t": 183.0,
+  "rms": -23.0,
+  "sfx": [
+   [
+    "laughter",
+    0.319
+   ],
+   [
+    "bull snort",
+    0.316
+   ],
+   [
+    "cow moo",
+    0.21
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.124
+   ],
+   [
+    "comedic music",
+    0.09
+   ]
+  ]
+ },
+ {
+  "t": 184.5,
+  "rms": -24.8,
+  "sfx": [
+   [
+    "laughter",
+    0.334
+   ],
+   [
+    "bull snort",
+    0.244
+   ],
+   [
+    "gasp",
+    0.203
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.252
+   ],
+   [
+    "comedic music",
+    0.205
+   ]
+  ]
+ },
+ {
+  "t": 186.0,
+  "rms": -26.2,
+  "sfx": [
+   [
+    "laughter",
+    0.271
+   ],
+   [
+    "gasp",
+    0.217
+   ],
+   [
+    "bull snort",
+    0.213
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.25
+   ],
+   [
+    "heroic brass music",
+    0.24
+   ]
+  ]
+ },
+ {
+  "t": 187.5,
+  "rms": -26.1,
+  "sfx": [
+   [
+    "cartoon boing",
+    0.262
+   ],
+   [
+    "laughter",
+    0.196
+   ],
+   [
+    "horn",
+    0.174
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.302
+   ],
+   [
+    "heroic brass music",
+    0.26
+   ]
+  ]
+ },
+ {
+  "t": 189.0,
+  "rms": -23.8,
+  "sfx": [
+   [
+    "cartoon boing",
+    0.227
+   ],
+   [
+    "laughter",
+    0.199
+   ],
+   [
+    "comedic sting",
+    0.153
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.248
+   ],
+   [
+    "heroic brass music",
+    0.214
+   ]
+  ]
+ },
+ {
+  "t": 190.5,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "sword slash",
+    0.12
+   ],
+   [
+    "cartoon boing",
+    0.112
+   ],
+   [
+    "bull snort",
+    0.084
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.123
+   ],
+   [
+    "comedic music",
+    0.099
+   ]
+  ]
+ },
+ {
+  "t": 192.0,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "bell",
+    0.097
+   ],
+   [
+    "laughter",
+    0.049
+   ],
+   [
+    "sword unsheathe",
+    0.018
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.118
+   ],
+   [
+    "heroic brass music",
+    0.096
+   ]
+  ]
+ },
+ {
+  "t": 193.5,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.086
+   ],
+   [
+    "bull snort",
+    0.079
+   ],
+   [
+    "sword slash",
+    0.073
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.158
+   ],
+   [
+    "comedic music",
+    0.148
+   ]
+  ]
+ },
+ {
+  "t": 195.0,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.074
+   ],
+   [
+    "sword slash",
+    0.072
+   ],
+   [
+    "bull snort",
+    0.049
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.137
+   ],
+   [
+    "heroic brass music",
+    0.132
+   ]
+  ]
+ },
+ {
+  "t": 196.5,
+  "rms": -21.6,
+  "sfx": [
+   [
+    "bell",
+    0.114
+   ],
+   [
+    "sword unsheathe",
+    0.071
+   ],
+   [
+    "bull snort",
+    0.044
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.109
+   ],
+   [
+    "heroic brass music",
+    0.09
+   ]
+  ]
+ },
+ {
+  "t": 198.0,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "bell",
+    0.096
+   ],
+   [
+    "bull snort",
+    0.079
+   ],
+   [
+    "laughter",
+    0.051
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.084
+   ],
+   [
+    "comedic music",
+    0.078
+   ]
+  ]
+ },
+ {
+  "t": 199.5,
+  "rms": -19.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.06
+   ],
+   [
+    "laughter",
+    0.016
+   ],
+   [
+    "sword unsheathe",
+    0.013
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.076
+   ],
+   [
+    "comedic music",
+    0.064
+   ]
+  ]
+ },
+ {
+  "t": 201.0,
+  "rms": -21.2,
+  "sfx": [
+   [
+    "laughter",
+    0.029
+   ],
+   [
+    "bell",
+    0.022
+   ],
+   [
+    "bull snort",
+    0.008
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.108
+   ],
+   [
+    "heroic brass music",
+    0.07
+   ]
+  ]
+ },
+ {
+  "t": 202.5,
+  "rms": -21.7,
+  "sfx": [
+   [
+    "bell",
+    0.128
+   ],
+   [
+    "laughter",
+    0.087
+   ],
+   [
+    "sword unsheathe",
+    0.041
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.144
+   ],
+   [
+    "comedic music",
+    0.133
+   ]
+  ]
+ },
+ {
+  "t": 204.0,
+  "rms": -22.4,
+  "sfx": [
+   [
+    "sword slash",
+    0.141
+   ],
+   [
+    "sword unsheathe",
+    0.088
+   ],
+   [
+    "bull snort",
+    0.07
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.154
+   ],
+   [
+    "heroic brass music",
+    0.148
+   ]
+  ]
+ },
+ {
+  "t": 205.5,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "bull snort",
+    0.24
+   ],
+   [
+    "laughter",
+    0.2
+   ],
+   [
+    "sword slash",
+    0.124
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.18
+   ],
+   [
+    "comedic music",
+    0.166
+   ]
+  ]
+ },
+ {
+  "t": 207.0,
+  "rms": -22.4,
+  "sfx": [
+   [
+    "laughter",
+    0.298
+   ],
+   [
+    "bull snort",
+    0.177
+   ],
+   [
+    "gong",
+    0.061
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.098
+   ],
+   [
+    "comedic music",
+    0.094
+   ]
+  ]
+ },
+ {
+  "t": 208.5,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "laughter",
+    0.249
+   ],
+   [
+    "bull snort",
+    0.131
+   ],
+   [
+    "gong",
+    0.051
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.056
+   ],
+   [
+    "comedic music",
+    0.048
+   ]
+  ]
+ },
+ {
+  "t": 210.0,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.119
+   ],
+   [
+    "sword slash",
+    0.096
+   ],
+   [
+    "bull snort",
+    0.088
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.08
+   ],
+   [
+    "comedic music",
+    0.048
+   ]
+  ]
+ },
+ {
+  "t": 211.5,
+  "rms": -22.7,
+  "sfx": [
+   [
+    "sword slash",
+    0.156
+   ],
+   [
+    "drum hit",
+    0.135
+   ],
+   [
+    "sword unsheathe",
+    0.115
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.279
+   ],
+   [
+    "comedic music",
+    0.235
+   ]
+  ]
+ },
+ {
+  "t": 213.0,
+  "rms": -26.6,
+  "sfx": [
+   [
+    "drum hit",
+    0.255
+   ],
+   [
+    "door knock",
+    0.202
+   ],
+   [
+    "comedic sting",
+    0.163
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.261
+   ],
+   [
+    "comedic music",
+    0.252
+   ]
+  ]
+ },
+ {
+  "t": 214.5,
+  "rms": -25.8,
+  "sfx": [
+   [
+    "drum hit",
+    0.213
+   ],
+   [
+    "comedic sting",
+    0.156
+   ],
+   [
+    "door knock",
+    0.128
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.228
+   ],
+   [
+    "sad piano music",
+    0.221
+   ]
+  ]
+ },
+ {
+  "t": 216.0,
+  "rms": -26.1,
+  "sfx": [
+   [
+    "laughter",
+    0.224
+   ],
+   [
+    "bull snort",
+    0.141
+   ],
+   [
+    "gasp",
+    0.136
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.224
+   ],
+   [
+    "ancient greek lyre music",
+    0.152
+   ]
+  ]
+ },
+ {
+  "t": 217.5,
+  "rms": -26.4,
+  "sfx": [
+   [
+    "laughter",
+    0.183
+   ],
+   [
+    "bull snort",
+    0.135
+   ],
+   [
+    "comedic sting",
+    0.131
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.175
+   ],
+   [
+    "ancient greek lyre music",
+    0.173
+   ]
+  ]
+ },
+ {
+  "t": 219.0,
+  "rms": -26.0,
+  "sfx": [
+   [
+    "sword slash",
+    0.132
+   ],
+   [
+    "comedic sting",
+    0.111
+   ],
+   [
+    "laughter",
+    0.088
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.19
+   ],
+   [
+    "playful pizzicato music",
+    0.177
+   ]
+  ]
+ },
+ {
+  "t": 220.5,
+  "rms": -25.9,
+  "sfx": [
+   [
+    "comedic sting",
+    0.164
+   ],
+   [
+    "rumble",
+    0.101
+   ],
+   [
+    "record scratch",
+    0.095
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.162
+   ],
+   [
+    "playful pizzicato music",
+    0.156
+   ]
+  ]
+ },
+ {
+  "t": 222.0,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.155
+   ],
+   [
+    "record scratch",
+    0.125
+   ],
+   [
+    "comedic sting",
+    0.118
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.177
+   ],
+   [
+    "comedic music",
+    0.168
+   ]
+  ]
+ },
+ {
+  "t": 223.5,
+  "rms": -23.1,
+  "sfx": [
+   [
+    "laughter",
+    0.201
+   ],
+   [
+    "comedic sting",
+    0.086
+   ],
+   [
+    "bell",
+    0.065
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.159
+   ],
+   [
+    "heroic brass music",
+    0.131
+   ]
+  ]
+ },
+ {
+  "t": 225.0,
+  "rms": -25.1,
+  "sfx": [
+   [
+    "laughter",
+    0.281
+   ],
+   [
+    "comedic sting",
+    0.13
+   ],
+   [
+    "bull snort",
+    0.117
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.199
+   ],
+   [
+    "heroic brass music",
+    0.193
+   ]
+  ]
+ },
+ {
+  "t": 226.5,
+  "rms": -26.8,
+  "sfx": [
+   [
+    "comedic sting",
+    0.194
+   ],
+   [
+    "laughter",
+    0.194
+   ],
+   [
+    "bull snort",
+    0.189
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.222
+   ],
+   [
+    "comedic music",
+    0.195
+   ]
+  ]
+ },
+ {
+  "t": 228.0,
+  "rms": -25.2,
+  "sfx": [
+   [
+    "sword slash",
+    0.234
+   ],
+   [
+    "bull snort",
+    0.211
+   ],
+   [
+    "sword unsheathe",
+    0.174
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.195
+   ],
+   [
+    "playful pizzicato music",
+    0.185
+   ]
+  ]
+ },
+ {
+  "t": 229.5,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "sword slash",
+    0.118
+   ],
+   [
+    "sword unsheathe",
+    0.102
+   ],
+   [
+    "bull snort",
+    0.098
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.145
+   ],
+   [
+    "heroic brass music",
+    0.128
+   ]
+  ]
+ },
+ {
+  "t": 231.0,
+  "rms": -23.6,
+  "sfx": [
+   [
+    "laughter",
+    0.116
+   ],
+   [
+    "bull snort",
+    0.06
+   ],
+   [
+    "sword unsheathe",
+    0.034
+   ]
+  ],
+  "music": [
+   [
+    "choir music",
+    0.051
+   ],
+   [
+    "heroic brass music",
+    0.046
+   ]
+  ]
+ },
+ {
+  "t": 232.5,
+  "rms": -24.3,
+  "sfx": [
+   [
+    "laughter",
+    0.194
+   ],
+   [
+    "bull snort",
+    0.126
+   ],
+   [
+    "sword unsheathe",
+    0.082
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.188
+   ],
+   [
+    "heroic brass music",
+    0.16
+   ]
+  ]
+ },
+ {
+  "t": 234.0,
+  "rms": -25.8,
+  "sfx": [
+   [
+    "laughter",
+    0.365
+   ],
+   [
+    "record scratch",
+    0.191
+   ],
+   [
+    "comedic sting",
+    0.162
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.275
+   ],
+   [
+    "comedic music",
+    0.242
+   ]
+  ]
+ },
+ {
+  "t": 235.5,
+  "rms": -25.5,
+  "sfx": [
+   [
+    "laughter",
+    0.317
+   ],
+   [
+    "record scratch",
+    0.225
+   ],
+   [
+    "cartoon boing",
+    0.183
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.26
+   ],
+   [
+    "lo-fi music",
+    0.234
+   ]
+  ]
+ },
+ {
+  "t": 237.0,
+  "rms": -24.8,
+  "sfx": [
+   [
+    "laughter",
+    0.163
+   ],
+   [
+    "comedic sting",
+    0.102
+   ],
+   [
+    "record scratch",
+    0.095
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.222
+   ],
+   [
+    "lo-fi music",
+    0.222
+   ]
+  ]
+ },
+ {
+  "t": 238.5,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.139
+   ],
+   [
+    "bull snort",
+    0.109
+   ],
+   [
+    "comedic sting",
+    0.065
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.111
+   ],
+   [
+    "heroic brass music",
+    0.084
+   ]
+  ]
+ },
+ {
+  "t": 240.0,
+  "rms": -23.0,
+  "sfx": [
+   [
+    "laughter",
+    0.289
+   ],
+   [
+    "bull snort",
+    0.239
+   ],
+   [
+    "comedic sting",
+    0.107
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.214
+   ],
+   [
+    "comedic music",
+    0.197
+   ]
+  ]
+ },
+ {
+  "t": 241.5,
+  "rms": -24.3,
+  "sfx": [
+   [
+    "laughter",
+    0.247
+   ],
+   [
+    "bull snort",
+    0.234
+   ],
+   [
+    "comedic sting",
+    0.128
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.262
+   ],
+   [
+    "comedic music",
+    0.204
+   ]
+  ]
+ },
+ {
+  "t": 243.0,
+  "rms": -24.7,
+  "sfx": [
+   [
+    "laughter",
+    0.161
+   ],
+   [
+    "bull snort",
+    0.156
+   ],
+   [
+    "sword unsheathe",
+    0.14
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.233
+   ],
+   [
+    "heroic brass music",
+    0.23
+   ]
+  ]
+ },
+ {
+  "t": 244.5,
+  "rms": -24.3,
+  "sfx": [
+   [
+    "bull snort",
+    0.112
+   ],
+   [
+    "laughter",
+    0.096
+   ],
+   [
+    "bell",
+    0.069
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.177
+   ],
+   [
+    "lo-fi music",
+    0.167
+   ]
+  ]
+ },
+ {
+  "t": 246.0,
+  "rms": -21.9,
+  "sfx": [
+   [
+    "laughter",
+    0.136
+   ],
+   [
+    "sword unsheathe",
+    0.084
+   ],
+   [
+    "bull snort",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.11
+   ],
+   [
+    "heroic brass music",
+    0.062
+   ]
+  ]
+ },
+ {
+  "t": 247.5,
+  "rms": -19.9,
+  "sfx": [
+   [
+    "laughter",
+    0.102
+   ],
+   [
+    "sword unsheathe",
+    0.031
+   ],
+   [
+    "bell",
+    0.03
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.038
+   ],
+   [
+    "heroic brass music",
+    0.014
+   ]
+  ]
+ },
+ {
+  "t": 249.0,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "laughter",
+    0.103
+   ],
+   [
+    "bell",
+    0.087
+   ],
+   [
+    "bull snort",
+    0.076
+   ]
+  ],
+  "music": [
+   [
+    "dark ambient drone",
+    0.052
+   ],
+   [
+    "heroic brass music",
+    0.026
+   ]
+  ]
+ },
+ {
+  "t": 250.5,
+  "rms": -23.6,
+  "sfx": [
+   [
+    "laughter",
+    0.192
+   ],
+   [
+    "bull snort",
+    0.157
+   ],
+   [
+    "sword unsheathe",
+    0.098
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.143
+   ],
+   [
+    "comedic music",
+    0.096
+   ]
+  ]
+ },
+ {
+  "t": 252.0,
+  "rms": -25.6,
+  "sfx": [
+   [
+    "laughter",
+    0.542
+   ],
+   [
+    "gasp",
+    0.271
+   ],
+   [
+    "baby crying",
+    0.23
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.216
+   ],
+   [
+    "gentle harp music",
+    0.203
+   ]
+  ]
+ },
+ {
+  "t": 253.5,
+  "rms": -24.4,
+  "sfx": [
+   [
+    "laughter",
+    0.419
+   ],
+   [
+    "gasp",
+    0.323
+   ],
+   [
+    "baby crying",
+    0.312
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.267
+   ],
+   [
+    "ancient greek lyre music",
+    0.206
+   ]
+  ]
+ },
+ {
+  "t": 255.0,
+  "rms": -26.2,
+  "sfx": [
+   [
+    "laughter",
+    0.428
+   ],
+   [
+    "gasp",
+    0.384
+   ],
+   [
+    "baby crying",
+    0.351
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.258
+   ],
+   [
+    "ancient greek lyre music",
+    0.199
+   ]
+  ]
+ },
+ {
+  "t": 256.5,
+  "rms": -23.2,
+  "sfx": [
+   [
+    "laughter",
+    0.426
+   ],
+   [
+    "gasp",
+    0.378
+   ],
+   [
+    "bull snort",
+    0.343
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.114
+   ],
+   [
+    "ancient greek lyre music",
+    0.083
+   ]
+  ]
+ },
+ {
+  "t": 258.0,
+  "rms": -23.0,
+  "sfx": [
+   [
+    "laughter",
+    0.449
+   ],
+   [
+    "gasp",
+    0.182
+   ],
+   [
+    "bull snort",
+    0.096
+   ]
+  ],
+  "music": [
+   [
+    "choir music",
+    0.061
+   ],
+   [
+    "heroic brass music",
+    0.057
+   ]
+  ]
+ },
+ {
+  "t": 259.5,
+  "rms": -25.4,
+  "sfx": [
+   [
+    "laughter",
+    0.384
+   ],
+   [
+    "gasp",
+    0.138
+   ],
+   [
+    "bull snort",
+    0.079
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.127
+   ],
+   [
+    "lo-fi music",
+    0.104
+   ]
+  ]
+ },
+ {
+  "t": 261.0,
+  "rms": -25.2,
+  "sfx": [
+   [
+    "laughter",
+    0.227
+   ],
+   [
+    "bull snort",
+    0.155
+   ],
+   [
+    "comedic sting",
+    0.142
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.234
+   ],
+   [
+    "lo-fi music",
+    0.206
+   ]
+  ]
+ },
+ {
+  "t": 262.5,
+  "rms": -24.1,
+  "sfx": [
+   [
+    "laughter",
+    0.198
+   ],
+   [
+    "sword slash",
+    0.172
+   ],
+   [
+    "bull snort",
+    0.143
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.223
+   ],
+   [
+    "heroic brass music",
+    0.208
+   ]
+  ]
+ },
+ {
+  "t": 264.0,
+  "rms": -22.6,
+  "sfx": [
+   [
+    "laughter",
+    0.277
+   ],
+   [
+    "bull snort",
+    0.189
+   ],
+   [
+    "sword slash",
+    0.138
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.245
+   ],
+   [
+    "comedic music",
+    0.168
+   ]
+  ]
+ },
+ {
+  "t": 265.5,
+  "rms": -21.9,
+  "sfx": [
+   [
+    "laughter",
+    0.239
+   ],
+   [
+    "bull snort",
+    0.167
+   ],
+   [
+    "sword slash",
+    0.157
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.283
+   ],
+   [
+    "ancient greek lyre music",
+    0.182
+   ]
+  ]
+ },
+ {
+  "t": 267.0,
+  "rms": -24.3,
+  "sfx": [
+   [
+    "laughter",
+    0.426
+   ],
+   [
+    "bull snort",
+    0.233
+   ],
+   [
+    "comedic sting",
+    0.211
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.306
+   ],
+   [
+    "comedic music",
+    0.25
+   ]
+  ]
+ },
+ {
+  "t": 268.5,
+  "rms": -22.3,
+  "sfx": [
+   [
+    "laughter",
+    0.369
+   ],
+   [
+    "bull snort",
+    0.166
+   ],
+   [
+    "comedic sting",
+    0.082
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.136
+   ],
+   [
+    "heroic brass music",
+    0.12
+   ]
+  ]
+ },
+ {
+  "t": 270.0,
+  "rms": -20.3,
+  "sfx": [
+   [
+    "laughter",
+    0.085
+   ],
+   [
+    "bull snort",
+    0.057
+   ],
+   [
+    "bell",
+    0.043
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.035
+   ],
+   [
+    "lo-fi music",
+    -0.013
+   ]
+  ]
+ },
+ {
+  "t": 271.5,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "laughter",
+    0.137
+   ],
+   [
+    "bull snort",
+    0.113
+   ],
+   [
+    "gong",
+    0.065
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.103
+   ],
+   [
+    "comedic music",
+    0.048
+   ]
+  ]
+ },
+ {
+  "t": 273.0,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.196
+   ],
+   [
+    "bull snort",
+    0.102
+   ],
+   [
+    "gong",
+    0.037
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.064
+   ],
+   [
+    "comedic music",
+    0.01
+   ]
+  ]
+ },
+ {
+  "t": 274.5,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.192
+   ],
+   [
+    "bull snort",
+    0.109
+   ],
+   [
+    "bell",
+    0.062
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.073
+   ],
+   [
+    "comedic music",
+    0.041
+   ]
+  ]
+ },
+ {
+  "t": 276.0,
+  "rms": -22.5,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.157
+   ],
+   [
+    "laughter",
+    0.148
+   ],
+   [
+    "sword slash",
+    0.116
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.177
+   ],
+   [
+    "comedic music",
+    0.168
+   ]
+  ]
+ },
+ {
+  "t": 277.5,
+  "rms": -23.6,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.148
+   ],
+   [
+    "bell",
+    0.114
+   ],
+   [
+    "sword slash",
+    0.09
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.166
+   ],
+   [
+    "heroic brass music",
+    0.134
+   ]
+  ]
+ },
+ {
+  "t": 279.0,
+  "rms": -23.0,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.171
+   ],
+   [
+    "sword slash",
+    0.109
+   ],
+   [
+    "bell",
+    0.059
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.137
+   ],
+   [
+    "comedic music",
+    0.104
+   ]
+  ]
+ },
+ {
+  "t": 280.5,
+  "rms": -22.2,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.164
+   ],
+   [
+    "sword slash",
+    0.083
+   ],
+   [
+    "silence",
+    0.063
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.146
+   ],
+   [
+    "comedic music",
+    0.105
+   ]
+  ]
+ },
+ {
+  "t": 282.0,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.105
+   ],
+   [
+    "laughter",
+    0.076
+   ],
+   [
+    "bell",
+    0.071
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.142
+   ],
+   [
+    "heroic brass music",
+    0.132
+   ]
+  ]
+ },
+ {
+  "t": 283.5,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "bull snort",
+    0.114
+   ],
+   [
+    "cartoon boing",
+    0.108
+   ],
+   [
+    "sword slash",
+    0.108
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.177
+   ],
+   [
+    "heroic brass music",
+    0.165
+   ]
+  ]
+ },
+ {
+  "t": 285.0,
+  "rms": -23.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.124
+   ],
+   [
+    "laughter",
+    0.122
+   ],
+   [
+    "sword slash",
+    0.104
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.227
+   ],
+   [
+    "playful pizzicato music",
+    0.195
+   ]
+  ]
+ },
+ {
+  "t": 286.5,
+  "rms": -23.5,
+  "sfx": [
+   [
+    "laughter",
+    0.269
+   ],
+   [
+    "bull snort",
+    0.2
+   ],
+   [
+    "comedic sting",
+    0.174
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.289
+   ],
+   [
+    "comedic music",
+    0.275
+   ]
+  ]
+ },
+ {
+  "t": 288.0,
+  "rms": -22.2,
+  "sfx": [
+   [
+    "laughter",
+    0.191
+   ],
+   [
+    "comedic sting",
+    0.115
+   ],
+   [
+    "gong",
+    0.103
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.226
+   ],
+   [
+    "comedic music",
+    0.198
+   ]
+  ]
+ },
+ {
+  "t": 289.5,
+  "rms": -22.7,
+  "sfx": [
+   [
+    "laughter",
+    0.202
+   ],
+   [
+    "gong",
+    0.081
+   ],
+   [
+    "bell",
+    0.044
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.084
+   ],
+   [
+    "heroic brass music",
+    0.076
+   ]
+  ]
+ },
+ {
+  "t": 291.0,
+  "rms": -22.8,
+  "sfx": [
+   [
+    "laughter",
+    0.24
+   ],
+   [
+    "gong",
+    0.081
+   ],
+   [
+    "bell",
+    0.046
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.134
+   ],
+   [
+    "comedic music",
+    0.123
+   ]
+  ]
+ },
+ {
+  "t": 292.5,
+  "rms": -22.8,
+  "sfx": [
+   [
+    "laughter",
+    0.243
+   ],
+   [
+    "bell",
+    0.11
+   ],
+   [
+    "gong",
+    0.1
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.205
+   ],
+   [
+    "ancient greek lyre music",
+    0.17
+   ]
+  ]
+ },
+ {
+  "t": 294.0,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.306
+   ],
+   [
+    "bull snort",
+    0.23
+   ],
+   [
+    "comedic sting",
+    0.201
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.331
+   ],
+   [
+    "heroic brass music",
+    0.317
+   ]
+  ]
+ },
+ {
+  "t": 295.5,
+  "rms": -23.9,
+  "sfx": [
+   [
+    "laughter",
+    0.307
+   ],
+   [
+    "bull snort",
+    0.27
+   ],
+   [
+    "comedic sting",
+    0.191
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.349
+   ],
+   [
+    "comedic music",
+    0.318
+   ]
+  ]
+ },
+ {
+  "t": 297.0,
+  "rms": -24.6,
+  "sfx": [
+   [
+    "laughter",
+    0.39
+   ],
+   [
+    "bull snort",
+    0.219
+   ],
+   [
+    "gasp",
+    0.155
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.299
+   ],
+   [
+    "heroic brass music",
+    0.234
+   ]
+  ]
+ },
+ {
+  "t": 298.5,
+  "rms": -25.6,
+  "sfx": [
+   [
+    "laughter",
+    0.32
+   ],
+   [
+    "bull snort",
+    0.193
+   ],
+   [
+    "baby crying",
+    0.126
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.32
+   ],
+   [
+    "lo-fi music",
+    0.296
+   ]
+  ]
+ },
+ {
+  "t": 300.0,
+  "rms": -25.1,
+  "sfx": [
+   [
+    "laughter",
+    0.258
+   ],
+   [
+    "comedic sting",
+    0.162
+   ],
+   [
+    "quill writing",
+    0.121
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.363
+   ],
+   [
+    "lo-fi music",
+    0.36
+   ]
+  ]
+ },
+ {
+  "t": 301.5,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "laughter",
+    0.29
+   ],
+   [
+    "bull snort",
+    0.157
+   ],
+   [
+    "baby crying",
+    0.148
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.229
+   ],
+   [
+    "comedic music",
+    0.217
+   ]
+  ]
+ },
+ {
+  "t": 303.0,
+  "rms": -21.1,
+  "sfx": [
+   [
+    "laughter",
+    0.359
+   ],
+   [
+    "baby crying",
+    0.272
+   ],
+   [
+    "cow moo",
+    0.228
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.403
+   ],
+   [
+    "comedic music",
+    0.338
+   ]
+  ]
+ },
+ {
+  "t": 304.5,
+  "rms": -24.8,
+  "sfx": [
+   [
+    "drum hit",
+    0.36
+   ],
+   [
+    "comedic sting",
+    0.312
+   ],
+   [
+    "heartbeat",
+    0.228
+   ]
+  ],
+  "music": [
+   [
+    "tense suspense music",
+    0.495
+   ],
+   [
+    "comedic music",
+    0.491
+   ]
+  ]
+ },
+ {
+  "t": 306.0,
+  "rms": -26.1,
+  "sfx": [
+   [
+    "comedic sting",
+    0.196
+   ],
+   [
+    "horn",
+    0.162
+   ],
+   [
+    "drum hit",
+    0.156
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.25
+   ],
+   [
+    "comedic music",
+    0.237
+   ]
+  ]
+ },
+ {
+  "t": 307.5,
+  "rms": -24.1,
+  "sfx": [
+   [
+    "bull snort",
+    0.131
+   ],
+   [
+    "laughter",
+    0.104
+   ],
+   [
+    "drum hit",
+    0.077
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.241
+   ],
+   [
+    "heroic brass music",
+    0.212
+   ]
+  ]
+ },
+ {
+  "t": 309.0,
+  "rms": -25.3,
+  "sfx": [
+   [
+    "laughter",
+    0.183
+   ],
+   [
+    "bull snort",
+    0.172
+   ],
+   [
+    "sword unsheathe",
+    0.147
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.145
+   ],
+   [
+    "heroic brass music",
+    0.136
+   ]
+  ]
+ },
+ {
+  "t": 310.5,
+  "rms": -27.6,
+  "sfx": [
+   [
+    "laughter",
+    0.121
+   ],
+   [
+    "sword slash",
+    0.112
+   ],
+   [
+    "sword unsheathe",
+    0.105
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.114
+   ],
+   [
+    "heroic brass music",
+    0.075
+   ]
+  ]
+ },
+ {
+  "t": 312.0,
+  "rms": -26.6,
+  "sfx": [
+   [
+    "laughter",
+    0.175
+   ],
+   [
+    "bell",
+    0.138
+   ],
+   [
+    "sword unsheathe",
+    0.115
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.228
+   ],
+   [
+    "comedic music",
+    0.217
+   ]
+  ]
+ },
+ {
+  "t": 313.5,
+  "rms": -25.1,
+  "sfx": [
+   [
+    "laughter",
+    0.28
+   ],
+   [
+    "bull snort",
+    0.151
+   ],
+   [
+    "bell",
+    0.118
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.257
+   ],
+   [
+    "comedic music",
+    0.21
+   ]
+  ]
+ },
+ {
+  "t": 315.0,
+  "rms": -22.4,
+  "sfx": [
+   [
+    "laughter",
+    0.149
+   ],
+   [
+    "bull snort",
+    0.132
+   ],
+   [
+    "sword unsheathe",
+    0.092
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.205
+   ],
+   [
+    "comedic music",
+    0.198
+   ]
+  ]
+ },
+ {
+  "t": 316.5,
+  "rms": -20.4,
+  "sfx": [
+   [
+    "bull snort",
+    0.062
+   ],
+   [
+    "laughter",
+    0.059
+   ],
+   [
+    "bell",
+    0.038
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    -0.046
+   ],
+   [
+    "heroic brass music",
+    -0.061
+   ]
+  ]
+ },
+ {
+  "t": 318.0,
+  "rms": -19.5,
+  "sfx": [
+   [
+    "laughter",
+    0.079
+   ],
+   [
+    "bull snort",
+    0.046
+   ],
+   [
+    "gong",
+    0.043
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    -0.041
+   ],
+   [
+    "comedic music",
+    -0.049
+   ]
+  ]
+ },
+ {
+  "t": 319.5,
+  "rms": -20.0,
+  "sfx": [
+   [
+    "laughter",
+    0.133
+   ],
+   [
+    "gong",
+    0.044
+   ],
+   [
+    "bull snort",
+    0.027
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.05
+   ],
+   [
+    "comedic music",
+    0.02
+   ]
+  ]
+ },
+ {
+  "t": 321.0,
+  "rms": -20.6,
+  "sfx": [
+   [
+    "laughter",
+    0.116
+   ],
+   [
+    "comedic sting",
+    0.054
+   ],
+   [
+    "bell",
+    0.052
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.155
+   ],
+   [
+    "comedic music",
+    0.15
+   ]
+  ]
+ },
+ {
+  "t": 322.5,
+  "rms": -20.6,
+  "sfx": [
+   [
+    "comedic sting",
+    0.178
+   ],
+   [
+    "sword slash",
+    0.14
+   ],
+   [
+    "drum hit",
+    0.09
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.288
+   ],
+   [
+    "ancient greek lyre music",
+    0.224
+   ]
+  ]
+ },
+ {
+  "t": 324.0,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "laughter",
+    0.075
+   ],
+   [
+    "bull snort",
+    0.071
+   ],
+   [
+    "comedic sting",
+    0.069
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.193
+   ],
+   [
+    "gentle harp music",
+    0.136
+   ]
+  ]
+ },
+ {
+  "t": 325.5,
+  "rms": -20.9,
+  "sfx": [
+   [
+    "laughter",
+    0.113
+   ],
+   [
+    "bull snort",
+    0.096
+   ],
+   [
+    "bell",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.092
+   ],
+   [
+    "comedic music",
+    0.049
+   ]
+  ]
+ },
+ {
+  "t": 327.0,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "laughter",
+    0.141
+   ],
+   [
+    "bell",
+    0.102
+   ],
+   [
+    "bull snort",
+    0.048
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.126
+   ],
+   [
+    "heroic brass music",
+    0.119
+   ]
+  ]
+ },
+ {
+  "t": 328.5,
+  "rms": -21.2,
+  "sfx": [
+   [
+    "laughter",
+    0.138
+   ],
+   [
+    "bell",
+    0.073
+   ],
+   [
+    "bull snort",
+    0.022
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.124
+   ],
+   [
+    "heroic brass music",
+    0.104
+   ]
+  ]
+ },
+ {
+  "t": 330.0,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "laughter",
+    0.126
+   ],
+   [
+    "sword unsheathe",
+    0.047
+   ],
+   [
+    "bull snort",
+    0.037
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.097
+   ],
+   [
+    "comedic music",
+    0.096
+   ]
+  ]
+ },
+ {
+  "t": 331.5,
+  "rms": -21.0,
+  "sfx": [
+   [
+    "laughter",
+    0.185
+   ],
+   [
+    "bell",
+    0.066
+   ],
+   [
+    "bull snort",
+    0.05
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.087
+   ],
+   [
+    "comedic music",
+    0.053
+   ]
+  ]
+ },
+ {
+  "t": 333.0,
+  "rms": -21.1,
+  "sfx": [
+   [
+    "bull snort",
+    0.159
+   ],
+   [
+    "laughter",
+    0.146
+   ],
+   [
+    "sword slash",
+    0.041
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.135
+   ],
+   [
+    "comedic music",
+    0.059
+   ]
+  ]
+ },
+ {
+  "t": 334.5,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "laughter",
+    0.136
+   ],
+   [
+    "bull snort",
+    0.12
+   ],
+   [
+    "sword slash",
+    0.034
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.127
+   ],
+   [
+    "comedic music",
+    0.035
+   ]
+  ]
+ },
+ {
+  "t": 336.0,
+  "rms": -23.2,
+  "sfx": [
+   [
+    "laughter",
+    0.192
+   ],
+   [
+    "bull snort",
+    0.149
+   ],
+   [
+    "comedic sting",
+    0.069
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.244
+   ],
+   [
+    "comedic music",
+    0.166
+   ]
+  ]
+ },
+ {
+  "t": 337.5,
+  "rms": -24.3,
+  "sfx": [
+   [
+    "laughter",
+    0.26
+   ],
+   [
+    "bull snort",
+    0.12
+   ],
+   [
+    "comedic sting",
+    0.099
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.201
+   ],
+   [
+    "comedic music",
+    0.199
+   ]
+  ]
+ },
+ {
+  "t": 339.0,
+  "rms": -23.3,
+  "sfx": [
+   [
+    "laughter",
+    0.145
+   ],
+   [
+    "bull snort",
+    0.118
+   ],
+   [
+    "comedic sting",
+    0.104
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.172
+   ],
+   [
+    "heroic brass music",
+    0.165
+   ]
+  ]
+ },
+ {
+  "t": 340.5,
+  "rms": -23.0,
+  "sfx": [
+   [
+    "laughter",
+    0.143
+   ],
+   [
+    "bell",
+    0.118
+   ],
+   [
+    "bull snort",
+    0.106
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.167
+   ],
+   [
+    "heroic brass music",
+    0.162
+   ]
+  ]
+ },
+ {
+  "t": 342.0,
+  "rms": -22.4,
+  "sfx": [
+   [
+    "baby crying",
+    0.252
+   ],
+   [
+    "cow moo",
+    0.148
+   ],
+   [
+    "gong",
+    0.132
+   ]
+  ],
+  "music": [
+   [
+    "choir music",
+    0.185
+   ],
+   [
+    "no music",
+    0.1
+   ]
+  ]
+ },
+ {
+  "t": 343.5,
+  "rms": -21.6,
+  "sfx": [
+   [
+    "baby crying",
+    0.292
+   ],
+   [
+    "cow moo",
+    0.169
+   ],
+   [
+    "gong",
+    0.104
+   ]
+  ],
+  "music": [
+   [
+    "choir music",
+    0.1
+   ],
+   [
+    "no music",
+    0.06
+   ]
+  ]
+ },
+ {
+  "t": 345.0,
+  "rms": -21.7,
+  "sfx": [
+   [
+    "horn",
+    0.113
+   ],
+   [
+    "bell",
+    0.099
+   ],
+   [
+    "laughter",
+    0.082
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.114
+   ],
+   [
+    "comedic music",
+    0.105
+   ]
+  ]
+ },
+ {
+  "t": 346.5,
+  "rms": -21.4,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.106
+   ],
+   [
+    "whoosh",
+    0.1
+   ],
+   [
+    "gong",
+    0.072
+   ]
+  ],
+  "music": [
+   [
+    "no music",
+    0.08
+   ],
+   [
+    "heroic brass music",
+    0.027
+   ]
+  ]
+ },
+ {
+  "t": 348.0,
+  "rms": -19.6,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.109
+   ],
+   [
+    "whoosh",
+    0.104
+   ],
+   [
+    "sword slash",
+    0.094
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.072
+   ],
+   [
+    "no music",
+    0.067
+   ]
+  ]
+ },
+ {
+  "t": 349.5,
+  "rms": -19.7,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.082
+   ],
+   [
+    "sword slash",
+    0.072
+   ],
+   [
+    "bull snort",
+    0.067
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.033
+   ],
+   [
+    "comedic music",
+    0.014
+   ]
+  ]
+ },
+ {
+  "t": 351.0,
+  "rms": -21.5,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.058
+   ],
+   [
+    "laughter",
+    0.054
+   ],
+   [
+    "bull snort",
+    0.052
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.087
+   ],
+   [
+    "heroic brass music",
+    0.063
+   ]
+  ]
+ },
+ {
+  "t": 352.5,
+  "rms": -21.3,
+  "sfx": [
+   [
+    "laughter",
+    0.063
+   ],
+   [
+    "bull snort",
+    0.061
+   ],
+   [
+    "sword slash",
+    0.053
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.093
+   ],
+   [
+    "heroic brass music",
+    0.076
+   ]
+  ]
+ },
+ {
+  "t": 354.0,
+  "rms": -20.5,
+  "sfx": [
+   [
+    "gong",
+    0.127
+   ],
+   [
+    "bull snort",
+    0.082
+   ],
+   [
+    "laughter",
+    0.076
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.032
+   ],
+   [
+    "comedic music",
+    0.002
+   ]
+  ]
+ },
+ {
+  "t": 355.5,
+  "rms": -21.0,
+  "sfx": [
+   [
+    "gong",
+    0.14
+   ],
+   [
+    "laughter",
+    0.119
+   ],
+   [
+    "bull snort",
+    0.117
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.179
+   ],
+   [
+    "comedic music",
+    0.133
+   ]
+  ]
+ },
+ {
+  "t": 357.0,
+  "rms": -21.8,
+  "sfx": [
+   [
+    "laughter",
+    0.158
+   ],
+   [
+    "bell",
+    0.109
+   ],
+   [
+    "bull snort",
+    0.089
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.197
+   ],
+   [
+    "comedic music",
+    0.186
+   ]
+  ]
+ },
+ {
+  "t": 358.5,
+  "rms": -20.8,
+  "sfx": [
+   [
+    "bell",
+    0.127
+   ],
+   [
+    "laughter",
+    0.098
+   ],
+   [
+    "sword unsheathe",
+    0.094
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.206
+   ],
+   [
+    "comedic music",
+    0.204
+   ]
+  ]
+ },
+ {
+  "t": 360.0,
+  "rms": -21.6,
+  "sfx": [
+   [
+    "laughter",
+    0.121
+   ],
+   [
+    "sword unsheathe",
+    0.09
+   ],
+   [
+    "bull snort",
+    0.075
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.16
+   ],
+   [
+    "comedic music",
+    0.132
+   ]
+  ]
+ },
+ {
+  "t": 361.5,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.113
+   ],
+   [
+    "bull snort",
+    0.092
+   ],
+   [
+    "sword unsheathe",
+    0.063
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.097
+   ],
+   [
+    "comedic music",
+    0.089
+   ]
+  ]
+ },
+ {
+  "t": 363.0,
+  "rms": -22.7,
+  "sfx": [
+   [
+    "laughter",
+    0.168
+   ],
+   [
+    "bull snort",
+    0.125
+   ],
+   [
+    "sword slash",
+    0.101
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.141
+   ],
+   [
+    "comedic music",
+    0.066
+   ]
+  ]
+ },
+ {
+  "t": 364.5,
+  "rms": -21.7,
+  "sfx": [
+   [
+    "laughter",
+    0.17
+   ],
+   [
+    "gong",
+    0.111
+   ],
+   [
+    "bull snort",
+    0.104
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.153
+   ],
+   [
+    "comedic music",
+    0.109
+   ]
+  ]
+ },
+ {
+  "t": 366.0,
+  "rms": -21.8,
+  "sfx": [
+   [
+    "laughter",
+    0.151
+   ],
+   [
+    "gong",
+    0.063
+   ],
+   [
+    "bull snort",
+    0.06
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.167
+   ],
+   [
+    "comedic music",
+    0.164
+   ]
+  ]
+ },
+ {
+  "t": 367.5,
+  "rms": -24.2,
+  "sfx": [
+   [
+    "laughter",
+    0.139
+   ],
+   [
+    "bull snort",
+    0.099
+   ],
+   [
+    "sword slash",
+    0.046
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.228
+   ],
+   [
+    "heroic brass music",
+    0.215
+   ]
+  ]
+ },
+ {
+  "t": 369.0,
+  "rms": -22.5,
+  "sfx": [
+   [
+    "bull snort",
+    0.191
+   ],
+   [
+    "laughter",
+    0.189
+   ],
+   [
+    "gong",
+    0.098
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.17
+   ],
+   [
+    "heroic brass music",
+    0.168
+   ]
+  ]
+ },
+ {
+  "t": 370.5,
+  "rms": -22.8,
+  "sfx": [
+   [
+    "bull snort",
+    0.152
+   ],
+   [
+    "laughter",
+    0.142
+   ],
+   [
+    "drum hit",
+    0.064
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.209
+   ],
+   [
+    "comedic music",
+    0.195
+   ]
+  ]
+ },
+ {
+  "t": 372.0,
+  "rms": -25.0,
+  "sfx": [
+   [
+    "laughter",
+    0.263
+   ],
+   [
+    "bull snort",
+    0.2
+   ],
+   [
+    "comedic sting",
+    0.157
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.255
+   ],
+   [
+    "lo-fi music",
+    0.251
+   ]
+  ]
+ },
+ {
+  "t": 373.5,
+  "rms": -22.8,
+  "sfx": [
+   [
+    "laughter",
+    0.234
+   ],
+   [
+    "bull snort",
+    0.17
+   ],
+   [
+    "bell",
+    0.087
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.14
+   ],
+   [
+    "comedic music",
+    0.14
+   ]
+  ]
+ },
+ {
+  "t": 375.0,
+  "rms": -21.8,
+  "sfx": [
+   [
+    "laughter",
+    0.183
+   ],
+   [
+    "gong",
+    0.114
+   ],
+   [
+    "bull snort",
+    0.099
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.174
+   ],
+   [
+    "heroic brass music",
+    0.165
+   ]
+  ]
+ },
+ {
+  "t": 376.5,
+  "rms": -21.8,
+  "sfx": [
+   [
+    "bull snort",
+    0.136
+   ],
+   [
+    "laughter",
+    0.124
+   ],
+   [
+    "sword slash",
+    0.088
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.21
+   ],
+   [
+    "comedic music",
+    0.176
+   ]
+  ]
+ },
+ {
+  "t": 378.0,
+  "rms": -22.0,
+  "sfx": [
+   [
+    "bull snort",
+    0.17
+   ],
+   [
+    "laughter",
+    0.147
+   ],
+   [
+    "sword slash",
+    0.121
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.204
+   ],
+   [
+    "heroic brass music",
+    0.191
+   ]
+  ]
+ },
+ {
+  "t": 379.5,
+  "rms": -22.6,
+  "sfx": [
+   [
+    "bull snort",
+    0.136
+   ],
+   [
+    "laughter",
+    0.116
+   ],
+   [
+    "sword slash",
+    0.116
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.165
+   ],
+   [
+    "ancient greek lyre music",
+    0.136
+   ]
+  ]
+ },
+ {
+  "t": 381.0,
+  "rms": -23.1,
+  "sfx": [
+   [
+    "sword unsheathe",
+    0.173
+   ],
+   [
+    "bull snort",
+    0.163
+   ],
+   [
+    "sword slash",
+    0.153
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.225
+   ],
+   [
+    "comedic music",
+    0.17
+   ]
+  ]
+ },
+ {
+  "t": 382.5,
+  "rms": -23.2,
+  "sfx": [
+   [
+    "bull snort",
+    0.168
+   ],
+   [
+    "laughter",
+    0.151
+   ],
+   [
+    "sword unsheathe",
+    0.118
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.212
+   ],
+   [
+    "ancient greek lyre music",
+    0.17
+   ]
+  ]
+ },
+ {
+  "t": 384.0,
+  "rms": -22.4,
+  "sfx": [
+   [
+    "laughter",
+    0.193
+   ],
+   [
+    "bull snort",
+    0.103
+   ],
+   [
+    "gong",
+    0.081
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.167
+   ],
+   [
+    "comedic music",
+    0.126
+   ]
+  ]
+ },
+ {
+  "t": 385.5,
+  "rms": -22.2,
+  "sfx": [
+   [
+    "laughter",
+    0.111
+   ],
+   [
+    "bell",
+    0.031
+   ],
+   [
+    "sword slash",
+    0.029
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.163
+   ],
+   [
+    "heroic brass music",
+    0.142
+   ]
+  ]
+ },
+ {
+  "t": 387.0,
+  "rms": -22.9,
+  "sfx": [
+   [
+    "laughter",
+    0.111
+   ],
+   [
+    "bull snort",
+    0.094
+   ],
+   [
+    "sword unsheathe",
+    0.064
+   ]
+  ],
+  "music": [
+   [
+    "comedic music",
+    0.222
+   ],
+   [
+    "lo-fi music",
+    0.215
+   ]
+  ]
+ },
+ {
+  "t": 388.5,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.139
+   ],
+   [
+    "bull snort",
+    0.139
+   ],
+   [
+    "gong",
+    0.117
+   ]
+  ],
+  "music": [
+   [
+    "lo-fi music",
+    0.255
+   ],
+   [
+    "ancient greek lyre music",
+    0.236
+   ]
+  ]
+ },
+ {
+  "t": 390.0,
+  "rms": -24.1,
+  "sfx": [
+   [
+    "laughter",
+    0.157
+   ],
+   [
+    "sword unsheathe",
+    0.137
+   ],
+   [
+    "bull snort",
+    0.124
+   ]
+  ],
+  "music": [
+   [
+    "heroic brass music",
+    0.225
+   ],
+   [
+    "comedic music",
+    0.202
+   ]
+  ]
+ },
+ {
+  "t": 391.5,
+  "rms": -23.4,
+  "sfx": [
+   [
+    "laughter",
+    0.178
+   ],
+   [
+    "bull snort",
+    0.134
+   ],
+   [
+    "bell",
+    0.116
+   ]
+  ],
+  "music": [
+   [
+    "ancient greek lyre music",
+    0.231
+   ],
+   [
+    "choir music",
+    0.18
+   ]
+  ]
+ }
+]

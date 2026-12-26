@@ -1,0 +1,251 @@
+{
+ "_doc": "Role -> licensed file map (files in assets/sfx/mixkit, Mixkit Sound Effects Free License; catalog.json has title/id/source). Every cue in a timeline uses a ROLE, never a file, so the library can be upgraded centrally. lead = seconds to shift the file so its peak lands on the cue (whooshes peak late). gain = role trim in dB. Narrator-only rule: no vocal SFX (gasps, laughs, voices). USER FEEDBACK (borders500): cartoon/comedy SFX and loud hits sounded bad. Default palette = whoosh_soft, whoosh_light, pop_soft, boom_soft only; few cues (camera moves, first flag of a beat, real battles).",
+ "roles": {
+  "globe_air": {
+   "file": "air_woosh_1489.mp3",
+   "gain": -2,
+   "use": "opening globe breath, soft air bed under the first move"
+  },
+  "pop": {
+   "file": "explainer_video_pops_whoosh_light_pop_3005.mp3",
+   "gain": 0,
+   "use": "flag character / icon appears (scale pop)"
+  },
+  "fill": {
+   "file": "dry_pop_up_notification_alert_2356.mp3",
+   "gain": -2,
+   "use": "country white flash -> fill"
+  },
+  "dive": {
+   "file": "cinematic_whoosh_fast_transition_1492.mp3",
+   "gain": 0,
+   "lead": -0.25,
+   "use": "globe->map dive, zoom-through"
+  },
+  "zoomout": {
+   "file": "ending_wind_swoosh_1482.mp3",
+   "gain": 0,
+   "lead": -0.1,
+   "use": "map->globe pull-out"
+  },
+  "travel": {
+   "file": "transition_windy_swoosh_1474.mp3",
+   "gain": 0,
+   "use": "long country-to-country flight"
+  },
+  "arrive": {
+   "file": "quick_swoosh_accent_1464.mp3",
+   "gain": -2,
+   "use": "camera settles on new location"
+  },
+  "slide": {
+   "file": "funny_video_game_slide_2888.mp3",
+   "gain": -3,
+   "use": "territory sliding / border moving (comedic)"
+  },
+  "splash": {
+   "file": "water_splash_1311.mp3",
+   "gain": 0,
+   "use": "reaching the sea, flooding"
+  },
+  "sparkle": {
+   "file": "fairy_magic_sparkle_871.mp3",
+   "gain": -3,
+   "use": "reward / transformation shimmer"
+  },
+  "cheer": {
+   "file": "cartoon_positive_sound_2255.mp3",
+   "gain": -4,
+   "use": "flag celebrates (comedic accent)"
+  },
+  "fall": {
+   "file": "cartoon_falling_whistle_395.mp3",
+   "gain": -2,
+   "use": "something starts shrinking / losing"
+  },
+  "tick": {
+   "file": "clock_ticker_single_1061.mp3",
+   "gain": 0,
+   "max": 0.35,
+   "use": "counter / time steps"
+  },
+  "shock": {
+   "file": "quick_zoom_impact_772.mp3",
+   "gain": -3,
+   "use": "flag shocked reaction, reveal hit"
+  },
+  "ghost": {
+   "file": "magic_swoosh_1460.mp3",
+   "gain": -2,
+   "use": "comparison outline flies across the globe"
+  },
+  "land": {
+   "file": "light_impact_on_the_ground_2070.mp3",
+   "gain": 0,
+   "use": "outline / prop lands in place"
+  },
+  "meh": {
+   "file": "funny_fail_low_tone_2876.mp3",
+   "gain": -3,
+   "use": "unimpressed / anticlimax accent"
+  },
+  "riser": {
+   "file": "cinematic_trailer_riser_790.mp3",
+   "gain": -3,
+   "use": "tension build into a reveal"
+  },
+  "final": {
+   "file": "cinematic_whoosh_deep_impact_1143.mp3",
+   "gain": -4,
+   "max": 2.6,
+   "use": "ending hit / final reveal"
+  },
+  "impact": {
+   "file": "movie_whoosh_impact_presentation_2903.mp3",
+   "gain": -4,
+   "use": "big bass impact"
+  },
+  "fire": {
+   "file": "fire_swoosh_burning_1328.mp3",
+   "gain": -3,
+   "use": "fire effect"
+  },
+  "water_amb": {
+   "file": "sea_water_splash_1198.mp3",
+   "gain": -6,
+   "use": "coast / water ambience"
+  },
+  "wind_amb": {
+   "file": "cinematic_wind_swoosh_1471.mp3",
+   "gain": -8,
+   "use": "high altitude ambience"
+  },
+  "bubble": {
+   "file": "bubble_pop_up_alert_notification_2357.mp3",
+   "gain": -2,
+   "use": "small pop / label"
+  },
+  "boing": {
+   "file": "boing_hit_sound_2894.mp3",
+   "gain": -4,
+   "use": "bounce, comedic accent"
+  },
+  "missile": {
+   "file": "fast_rocket_whoosh_1714.mp3",
+   "gain": -2,
+   "max": 1.3,
+   "use": "missile / rocket launch arc"
+  },
+  "whoosh_soft": {
+   "file": "deep_air_woosh_2604.mp3",
+   "gain": 0,
+   "lead": -0.35,
+   "use": "camera dive / long move (dark, smooth) - DEFAULT"
+  },
+  "whoosh_light": {
+   "file": "cinematic_wind_swoosh_1471.mp3",
+   "gain": -2,
+   "lead": -0.15,
+   "use": "short camera move / pan - DEFAULT"
+  },
+  "pop_soft": {
+   "file": "water_bubble_1317.mp3",
+   "gain": 0,
+   "use": "flag appears (soft) - DEFAULT"
+  },
+  "boom_soft": {
+   "file": "fast_impact_blow_2655.mp3",
+   "gain": 0,
+   "max": 1.2,
+   "use": "battle / big event (soft thud) - DEFAULT"
+  },
+  "bite": {
+   "file": "human_bites_a_juicy_sausage_117.mp3",
+   "gain": -4,
+   "max": 0.8,
+   "use": "country takes a bite out of a neighbour (battleroyale)"
+  },
+  "gunshot": {
+   "file": "mixkit-game-gun-shot-1662.mp3",
+   "max": 0.45,
+   "gain": 0,
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/gun/ (Game gun shot, id 1662)",
+   "trim": 0.08
+  },
+  "sadtrombone": {
+   "file": "mixkit-sfx-471.mp3",
+   "gain": 0,
+   "use": "big loser reveal",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Sad game over trombone, id 471)",
+   "max": 3.0
+  },
+  "trombone": {
+   "file": "mixkit-sfx-744.mp3",
+   "gain": 0,
+   "use": "disappointment",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Trombone disappoint, id 744)",
+   "max": 2.690612
+  },
+  "win": {
+   "file": "mixkit-sfx-2060.mp3",
+   "gain": 0,
+   "use": "winner / number goes up",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Winning an extra bonus, id 2060)",
+   "max": 1.593469
+  },
+  "levelup": {
+   "file": "mixkit-sfx-2059.mp3",
+   "gain": 0,
+   "use": "level up / growth",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Game level completed, id 2059)",
+   "max": 3.0
+  },
+  "laugh": {
+   "file": "mixkit-sfx-424.mp3",
+   "gain": 0,
+   "use": "meme punchline",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Crowd laugh, id 424)",
+   "max": 3.0
+  },
+  "squeak": {
+   "file": "mixkit-sfx-2813.mp3",
+   "gain": 0,
+   "use": "tiny thing appears",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Funny squeaky toy hits, id 2813)",
+   "max": 1.123265
+  },
+  "wrong": {
+   "file": "mixkit-sfx-946.mp3",
+   "gain": 0,
+   "use": "fail / wrong",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Wrong answer fail notification, id 946)",
+   "max": 1.985306
+  },
+  "popslide": {
+   "file": "mixkit-sfx-2363.mp3",
+   "gain": 0,
+   "use": "quick pop slide",
+   "license": "Mixkit Free License",
+   "source": "https://mixkit.co/free-sound-effects/ (Game blood pop slide, id 2363)",
+   "max": 2.925714
+  },
+  "pencil": {
+   "file": "writing_pencil_3194.mp3",
+   "gain": -3,
+   "use": "pencil drawing on the map"
+  },
+  "pencil_short": {
+   "file": "short_pencil_writing_2376.mp3",
+   "gain": -3,
+   "use": "short pencil stroke, circle"
+  }
+ }
+}

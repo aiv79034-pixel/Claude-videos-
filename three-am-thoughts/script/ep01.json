@@ -1,0 +1,20 @@
+{
+ "title": "3 AM Thoughts — Episode 01",
+ "header": ["Bro: I'm sleeping early tonight", "ALSO BRO AT 3 AM:"],
+ "characters": {
+  "ZEEK": "the 3 AM thinker: slow, dreamy, completely serious about absurd ideas",
+  "MO": "his roommate: tired, normal, gets dragged into the thoughts and reacts"
+ },
+ "lines": [
+  {"id": "J1a", "who": "ZEEK", "pose": "Z_THINK",   "text": "Dude... your shadow has followed you your whole life... and you never once said thank you.", "prop": {"id": "P_SHADOW", "on": "shadow"}},
+  {"id": "J1b", "who": "MO",   "pose": "M_GUILTY",  "text": "...Thank you, shadow."},
+  {"id": "J2a", "who": "ZEEK", "pose": "Z_THINK",   "text": "Bro, if you fall asleep on a plane... you're technically flying in your sleep.", "prop": {"id": "P_PLANE", "on": "plane"}},
+  {"id": "J2b", "who": "MO",   "pose": "M_SHOCKED", "text": "Wait... that's actually kind of cool."},
+  {"id": "J3a", "who": "ZEEK", "pose": "Z_THINK",   "text": "A mirror is just a window... that's too lazy to show you anything new.", "prop": {"id": "P_MIRROR", "on": "mirror"}},
+  {"id": "J3b", "who": "MO",   "pose": "M_ANNOYED", "text": "Go to sleep."},
+  {"id": "J4a", "who": "ZEEK", "pose": "Z_WIDE",    "text": "If you sneeze in a dream... does your real body say bless you?"},
+  {"id": "J4b", "who": "MO",   "pose": "M_HORROR",  "text": "Why would you put that in my brain?"},
+  {"id": "J5a", "who": "ZEEK", "pose": "Z_THINK",   "text": "Bro... you've never actually seen your own face. Only screenshots of it.", "prop": {"id": "P_PHONE", "on": "screenshots"}},
+  {"id": "J5b", "who": "MO",   "pose": "M_SCREAM",  "text": "AAAAH!"}
+ ]
+}

@@ -1,0 +1,440 @@
+[
+ {
+  "text": "I bet you",
+  "t0": -0.03,
+  "line": 0,
+  "t1": 0.54
+ },
+ {
+  "text": "can't draw one",
+  "t0": 0.51,
+  "line": 0,
+  "t1": 1.24
+ },
+ {
+  "text": "line through every",
+  "t0": 1.21,
+  "line": 0,
+  "t1": 2.04
+ },
+ {
+  "text": "country in South",
+  "t0": 2.01,
+  "line": 0,
+  "t1": 2.72
+ },
+ {
+  "text": "America.",
+  "t0": 2.69,
+  "line": 0,
+  "t1": 3.5
+ },
+ {
+  "text": "There's just two",
+  "t0": 3.47,
+  "line": 1,
+  "t1": 4.11
+ },
+ {
+  "text": "rules.",
+  "t0": 4.08,
+  "line": 1,
+  "t1": 4.79
+ },
+ {
+  "text": "You can't lift",
+  "t0": 4.76,
+  "line": 1,
+  "t1": 5.31
+ },
+ {
+  "text": "your pencil,",
+  "t0": 5.28,
+  "line": 1,
+  "t1": 5.77
+ },
+ {
+  "text": "and you can't",
+  "t0": 5.74,
+  "line": 1,
+  "t1": 6.67
+ },
+ {
+  "text": "touch the same",
+  "t0": 6.64,
+  "line": 1,
+  "t1": 7.19
+ },
+ {
+  "text": "country twice.",
+  "t0": 7.16,
+  "line": 1,
+  "t1": 8.26
+ },
+ {
+  "text": "So you start",
+  "t0": 8.23,
+  "line": 2,
+  "t1": 8.81
+ },
+ {
+  "text": "in Brazil,",
+  "t0": 8.78,
+  "line": 2,
+  "t1": 9.29
+ },
+ {
+  "text": "because it's huge",
+  "t0": 9.26,
+  "line": 2,
+  "t1": 10.29
+ },
+ {
+  "text": "and it touches",
+  "t0": 10.26,
+  "line": 2,
+  "t1": 10.97
+ },
+ {
+  "text": "almost everybody.",
+  "t0": 10.94,
+  "line": 2,
+  "t1": 12.3
+ },
+ {
+  "text": "You go to",
+  "t0": 12.27,
+  "line": 3,
+  "t1": 12.75
+ },
+ {
+  "text": "Peru,",
+  "t0": 12.72,
+  "line": 3,
+  "t1": 13.41
+ },
+ {
+  "text": "then Ecuador,",
+  "t0": 13.38,
+  "line": 3,
+  "t1": 14.25
+ },
+ {
+  "text": "then Colombia,",
+  "t0": 14.22,
+  "line": 3,
+  "t1": 15.09
+ },
+ {
+  "text": "then across Venezuela,",
+  "t0": 15.06,
+  "line": 3,
+  "t1": 16.53
+ },
+ {
+  "text": "Guyana and Suriname",
+  "t0": 16.5,
+  "line": 3,
+  "t1": 17.51
+ },
+ {
+  "text": "to French Guiana,",
+  "t0": 17.48,
+  "line": 3,
+  "t1": 18.59
+ },
+ {
+  "text": "and now you're",
+  "t0": 18.56,
+  "line": 3,
+  "t1": 19.13
+ },
+ {
+  "text": "stuck.",
+  "t0": 19.1,
+  "line": 3,
+  "t1": 19.58
+ },
+ {
+  "text": "Because the only",
+  "t0": 19.55,
+  "line": 4,
+  "t1": 20.21
+ },
+ {
+  "text": "way out is",
+  "t0": 20.18,
+  "line": 4,
+  "t1": 20.85
+ },
+ {
+  "text": "back through Brazil.",
+  "t0": 20.82,
+  "line": 4,
+  "t1": 21.96
+ },
+ {
+  "text": "You see,",
+  "t0": 21.93,
+  "line": 5,
+  "t1": 22.23
+ },
+ {
+  "text": "there are two",
+  "t0": 22.2,
+  "line": 5,
+  "t1": 22.73
+ },
+ {
+  "text": "traps on this",
+  "t0": 22.7,
+  "line": 5,
+  "t1": 23.39
+ },
+ {
+  "text": "map.",
+  "t0": 23.36,
+  "line": 5,
+  "t1": 24.23
+ },
+ {
+  "text": "Uruguay only touches",
+  "t0": 24.2,
+  "line": 5,
+  "t1": 25.25
+ },
+ {
+  "text": "Argentina and Brazil,",
+  "t0": 25.22,
+  "line": 5,
+  "t1": 26.39
+ },
+ {
+  "text": "and French Guiana",
+  "t0": 26.36,
+  "line": 5,
+  "t1": 27.41
+ },
+ {
+  "text": "only touches Suriname",
+  "t0": 27.38,
+  "line": 5,
+  "t1": 28.61
+ },
+ {
+  "text": "and Brazil.",
+  "t0": 28.58,
+  "line": 5,
+  "t1": 29.08
+ },
+ {
+  "text": "So if you",
+  "t0": 29.05,
+  "line": 6,
+  "t1": 29.77
+ },
+ {
+  "text": "start in Brazil,",
+  "t0": 29.74,
+  "line": 6,
+  "t1": 30.45
+ },
+ {
+  "text": "your very first",
+  "t0": 30.42,
+  "line": 6,
+  "t1": 31.35
+ },
+ {
+  "text": "move has to",
+  "t0": 31.32,
+  "line": 6,
+  "t1": 32.01
+ },
+ {
+  "text": "be one of",
+  "t0": 31.98,
+  "line": 6,
+  "t1": 32.43
+ },
+ {
+  "text": "those two.",
+  "t0": 32.4,
+  "line": 6,
+  "t1": 33.22
+ },
+ {
+  "text": "So go to",
+  "t0": 33.19,
+  "line": 7,
+  "t1": 33.69
+ },
+ {
+  "text": "French Guiana first,",
+  "t0": 33.66,
+  "line": 7,
+  "t1": 34.95
+ },
+ {
+  "text": "then Suriname,",
+  "t0": 34.92,
+  "line": 7,
+  "t1": 35.633
+ },
+ {
+  "text": "Guyana and Venezuela,",
+  "t0": 35.603,
+  "line": 7,
+  "t1": 37.09
+ },
+ {
+  "text": "then down through",
+  "t0": 37.06,
+  "line": 7,
+  "t1": 37.71
+ },
+ {
+  "text": "Colombia,",
+  "t0": 37.68,
+  "line": 7,
+  "t1": 38.51
+ },
+ {
+  "text": "Ecuador and Peru,",
+  "t0": 38.48,
+  "line": 7,
+  "t1": 39.59
+ },
+ {
+  "text": "then Chile,",
+  "t0": 39.56,
+  "line": 7,
+  "t1": 40.33
+ },
+ {
+  "text": "Bolivia and Paraguay,",
+  "t0": 40.3,
+  "line": 7,
+  "t1": 41.65
+ },
+ {
+  "text": "then Argentina,",
+  "t0": 41.62,
+  "line": 7,
+  "t1": 42.65
+ },
+ {
+  "text": "and finally Uruguay.",
+  "t0": 42.62,
+  "line": 7,
+  "t1": 43.97
+ },
+ {
+  "text": "And look where",
+  "t0": 43.97,
+  "line": 8,
+  "t1": 44.43
+ },
+ {
+  "text": "you are,",
+  "t0": 44.4,
+  "line": 8,
+  "t1": 44.99
+ },
+ {
+  "text": "right back next",
+  "t0": 44.96,
+  "line": 8,
+  "t1": 45.69
+ },
+ {
+  "text": "to Brazil.",
+  "t0": 45.66,
+  "line": 8,
+  "t1": 46.47
+ },
+ {
+  "text": "It's a perfect",
+  "t0": 46.44,
+  "line": 8,
+  "t1": 46.99
+ },
+ {
+  "text": "loop,",
+  "t0": 46.96,
+  "line": 8,
+  "t1": 47.53
+ },
+ {
+  "text": "and it's the",
+  "t0": 47.5,
+  "line": 8,
+  "t1": 47.87
+ },
+ {
+  "text": "only one that",
+  "t0": 47.84,
+  "line": 8,
+  "t1": 48.53
+ },
+ {
+  "text": "exists.",
+  "t0": 48.5,
+  "line": 8,
+  "t1": 49.32
+ },
+ {
+  "text": "But here's the",
+  "t0": 49.29,
+  "line": 9,
+  "t1": 49.99
+ },
+ {
+  "text": "funniest part.",
+  "t0": 49.96,
+  "line": 9,
+  "t1": 50.87
+ },
+ {
+  "text": "French Guiana isn't",
+  "t0": 50.84,
+  "line": 9,
+  "t1": 51.71
+ },
+ {
+  "text": "even a country.",
+  "t0": 51.68,
+  "line": 9,
+  "t1": 52.65
+ },
+ {
+  "text": "It's France.",
+  "t0": 52.62,
+  "line": 9,
+  "t1": 53.38
+ },
+ {
+  "text": "So the only",
+  "t0": 53.35,
+  "line": 10,
+  "t1": 53.93
+ },
+ {
+  "text": "way around South",
+  "t0": 53.9,
+  "line": 10,
+  "t1": 54.73
+ },
+ {
+  "text": "America is through",
+  "t0": 54.7,
+  "line": 10,
+  "t1": 55.61
+ },
+ {
+  "text": "Europe.",
+  "t0": 55.58,
+  "line": 10,
+  "t1": 56.51
+ }
+]

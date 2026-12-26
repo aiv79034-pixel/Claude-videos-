@@ -1,0 +1,56 @@
+[
+ {
+  "index": 0,
+  "country": "England",
+  "text": "Wait, come back!",
+  "mood": "shocked",
+  "after_line": 1,
+  "t0": 7.975,
+  "t1": 9.474
+ },
+ {
+  "index": 1,
+  "country": "Costa Rica",
+  "text": "It's 3 PM.",
+  "mood": "confused",
+  "after_line": 2,
+  "t0": 14.606,
+  "t1": 15.954
+ },
+ {
+  "index": 2,
+  "country": "USA",
+  "text": "Not again.",
+  "mood": "nervous",
+  "after_line": 3,
+  "t0": 20.223,
+  "t1": 20.96
+ },
+ {
+  "index": 3,
+  "country": "UAE",
+  "text": "My beaches!",
+  "mood": "angry",
+  "after_line": 4,
+  "t0": 26.402,
+  "t1": 28.089
+ },
+ {
+  "index": 4,
+  "country": "Nigeria",
+  "text": "I didn't order this.",
+  "mood": "confused",
+  "after_line": 5,
+  "t0": 33.809,
+  "t1": 35.014
+ },
+ {
+  "index": 5,
+  "country": "Egypt",
+  "text": "Who added me?",
+  "mood": "angry",
+  "after_line": 7,
+  "t0": 42.411,
+  "t1": 43.373
+ }
+]

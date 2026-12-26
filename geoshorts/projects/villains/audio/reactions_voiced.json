@@ -1,0 +1,74 @@
+[
+ {
+  "after_line": 2,
+  "country": "Joker",
+  "text": "Hahaha! Trick or treat!",
+  "fish": "ac24545a44bf4e5ea925d4b54744c1cf",
+  "fish_say": "(laughing) Ha-ha-ha-ha! (excited) Trick or treat!",
+  "mood": "happy",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 2.79,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Venom",
+  "text": "We are\u2026 hungry.",
+  "fish": "95506b329b1f482495afa3c9f9294a6f",
+  "fish_say": "(whispering) We are... hungry.",
+  "mood": "smug",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 1.53,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "Lex Luthor",
+  "text": "That suit cost a billion!",
+  "fish": "c5f56a6cc2ec4fa8920cb4c5889a3fb7",
+  "fish_say": "(shocked) That suit cost a billion!",
+  "mood": "shocked",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 2.14,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "Loki",
+  "text": "That's\u2026 not fair.",
+  "fish": "beb44e5fac1e4b33a15dfcdcc2a9421d",
+  "fish_say": "(annoyed) That's... not fair.",
+  "mood": "sad",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 1.9,
+  "engine": "fish"
+ },
+ {
+  "after_line": 12,
+  "country": "Joker2",
+  "text": "Hey! That's mine!",
+  "fish": "ac24545a44bf4e5ea925d4b54744c1cf",
+  "fish_say": "(angry) Hey! That's mine!",
+  "mood": "angry",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 1.63,
+  "engine": "fish"
+ },
+ {
+  "after_line": 14,
+  "country": "Doom",
+  "text": "Doom always wins.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "fish_say": "(serious) Doom... always wins.",
+  "mood": "smug",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 2.41,
+  "engine": "fish"
+ }
+]

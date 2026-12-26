@@ -1,0 +1,212 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine every world leader on Earth went to war, and only one could survive. And no, it's not who you think.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 5.676
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "North America first. Trump slaps a hundred percent tariff on Canada.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 6.016,
+  "t1": 9.742
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Carney slaps one right back, and now a bottle of maple syrup costs more than a car.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 10.082,
+  "t1": 14.029
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "While they fight over syrup, Sheinbaum walks in and takes the whole continent.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 14.369,
+  "t1": 17.894
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "South America. Milei charges in with an actual chainsaw.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 18.234,
+  "t1": 21.485
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Lula doesn't even move. He's won four elections, he's not scared of a power tool. Argentina's gone.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.825,
+  "t1": 27.11
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Europe. Macron, Merz and Burnham call an emergency meeting to plan the attack.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 27.45,
+  "t1": 31.736
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Seven hours later, they're still arguing about the coffee.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 32.076,
+  "t1": 34.684
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Meloni skipped the meeting. She just took all three countries.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 35.024,
+  "t1": 37.833
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "Asia. Modi and Xi lock eyes across the Himalayas, and the staring contest begins.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 38.173,
+  "t1": 43.086
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "Day one. Day two. Day three. Nobody blinks.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 43.426,
+  "t1": 46.271
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "So Takaichi just strolls past both of them and takes the entire coast.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 46.611,
+  "t1": 50.373
+ },
+ {
+  "line": 12,
+  "speaker": "Narrator",
+  "text": "Then Putin rolls in from the east, but his army gets lost in eleven time zones and shows up a week late.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 50.713,
+  "t1": 55.682
+ },
+ {
+  "line": 13,
+  "speaker": "Narrator",
+  "text": "Down under, Albanese tries to join in, but Australia's spiders already won.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 56.022,
+  "t1": 60.287
+ },
+ {
+  "line": 14,
+  "speaker": "Narrator",
+  "text": "Round two. Meloni needs a way into Asia, so she sends Modi a message. Just one word.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 60.627,
+  "t1": 65.828
+ },
+ {
+  "line": 15,
+  "speaker": "Narrator",
+  "text": "\"Melodi?\"",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 66.168,
+  "t1": 66.605
+ },
+ {
+  "line": 16,
+  "speaker": "Narrator",
+  "text": "Modi reads it, smiles, and blinks. Xi wins the staring contest, but Modi doesn't care. He just made a new best friend.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 66.945,
+  "t1": 73.247
+ },
+ {
+  "line": 17,
+  "speaker": "Narrator",
+  "text": "Even Erdogan opens the Bosphorus, just to let the Melodi alliance through.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 73.587,
+  "t1": 77.806
+ },
+ {
+  "line": 18,
+  "speaker": "Narrator",
+  "text": "Final round. Melodi, Xi and Sheinbaum all charge at once,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 78.146,
+  "t1": 81.594
+ },
+ {
+  "line": 19,
+  "speaker": "Narrator",
+  "text": "and they all get knocked out by a man none of them have ever heard of.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 81.734,
+  "t1": 84.874
+ },
+ {
+  "line": 20,
+  "speaker": "Narrator",
+  "text": "Switzerland's president. His name is Guy Parmelin. Look him up. Nobody will.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 85.214,
+  "t1": 89.39
+ }
+]

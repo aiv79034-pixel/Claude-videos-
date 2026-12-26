@@ -1,0 +1,13 @@
+# Python 3.13, one venv for bake, voice, mix, QC and prop clean-up (tools/setup_mac.sh installs this)
+numpy==2.5.3
+scipy==1.18.1
+librosa==1.0.1
+soundfile==0.14.0
+pyloudnorm==0.2.0
+msgpack==1.2.4
+pillow==13.0.0
+shapely==2.2.0
+opencv-python-headless==5.1.0.95
+faster-whisper==1.2.1
+rembg==2.0.92
+onnxruntime==1.32.0

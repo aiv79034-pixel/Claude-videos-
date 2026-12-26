@@ -1,0 +1,51 @@
+{
+ "project": "genevatest",
+ "custom": [
+  {
+   "code": "GENEVA",
+   "admin1": {
+    "adm0": "CHE",
+    "field": "name",
+    "values": [
+     "Gen\u00e8ve"
+    ]
+   }
+  }
+ ],
+ "regions": [
+  {
+   "name": "europe",
+   "bbox": [
+    -10,
+    30,
+    38,
+    58
+   ],
+   "z": 6
+  },
+  {
+   "name": "swiss",
+   "bbox": [
+    4.5,
+    11.5,
+    45.0,
+    48.2
+   ],
+   "z": 10,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "geneva",
+   "bbox": [
+    5.7,
+    6.6,
+    46.0,
+    46.5
+   ],
+   "z": 11,
+   "source": "eox",
+   "match_gibs": true
+  }
+ ]
+}

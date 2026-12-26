@@ -1,0 +1,356 @@
+[
+ {
+  "text": "Imagine that every",
+  "t0": -0.03,
+  "line": 0,
+  "t1": 0.94
+ },
+ {
+  "text": "country on Earth",
+  "t0": 0.91,
+  "line": 0,
+  "t1": 1.68
+ },
+ {
+  "text": "grew every time",
+  "t0": 1.65,
+  "line": 0,
+  "t1": 2.56
+ },
+ {
+  "text": "someone got its",
+  "t0": 2.53,
+  "line": 0,
+  "t1": 3.24
+ },
+ {
+  "text": "name wrong.",
+  "t0": 3.21,
+  "line": 0,
+  "t1": 4.08
+ },
+ {
+  "text": "England goes first.",
+  "t0": 4.05,
+  "line": 1,
+  "t1": 5.21
+ },
+ {
+  "text": "The whole world",
+  "t0": 5.18,
+  "line": 1,
+  "t1": 5.69
+ },
+ {
+  "text": "calls the UK",
+  "t0": 5.66,
+  "line": 1,
+  "t1": 6.43
+ },
+ {
+  "text": "\"England\",",
+  "t0": 6.4,
+  "line": 1,
+  "t1": 7.31
+ },
+ {
+  "text": "so England swallows",
+  "t0": 7.28,
+  "line": 1,
+  "t1": 8.21
+ },
+ {
+  "text": "Scotland,",
+  "t0": 8.18,
+  "line": 1,
+  "t1": 8.73
+ },
+ {
+  "text": "Wales and Northern",
+  "t0": 8.7,
+  "line": 1,
+  "t1": 9.43
+ },
+ {
+  "text": "Ireland.",
+  "t0": 9.4,
+  "line": 1,
+  "t1": 10.47
+ },
+ {
+  "text": "Across the water,",
+  "t0": 12.514,
+  "line": 2,
+  "t1": 13.194
+ },
+ {
+  "text": "everyone calls the",
+  "t0": 13.164,
+  "line": 2,
+  "t1": 13.994
+ },
+ {
+  "text": "Netherlands \"Holland\",",
+  "t0": 13.964,
+  "line": 2,
+  "t1": 15.074
+ },
+ {
+  "text": "so it puffs",
+  "t0": 15.044,
+  "line": 2,
+  "t1": 15.534
+ },
+ {
+  "text": "up and sits",
+  "t0": 15.504,
+  "line": 2,
+  "t1": 16.054
+ },
+ {
+  "text": "right on Belgium.",
+  "t0": 16.024,
+  "line": 2,
+  "t1": 17.454
+ },
+ {
+  "text": "Over in Asia,",
+  "t0": 19.394,
+  "line": 3,
+  "t1": 20.574
+ },
+ {
+  "text": "Japan calls itself",
+  "t0": 20.544,
+  "line": 3,
+  "t1": 21.174
+ },
+ {
+  "text": "Nippon.",
+  "t0": 21.144,
+  "line": 3,
+  "t1": 21.954
+ },
+ {
+  "text": "So every tourist",
+  "t0": 21.924,
+  "line": 3,
+  "t1": 22.734
+ },
+ {
+  "text": "who says \"Japan\"",
+  "t0": 22.704,
+  "line": 3,
+  "t1": 23.534
+ },
+ {
+  "text": "makes it grow,",
+  "t0": 23.504,
+  "line": 3,
+  "t1": 24.274
+ },
+ {
+  "text": "right into China.",
+  "t0": 24.244,
+  "line": 3,
+  "t1": 25.694
+ },
+ {
+  "text": "Back in Europe,",
+  "t0": 27.909,
+  "line": 4,
+  "t1": 28.749
+ },
+ {
+  "text": "Germany has a",
+  "t0": 28.719,
+  "line": 4,
+  "t1": 29.349
+ },
+ {
+  "text": "different name in",
+  "t0": 29.319,
+  "line": 4,
+  "t1": 29.989
+ },
+ {
+  "text": "every language:",
+  "t0": 29.959,
+  "line": 4,
+  "t1": 31.089
+ },
+ {
+  "text": "Deutschland,",
+  "t0": 31.059,
+  "line": 4,
+  "t1": 31.485
+ },
+ {
+  "text": "Allemagne, Alemania.",
+  "t0": 31.455,
+  "line": 4,
+  "t1": 32.396
+ },
+ {
+  "text": "Everyone is wrong,",
+  "t0": 33.519,
+  "line": 5,
+  "t1": 34.569
+ },
+ {
+  "text": "so it grows",
+  "t0": 34.539,
+  "line": 5,
+  "t1": 35.069
+ },
+ {
+  "text": "in every direction",
+  "t0": 35.039,
+  "line": 5,
+  "t1": 35.929
+ },
+ {
+  "text": "at once.",
+  "t0": 35.899,
+  "line": 5,
+  "t1": 37.049
+ },
+ {
+  "text": "Down under,",
+  "t0": 38.61,
+  "line": 6,
+  "t1": 39.15
+ },
+ {
+  "text": "every time someone",
+  "t0": 39.12,
+  "line": 6,
+  "t1": 39.87
+ },
+ {
+  "text": "mixes up Austria",
+  "t0": 39.84,
+  "line": 6,
+  "t1": 40.83
+ },
+ {
+  "text": "and Australia,",
+  "t0": 40.8,
+  "line": 6,
+  "t1": 41.87
+ },
+ {
+  "text": "Australia grows,",
+  "t0": 41.84,
+  "line": 6,
+  "t1": 42.91
+ },
+ {
+  "text": "all the way",
+  "t0": 42.88,
+  "line": 6,
+  "t1": 43.39
+ },
+ {
+  "text": "to Vienna.",
+  "t0": 43.36,
+  "line": 6,
+  "t1": 44.37
+ },
+ {
+  "text": "But the big",
+  "t0": 46.255,
+  "line": 7,
+  "t1": 46.715
+ },
+ {
+  "text": "winner is the",
+  "t0": 46.685,
+  "line": 7,
+  "t1": 47.335
+ },
+ {
+  "text": "USA.",
+  "t0": 47.305,
+  "line": 7,
+  "t1": 48.215
+ },
+ {
+  "text": "Every time someone",
+  "t0": 48.185,
+  "line": 7,
+  "t1": 48.895
+ },
+ {
+  "text": "says \"America\" and",
+  "t0": 48.865,
+  "line": 7,
+  "t1": 49.815
+ },
+ {
+  "text": "only means the",
+  "t0": 49.785,
+  "line": 7,
+  "t1": 50.485
+ },
+ {
+  "text": "US,",
+  "t0": 50.455,
+  "line": 7,
+  "t1": 51.085
+ },
+ {
+  "text": "it grows,",
+  "t0": 51.055,
+  "line": 8,
+  "t1": 51.515
+ },
+ {
+  "text": "from Canada all",
+  "t0": 51.485,
+  "line": 8,
+  "t1": 52.655
+ },
+ {
+  "text": "the way down",
+  "t0": 52.625,
+  "line": 8,
+  "t1": 53.115
+ },
+ {
+  "text": "to Brazil.",
+  "t0": 53.085,
+  "line": 8,
+  "t1": 54.115
+ },
+ {
+  "text": "So now,",
+  "t0": 56.475,
+  "line": 9,
+  "t1": 56.895
+ },
+ {
+  "text": "when anyone says",
+  "t0": 56.865,
+  "line": 9,
+  "t1": 57.695
+ },
+ {
+  "text": "\"America\",",
+  "t0": 57.665,
+  "line": 9,
+  "t1": 58.395
+ },
+ {
+  "text": "they are finally",
+  "t0": 58.365,
+  "line": 9,
+  "t1": 58.935
+ },
+ {
+  "text": "right.",
+  "t0": 58.905,
+  "line": 9,
+  "t1": 59.905
+ }
+]
