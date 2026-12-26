@@ -59,7 +59,7 @@ export function makeTales(api, { shapes = {}, images = {} } = {}) {
     return { draw(ctx, t) {
       const y = 0.703 * H, fs = 58 * u; ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
       const put = (parts, a) => { const ws = parts.map((p) => ctx.measureText(p.s).width), sp = ctx.measureText(' ').width * 0.82; let x = W / 2 - (ws.reduce((s, v) => s + v, 0) + sp * (parts.length - 1)) / 2; parts.forEach((p, i) => { ctx.globalAlpha = a; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 9 * u; ctx.shadowOffsetY = 3 * u; ctx.fillStyle = '#fff'; ctx.fillText(p.s, x, y); if (p.k > 0) { ctx.shadowColor = 'transparent'; ctx.globalAlpha = a * p.k; ctx.fillStyle = '#f0cf4e'; ctx.fillText(p.s, x, y); } x += ws[i] + sp; }); };
-      const q = quips.find((q) => t >= q.t0 - 0.03 && t < q.t1 + 0.35);
+      const q = quips.find((q) => t >= q.t0 - 0.03 && t < q.t1 + 0.12);
       if (q) { ctx.font = `italic 550 ${fs}px Rubik`; put([{ s: q.text, k: 0 }], clamp((t - q.t0 + 0.03) / 0.1)); }
       else { const g = L.find((g) => t >= g.t0 && t < g.t1); if (g) { ctx.font = `550 ${fs}px Rubik`; put(g.c.map((w, i) => { const e = g.c[i + 1] ? g.c[i + 1].t0 : w.t1 + 0.1; return { s: w.w.replace(/[.,]$/, ''), k: clamp((t - w.t0) / 0.07) * (1 - clamp((t - e) / 0.16)) }; }), clamp((t - g.t0) / 0.1)); } }
       ctx.restore();
