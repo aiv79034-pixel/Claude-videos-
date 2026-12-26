@@ -15,7 +15,8 @@ lines = [l.split(':', 1)[1].strip() for l in open(os.path.join(P, 'script.txt'))
 def say(s):
     for k, v in cfg.get('respell', {}).items(): s = s.replace(k, v)
     return s
-text = ' '.join(say(l) for l in lines)
+# optional voice.json "tts_lines": the same lines with [chuckle]/[laugh]/[smiling] cues (fish_model s2-pro only; s1 reads them aloud)
+text = ' '.join(say(l) for l in cfg.get('tts_lines', lines))
 def tts(temp):
     body = {'text': text, 'format': 'wav', 'sample_rate': 44100, 'normalize': True, 'latency': 'normal', 'temperature': temp, 'top_p': 0.7,
             'chunk_length': 300, 'references': [{'audio': open(REF[0], 'rb').read(), 'text': REF[1]}]}
