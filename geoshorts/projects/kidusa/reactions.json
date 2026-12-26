@@ -87,92 +87,106 @@
   {
    "after_line": 10,
    "country": "Kid",
+   "text": "Mini soda! I owe you a cookie! Miss Ouri? That's my teacher!",
+   "fish": "829184c635314c9485e48690116ff8ad",
+   "mood": ""
+  },
+  {
+   "after_line": 11,
+   "country": "Kid",
    "text": "Sock! Oh, hi!",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
-   "after_line": 10,
+   "after_line": 11,
    "country": "Ohio",
    "text": "Oh... hi.",
    "fish": "711cf3ed00ab441a8f54a45058047b7a",
    "mood": ""
   },
   {
-   "after_line": 11,
+   "after_line": 12,
    "country": "Kid",
    "text": "It's leaking! George! Llama!",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
-   "after_line": 12,
+   "after_line": 13,
    "country": "Kid",
    "text": "Nope! Too long.",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
-   "after_line": 13,
-   "country": "Kid",
-   "text": "New, new, new, new. Where are the old ones?",
-   "fish": "829184c635314c9485e48690116ff8ad",
-   "mood": ""
-  },
-  {
    "after_line": 14,
    "country": "Kid",
-   "text": "Pencil! Mary! Dela... where?",
+   "text": "Arrr, pirates! Boot! Tennis!",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
    "after_line": 15,
    "country": "Kid",
-   "text": "Scissors! Worm! The boss!",
+   "text": "Chicken!",
    "fish": "829184c635314c9485e48690116ff8ad",
+   "mood": ""
+  },
+  {
+   "after_line": 15,
+   "country": "Kentucky",
+   "text": "Every single time.",
+   "fish": "e9b134e4c0b547a3894793be502314f1",
    "mood": ""
   },
   {
    "after_line": 16,
    "country": "Kid",
-   "text": "That's not an island!",
+   "text": "New, new, new, new. Where are the old ones?",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
    "after_line": 17,
    "country": "Kid",
-   "text": "Bless you!",
+   "text": "Pencil! Mary! Dela... where?",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
    "after_line": 18,
    "country": "Kid",
-   "text": "Boots. Pants. Shirt. Face. Hat!",
+   "text": "Scissors! Worm! The boss!",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
    "after_line": 19,
    "country": "Kid",
-   "text": "Look! He's a chef!",
+   "text": "That's not an island!",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
    "after_line": 20,
    "country": "Kid",
-   "text": "Fried chicken!",
+   "text": "Bless you!",
    "fish": "829184c635314c9485e48690116ff8ad",
    "mood": ""
   },
   {
-   "after_line": 20,
-   "country": "Texas",
-   "text": "Is it ready yet?",
-   "fish": "e9b134e4c0b547a3894793be502314f1",
+   "after_line": 21,
+   "country": "Kid",
+   "text": "Ooh, more paper!",
+   "fish": "829184c635314c9485e48690116ff8ad",
+   "mood": ""
+  },
+  {
+   "after_line": 21,
+   "country": "Canada",
+   "text": "Oh no.",
+   "fish": "711cf3ed00ab441a8f54a45058047b7a",
    "mood": ""
   }
  ]
