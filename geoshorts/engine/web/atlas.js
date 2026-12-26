@@ -98,9 +98,10 @@ export function makeAtlas(api, { shapes = {}, images = {} } = {}) {
 
   // ---------- routes ----------
   // stops: [[code|'', lon, lat], ...]; times: {code: time the pen is there}. Returns a sampler over a Catmull-Rom curve.
-  function route(stops, times) {
-    const n = 24, pts = [], T = []; const q = stops.map((s) => [s[1], s[2]]);
-    for (let i = 0; i < q.length - 1; i++) { const a = q[Math.max(i - 1, 0)], b = q[i], c = q[i + 1], d = q[Math.min(i + 2, q.length - 1)];
+  // dense = true: stops is already a dense [[lon, lat], ...] line and times index into it (used for long computed routes)
+  function route(stops, times, dense = false) {
+    const n = dense ? 1 : 24, pts = dense ? stops.slice(0, -1) : []; if (dense) stops = stops.map((p) => ['', p[0], p[1]]); const q = stops.map((s) => [s[1], s[2]]);
+    if (!dense) for (let i = 0; i < q.length - 1; i++) { const a = q[Math.max(i - 1, 0)], b = q[i], c = q[i + 1], d = q[Math.min(i + 2, q.length - 1)];
       for (let k = 0; k < n; k++) { const x = k / n; pts.push([0, 1].map((j) => 0.5 * (2 * b[j] + (-a[j] + c[j]) * x + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * x * x + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * x ** 3))); } }
     pts.push(q[q.length - 1]);
     const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot((pts[i][0] - pts[i - 1][0]) * Math.cos(pts[i][1] * Math.PI / 180), pts[i][1] - pts[i - 1][1]));
@@ -110,7 +111,7 @@ export function makeAtlas(api, { shapes = {}, images = {} } = {}) {
     const dist = (t) => { if (t <= keys[0][0]) return 0; for (let i = 0; i < keys.length - 1; i++) if (t < keys[i + 1][0]) { const [t0, y0] = keys[i], [t1, y1] = keys[i + 1], h = t1 - t0, x = (t - t0) / h; return (2 * x ** 3 - 3 * x * x + 1) * y0 + (x ** 3 - 2 * x * x + x) * h * m[i] + (-2 * x ** 3 + 3 * x * x) * y1 + (x ** 3 - x * x) * h * m[i + 1]; } return keys[keys.length - 1][1]; };
     const at = (d) => { let i = 1; while (i < L.length - 1 && L[i] < d) i++; const k = clamp((d - L[i - 1]) / Math.max(L[i] - L[i - 1], 1e-9)); return [lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)]; };
     const upto = (d) => { const o = []; for (let i = 0; i < pts.length && L[i] < d; i++) o.push(pts[i]); o.push(at(d)); return o; };
-    return { at: (t) => at(dist(t)), upto: (t) => upto(dist(t)), dist, total: L[L.length - 1], atD: at, pts };
+    return { at: (t) => at(dist(t)), upto: (t) => upto(dist(t)), dist, total: L[L.length - 1], atD: at, pts, lenAt: (i) => L[Math.min(i * n, L.length - 1)] };
   }
   const trace = (ctx, cam, ll) => { ctx.beginPath(); ll.forEach(([a, b], i) => { const p = P(cam, a, b); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); };
   function tube(ctx, cam, ll, o = {}) {   // yellow marker tube with dark edge and a light streak
@@ -145,7 +146,7 @@ export function makeAtlas(api, { shapes = {}, images = {} } = {}) {
   // red cross drawn in two strokes
   function cross(ctx, cam, t, o) {
     const a = life(t, o.t0, o.t1, 0.05, 0.25); if (a <= 0) return; const p = P(cam, o.lon, o.lat), r = (o.r ?? 50) * u, k1 = out3((t - o.t0) / 0.16), k2 = out3((t - o.t0 - 0.13) / 0.16);
-    ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0], p[1]); ctx.lineCap = 'round'; for (const [c, w] of [['#fff', 30], ['#d5102a', 19]]) { ctx.strokeStyle = c; ctx.lineWidth = w * r / 50; ctx.shadowColor = c === '#fff' ? 'rgba(0,0,0,0.6)' : 'transparent'; ctx.shadowBlur = 12 * u; ctx.beginPath(); ctx.moveTo(-r, -r); ctx.lineTo(-r + 2 * r * k1, -r + 2 * r * k1); ctx.stroke(); if (k2 > 0) { ctx.beginPath(); ctx.moveTo(r, -r); ctx.lineTo(r - 2 * r * k2, -r + 2 * r * k2); ctx.stroke(); } } ctx.restore();
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0], p[1]); ctx.lineCap = 'round'; for (const [c, w] of [['#fff', 30], [o.dark ? AC.dark : '#d5102a', 19]]) { ctx.strokeStyle = c; ctx.lineWidth = w * r / 50; ctx.shadowColor = c === '#fff' ? 'rgba(0,0,0,0.6)' : 'transparent'; ctx.shadowBlur = 12 * u; ctx.beginPath(); ctx.moveTo(-r, -r); ctx.lineTo(-r + 2 * r * k1, -r + 2 * r * k1); ctx.stroke(); if (k2 > 0) { ctx.beginPath(); ctx.moveTo(r, -r); ctx.lineTo(r - 2 * r * k2, -r + 2 * r * k2); ctx.stroke(); } } ctx.restore();
   }
   function prop(ctx, cam, t, o) {   // picture pinned to the map, pops up
     const a = life(t, o.t0, o.t1, 0.1, 0.2); if (a <= 0) return; const im = images[o.img], p = P(cam, o.lon, o.lat), h = (o.h ?? 120) * u, w = h * im.width / im.height, k = back((t - o.t0) / 0.34, 2.2);
