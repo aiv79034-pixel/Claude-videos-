@@ -293,3 +293,7 @@ dust_puff (blue key).
 ## autocorrect (2026-12-18) — 3D-render props on chroma key
 Prompts: `projects/autocorrect/PROPS_PROMPTS.md` → `assets/props/autocorrect/`: whale_body + whale_tail (rigged), whale_breach,
 splash (magenta), nightcap, pajama_pattern, clothes_iron, takeaway_box_closed/open, scooter_body + scooter_wheel, phone_frame.
+
+## kid_asia: child's hand with a crayon
+Save as `geoshorts/assets/props/kid_hand.png`.
+> Photorealistic top-down photo of a small child's right hand holding a thick purple wax crayon, as if writing. The crayon tip points to the upper left and is fully visible. The arm wears a chunky yellow knitted sweater sleeve that continues in a straight line to the lower right and runs out of the picture at the corner, so the end of the arm is never visible. Soft even daylight, natural skin, no shadow on the background, no rings, no text, no logo, nothing else in the picture. Plain flat pure green background (#00FF00). Vertical 9:16, highest resolution.
