@@ -78,13 +78,13 @@ export async function build(api) {
 
   const LB = []; const lab = (c, t0, t1, o = {}) => LB.push({ text: NAME[c] || o.text, lon: (o.at || C[c])[0], lat: (o.at || C[c])[1], t0, t1, size: 62, ...o });
   lab('BRA', T.brazil - 0.05, LN(3) + 0.1, { size: 104 });
-  Object.entries(Wt).forEach(([c, t], i, a) => { const next = a[i + 1] ? a[i + 1][1] : wEnd; const o = { PER: [10, 100], ECU: [40, -64], COL: [-70, -84], VEN: [-30, -70], GUY: [-70, 96], SUR: [-150, -74], GUF: [-10, 120] }[c]; lab(c, t - 0.05, c === 'GUF' ? T.back + 0.2 : next + 0.05, { dx: o[0], dy: o[1], size: 64 }); });
+  Object.entries(Wt).forEach(([c, t], i, a) => { const next = a[i + 1] ? a[i + 1][1] : wEnd; const o = { PER: [10, 100], ECU: [40, -64], COL: [-70, -84], VEN: [-30, -70], GUY: [-70, 96], SUR: [-150, -74], GUF: [-10, 120] }[c]; lab(c, t - 0.05, c === 'GUF' ? T.back + 0.2 : c === 'COL' ? next - 0.35 : next + 0.05, { dx: o[0], dy: o[1], size: 64 }); });
   lab('BRA', T.back + 0.1, wEnd, { size: 96, at: [-48.8, -7.5] }); LB.push({ text: 'Already used', lon: -48.4, lat: -11.4, t0: T.brazil2 - 0.1, t1: wEnd, size: 60, color: AC.yellow });
   lab('URY', T.uru - 0.05, T.guf, { size: 62, at: [-56, -32.7] }); lab('ARG', T.uArg - 0.05, T.guf, { size: 60, at: [-61.5, -35.1] }); lab('BRA', T.uBra - 0.05, T.guf, { size: 60, at: [-53, -29.0] });
   lab('GUF', T.guf + 0.45, T.so + 0.1, { size: 56, at: [-51.0, 6.4] }); lab('SUR', T.gSur - 0.05, T.so + 0.1, { size: 58, at: [-56.1, 3.7] }); lab('BRA', T.gBra - 0.05, T.so + 0.1, { size: 60, at: [-53.4, 0.2] });
   lab('BRA', T.so + 0.75, T.go - 0.2, { size: 92, at: [-52, -12] }); lab('GUF', T.first, T.go - 0.2, { size: 48, at: [-49, 8.6] }); lab('URY', T.first + 0.1, T.go - 0.2, { size: 48, at: [-49.8, -37.5] });
   const OFF = { GUF: [96, -84], SUR: [0, 104], GUY: [-10, -112], VEN: [10, -76], COL: [-10, -76], ECU: [120, 70], PER: [30, 78], CHL: [-118, 30], BOL: [20, -78], PRY: [70, 80], ARG: [-10, 82], URY: [90, 84] };
-  Object.entries(Rt).forEach(([c, t], i, a) => { const st = RT.right[idx(RT.right, c)], next = a[i + 1] ? a[i + 1][1] : T.look + 0.2; lab(c, t - 0.05, next + 0.45, { at: [st[1], st[2]], dx: OFF[c][0], dy: OFF[c][1], size: 60 }); });
+  Object.entries(Rt).forEach(([c, t], i, a) => { const st = RT.right[idx(RT.right, c)], next = a[i + 1] ? a[i + 1][1] : T.look + 0.2; lab(c, t - 0.05, c === 'GUF' ? next - 0.1 : next + 0.45, { at: [st[1], st[2]], dx: OFF[c][0], dy: OFF[c][1], size: 60 }); });
   lab('BRA', T.look + 1.4, T.funny, { size: 88, at: [-50, -11] });
   lab('GUF', T.guf2 - 0.05, T.france - 0.1, { size: 78, at: [-53.1, 3.8] });
   LB.push({ text: 'France', lon: -53.1, lat: 3.8, t0: T.france - 0.02, t1: T.last + 0.25, size: 104, dy: 230 }, { text: 'France', lon: 5, lat: 40.2, t0: T.around + 0.5, t1: 1e9, size: 58 }, { text: 'South America', lon: -57.5, lat: -12, t0: T.around + 0.5, t1: 1e9, size: 58 }, { text: 'Europe', lon: -9, lat: 59, t0: T.europe - 0.02, t1: 1e9, size: 92, color: AC.yellow, font: 'Montserrat' });
@@ -132,7 +132,7 @@ export async function build(api) {
       A.dot(ctx, cs, t, { lon: RT.right[0][1], lat: RT.right[0][2], t0: L7 - 0.2, t1: T.guf2 - 0.2 });
       seqR.forEach((c, i) => { if (!i) return; const s = RT.right[idx(RT.right, c)]; A.badge(ctx, cs, t, { n: i + 1, lon: s[1], lat: s[2], t0: tr[c] + 0.16, t1: T.guf2 - 0.25, r: (c === 'GUF' || c === 'SUR' || c === 'GUY') && t > T.look ? 25 : lerp(38, 31, sm((t - T.look) / 1)) }); });
     }
-    A.stat(ctx, cs, t, { num: '1', text: 'loop', lon: -43.8, lat: -39, t0: T.perfect, t1: T.funny - 0.05, size: 104, under: T.only - 0.1 });
+    A.stat(ctx, cs, t, { num: '1', text: 'loop', lon: -43.4, lat: -31.5, t0: T.perfect, t1: T.funny - 0.05, size: 104, under: T.only - 0.1 });
     // --- punchline: French Guiana -> France
     const fa = A.life(t, T.last + 0.35, 1e9, 0.1);
     if (fa > 0) { const r = A.route([['', -53, 4.5], ['', -40, 22], ['', -20, 38], ['', -1.2, 46.4]], [[0, T.last + 0.35], [3, T.around + 1.05]]); A.tube(ctx, cs, r.upto(t), { w: 15, alpha: fa }); A.dot(ctx, cs, t, { lon: -53.1, lat: 3.9, t0: T.last + 0.1 });  }
@@ -148,8 +148,8 @@ export async function build(api) {
     if (hp) { A.hand(ctx, hp[0], hp[1], t, { scale: handScale, tip: TIP, lift, alpha: al }); const gap = W - (hp[0] + (1340 * handScale - 25) * u); if (gap > 0) console.error('arm end visible at', t.toFixed(2), gap.toFixed(0)); }
   }
   const drawHud = (t, ctx) => capt.draw(ctx, t);
-  const sfx = [{ t: 0.1, role: 'pencil' }, { t: T.one, role: 'pop_soft' }, { t: T.rules, role: 'pop_soft' }, { t: T.touch - 0.3, role: 'pencil_short' }, { t: T.start, role: 'whoosh_soft' }, { t: T.brazil - 0.1, role: 'pop_soft' }, { t: T.touches + 0.25, role: 'pop_soft' },
-    { t: LN(3), role: 'pencil' }, { t: Wt.VEN, role: 'pencil' }, { t: T.stuck, role: 'boom_soft' }, { t: T.traps - 0.3, role: 'whoosh_soft' }, { t: T.traps + 0.1, role: 'pencil_short' }, { t: T.uru - 0.2, role: 'whoosh_light' }, { t: T.uArg + 0.2, role: 'pop_soft' }, { t: T.uBra + 0.2, role: 'pop_soft' }, { t: T.guf, role: 'whoosh_soft' }, { t: T.gSur + 0.2, role: 'pop_soft' }, { t: T.gBra + 0.2, role: 'pop_soft' },
-    { t: T.so + 0.3, role: 'whoosh_light' }, { t: T.first, role: 'pop_soft' }, { t: L7, role: 'whoosh_soft' }, ...Object.values(Rt).map((x) => ({ t: x + 0.16, role: 'pop_soft', gain: -3 })), { t: T.look + 0.4, role: 'whoosh_soft' }, { t: T.perfect, role: 'boom_soft' }, { t: T.guf2 - 0.3, role: 'whoosh_soft' }, { t: T.france - 0.1, role: 'boom_soft' }, { t: T.last, role: 'whoosh_soft' }, { t: T.europe, role: 'pop_soft' }];
-  return { duration: END, camera: cam, update, drawWorld, drawHud, sfx, T, flat: true };
+  const sfx = [{ t: 0.1, s: 'pencil' }, { t: T.one, s: 'pop_soft' }, { t: T.rules, s: 'pop_soft' }, { t: T.touch - 0.3, s: 'pencil_short' }, { t: T.start, s: 'whoosh_soft' }, { t: T.brazil - 0.1, s: 'pop_soft' }, { t: T.touches + 0.25, s: 'pop_soft' },
+    { t: LN(3), s: 'pencil' }, { t: Wt.VEN, s: 'pencil' }, { t: T.stuck, s: 'boom_soft' }, { t: T.traps - 0.3, s: 'whoosh_soft' }, { t: T.traps + 0.1, s: 'pencil_short' }, { t: T.uru - 0.2, s: 'whoosh_light' }, { t: T.uArg + 0.2, s: 'pop_soft' }, { t: T.uBra + 0.2, s: 'pop_soft' }, { t: T.guf, s: 'whoosh_soft' }, { t: T.gSur + 0.2, s: 'pop_soft' }, { t: T.gBra + 0.2, s: 'pop_soft' },
+    { t: T.so + 0.3, s: 'whoosh_light' }, { t: T.first, s: 'pop_soft' }, { t: L7, s: 'whoosh_soft' }, ...Object.values(Rt).map((x) => ({ t: x + 0.16, s: 'pop_soft', g: -3 })), { t: T.look + 0.4, s: 'whoosh_soft' }, { t: T.perfect, s: 'boom_soft' }, { t: T.guf2 - 0.3, s: 'whoosh_soft' }, { t: T.france - 0.1, s: 'boom_soft' }, { t: T.last, s: 'whoosh_soft' }, { t: T.europe, s: 'pop_soft' }];
+  return { duration: END, camera: cam, update, drawWorld, drawHud, sfx: sfx.map((c) => ({ g: 0, ...c })), T, flat: true };
 }
