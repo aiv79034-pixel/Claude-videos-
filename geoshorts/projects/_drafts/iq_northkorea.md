@@ -1,20 +1,20 @@
-# I Have 1000 IQ And I Tried To Escape North Korea (Short, 9:16, globetales style)
-IQ counter on screen: 1000 > 800 > 600 > 400 > 200 > 12. [N] narrator in first person, others are countries with faces.
+# You Have 1000 IQ. Escape North Korea. (Short, 9:16, globetales style) - v2, one journey, no "plan 1, plan 2" list
 
-[N] I have a thousand IQ, and today, I'm trying to get out of North Korea.
-[N] Plan number one. South Korea is right there, so I'll just walk. But this strip in the middle is only two and a half miles wide, and there could be two million landmines in it.
-[SOUTH KOREA] Umm, maybe don't.
-[N] Okay. Plan number two. China. That's more than eight hundred miles of border, so somebody must have left a gap. Nope. They built new fences, with a guard post about every three hundred and sixty feet. And the guards are told to shoot.
-[N] Plan number three. Russia. The border is only eleven miles long, and nobody ever talks about it. Genius, right? Except they're best friends now. They just opened a new road together.
-[RUSSIA] We're calling your boss.
-[N] Plan number four. The ocean. In 2023, two families really did escape in a little wooden boat. So I run to the beach, and I don't even make it. Because here, you need a permit just to travel around your own country.
-[N] Fine. Plan number five. I steal a fighter jet. Don't laugh. In 1953, a pilot did exactly that, and it took him seventeen minutes. America even gave him a hundred thousand dollars. There's just one problem. I can't fly.
-[N] So how do people actually get out? They go the wrong way. All the way across China, through Laos, over this river, into Thailand, and only then, to South Korea. That's more than five thousand miles, to reach a country that was two and a half miles away.
-[N] And then there's this guy. In 2020, a gymnast just jumped over the fence. The alarm didn't go off, because of a loose screw. And a year later, South Korea says he probably jumped back.
-[N] So, which way would you go?
+[N] You have a thousand IQ, but you were born here. North Korea. And tonight, you're getting out.
+[N] South Korea is right there. So close. And that's exactly why you don't go. In 2017, a soldier ran for it, and his own friends shot him five times. So you do the smart thing. You turn around, and go the other way.
+[N] It's winter, so this river is frozen. And on the other side is China. You paid a guard to look away for one minute. But if it's the wrong guard, he has orders to shoot. And if they take you alive, it's a labor camp, or worse. And they might not stop at you. They can punish your family too.
+[N] So you walk. You don't run. You don't look back. And you're in China. You're free. Right?
+[N] No. This is the dangerous part. Because if China catches you, they send you straight back. So no trains, no buses, because the cameras here can recognize your face. And you still have to cross this entire country.
+[N] Then the jungle. Then Laos. Then one last river, in the dark. You climb out, and right in front of you, there's a police car.
+[N] And this is where you use your thousand IQ. You walk up to it, and say, please arrest me.
+[THAI POLICE] ...Okay?
+[N] Because this is Thailand. And Thailand won't send you back to the North. They'll send you to the South.
+[N] So you land in Seoul, after more than five thousand miles. And from here, North Korea is only about thirty miles away. In all of 2025, only two hundred and twenty-four people made it.
+[N] But your family is still on the other side. So be honest. Would you have crossed that river?
 
-## Sources (checked by web search 27 Dec 2026, mostly result summaries, pages not opened in full)
-DMZ 250 x 4 km, mines 1.2M south + 0.8M north before 2018: Wikipedia, EBSCO. China fence 482 km new, a facility every 110 m near new or improved fences in the areas studied,
-shoot-on-sight order: Human Rights Watch 2024. Border 840 mi: Washington Times. Russia 17.3 km, road bridge opened 7 Sep 2026: Wikipedia, NPR, Al Jazeera.
-Boat, 6 May 2023, nine people: Yonhap via Daum. Travel permits: RFA, Daily NK. No Kum-sok, 21 Sep 1953, 17 min, $100,000 he had never heard of: Wikipedia, AWM, USAF Museum.
-China-Laos-Thailand route: Wikipedia, SCMP, PBS. Gymnast 3 Nov 2020, loose screw, back on 1 Jan 2022 ("likely"): NPR, CBS, NBC.
+## Sources (web search 27 Dec 2026, mostly result summaries)
+Soldier Oh Chong-song, Nov 2017, shot five times by former comrades, survived: NPR, NBC, Wikipedia. Frozen Tumen, bribes: National Geographic. Shoot order: Human Rights Watch.
+Returned people face forced labour, political prison camps, execution; relatives punished: HRW, CECC, RFA. China returns people: HRW, CECC. Face recognition, no trains or buses: RFA, Reuters.
+Thailand, people surrender to police and go on to Seoul: Korea Times, Wikipedia, The World (reports mostly 2006-2016). 224 arrivals in 2025: Korea Times, 20 Jan 2026.
+Route 8,167 km / 5,076 mi: straight legs measured Hyesan-Shenyang-Beijing-Kunming-Boten-Vientiane-Bangkok-Seoul.
+The person, the guard and the police car scene are fiction built from these facts.
