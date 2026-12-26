@@ -65,5 +65,12 @@ export function makeTales(api, { shapes = {}, images = {} } = {}) {
       ctx.restore();
     } };
   }
-  return { ...A, F, A, camera, word, face, dash, captions, kmPx, border: F.border };
+  // one of the reference channel's map looks. k 0..1 fades it in over the satellite map.
+  //   satellite (default) | parchment (old times: tan land, teal sea) | dark (19th-century politics) | white (blank map for comparisons)
+  //   | sheet (the whole world as one printed sheet on a blueprint table; dive in from it)
+  function look(st, name, k = 1) {
+    const i = { parchment: 0, dark: 1, white: 2 }[name], m = (st.params.mapStyle || [0, 0, 0, 0]).slice(); if (i !== undefined) { m[i] = k; st.params.mapStyle = m; }
+    if (name === 'sheet') st.params.sheet = 14 * k;
+  }
+  return { ...A, look, F, A, camera, word, face, dash, captions, kmPx, border: F.border };
 }

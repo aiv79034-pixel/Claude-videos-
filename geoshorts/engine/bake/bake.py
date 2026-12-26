@@ -213,7 +213,21 @@ def export_admin1_shapes(specs, tol=0.01):
     return out
 
 
-def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), admin1_shapes=(), grade_over=None):
+# Reusable high-detail world: every project can say  "shared": ["europe", "africa", ...]  and nothing is baked again.
+WORLD = {'europe': (-26, 46, 33, 73, 6), 'africa': (-20, 54, -37, 39, 6), 'west_asia': (24, 80, 5, 57, 6), 'east_asia': (68, 150, -12, 56, 6),
+         'north_america': (-170, -50, 5, 75, 6), 'south_america': (-85, -32, -57, 15, 6), 'oceania': (108, 180, -50, 2, 6)}
+
+
+def world_piece(lut, name):
+    key = os.path.splitext(os.path.basename(lut))[0]; d = os.path.join(ROOT, 'build', '_world_' + key); meta = os.path.join(d, name + '.json')
+    if not os.path.exists(meta):
+        grade.GRADE['lut'] = lut; CUSTOM[:] = []; registry.cache_clear()
+        m = bake(d, 'globe', -180, 180, -90, 90, 4, 8192) if name == 'globe' else bake(d, name, *WORLD[name])
+        json.dump(m, open(meta, 'w'))
+    return dict(json.load(open(meta)), base=f'/build/_world_{key}/')
+
+
+def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), admin1_shapes=(), grade_over=None, shared=()):
     """regions: list of (name, lon0, lon1, lat0, lat1, z[, area_codes]). 'globe' is always baked.
     grade_over: dict of grade.GRADE overrides (e.g. the CineShorts look); forces a globe re-bake."""
     if grade_over: grade.GRADE.update({k: tuple(v) if isinstance(v, list) else v for k, v in grade_over.items()})
@@ -221,8 +235,12 @@ def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), a
     CUSTOM[:] = list(custom); registry.cache_clear()
     outdir = os.path.join(ROOT, 'build', project, 'tex')
     man = {'registry': registry(), 'regions': [], 'areas': {}}
-    gpath = os.path.join(outdir, 'globe_ov.png')
-    if not os.path.exists(gpath) or custom or grade_over:
+    gpath = os.path.join(outdir, 'globe_ov.png'); os.makedirs(outdir, exist_ok=True)
+    lut = (grade_over or {}).get('lut'); lib = lut and not custom   # custom territories repaint the ids, so they need their own bake
+    if shared and not lib: raise SystemExit('shared world pieces need grade.lut and no custom territories; list normal regions instead')
+    if lib:
+        man['globe'] = world_piece(lut, 'globe'); man['regions'] += [world_piece(lut, n) for n in shared]
+    elif not os.path.exists(gpath) or custom or grade_over:
         man['globe'] = bake(outdir, 'globe', -180, 180, -90, 90, 4, 8192)
     else:
         man['globe'] = {'name': 'globe', 'bbox': [-180, 180, -90, 90], 'size': [8192, 4096]}
@@ -249,4 +267,4 @@ def bake_project(project, regions, custom=(), areas=(), shapes=(), borders=(), a
 
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1]))
-    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []), spec.get('admin1_shapes', []), spec.get('grade'))
+    bake_project(spec['project'], [r if isinstance(r, dict) else tuple(r) for r in spec['regions']], spec.get('custom', []), spec.get('areas', []), spec.get('shapes', []), spec.get('borders', []), spec.get('admin1_shapes', []), spec.get('grade'), spec.get('shared', []))

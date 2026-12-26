@@ -26,6 +26,17 @@ Voice, bake, mix and render commands: `../geoflow-shorts/SKILL.md`. Simple Hingl
 - Faces: eyes, brows, small mouth on the country; they look at what is being said. Dashed yellow arrows, 3D emoji props (Fluent, MIT).
 - History beats in the reference use a parchment map with teal sea and peg dolls. Dolls and painted scenes: write Gemini prompts, never draw them.
 
+## Map library (reuse, never rebuild)
+- bake.json: `{"project": "P", "regions": [], "shared": ["europe", "africa", "west_asia", "east_asia", "north_america", "south_america", "oceania"], "grade": {"lut": "assets/grade/globetales.json"}}`.
+  `shared` pieces (z6, 1-1.7 km per pixel, whole inhabited world) and the globe are baked once into `build/_world_globetales/` (about 8 minutes on a new
+  computer) and then load in seconds. List only the pieces the video needs. Add normal `regions` (eox, z8-z11) for close-ups. Not possible together
+  with `custom` territories (they repaint the ids): then bake normal regions.
+- The map is endless: longitude wraps, so the camera can cross the date line or show the Pacific. Fill the frame, the subject about 60-80 % of the width.
+- Looks, all measured from the reference stills: `G.look(st, name, k)` inside `update()`; k fades it in.
+  `satellite` present day | `parchment` history (tan land, teal sea, black coast, strong fills) | `dark` 19th-century politics and wars |
+  `white` comparing regions, split panels | `sheet` the whole world as a printed sheet on a blueprint table, to dive in from (span ~34000, roll 9).
+- City close-ups (Manhattan type): eox z13-z14 region. Demo of every look: `projects/maplib`.
+
 ## Script (from 9 transcripts, 48 descriptions)
 - About 3 words per second, 60-65 s. Question or claim about something visible on the map, then "Umm, not this Chile, this Chile" style jokes.
 - Connectors he uses: "You see", "Look", "But why is that?", "Actually", "And just like that". One idea per sentence.
@@ -38,3 +49,7 @@ Voice, bake, mix and render commands: `../geoflow-shorts/SKILL.md`. Simple Hingl
 - India: use the soft fill without an outline, so no disputed border is drawn (the user is in India).
 - A quip under 0.7 s sounds rushed: take another take. Face or word above the caption line must not touch y 0.68-0.73.
 - `at('word', line)` needs the line number, or it finds an earlier word.
+
+## What works for the reference (Oct-Dec 2026)
+Timely explainers: clock change 2.8M, midterms "House vs Senate" 3.2M, Christmas map 2.3M in one day. "The difference between..." 3.2M. Odd islands: Nauru 2.6M.
+World's longest fence 5.3M. Weaker: local US history (Florida 0.7M) and the Halifax tree 0.25M. Post timely topics 1-5 days before the date.

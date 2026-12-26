@@ -63,7 +63,7 @@ export async function boot(projectName, W, H, FPS) {
   // overlay state helper handed to timeline.update each sub-frame
   const hexRGB = (h) => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   function makeState() {
-    R.resetPalette(); R.params.band = null; R.params.paper = null; R.params.dim = 0;
+    R.resetPalette(); R.params.band = null; R.params.paper = null; R.params.dim = 0; R.params.mapStyle = null; R.params.sheet = 0;
     const st = {
       scene: true, radial: 0, radialC: [0.5, 0.5], blur: 0,
       fill(code, color, alpha = 0.72) { const id = api.id(code); R.setPal(id, 0, [...hexRGB(color), alpha]); return st; },

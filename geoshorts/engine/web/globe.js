@@ -20,6 +20,7 @@ uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; u
 uniform highp sampler2D pal; uniform sampler2DArray flags;
 uniform float baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
 uniform vec3 bgTop, bgMid, bgBot, haloCol, rimCol;
+uniform vec4 mstyle; uniform vec2 sheet;   // reference map looks: old parchment, dark political, blank white, blueprint (weights 0..1); sheet = (on, border px)
 uniform vec4 paper; uniform float paperPx, dim; uniform vec2 vigTB;   // paper: lon, lat, radius km of the satellite reveal, on
 uniform vec4 band; uniform vec3 bandE, bandW;   // band: lon of dividing meridian, fill alpha, line alpha, line px
 const float PI = 3.14159265358979;
@@ -47,6 +48,11 @@ float distLin(highp usampler2D t, vec2 sz, vec2 tc){
 }
 int ownerOf(int id){ return id==0 ? 0 : int(P(id,1).w); }
 
+float pixOf(float f){ return 1.0 / f; }
+vec3 blueprint(vec2 minor, vec2 major, vec2 uv2){
+  vec3 c = mix(vec3(0.075, 0.27, 0.50), vec3(0.115, 0.36, 0.60), smoothstep(0.9, 0.1, length(uv2 - vec2(0.5, 0.6))));
+  c += vec3(0.10, 0.14, 0.17) * 0.55 * (1. - smoothstep(0.3, 1.3, min(minor.x, minor.y)));
+  c += vec3(0.16, 0.20, 0.22) * 0.75 * (1. - smoothstep(0.4, 1.6, min(major.x, major.y))); return c; }
 vec3 background(vec2 fc, float rayMiss, float halo){
   float y = fc.y / res.y;                          // 0 bottom .. 1 top
   vec3 c = y > 0.5 ? mix(bgMid, bgTop, smoothstep(0.5, 1.0, y)) : mix(bgBot, bgMid, smoothstep(0.0, 0.5, y));
@@ -68,6 +74,15 @@ void main(){
     if (d.z >= -1e-4) { o = vec4(background(fc, 1., 0.), 1.); return; }
     t = -camP.z / d.z; vec3 q = camP + d * t;
     lon = q.x; lat = 2. * atan(exp(q.y)) - 1.5707963;
+    if (sheet.x > 0.) {   // the whole world as ONE printed sheet lying on a blueprint table
+      vec2 e = vec2(3.14159265 - abs(q.x), 2.78 - abs(q.y + 0.10)); float ed = min(e.x, e.y), px = t * pixOf(fpx) ;
+      float bw = sheet.y * px, k = smoothstep(-px, px, ed + bw) ;
+      vec2 gq = q.xy * 5.0; vec2 gl2 = abs(fract(gq) - 0.5) / fwidth(gq), gb = abs(fract(gq / 5.) - 0.5) / fwidth(gq / 5.);
+      vec3 bp = blueprint(gl2, gb, fc / res);
+      bp *= 1. - 0.55 * smoothstep(0.22, 0., length(max(-(e + bw) + vec2(0., 0.03), 0.)));   // soft shadow of the sheet
+      if (ed < -bw - px) { o = vec4(mix(vec3(0.), bp, 1.), 1.); return; }
+      if (ed < 0.) { o = vec4(mix(bp, vec3(0.97), k), 1.); return; }
+    }
     lon = mod(lon + 3.14159265, 6.2831853) - 3.14159265;
     p = vec3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon));
     mu = max(-d.z, 1e-3); t *= cos(lat);
@@ -143,6 +158,26 @@ void main(){
     pc *= 1. - 0.10 * (1. - smoothstep(0.4, 1.6, min(gl.x * cos(lat), gl.y)));   // faint graticule
     col = mix(col, pc, pk);
   }
+  // ---------------- reference map looks ----------------
+  float oldW = 0.;
+  if (mstyle.x + mstyle.y + mstyle.z > 0.) {
+    float L0 = dot(col, vec3(0.299, 0.587, 0.114)); float rel = clamp((dFdx(L0) - dFdy(L0)) * 1.5, -0.13, 0.13);   // relief from the satellite picture, lit from the upper left
+    bool isLand2 = id > 0 && id < 1000 || id >= 1900; float wat = isLand2 ? smoothstep(1.35, 1.7, col.b / max(col.r, 0.02)) * smoothstep(0.42, 0.25, col.r) : 1.;   // lakes count as sea
+    vec2 mm = vec2(lon, log(tan(0.7853982 + lat * 0.5))) * 900.; float gr = noise(mm * 0.9) * 0.6 + noise(mm * 2.3) * 0.4, bl = fbm(mm * 0.012 + 11.);
+    vec2 gd2 = abs(fract(vec2(lonD, latD) / 10. + 0.5) - 0.5) * 10. * 111.32 / max(kmPerPx, 1e-6); float grat = 1. - smoothstep(0.3, 1.5, min(gd2.x * cos(lat), gd2.y));
+    float shore = 0.;   // soft shadow of the coast on the sea (sea-to-sea lines between named seas must not show)
+    if (!isLand2 && dl < kmPerPx * 9.) for (int k = 0; k < 8; k++) {
+      float an = 0.785398 * float(k), of2 = kmPerPx * (k % 2 == 0 ? 8. : 5.) / 6371.0; float lo3 = lonD + degrees(cos(an) * of2 / max(cos(lat), 0.05)), la3 = latD + degrees(sin(an) * of2);
+      vec2 tc3 = ovSrc >= 0 ? vec2((lo3 - rBox[ovSrc].x) / (rBox[ovSrc].y - rBox[ovSrc].x), (rBox[ovSrc].w - la3) / (rBox[ovSrc].w - rBox[ovSrc].z)) : vec2((lo3 + 180.) / 360., (90. - la3) / 180.); int id3; float d3;
+      if (ovSrc == 0) ovAt(rOv0, ovSz, tc3, id3, d3); else if (ovSrc == 1) ovAt(rOv1, ovSz, tc3, id3, d3); else if (ovSrc == 2) ovAt(rOv2, ovSz, tc3, id3, d3); else if (ovSrc == 3) ovAt(rOv3, ovSz, tc3, id3, d3); else ovAt(gOv, ovSz, tc3, id3, d3);
+      if (id3 > 0 && id3 < 1000 || id3 >= 1900) shore += 0.125; }
+    vec3 pl = vec3(0.650, 0.595, 0.452) * (0.93 + 0.12 * bl + 0.07 * (gr - 0.5)) * (1. + rel * 1.25), ps = vec3(0.383, 0.545, 0.542) * (0.90 + 0.20 * bl + 0.05 * (gr - 0.5)) * (1. - 0.45 * shore);
+    vec3 parch = mix(pl, ps, wat); parch *= 1. + 0.05 * grat;
+    float hid = hash(vec2(float(ownerOf(id)), 3.7)); vec3 pal2 = hid < 0.17 ? vec3(0.47, 0.35, 0.31) : hid < 0.34 ? vec3(0.44, 0.42, 0.28) : hid < 0.5 ? vec3(0.42, 0.32, 0.36) : hid < 0.67 ? vec3(0.36, 0.33, 0.40) : hid < 0.84 ? vec3(0.45, 0.40, 0.27) : vec3(0.33, 0.38, 0.34);
+    vec3 darkm = mix(pal2 * (0.86 + 0.16 * bl) * (1. + rel), vec3(0.205, 0.255, 0.250) * (0.86 + 0.26 * bl) * (1. - 0.5 * shore), wat); darkm *= 1. + 0.16 * grat;
+    vec3 white = mix(vec3(0.985), vec3(0.885, 0.915, 0.915) + 0.02 * (gr - 0.5) + 0.05 * grat, wat);
+    col = mix(col, parch, mstyle.x); col = mix(col, darkm, mstyle.y); col = mix(col, white, mstyle.z); oldW = clamp(mstyle.x + mstyle.y + mstyle.z, 0., 1.);
+  }
   vec3 base = col;
   float baseL = dot(base, vec3(0.299, 0.587, 0.114));
   if (id > 0) {
@@ -168,6 +203,7 @@ void main(){
     // terrain-preserving tint: colour carries the luminance detail of the satellite image underneath
     vec3 tint = c4.rgb * (0.50 + 0.48 * baseL / 0.36);   // calibrated: median ~= palette colour, terrain kept but softened (R1 look)
     tint = mix(tint, c4.rgb * (0.84 + 0.34 * hatch), pk);
+    tint = mix(tint, c4.rgb * (mstyle.z > 0.5 ? vec3(1.) : clamp(base / vec3(0.650, 0.595, 0.452), 0.72, 1.22)), oldW);
     float a = c4.a * inside * fillMix;
     // flag fill: flag cut to the country, flowing in via the growth mask, waving like cloth.
     //   fl = (flagIndex, opacity, wave strength (1 = subtle R5, 2-3 = clearly waving), terrain show-through 0..1)
@@ -195,7 +231,7 @@ void main(){
     // white silhouette flash (polygon appearance)
     col = mix(col, vec3(0.96, 0.97, 0.98), p1.y * inside * max(gm, 0.0));
     // borders: thin white line at the (shrunk) edge if this feature has a visible owner border
-    float bA = max(p1.z, baseBorder * step(float(id), 999.5));
+    float bA = max(max(p1.z, baseBorder * step(float(id), 999.5)), oldW * step(float(id), 999.5)); bool coast = false;
     if (bA > 0.) {
       float wPx = borderPx;
       float lineD = abs(edge) / max(kmPerPx, 1e-6);
@@ -213,11 +249,11 @@ void main(){
           if (ovSrc == 0) ovAt(rOv0, ovSz, tc2, id2, d2); else if (ovSrc == 1) ovAt(rOv1, ovSz, tc2, id2, d2);
           else if (ovSrc == 2) ovAt(rOv2, ovSz, tc2, id2, d2); else if (ovSrc == 3) ovAt(rOv3, ovSz, tc2, id2, d2);
           else ovAt(gOv, ovSz, tc2, id2, d2);
-          if (ownerOf(id2) != own) real = true;
+          if (ownerOf(id2) != own) real = true; if (id2 == 0 || id2 >= 1000 && id2 < 1900) coast = true;
         }
         if (!real) line = 0.;
       }
-      col = mix(col, mix(vec3(0.80, 0.86, 0.90), vec3(0.20, 0.19, 0.17), pk), line * mix(bA, 0.85, pk) * 0.92);
+      col = mix(col, mix(vec3(0.80, 0.86, 0.90), mix(vec3(0.20, 0.19, 0.17), mstyle.z > 0.5 ? vec3(0.80, 0.83, 0.83) : vec3(0.16, 0.13, 0.09), oldW), max(pk, oldW)), line * mix(mix(bA, 0.85, pk), coast ? 0.75 : max(p1.z, baseBorder), oldW) * 0.92);
     }
   }
   // ---------------- meridian band (e.g. Treaty of Tordesillas): two half-world tints + glowing line ----------------
@@ -349,12 +385,13 @@ export class GlobeRenderer {
   async load(base, manifest) {
     const gl = this.gl;
     this.manifest = manifest;
-    this.g = await this.loadRGB(base + 'globe.jpg', gl.REPEAT);
-    this.gov = await this.loadOv(base + 'globe_ov.png');
+    const gb = (manifest.globe || {}).base || base;   // shared world library (build/_world_<grade>/)
+    this.g = await this.loadRGB(gb + 'globe.jpg', gl.REPEAT);
+    this.gov = await this.loadOv(gb + 'globe_ov.png');
     // finest first
     const regs = manifest.regions.slice().sort((a, b) => ((a.bbox[1] - a.bbox[0]) / a.size[0]) - ((b.bbox[1] - b.bbox[0]) / b.size[0]));
     for (const r of regs) {
-      this.regions.push({ r, tex: await this.loadRGB(base + r.name + '.jpg'), ov: await this.loadOv(base + r.name + '_ov.png') });
+      this.regions.push({ r, tex: await this.loadRGB((r.base || base) + r.name + '.jpg'), ov: await this.loadOv((r.base || base) + r.name + '_ov.png') });
     }
   }
   async loadFlags(urls) {
@@ -418,6 +455,7 @@ export class GlobeRenderer {
     gl.uniform3fv(u.bgTop, hex(P.bgTop)); gl.uniform3fv(u.bgMid, hex(P.bgMid)); gl.uniform3fv(u.bgBot, hex(P.bgBot));
     gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
     const pp = P.paper || { lon: 0, lat: 0, r: 0, on: 0, px: 1000 }; gl.uniform4f(u.paper, pp.lon, pp.lat, pp.r, pp.on); gl.uniform1f(u.paperPx, pp.px);
+    gl.uniform4fv(u.mstyle, P.mapStyle || [0, 0, 0, 0]); gl.uniform2fv(u.sheet, P.sheet ? [1, P.sheet * this.W / 1080] : [0, 0]);
     gl.uniform1f(u.dim, P.dim || 0); gl.uniform2fv(u.vigTB, P.vigTB || [0, 0]);
     const B = P.band || { lon: 0, fill: 0, line: 0, px: 2, east: '#2e8b57', west: '#d4a017' };
     gl.uniform4f(u.band, B.lon, B.fill, B.line, (B.px || 2) * this.W / 1080);
