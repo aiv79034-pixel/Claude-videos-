@@ -87,20 +87,20 @@ export async function build(api) {
     // --- hook on paper
     const da = 1 - clamp((t - (LN(2) - 0.15)) / 0.4);
     if (da > 0) { A.tube(ctx, cs, dood.upto(t), { alpha: da, w: 22 }); if (t > T.touch - 0.35) A.tube(ctx, cs, loop2.upto(t), { alpha: da, w: 22 }); A.cross(ctx, cs, t, { lon: 5.5, lat: 48.2, t0: T.twice + 0.05, t1: LN(2) - 0.15, r: 46 }); }
-    S({ num: '1', text: 'line', t0: T.one - 0.05, t1: LN(1) - 0.05, under: T.one + 0.45 }); S({ num: '2', text: 'rules', t0: T.rules - 0.05, t1: LN(2) - 0.1, under: T.rules + 0.35 });
+    S({ num: '1', text: 'line', lon: 0, lat: 66.6, t0: T.one - 0.05, t1: LN(1) - 0.05, under: T.one + 0.45 }); S({ num: '2', text: 'rules', t0: T.rules - 0.05, t1: LN(2) - 0.1, under: T.rules + 0.35 });
     // --- the attempt
     const fa = A.life(t, f0, fEnd, 0.05, 0.35);
     if (fa > 0) { A.tube(ctx, cs, failR.upto(t), { alpha: fa, w: 20 }); A.dot(ctx, cs, t, { lon: fail.pts[0][0], lat: fail.pts[0][1], t0: gT + 0.1, t1: fEnd }); }
     { const a = A.life(t, T.end - 0.15, T.dnk - 0.4, 0.05, 0.3); if (a > 0) { const n = fail.pts.length, i0 = Math.round(n * 0.86), k = sm((t - T.end + 0.15) / 0.8); A.tube(ctx, cs, fail.pts.slice(i0, Math.max(i0 + 2, Math.round(lerp(i0, n, k)))), { alpha: a, w: 21 }); } }
     A.cross(ctx, cs, t, { dark: true, lon: C.DEU[0], lat: C.DEU[1], t0: T.fail - 0.05, t1: T.watch - 0.15, r: 74 });
-    if (t > f0 && t < T.prt) hudCount = { n: count(tF, t), a: A.life(t, f0, T.here, 0.15, 0.3), of: null }; else if (t > w0 - 0.05 && t < wEnd + 0.4) hudCount = { n: count(tW, t), a: A.life(t, w0, wEnd, 0.15, 0.25), of: 41, big: t > w1 }; else if (t > T.where && t < T.any + 0.2) hudCount = { n: '?', a: A.life(t, T.where, T.any - 0.05, 0.15, 0.2), of: 41, big: true }; else if (t > T.n38 - 0.1) hudCount = { n: 38, a: A.life(t, T.n38 - 0.05, 1e9, 0.15), of: 41, big: true, strike: T.n38 + 0.45 }; else hudCount = null;
+    if (t > f0 && t < T.prt) hudCount = { n: count(tF, t), a: A.life(t, f0, T.here, 0.15, 0.3), of: null }; else if (t > T.five - 0.05 && t < T.oneL + 0.3) hudCount = { n: 5, a: A.life(t, T.five, T.oneL + 0.05, 0.12, 0.2), t2: 'dead ends' }; else if (t > T.twoE - 0.05 && t < w0 - 0.06) hudCount = { n: 2, a: A.life(t, T.twoE, T.how - 0.1, 0.12, 0.2), t2: 'ends' }; else if (t > w0 - 0.05 && t < wEnd + 0.4) hudCount = { n: count(tW, t), a: A.life(t, w0, wEnd, 0.15, 0.25), of: 41, big: t > w1 }; else if (t > T.where && t < T.any + 0.2) hudCount = { n: '?', a: A.life(t, T.where, T.any - 0.05, 0.15, 0.2), of: 41, big: true }; else if (t > T.n38 - 0.1) hudCount = { n: 38, a: A.life(t, T.n38 - 0.05, 1e9, 0.15), of: 41, big: true, strike: T.n38 + 0.45 }; else hudCount = null;
     A.grow2(ctx, cs, t, { line: BD['PRT|ESP'], t0: T.only, t1: T.okay }); A.prop(ctx, cs, t, { img: 'lock', lon: -9.9, lat: 41.9, h: 170, t0: T.leave - 0.1, t1: T.okay + 0.1, shakeAt: T.leave + 0.25 });
     A.ring(ctx, cs, t, { lon: -8.1, lat: 39.6, rx: 74, ry: 105, t0: T.last - 0.1, t1: T.dnk - 0.5 });
     // --- dead ends
     A.grow2(ctx, cs, t, { line: BD['DNK|DEU'], t0: T.dead + 0.05, t1: T.mco - 0.3 });
     for (const [k, t0] of [['MCO', T.mco], ['SMR', T.smr], ['VAT', T.vat]]) { A.dot(ctx, cs, t, { lon: MICRO[k][0], lat: MICRO[k][1], t0: t0 - 0.05, t1: T.how - 0.1 }); A.ring(ctx, cs, t, { lon: MICRO[k][0], lat: MICRO[k][1], rx: 52, t0, t1: T.five - 0.2 }); }
     [[[-8.1, 39.6]], [[9.3, 56.2]], [MICRO.MCO], [MICRO.SMR], [MICRO.VAT]].forEach(([p], i) => A.badge(ctx, cs, t, { n: i + 1, lon: p[0], lat: p[1], dx: [0, 0, -52, 52, 0][i], dy: [0, 0, 24, -28, 56][i], t0: T.five - 0.15 + i * 0.1, t1: T.how - 0.1, r: 34 }));
-    S({ num: '5', text: 'dead ends', size: 92, t0: T.five, t1: T.oneL + 0.1, under: T.five + 0.35 }); S({ num: '2', text: 'ends', t0: T.twoE - 0.05, t1: T.how - 0.1, under: T.twoE + 0.3 });
+   
     // --- the best line, then other winners
     const wa = A.life(t, w0, wEnd, 0.05, 0.3);
     if (wa > 0) {
@@ -113,17 +113,17 @@ export async function build(api) {
     for (const l of LB) A.label(ctx, cs, t, l);
     // --- 38? no.
     // --- the hand
-    let hp = null, lift = 0;
+    let hp = null, lift = 0; const hs = handScale + 0.03 * (1 - sm(t / 0.95));   // a little bigger in the first second: the wrist stays outside the frame
     if (t < LN(2) + 0.3) { hp = P(t < T.touch - 0.35 ? dood.at(t) : loop2.at(t), cs); lift = A.life(t, T.lift - 0.05, T.touch - 0.55, 0.25, 0.25); const out = sm((t - (LN(2) - 0.25)) / 0.5); hp = [hp[0] + out * W, hp[1] + out * 200 * u]; }
     else if (t > T.watch - 0.25 && t < T.prt + 0.75) { hp = P(failR.at(t), cs); const o = 1 - sm((t - T.watch + 0.25) / 0.5), out = sm((t - T.prt - 0.15) / 0.55); hp = [hp[0] + Math.max(o, out) * W, hp[1] + o * 160 * u + out * 120 * u]; lift = Math.max(o, out, 0); }
     else if (t > T.turn + 0.2 && t < T.any + 0.4) { const o = 1 - sm((t - T.turn - 0.2) / 0.55), out = sm((t - T.any + 0.15) / 0.5), k = t - T.turn; hp = P([8 + 5.5 * Math.sin(k * 0.9), 47.5 + 2.2 * Math.sin(k * 1.5)], cs); hp = [hp[0] + Math.max(o, out) * W, hp[1]]; lift = 0.75; }
-    if (hp) { A.hand(ctx, hp[0], hp[1], t, { scale: handScale, tip: TIP, lift }); const gap = W - (hp[0] + (1340 * handScale - 25) * u); if (gap > 0) console.error('arm end visible at', t.toFixed(2), gap.toFixed(0)); }
+    if (hp) { A.hand(ctx, hp[0], hp[1], t, { scale: hs, tip: TIP, lift }); const gap = W - (hp[0] + (1340 * hs - 25) * u); if (gap > 0) console.error('arm end visible at', t.toFixed(2), gap.toFixed(0)); }
   }
   let hudCount = null;
   // big running counter, fixed at the top: "23 countries" / "37 / 41"
   function drawHud(t, ctx) {
     if (hudCount && hudCount.a > 0) {
-      const { n, a, of, big, strike } = hudCount, fs = big ? 150 : 128, y = 235 * u, s = String(n), t2 = of ? `/ ${of}` : n === 1 ? 'country' : 'countries';
+      const { n, a, of, big, strike, t2: own } = hudCount, fs = big ? 150 : 128, y = 235 * u, s = String(n), t2 = own || (of ? `/ ${of}` : (n === 1 ? 'country' : 'countries'));
       ctx.save(); ctx.font = `900 ${fs * u}px Montserrat`; const w1 = ctx.measureText(s).width; ctx.font = `800 ${fs * 0.62 * u}px Franklin`; const w2 = ctx.measureText(t2).width; ctx.restore(); const g = 26 * u, x = W / 2 - (w1 + g + w2) / 2;
       A.text(ctx, s, x, y, { size: fs, font: 'Montserrat', weight: 900, color: AC.yellow, align: 'left', alpha: a }); A.text(ctx, t2, x + w1 + g, y + fs * 0.08 * u, { size: fs * 0.62, align: 'left', alpha: a });
       if (n === '?') A.text(ctx, 'Comment your score', W / 2, y + 140 * u, { size: 66, alpha: a * A.life(t, T.tell - 0.05, 1e9, 0.2) });

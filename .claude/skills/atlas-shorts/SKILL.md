@@ -47,5 +47,6 @@ clips, measure them frame by frame and update this file. Never tell the user the
   the timeline prints "arm end visible" if it is not.
 
 ## Checks before sending
+Fixing a few seconds only: re-render the range and join with ffmpeg `trim` + `concat` (never `overlay`), after every piece has finished.
 Stills every 1-2 s, at most 2-3 renderers at once (6 ran out of memory). Look for: names hidden by the hand or by each other, text cut at
 the edge, a word matched too early (`at('Brazil')` finds the first one after the given time).
