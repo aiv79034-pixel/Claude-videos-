@@ -1,25 +1,24 @@
-# What If Every Country With US In Its Name Joined America? (globetales style, 9:16) - v2, the loophole story
-Reference: youtube.com/shorts/DpqFtrCFZMw (Map Story, 2.29M in 3 days). Same premise, same kind of story (countries look for a way out, America is caught by its own rule).
-Own lines: only 3 stills could be seen, never its sound. Its way out for Russia is a form that says "RU"; ours is the country's real name.
+# What If Every Country With US In Its Name Joined America? (globetales style, 9:16) - v3
+Reference: youtube.com/shorts/DpqFtrCFZMw (Map Story). The user pasted its script on 2026-12-27; it is that channel's text, so it is NOT copied.
+Taken from it: the premise, the rhythm (short lines, two countries arguing, one strict rule that comes back at the end), the fact that "United States" has no US.
+Our own: the real-name escape, every line, Belarus and Australia, the last joke.
 
-[N] What if every country with U.S. in its name had to join America?
-[N] Austria gets picked first. Because, look. A, U.S., tria.
-[AUSTRIA] Can I say no?
-[AMERICA] No.
-[N] Then Cyprus. Then Mauritius. Then Belarus. And Australia signs the form without even reading it.
-[N] But then, America gets to the biggest one. R, U.S., sia. And Russia just smiles.
-[RUSSIA] That's not my name.
-[N] And it's right. In Russian, it's Rossiya. No U.S. So Russia walks out.
-[N] And now, everybody checks. Austria? It's really called Österreich. Out. Cyprus? Kypros. Out. Mauritius? In French, it's Maurice. Out. And Belarus is really called... Belarus.
-[BELARUS] Oh, come on!
-[N] Fine. At least America is still the boss, right? And that's when Australia finally reads the form. Very slowly. United. States.
-[AUSTRALIA] Mate, where's the U.S.?
-[N] It's not there. The two letters never touch. So by its own rule, America has to leave America.
-[AMERICA] Wait. What?
-[N] And now the whole country belongs to Australia, and a very confused Belarus.
-[AUSTRALIA] We're gonna need more spiders.
-[N] So, what's your country's real name? Are you in, or out?
-
-## Check
-US stands in Austria, Australia, Belarus, Cyprus, Mauritius, Russia (195 English short names, tools/hidden_names.py). Own names: Österreich, Rossiya, Kypros, Belarus; Maurice is the French name of Mauritius. "United States" has U and S, never next to each other.
-Voice: Fish Audio answers 402 Payment Required since 27 Dec 2026, top up first.
+[N] America just made a new law. If your name has U.S. in it, you belong to the United States. No excuses.
+[N] First call. Austria. A, U.S., tria.
+[AUSTRIA] That's a typo.
+[AMERICA] Pack your skis.
+[N] Australia, Cyprus, Mauritius, Belarus. By lunch, everybody's in.
+[N] Then America knocks on the biggest door on Earth.
+[AMERICA] R, U.S., sia. Let's go.
+[RUSSIA] Wrong house. I'm Rossiya.
+[N] And it's true. In Russian, there's no U.S. in Russia. So America leaves. And the whole room goes quiet.
+[AUSTRIA] Wait. I'm Österreich.
+[CYPRUS] I'm Kypros!
+[N] And just like that, everybody walks out. Only two stay. Belarus, because its real name is Belarus. And Australia, because it was asleep.
+[AMERICA] Fine. But I'm still in charge.
+[AUSTRALIA] Mate, spell your name.
+[AMERICA] United. States.
+[AUSTRALIA] So, where's the U.S.?
+[N] Nowhere. The two letters never touch.
+[BELARUS] No excuses.
+[N] So America has to leave America. And its new owners are Australia, and Belarus.
