@@ -1,6 +1,6 @@
 ---
 name: berry-shorts
-description: "Imagine / What if every country..." Shorts (9:16) in the look of the user's reference channel Geoberry (asked 2026-12-27) - green-brown satellite map, big flag characters with black frames and thin arms, Fredoka One speech, chunky 3D country names, and a DIFFERENT visual idea for every topic. Use when the user asks for an "imagine" or "what if every country" Short, names Geoberry, or says "is channel jaisa". The other styles (globetales, atlas, geoflow, geoshorts) stay unchanged.
+description: Imagine-every-country Shorts (9:16) in the look of the user's reference channel Geoberry (asked 2026-12-27) - satellite map, big flag characters with black frames and thin arms, Fredoka One speech, chunky 3D country names, and a DIFFERENT visual idea for every topic. Use when the user asks for an imagine or what-if-every-country Short, names Geoberry, or says is channel jaisa. The other styles (globetales, atlas, geoflow, geoshorts) stay unchanged.
 ---
 
 # Berry Shorts
