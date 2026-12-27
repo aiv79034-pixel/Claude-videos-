@@ -13,3 +13,10 @@ Vertical Short, about 110 s. Narration: `narration.tsv` (version 2; the first, l
 | 13-15 | Flails: "skipped zones remain a challenge"; wet and rocky ground cause trouble | https://gichd.org/fileadmin/uploads/gichd/Publications/MechDem-Handbook-2009.pdf |
 | 18 | Best practice is to destroy each mine where it lies | https://www.gichd.org/fileadmin/uploads/gichd/Publications/Manual_Mine_Clearance_FullBook.pdf |
 | 13, 15-17 | 200 square metres (a singles tennis court is 196) in half an hour against up to four days by hand; too light to set mines off; scratches; banana | https://www.nationalgeographic.com/animals/article/151006-giant-rats-landmines-cambodia-science-animals , https://www.npr.org/2020/09/25/916892377/hero-rat-wins-a-top-animal-award-for-sniffing-out-landmines |
+
+## Film
+`film/film.js` holds the whole timeline (scenes, camera, captions), driven by the word times in `film/w.json`. `head.js` is our own drawn head (eyes that follow things, lids, brows, mouth), `soldier.js` puts it on the uniform and plays the recorded motion with finger grips and foot contact, `camo.py` repaints the uniforms, `world.js` and `props.js` are the set, `probe.cjs` lists sudden jumps in the movement, `render.cjs from to` writes the frames, `sound.py` mixes voice and effects.
+
+Not stored here: the voice recording (made by the channel owner in ElevenLabs) and the Rocketbox files (`rb/`).
+
+Credits: uniforms, bodies and recorded motion from the Microsoft Rocketbox Avatar Library (MIT licence), https://github.com/microsoft/Microsoft-Rocketbox . Fonts Poppins and Bagel Fat One (SIL OFL). Effects: CC0, listed in `fern-style-docs/audio/CREDITS.csv`.
