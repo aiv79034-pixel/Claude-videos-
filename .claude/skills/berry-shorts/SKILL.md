@@ -34,6 +34,9 @@ Peg dolls, photo places and object cut-outs come from Gemini prompts in `REQUIRE
 the neighbour, a 1-6 word quip. The last beat turns the rule against the winner. Own jokes and own ideas only; do not copy a script or remake a video just published.
 
 ## Voice
-Reference narrator: 2.7-2.8 words per second at the start, pitch spread 5-6.7 semitones. Our older takes: 3.7 and 4.1. Use the user's own clone (s1) with
-`prosody.speed` 0.84, temperature 0.8-0.92, and pick the take with the widest pitch. Never clone the channel's narrator or characters (no permission);
-characters use generic library voices.
+Reference narrator: 2.7-2.8 words per second at the start, 147-184 Hz, pitch spread 5-6.7 semitones.
+NEVER set `prosody.speed` or stretch a take: the user heard it at once as robotic (2026-12-27). Take pauses from punctuation and shorter sentences instead.
+The user likes the quality of the library character voices (Jasphina e9b134e4..., Verity 711cf3ed..., s1, untouched speed) and wants that quality everywhere.
+Narrator candidates sent 2026-12-27 (`deliver/narrator_1..5.mp3`): 1 own clone 3.2 w/s, 2 Ethan 536d3a5e..., 3 Adrian bf322df2..., 4 Dynamic Male Storyteller
+2d3034bc66024ce3aaf6aac610aa3f7f (2.6 w/s, 165 Hz, spread 5.4: closest numbers to the reference), 5 Warm Storyteller 5c8dc6a6.... Use the one the user picks.
+Never clone the channel's narrator or characters without written permission of the speaker.
