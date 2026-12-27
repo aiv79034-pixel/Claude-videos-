@@ -1,18 +1,24 @@
 # The Craziest Borders on Earth: YouTube text (long video, 16:9)
 
-**Title (recommended):**
-The Craziest Borders on Earth
+**Title (recommended, 53 characters):**
+The Craziest Borders on Earth (12 That Make No Sense)
 
 **Other titles:**
-- 12 Borders That Make No Sense
-- Why Do These Borders Exist?
-- You Can Sleep in Two Countries at Once (12 Crazy Borders)
+- 12 Weirdest Borders in the World, Explained
+- 1 House, 2 Countries: The World's Strangest Borders
+- Borders So Weird You Won't Believe They're Real
+
+**Thumbnail:** thumbs/thumb_1_house.jpg (recommended). For a test in YouTube ("Test & compare"): also thumb_2_inside.jpg and thumb_3_pieces.jpg.
 
 **Description:**
-There's a hotel where your head sleeps in Switzerland and your feet sleep in France. There's a town where moving your front door can change your country. And there's a piece of land that no country wants. These are 12 of the craziest borders on Earth, and the stories behind them.
+These are the craziest borders on Earth: a house in two countries, a hotel bed split by a border, and a piece of land that no country wants. 12 of the weirdest borders in the world, explained on the map.
 
-Which one was the craziest? Tell me in the comments. 👇
+In this geography video you'll see why Baarle has 22 pieces of Belgium inside the Netherlands, how Canada and Denmark fought a "whisky war" over Hans Island, why an island changes countries twice a year, and how a piece of India once sat inside Bangladesh, inside India, inside Bangladesh. Then there's Bir Tawil, the land between Egypt and Sudan that both of them refuse to claim.
 
+Which border was the craziest? Tell me the number, 1 to 12, in the comments. 👇
+Subscribe for more strange maps and geography stories.
+
+CHAPTERS
 0:00 Borders that make no sense
 0:25 12. Point Roberts (USA / Canada)
 0:55 11. Llívia (Spain inside France)
@@ -61,7 +67,7 @@ Other models and skies: Poly Haven (CC0).
 Music and sound effects: Mixkit.
 
 **Tags (paste in the tags box):**
-craziest borders, weird borders, strange borders, borders explained, geography, crazy borders on earth, weirdest borders in the world, point roberts, llivia, wakhan corridor, afghanistan china border, diomede islands, hans island, whisky war, market island, pheasant island, haskell free library, hotel arbez, baarle nassau, baarle hertog, enclaves, dahala khagrabari, india bangladesh enclaves, bir tawil, maps, geography facts
+craziest borders, craziest borders on earth, weirdest borders in the world, weird borders, strange borders, crazy borders between countries, borders explained, geography, geography facts, countries inside countries, enclaves explained, baarle nassau, baarle hertog, bir tawil, hans island, whisky war, diomede islands, point roberts, llivia, haskell library, hotel arbez, india bangladesh enclaves, pheasant island, maps
 
 **Pinned comment:**
 Be honest: would you move your front door to pay less tax? 🚪😂 And which border was the craziest, 1 to 12?
