@@ -8,7 +8,7 @@ The Craziest Borders on Earth (12 That Make No Sense)
 - 1 House, 2 Countries: The World's Strangest Borders
 - Borders So Weird You Won't Believe They're Real
 
-**Thumbnail:** thumbs/thumb_1_house.jpg (recommended). For a test in YouTube ("Test & compare"): also thumb_2_inside.jpg and thumb_3_pieces.jpg.
+**Thumbnail:** thumbs/craziest_1_spiral.jpg (recommended). For "Test & compare": craziest_2_maze.jpg and craziest_3_wild.jpg. (Older ideas: thumb_1_house, thumb_2_inside, thumb_3_pieces.)
 
 **Description:**
 These are the craziest borders on Earth: a house in two countries, a hotel bed split by a border, and a piece of land that no country wants. 12 of the weirdest borders in the world, explained on the map.
