@@ -1,0 +1,9 @@
+// Dahala Khagrabari: the farmer goes to work in his own field, and that is a trip abroad. Clip 0 = 367.95 s.
+import { bits } from '/engine/web/scene_bits.js';
+export async function build(K, W, H, cv) {
+  const { THREE } = K, F = new K.Film(cv, W, H, { passes: 4, perPass: 4, exposure: 1.4, lens: 0.02 }), b = bits(K, F); await F.sky('meadow_2', { height: 1.8, radius: 60, rot: 4.5, env: 0.75, area: 8 }); F.shadowGround(60, 0.004, 0.7); const B0 = 367.95;
+  const U = 5.2, lines = [b.border([0, 6.5], [0, -7]), b.border([0, -7], [U, -7]), b.border([U, -7], [U, 6.5]), b.border([U, 6.5], [0, 6.5])]; const tint = new THREE.Mesh(new THREE.PlaneGeometry(U, 13.5), new THREE.MeshBasicMaterial({ color: 0xff8a1e, transparent: true, opacity: 0.0, depthWrite: false })); tint.rotation.x = -Math.PI / 2; tint.position.set(U / 2, 0.008, -0.25); F.scene.add(tint);
+  const m = await K.loadAnimated('man8'); m.play('man_idle'); const g = K.place(m.scene, { h: 1.78, ry: Math.PI / 2 }); F.scene.add(g); const bd = await b.flagPole('/assets/flags/bd.png', { x: -2.6, z: -2.6, h: 3 }), inn = await b.flagPole('/assets/flags/in.png', { x: 2.7, z: -2.6, h: 3 });
+  const fill = new THREE.DirectionalLight(0xfff1dc, 1.5); fill.position.set(2.5, 3, 6); F.scene.add(fill); const cam = b.path([[0, [-3.4, 1.55, 7.6], [-2.6, 1.2, 0], 40], [3.6, [-2.4, 1.5, 7.2], [-1.6, 1.15, 0], 40], [7, [0.7, 1.5, 7.4], [1.1, 1.15, 0], 40]]), T1 = 371.75; let mode = 'man_idle';
+  return { duration: 7.0, film: F, frame(c) { const t = c + B0; cam(c); const go = t > T1 ? 'walk_in_place' : 'man_idle'; if (go !== mode) { mode = go; m.play(go); } const k = Math.max(0, t - T1); g.position.set(-2.7 + k * 1.33, 0, 0.7); m.set(t > T1 ? k * 1.0 : c); const n = b.sm((t - 368.2) / 0.9); lines.forEach((l) => l.set(n)); tint.material.opacity = 0.2 * b.sm((t - 372.9) / 0.4) + 0.08 * n; bd.set(t); inn.set(t + 0.6); F.frame({ moving: true }); } };
+}

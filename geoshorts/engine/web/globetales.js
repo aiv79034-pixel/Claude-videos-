@@ -16,14 +16,14 @@ export function makeTales(api, { shapes = {}, images = {} } = {}) {
   const cubic = (x) => { x = clamp(x); return x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2; };
   const pop = (() => { const n = 256, c = [0]; for (let i = 1; i <= n; i++) { const x = (i - 0.5) / n; c.push(c[i - 1] + x ** 1.1 * (1 - x) ** 3); } return (x) => { x = clamp(x) * n; const i = Math.min(n - 1, Math.floor(x)); return (c[i] + (c[i + 1] - c[i]) * (x - i)) / c[n]; }; })();
   // keys: {t: arrival, d: duration, lon, lat, span, tilt, ease}; rolls: [[t, deg], ...] eased between extremes, running on its own
-  function camera(keys, rolls) {
+  function camera(keys, rolls, { anchor = false } = {}) { // anchor: on big zooms the place moves with the zoom, so it never leaves the picture
     const mY = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)), iY = (y) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
     const K = keys.map((k) => ({ tilt: 18, d: 1.3, ...k, y: mY(k.lat), s: Math.log(k.span / Math.cos(k.lat * Math.PI / 180)) }));
     const roll = (t) => { if (t <= rolls[0][0]) return rolls[0][1]; for (let i = 1; i < rolls.length; i++) if (t < rolls[i][0]) { const [a, x] = rolls[i - 1], [b, y] = rolls[i], k = (t - a) / (b - a); return lerp(x, y, 0.5 * k + 0.5 * sm(k)); } return rolls[rolls.length - 1][1]; };
     return { at(t) {
       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t - K[i + 1].d) i++;
       const b = K[i], a = K[Math.max(0, i - 1)], k = i ? (b.ease === 'pop' ? pop : cubic)((t - b.t + b.d) / b.d) : 1, dr = (b.drift ?? -1.2) / 100 * Math.max(0, t - b.t), da = i ? (a.drift ?? -1.2) / 100 * Math.max(0, b.t - b.d - a.t) : 0;
-      const lat = iY(lerp(a.y, b.y, k)); return { lon: lerp(a.lon, b.lon, k), lat, span: Math.exp(lerp(a.s + da, b.s, k) + dr) * Math.cos(lat * Math.PI / 180), tilt: lerp(a.tilt, b.tilt, k), roll: roll(t), heading: 0 };
+      let q = k; if (anchor && i) { const s0 = a.s + da, D = b.s - s0, m = sm((Math.abs(D) - 0.8) / 0.8); if (m > 0) q = lerp(k, (Math.exp(lerp(s0, b.s, k)) - Math.exp(s0)) / (Math.exp(b.s) - Math.exp(s0)), m); } const lat = iY(lerp(a.y, b.y, q)); return { lon: lerp(a.lon, b.lon, q), lat, span: Math.exp(lerp(a.s + da, b.s, k) + dr) * Math.cos(lat * Math.PI / 180), tilt: lerp(a.tilt, b.tilt, k), roll: roll(t), heading: 0 };
     } };
   }
   const kmPx = (cs, lo, la) => { const a = P(cs, lo, la), b = P(cs, lo, la + 0.05); return Math.hypot(a[0] - b[0], a[1] - b[1]) / 5.56; };

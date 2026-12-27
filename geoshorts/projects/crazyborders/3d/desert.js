@@ -1,0 +1,9 @@
+// Bir Tawil 2014: a man walks into the desert and plants a flag. Clip 0 = 430.1 s.
+import { bits } from '/engine/web/scene_bits.js';
+export async function build(K, W, H, cv) {
+  const { THREE } = K, F = new K.Film(cv, W, H, { passes: 4, perPass: 4, exposure: 1.1, lens: 0.02 }), b = bits(K, F); await F.sky('goegap', { height: 1.8, radius: 60, rot: 1.0, env: 0.75, area: 8 }); F.shadowGround(60, 0.004, 0.7); const B0 = 430.1;
+  const c0 = document.createElement('canvas'); c0.width = 900; c0.height = 600; { const x = c0.getContext('2d'); x.fillStyle = '#1f4fb8'; x.fillRect(0, 0, 900, 600); x.fillStyle = '#ffd21a'; x.beginPath(); x.moveTo(290, 400); x.lineTo(262, 215); x.lineTo(362, 310); x.lineTo(450, 170); x.lineTo(538, 310); x.lineTo(638, 215); x.lineTo(610, 400); x.closePath(); x.fill(); x.fillRect(290, 415, 320, 34); for (const [a, q] of [[262, 208], [450, 160], [638, 208]]) { x.beginPath(); x.arc(a, q, 17, 0, 7); x.fill(); } }
+  const m = await K.loadAnimated('man8'); m.play('walk_in_place'); const g = K.place(m.scene, { h: 1.8, ry: Math.PI / 2 }); F.scene.add(g); const fl = await b.flagPole(c0.toDataURL(), { x: 0.75, z: 0.35, h: 2.7 }); const T1 = 432.9, T2 = 433.15; let mode = '';
+  const fill = new THREE.DirectionalLight(0xfff1dc, 1.5); fill.position.set(2.5, 3, 6); F.scene.add(fill); const cam = b.path([[0, [-3.2, 1.0, 8.2], [-1.9, 1.35, 0], 40], [2.8, [-0.4, 1.3, 7.0], [0.0, 1.35, 0], 40], [6.2, [0.8, 1.45, 6.0], [0.35, 1.45, 0], 40]]);
+  return { duration: 6.1, film: F, frame(c) { const t = c + B0; cam(c); const st = t > T1, go = st ? 'man_idle' : 'walk_in_place'; if (go !== mode) { mode = go; m.play(go); } g.position.set(b.lerp(-3.9, 0.0, b.clamp(c / (T1 - B0))), 0, 0.5); m.set(st ? t - T1 : c * 1.0); const k = b.clamp((t - T2) / 0.3); fl.g.visible = k > 0; fl.g.position.y = (1 - k * k) * 3; fl.set(t); F.frame({ moving: true }); } };
+}

@@ -20,12 +20,12 @@ export async function build(api) {
   const V = [['Ur', 1.939, 42.4615], ['Angoustrine', 1.957, 42.4785], ['Estavar', 1.9995, 42.4716], ['Saillagouse', 2.0385, 42.4585], ['Err', 2.034, 42.4405], ['Ste-Léocadie', 2.0025, 42.4386]];
   const usa = SH.USA.map((r) => r.map(([a, b]) => [a + 200.5, b - 2.5]));   // the USA laid over China at (nearly) the same latitude, so the size is honest on this map
   function update(t, st) {
-    st.radial = cam.rush(t); Object.assign(st.params, { exposure: 1, vignette: 0.1, vigTB: [0, 0], borderPx: 1.5, baseBorder: cam.at(t).span < 260 ? 0 : 0.4, dim: t > w(12, 'right') && t < w(13, 'and') + 0.2 || t > S2[1] - 0.2 && t < c9 ? 0.22 : 0 });
+    st.radial = cam.rush(t); if (K.covered(t)) { st.scene = false; return; } Object.assign(st.params, { feather: 170, exposure: 1, vignette: 0.1, vigTB: [0, 0], borderPx: 1.5, baseBorder: cam.at(t).span < 260 ? 0 : 0.4, dim: t > w(12, 'right') && t < w(13, 'and') + 0.2 || t > S2[1] - 0.2 && t < c9 ? 0.22 : 0 });
     const f = (...a) => K.fill(st, t, ...a); f('FRA', '#2747b0', w(8, 'spanish') - 0.2, w(8, 'inside') - 0.1, 0.6); f('FRA', '#2747b0', w(8, 'france', 2), w(8, 'agreed') + 0.2, 0.62); f('ESP', '#b3301f', w(8, 'spain'), w(8, 'agreed') + 0.2, 0.62);
     f('AFG', '#2e8f4e', c10 + 0.2, 94.6, 0.6); f('CHN', '#b3301f', w(12, 'china') - 0.5, 94.6, 0.5); f('CHN', '#b3301f', w(13, 'china'), S2[0], 0.66);
   }
   const clock = (ctx, cs, t, lo, la, dx, dy, h, i, t0, t1) => { h *= 1.4; const a = life(t, t0, t1, 0.05, 0.2); if (a <= 0) return; const p = P(cs, lo, la), k = K.back((t - t0) / 0.34, 1.8), z = h * u * k; ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0] + dx * u, p[1] + dy * u); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30 * u; ctx.shadowOffsetY = 18 * u; ctx.drawImage(CK[i], -z / 2, -z / 2, z, z); ctx.restore(); };
-  function drawWorld(t, ctx, cs) {
+  function drawWorld(t, ctx, cs) { if (K.covered(t)) return;
     const lo = cs.state.lon;
     if (Math.abs(lo - 2) < 12) {
       const far = cs.state.span > 400; if (far) { const p = P(cs, ...LL), k = 0.5 + 0.5 * Math.sin(t * 7); if (t < 58.2) { ctx.save(); ctx.fillStyle = '#ffd400'; ctx.shadowColor = '#ffd400'; ctx.shadowBlur = (30 + 40 * k) * u; ctx.beginPath(); ctx.arc(p[0], p[1], 15 * u, 0, 7); ctx.fill(); ctx.restore(); } X.track(ctx, cs, t, { text: 'FRANCE', lon: 2.4, lat: 46.8, size: 210, t0: w(8, 'spanish') - 0.1, t1: 57.3 }); X.track(ctx, cs, t, { text: 'FRANCE', lon: 2.4, lat: 46.8, size: 210, t0: w(8, 'france', 2) + 0.05, t1: w(8, 'agreed') }); X.track(ctx, cs, t, { text: 'SPAIN', lon: -3.6, lat: 40.3, size: 210, t0: w(8, 'spain') + 0.05, t1: w(8, 'agreed') }); X.blur(ctx, cs, t, { text: '1659', lon: 12.5, lat: 41.6, size: 230, color: '#ffe21a', t0: w(8, '1659'), t1: w(8, 'agreed') }); }

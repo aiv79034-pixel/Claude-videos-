@@ -16,7 +16,7 @@ in vec2 uv; out vec4 o;
 uniform vec2 res, shift; uniform vec3 camP, camF, camR, camU; uniform float fpx, camC, time, flatMode;
 uniform sampler2D gTex; uniform highp usampler2D gOv;
 uniform sampler2D rTex0, rTex1, rTex2, rTex3; uniform highp usampler2D rOv0, rOv1, rOv2, rOv3;
-uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; uniform vec2 gSize;
+uniform vec4 rBox[${MAXREG}]; uniform vec4 fineBase; uniform float featherPx; uniform vec2 fineCam, rOff[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; uniform vec2 gSize;
 uniform highp sampler2D pal; uniform sampler2DArray flags;
 uniform float baseBorder, borderPx, fillMix, satDim, exposure, vignette, bgMix;
 uniform vec3 bgTop, bgMid, bgBot, haloCol, rimCol;
@@ -69,11 +69,12 @@ void main(){
   float b = dot(camP, d);
   float disc = b*b - camC;
   float pixAng = 1.0 / fpx;
-  vec3 p; float mu, t, lon, lat;
+  vec3 p; float mu, t, lon, lat; vec2 fineD = vec2(0.); bool fine = false;   // fine: offsets from the view centre (32-bit floats are too coarse below ~5 km)
   if (flatMode > 0.5) {   // flat Web-Mercator plane (z = 0)
     if (d.z >= -1e-4) { o = vec4(background(fc, 1., 0.), 1.); return; }
     t = -camP.z / d.z; vec3 q = camP + d * t;
     lon = q.x; lat = 2. * atan(exp(q.y)) - 1.5707963;
+    if (fineBase.w > 0.5) { fine = true; vec2 g = fineCam + d.xy * t; float c0 = cos(radians(fineBase.y)), s0 = sin(radians(fineBase.y)); fineD = degrees(vec2(g.x, c0 * g.y * (1. - 0.5 * s0 * g.y - g.y * g.y * (1. - 2. * s0 * s0) / 6.))); }
     if (sheet.x > 0.) {   // the whole world as ONE printed sheet lying on a blueprint table
       vec2 e = vec2(3.14159265 - abs(q.x), 2.78 - abs(q.y + 0.10)); float ed = min(e.x, e.y), px = t * pixOf(fpx) ;
       float bw = sheet.y * px, k = smoothstep(-px, px, ed + bw) ;
@@ -116,17 +117,17 @@ void main(){
   int ovSrc = -1; vec2 ovTc = gtc; vec2 ovSz = gSize;
   float gTexel = radians(360.) / gSize.x;
   float bestTexel = gTexel;
-  for (int i = 0; i < ${MAXREG}; i++) {
-    if (i >= nReg) break;
+  for (int k = ${MAXREG} - 1; k >= 0; k--) {   // coarse to fine, so that the soft edge of a fine picture shows the coarser one under it
+    int i = k; if (i >= nReg) continue;
     vec4 bx = rBox[i];
-    vec2 rtc = vec2((lonD - bx.x) / (bx.y - bx.x), (bx.w - latD) / (bx.w - bx.z));
+    vec2 rtc = fine ? vec2((rOff[i].x + fineD.x) / (bx.y - bx.x), (rOff[i].y - fineD.y) / (bx.w - bx.z)) : vec2((lonD - bx.x) / (bx.y - bx.x), (bx.w - latD) / (bx.w - bx.z));
     if (rtc.x < 0. || rtc.x > 1. || rtc.y < 0. || rtc.y > 1.) continue;
     float texel = radians(bx.y - bx.x) / rSize[i].x;
     if (texel > bestTexel) continue;
     // LOD weight: use region when its texel is not much smaller than the pixel footprint
     float lod = smoothstep(0.12, 0.35, texel / foot);
     vec2 ed = min(rtc, 1. - rtc) * rSize[i];
-    float feather = smoothstep(0., 40., min(ed.x, ed.y));
+    float feather = smoothstep(0., featherPx, min(ed.x, ed.y));
     float w = lod * feather;
     if (w <= 0.) continue;
     vec3 rc3 = i==0 ? texture(rTex0, rtc).rgb : i==1 ? texture(rTex1, rtc).rgb : i==2 ? texture(rTex2, rtc).rgb : texture(rTex3, rtc).rgb;
@@ -435,18 +436,19 @@ export class GlobeRenderer {
     gl.uniform1f(u.fpx, cam.fpx); gl.uniform1f(u.camC, cam.c); gl.uniform1f(u.time, time); gl.uniform1f(u.flatMode, cam.flat ? 1 : 0);
     this.bindTex(0, gl.TEXTURE_2D, this.g.t, u.gTex); this.bindTex(1, gl.TEXTURE_2D, this.gov.t, u.gOv);
     gl.uniform2f(u.gSize, this.gov.w, this.gov.h);
-    const boxes = new Float32Array(16), sizes = new Float32Array(8);
+    const boxes = new Float32Array(16), sizes = new Float32Array(8), off = new Float32Array(8), fs = cam.state, fin = cam.flat && fs.span < 60;
+    gl.uniform4f(u.fineBase, fs.lon, fs.lat, 0, fin ? 1 : 0); if (fin) { const y0 = Math.log(Math.tan(Math.PI / 4 + fs.lat * Math.PI / 360)); gl.uniform2f(u.fineCam, cam.P[0] - fs.lon * Math.PI / 180, cam.P[1] - y0); } else gl.uniform2f(u.fineCam, 0, 0);
     const active = this.pickRegions(cam);
     for (let i = 0; i < MAXREG; i++) {
       const R = active[i] || active[0];
       if (R) {
         this.bindTex(2 + i, gl.TEXTURE_2D, R.tex.t, u['rTex' + i]); this.bindTex(6 + i, gl.TEXTURE_2D, R.ov.t, u['rOv' + i]);
-        boxes.set([R.r.bbox[0], R.r.bbox[1], R.r.bbox[2], R.r.bbox[3]], i * 4); sizes.set([R.ov.w, R.ov.h], i * 2);
+        boxes.set([R.r.bbox[0], R.r.bbox[1], R.r.bbox[2], R.r.bbox[3]], i * 4); sizes.set([R.ov.w, R.ov.h], i * 2); off.set([fs.lon - R.r.bbox[0], R.r.bbox[3] - fs.lat], i * 2);
       } else {
         this.bindTex(2 + i, gl.TEXTURE_2D, this.g.t, u['rTex' + i]); this.bindTex(6 + i, gl.TEXTURE_2D, this.gov.t, u['rOv' + i]);
       }
     }
-    gl.uniform4fv(u.rBox, boxes); gl.uniform2fv(u.rSize, sizes); gl.uniform1i(u.nReg, active.length);
+    gl.uniform4fv(u.rBox, boxes); gl.uniform2fv(u.rSize, sizes); gl.uniform2fv(u.rOff, off); gl.uniform1i(u.nReg, active.length);
     this.bindTex(10, gl.TEXTURE_2D, this.palTex, u.pal);
     if (!this.flagTex) { this.flagTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.flagTex);
       gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, 1, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
@@ -457,7 +459,7 @@ export class GlobeRenderer {
     gl.uniform3fv(u.haloCol, hex(P.halo)); gl.uniform3fv(u.rimCol, hex(P.rim));
     const pp = P.paper || { lon: 0, lat: 0, r: 0, on: 0, px: 1000 }; gl.uniform4f(u.paper, pp.lon, pp.lat, pp.r, pp.on); gl.uniform1f(u.paperPx, pp.px);
     gl.uniform4fv(u.mstyle, P.mapStyle || [0, 0, 0, 0]); gl.uniform2fv(u.sheet, P.sheet ? [1, P.sheet * this.W / 1080] : [0, 0]);
-    gl.uniform1f(u.dim, P.dim || 0); gl.uniform2fv(u.vigTB, P.vigTB || [0, 0]);
+    gl.uniform1f(u.dim, P.dim || 0); gl.uniform1f(u.featherPx, P.feather || 40); gl.uniform2fv(u.vigTB, P.vigTB || [0, 0]);
     const B = P.band || { lon: 0, fill: 0, line: 0, px: 2, east: '#2e8b57', west: '#d4a017' };
     gl.uniform4f(u.band, B.lon, B.fill, B.line, (B.px || 2) * this.W / 1080);
     gl.uniform3fv(u.bandE, hex(B.east || '#2e8b57')); gl.uniform3fv(u.bandW, hex(B.west || '#d4a017'));

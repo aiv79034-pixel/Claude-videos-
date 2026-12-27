@@ -1,7 +1,94 @@
-{"project":"cb3","shared":["europe","north_america"],"regions":[
-{"name":"nares","bbox":[-78,-55,79.2,82.2],"z":7,"source":"eox","match_gibs":true},
-{"name":"hans","bbox":[-67.3,-65.6,80.65,81.0],"z":10,"source":"eox","match_gibs":"town"},
-{"name":"baltic","bbox":[17.2,21.2,59.4,61.2],"z":9,"source":"eox","match_gibs":"town"},
-{"name":"irun","bbox":[-2.15,-1.4,43.15,43.55],"z":12,"source":"eox","match_gibs":"town"},
-{"name":"bidasoa","bbox":[-1.80,-1.73,43.325,43.362],"z":16,"source":"ign+pnoa"},
-{"name":"pheasant","bbox":[-1.7705,-1.7605,43.3400,43.3452],"z":18,"source":"pnoa"}],"grade":{"lut":"assets/grade/globetales.json"}}
+{
+ "project": "cb3",
+ "shared": [
+  "europe",
+  "north_america"
+ ],
+ "regions": [
+  {
+   "name": "arctic",
+   "bbox": [
+    -112,
+    -14,
+    75.6,
+    83.9
+   ],
+   "z": 6,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "nares",
+   "bbox": [
+    -78,
+    -55,
+    79.2,
+    82.2
+   ],
+   "z": 7,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "hans",
+   "bbox": [
+    -67.3,
+    -65.6,
+    80.65,
+    81.0
+   ],
+   "z": 10,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "baltic",
+   "bbox": [
+    17.2,
+    21.2,
+    59.4,
+    61.2
+   ],
+   "z": 9,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "irun",
+   "bbox": [
+    -2.15,
+    -1.4,
+    43.15,
+    43.55
+   ],
+   "z": 12,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "bidasoa",
+   "bbox": [
+    -1.8,
+    -1.73,
+    43.325,
+    43.362
+   ],
+   "z": 16,
+   "source": "ign+pnoa"
+  },
+  {
+   "name": "pheasant",
+   "bbox": [
+    -1.7705,
+    -1.7605,
+    43.34,
+    43.3452
+   ],
+   "z": 18,
+   "source": "pnoa"
+  }
+ ],
+ "grade": {
+  "lut": "assets/grade/globetales.json"
+ }
+}
