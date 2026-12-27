@@ -1,6 +1,5 @@
-# itswobbletv: logos, banner, thumbnail
-Drawn in three.js with the same ink look as the Shorts. Build next to `../landmine/film` (uses its `toon.js`, `cloth.js` and `fonts/`):
-`esbuild brand.js --bundle --outfile=brand.b.js`, serve the folder on port 8126, then `node brand.cjs logo out.png 1 2 <1|2|3>` or `node brand.cjs banner out.png 1.4 1`.
-- `minis.js`: small everyday things. `logos.js`: television town, planet, W sign, street banner.
+# itswobbletv: logo, banner, thumbnail
+- `cube.html` (drawn as SVG): the logo block in blue or orange and the matching banner. Serve next to the film's `fonts/` on port 8126, then `node cube.cjs red logo_blue.png 2`, `node cube.cjs teal logo_orange.png 2`, `node cube.cjs banner banner2.png`.
 - The name on the banner sits inside the middle 1546 x 423 that phones show.
+- `brand.js`, `logos.js`, `minis.js`: earlier 3D drafts, turned down. `thumb.cjs`: thumbnail of the landmine Short.
 - `description.txt`: channel description, keywords, and the texts for the landmine Short.
