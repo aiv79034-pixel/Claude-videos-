@@ -47,6 +47,10 @@ Never show 2-3 countries tiny on one wide map or as floating cut-outs. Give each
 - Colours and characters stay OURS (dark teal map, `G.face` on the country). The user said on 2026-12-27: take only the method from other channels, not their map colours or characters.
 - A script the user calls his own is used word for word: no added, removed or changed lines.
 
+## Who may speak (user, 2026-12-27)
+Default: only the narrator speaks. Countries do NOT talk back and forth. Peg dolls on the map may have a line, and at most one country may have one short line in a video when the joke needs it.
+Long 16:9 list videos ("like Glore"): narrator only, number badge with a countdown, straight to the map: where it is, what is odd, why, one last fact; about 30-40 s each, small to big.
+
 ## Map library (reuse, never rebuild)
 - bake.json: `{"project": "P", "regions": [], "shared": ["europe", "africa", "west_asia", "east_asia", "north_america", "south_america", "oceania"], "grade": {"lut": "assets/grade/globetales.json"}}`.
   `shared` pieces (z6, 1-1.7 km per pixel, whole inhabited world) and the globe are baked once into `build/_world_globetales/` (about 8 minutes on a new
