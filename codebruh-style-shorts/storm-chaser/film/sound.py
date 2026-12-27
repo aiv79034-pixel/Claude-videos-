@@ -10,7 +10,7 @@ def put(name,t,g,rate=1.0,start=0,dur=None,fade=.05,pan=0,loop=False,lp=None):
     x=C[k0][int(start*SR):]
     if loop and dur:
         while len(x)<dur*SR: x=np.concatenate([x,x])
-    x=(x[:int(dur*SR)] if dur else x).copy();x=x/(np.abs(x).max()+1e-6)*g;k=min(int(fade*SR),len(x)//2);q=max(1,k if loop else k//6);x[:q]*=np.linspace(0,1,q)[:,None];x[-k:]*=np.linspace(1,0,k)[:,None]
+    x=(x[:int(dur*SR)] if dur else x).copy();x=x/(np.abs(x).max()+1e-6)*g*.66;k=min(int(fade*SR),len(x)//2);q=max(1,k if loop else k//6);x[:q]*=np.linspace(0,1,q)[:,None];x[-k:]*=np.linspace(1,0,k)[:,None]
     x[:,0]*=1-max(0,pan);x[:,1]*=1+min(0,pan);i=int(t*SR);j=min(len(mix),i+len(x))
     if 0<=i<len(mix): mix[i:j]+=x[:j-i]
 rn=np.random.RandomState(4)
