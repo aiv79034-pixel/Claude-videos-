@@ -1,0 +1,119 @@
+[
+ {
+  "index": 0,
+  "country": "America",
+  "text": "If a U comes right before an S in your English name, you're in. Everybody else is out. No exceptions.",
+  "mood": "",
+  "after_line": 0,
+  "t0": 8.61,
+  "t1": 13.77
+ },
+ {
+  "index": 1,
+  "country": "Austria",
+  "text": "They've mixed us up again.",
+  "mood": "",
+  "after_line": 1,
+  "t0": 15.79,
+  "t1": 16.875
+ },
+ {
+  "index": 2,
+  "country": "Australia",
+  "text": "Mate, they took both of us.",
+  "mood": "",
+  "after_line": 1,
+  "t0": 17.035,
+  "t1": 18.266
+ },
+ {
+  "index": 3,
+  "country": "Russia",
+  "text": "There. No S.",
+  "mood": "",
+  "after_line": 2,
+  "t0": 29.546,
+  "t1": 30.932
+ },
+ {
+  "index": 4,
+  "country": "America",
+  "text": "Full name. No abbreviations.",
+  "mood": "",
+  "after_line": 3,
+  "t0": 32.832,
+  "t1": 34.922
+ },
+ {
+  "index": 5,
+  "country": "Russia",
+  "text": "Russian Federation.",
+  "mood": "",
+  "after_line": 3,
+  "t0": 35.081,
+  "t1": 36.164
+ },
+ {
+  "index": 6,
+  "country": "America",
+  "text": "R, U, S. Welcome to the United States.",
+  "mood": "",
+  "after_line": 3,
+  "t0": 36.324,
+  "t1": 39.116
+ },
+ {
+  "index": 7,
+  "country": "Russia",
+  "text": "I want a recount.",
+  "mood": "",
+  "after_line": 3,
+  "t0": 39.276,
+  "t1": 40.298
+ },
+ {
+  "index": 8,
+  "country": "America",
+  "text": "Fine. Who'd we miss?",
+  "mood": "",
+  "after_line": 3,
+  "t0": 40.458,
+  "t1": 41.675
+ },
+ {
+  "index": 9,
+  "country": "Russia",
+  "text": "You.",
+  "mood": "",
+  "after_line": 3,
+  "t0": 41.835,
+  "t1": 42.243
+ },
+ {
+  "index": 10,
+  "country": "Russia",
+  "text": "Full name. No abbreviations.",
+  "mood": "",
+  "after_line": 4,
+  "t0": 47.383,
+  "t1": 49.737
+ },
+ {
+  "index": 11,
+  "country": "America",
+  "text": "United States of America.",
+  "mood": "",
+  "after_line": 4,
+  "t0": 49.897,
+  "t1": 51.234
+ },
+ {
+  "index": 12,
+  "country": "Russia",
+  "text": "The U and the S aren't even in the same word. No exceptions.",
+  "mood": "",
+  "after_line": 4,
+  "t0": 51.394,
+  "t1": 55.18
+ }
+]

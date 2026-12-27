@@ -1,0 +1,1 @@
+{"project":"usjoin","shared":["europe","north_america"],"regions":[{"name":"alps","bbox":[7,19.5,44.5,50.8],"z":8,"source":"eox","match_gibs":true},{"name":"cyprus","bbox":[31,36,33.4,36.8],"z":9,"source":"eox","match_gibs":true},{"name":"mauritius","bbox":[56.2,58.9,-21.4,-19.2],"z":10,"source":"eox","match_gibs":true}],"grade":{"lut":"assets/grade/globetales.json"}}

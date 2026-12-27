@@ -13,6 +13,7 @@ out = {}
 for key, s in spec.items():
     if 'states' in s: geoms = [shape(f['geometry']) for f in ST if f['properties']['iso_3166_2'] in s['states']]
     elif 'geonunit' in s: geoms = [shape(f['geometry']) for f in ST if f['properties'].get('adm0_a3') == s.get('adm0', 'GBR') and f['properties'].get('geonunit') in s['geonunit']]
+    elif 'countries' in s: geoms = [shape(f['geometry']).buffer(0.003) for f in CO if f['properties']['ADM0_A3'] in s['countries']]   # merged outline
     elif 'country' in s: geoms = [shape(f['geometry']) for f in CO if f['properties']['ADM0_A3'] == s['country']]
     else: geoms = [shape(f['geometry']) for f in LK if f['properties'].get('name') in s['lakes']]
     g = unary_union(geoms).buffer(0)

@@ -37,6 +37,15 @@ circle for cities) | `stem` flag + name on a thin line from a dot | `curve` lett
 - Two countries talk: a light beam or a dashed line between them, the camera follows it. Comparing: a border line down the middle, big names left and right.
 - Every sentence has a new action on the map. Between actions the camera moves 1 s and then rests, the roll goes on.
 
+## Several countries at once: split screen (`engine/web/panels.js`, example `projects/usjoin`)
+Never show 2-3 countries tiny on one wide map or as floating cut-outs. Give each country its own map panel with its own camera and a thin white line between:
+- 2 that talk: left | right (panel of the speaker gets wider, `S.way`), or top / bottom for a phone call. 3: three strips that slide in from alternating sides, "?" on the outline until the name is said.
+- A panel sliding over the old one is also the scene change (no hard cut, no long flight). The timeline returns `panels(t)`; `drawWorld` gets the panel as its last argument.
+- ONE prop carries the story through the scene (`S.form`: a paper form handed from panel to panel, a real hand writes on it, `S.stamp` slams IN / OUT). It grows when it matters.
+- Speech: italic Rubik above the speaker, no box (`S.bubble`). Narrator: normal captions.
+- Colours and characters stay OURS (dark teal map, `G.face` on the country). The user said on 2026-12-27: take only the method from other channels, not their map colours or characters.
+- A script the user calls his own is used word for word: no added, removed or changed lines.
+
 ## Map library (reuse, never rebuild)
 - bake.json: `{"project": "P", "regions": [], "shared": ["europe", "africa", "west_asia", "east_asia", "north_america", "south_america", "oceania"], "grade": {"lut": "assets/grade/globetales.json"}}`.
   `shared` pieces (z6, 1-1.7 km per pixel, whole inhabited world) and the globe are baked once into `build/_world_globetales/` (about 8 minutes on a new

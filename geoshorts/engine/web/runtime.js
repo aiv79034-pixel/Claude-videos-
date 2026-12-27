@@ -115,9 +115,15 @@ export async function boot(projectName, W, H, FPS) {
         const ts = n === 1 ? t : t + ((i + 0.5) / n - 0.5) * sh / FPS;
         const st = makeState(); tl.update(ts, st, api); R.uploadPalette();
         const cam = camAt(ts);
-        if (st.scene) R.drawScene(cam, ts);
+        const PN = tl.panels && tl.panels(ts);
         wctx.setTransform(1, 0, 0, 1, 0, 0); wctx.clearRect(0, 0, W, H);
-        tl.drawWorld(ts, wctx, cam, st, api);
+        if (PN) {   // split screen: every panel has its own camera and its own world layer; later panels lie on top
+          for (const p of PN) {
+            const r = [p.r[0] * W, p.r[1] * H, p.r[2] * W, p.r[3] * H].map(Math.round); if (r[2] <= r[0] || r[3] <= r[1]) continue;
+            const pc = pose(p.cam, W, H), dx = Math.round((p.c[0] - 0.5) * W), dy = Math.round((p.c[1] - 0.5) * H); R.drawScene(pc, ts, { dx, dy, r });
+            wctx.save(); wctx.beginPath(); wctx.rect(r[0], r[1], r[2] - r[0], r[3] - r[1]); wctx.clip(); wctx.clearRect(r[0], r[1], r[2] - r[0], r[3] - r[1]); wctx.translate(dx, dy); tl.drawWorld(ts, wctx, pc, st, api, p); wctx.restore();
+          }
+        } else { if (st.scene) R.drawScene(cam, ts); tl.drawWorld(ts, wctx, cam, st, api); }
         R.accumulate(wc, 1 / n, st.scene);
       }
       const st = makeState(); tl.update(t, st, api);

@@ -13,7 +13,7 @@ in vec2 p; out vec2 uv; void main(){ uv = p*0.5+0.5; gl_Position = vec4(p,0.,1.)
 const FS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2DArray;
 in vec2 uv; out vec4 o;
-uniform vec2 res; uniform vec3 camP, camF, camR, camU; uniform float fpx, camC, time, flatMode;
+uniform vec2 res, shift; uniform vec3 camP, camF, camR, camU; uniform float fpx, camC, time, flatMode;
 uniform sampler2D gTex; uniform highp usampler2D gOv;
 uniform sampler2D rTex0, rTex1, rTex2, rTex3; uniform highp usampler2D rOv0, rOv1, rOv2, rOv3;
 uniform vec4 rBox[${MAXREG}]; uniform vec2 rSize[${MAXREG}]; uniform int nReg; uniform vec2 gSize;
@@ -64,7 +64,7 @@ vec3 background(vec2 fc, float rayMiss, float halo){
 }
 
 void main(){
-  vec2 fc = uv * res;
+  vec2 fc = uv * res - shift;   // shift: split-screen panel offset
   vec3 d = normalize(camF * fpx + camR * (fc.x - res.x*0.5) + camU * (fc.y - res.y*0.5));
   float b = dot(camP, d);
   float disc = b*b - camC;
@@ -425,11 +425,12 @@ export class GlobeRenderer {
   }
   // ---------------- drawing ----------------
   bindTex(unit, target, t, loc) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(target, t); gl.uniform1i(loc, unit); }
-  drawScene(cam, time) {
+  drawScene(cam, time, view = null) {   // view: {dx, dy, r: [x0, y0, x1, y1]} in canvas px, origin top left (split screen)
     const gl = this.gl, u = this.main.u, P = this.params;
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.sceneFbo.f); gl.viewport(0, 0, this.W, this.H);
+    if (view) { const [x0, y0, x1, y1] = view.r; gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, this.H - y1, Math.max(0, x1 - x0), Math.max(0, y1 - y0)); }
     gl.useProgram(this.main.p);
-    gl.uniform2f(u.res, this.W, this.H);
+    gl.uniform2f(u.res, this.W, this.H); gl.uniform2f(u.shift, view ? view.dx : 0, view ? -view.dy : 0);
     gl.uniform3fv(u.camP, cam.P); gl.uniform3fv(u.camF, cam.f); gl.uniform3fv(u.camR, cam.r); gl.uniform3fv(u.camU, cam.u);
     gl.uniform1f(u.fpx, cam.fpx); gl.uniform1f(u.camC, cam.c); gl.uniform1f(u.time, time); gl.uniform1f(u.flatMode, cam.flat ? 1 : 0);
     this.bindTex(0, gl.TEXTURE_2D, this.g.t, u.gTex); this.bindTex(1, gl.TEXTURE_2D, this.gov.t, u.gOv);
@@ -460,7 +461,7 @@ export class GlobeRenderer {
     const B = P.band || { lon: 0, fill: 0, line: 0, px: 2, east: '#2e8b57', west: '#d4a017' };
     gl.uniform4f(u.band, B.lon, B.fill, B.line, (B.px || 2) * this.W / 1080);
     gl.uniform3fv(u.bandE, hex(B.east || '#2e8b57')); gl.uniform3fv(u.bandW, hex(B.west || '#d4a017'));
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (view) gl.disable(gl.SCISSOR_TEST);
   }
   // choose up to MAXREG regions for this view: intersecting the visible ground area and not hopelessly
   // minified (texel >= 0.12 x pixel footprint at the centre), finest first. Regions stay loaded; only binding changes.
