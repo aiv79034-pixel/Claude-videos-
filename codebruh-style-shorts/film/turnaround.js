@@ -1,0 +1,3 @@
+import {engine,THREE,V} from './toon.js';import {actor,LOOKS} from './actor.js';import {yard} from './yard.js';import {village} from './village.js';
+window.init=async()=>{const E=await engine(1500,1350,1.5);document.body.appendChild(E.el);yard(E);village(E);const A=[];for(let i=0;i<4;i++){const a=await actor(E,...LOOKS.street);a.g.position.set(-1.08+.72*i,0,.5);a.g.rotation.y=[.12,Math.PI/2,.9,Math.PI-.25][i];a.g.updateMatrixWorld(true);a.pose(i===2?{walk:[1,.35]}:{idle:[1,[1.2,2,0,3][i]]});A.push(a)}
+window.__n=window.NKdbg;window.sh=(p,t,f)=>{E.cam.fov=f;E.cam.updateProjectionMatrix();E.cam.position.set(...p);E.cam.lookAt(...t);E.render()};return window.NKdbg};

@@ -14,7 +14,7 @@ export function rig(root,kind){const B=new Map(),bind=new Map();root.updateMatri
  const p=n=>V().setFromMatrixPosition(bind.get(n));const up=p('Head').sub(p(hip)).normalize(),lx=p(L).sub(p(R)).normalize(),fz=V().crossVectors(lx,up).normalize();lx.crossVectors(up,fz).normalize();
  const fix=Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(lx,up,fz)).invert();
  const bq=new Map(),bp=new Map(),rest=new Map();for(const [n,m] of bind){const q=Q(),a=V(),s=V();m.decompose(a,q,s);bq.set(n,fix.clone().multiply(q));bp.set(n,a.applyQuaternion(fix));rest.set(n,B.get(n).quaternion.clone())}
- return {root,B,bq,bp,rest,kind,k:cc?0:mx?1:2}}
+ return {root,B,bq,bp,rest,kind,fix,k:cc?0:mx?1:2}}
 const wq=(b)=>b.getWorldQuaternion(Q()),wp=b=>b.getWorldPosition(V());
 export function retarget(src,dst,o){
  const yaw=Q().setFromAxisAngle(V(0,1,0),o.yaw),setW=(b,q)=>{b.parent.updateWorldMatrix(true,false);b.quaternion.copy(wq(b.parent).invert().multiply(q));b.updateMatrixWorld(true)};

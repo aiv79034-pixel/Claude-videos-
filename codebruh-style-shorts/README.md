@@ -8,3 +8,6 @@
 - "Cool Man" by ardhanaputra, CC Attribution, https://sketchfab.com/3d-models/cool-man-ad14b71697dd4ea7836c1f06c75e5f72 (recoloured, new hair, no glasses): save as `film/cool.glb`
 - "The character of an office worker" by BELAZ, CC Attribution, https://sketchfab.com/3d-models/the-character-of-an-office-worker-64c97dedb5134dfeafcadd91dc317215: `film/worker.glb`
 - "Business Man - Low Polygon game character" by manoeldarochadeoliveira, CC Attribution, https://sketchfab.com/3d-models/business-man-low-polygon-game-character-b6f6740f883b4749abac47af0045a9dd (source of the recorded motion): `film/biz.glb`
+
+## Main character
+`LOOKS.street` in `film/actor.js`: curly mod cut, black cropped henley with the itswobbletv wordmark, blue bootcut jeans, black Chelsea boots. The clothes are modelled in `film/cloth.js`. `film/turnaround.*` renders him from four sides. Wordmark font: Bagel Fat One (SIL Open Font License).
