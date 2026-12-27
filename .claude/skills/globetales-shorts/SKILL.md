@@ -56,7 +56,10 @@ Long 16:9 list videos ("like Glore"): narrator only, number badge with a countdo
 - Models: `python3 tools/fetch_models.py name=<sketchfab uid>` (licence CC-BY, credits go to `assets/models/CREDITS.json` AND the video description). Best: photo scans. Look at thumbnails first.
 - Light + backdrop: Poly Haven HDRI (CC0) `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/<name>_4k.hdr` into `build/hdri/`. Overcast ones look best.
 - Scene file `projects/<p>/3d/<scene>.js` (`kit.Film`, `film.sky`, `kit.place` with real heights in metres), render frames with `node engine/render3d.mjs <p>/<scene> --w 1600 --h 900` (2-4 s per
-  frame), the timeline draws them full screen (`SC`, `scene()`), zoom + cross-fade in and out. Borders are painted onto the scan by the shader (hotel.js, door.js).
+  frame), the timeline draws them full screen (`SC`, `scene()`).
+  SWITCHES (user complaint 2026-12-27: "first you show something else, then the scene"): the scene opens as a round window with a white ring at the very place it is about, on the first
+  word of its sentence, and with its action already running. Before it: no detour or zoom of the map. Never a cross-fade (double picture). Labels live inside the window. Coming back, the
+  map opens in the same way and already stands at the next subject. Borders are painted onto the scan by the shader (hotel.js, door.js).
 - Things that move on the map must face the way they go: `tools/prop3d.mjs` makes 36 pictures of a model, the timeline picks one by the direction of the road (the user noticed a bus that did not turn).
 - 16:9: sizes in `u` (H / 1920) are about 1.8 times the 9:16 numbers. Close-ups from z11: `match_gibs: "town"`. White country flash at most 0.38 for big countries.
 
