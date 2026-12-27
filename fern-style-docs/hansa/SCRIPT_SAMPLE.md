@@ -1,6 +1,6 @@
 # Hansa: 1-minute sample (16:9, 1080p)
 
-Status: DRAFT. Music and SFX are downloaded (`../audio/CREDITS.csv`). Voice pick and real clips are pending. Nothing is rendered yet.
+Status: first full sample rendered 2026-12-27 (`hansa_sample_v1.mp4`), waiting for the user's review. The narration as recorded is in `narration_lines.tsv`; it has no laughs or sighs, so ignore the bracketed tags in the table below.
 
 **Title options:** The Drug Market Run by Police / They Trusted the Wrong Website / 27 Days Inside a Fake Market
 **Thumbnail:** one glowing browser-window icon with a police light inside, red/black glow, repeated grid of dim windows behind, words: "27 DAYS"
