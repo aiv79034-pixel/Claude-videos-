@@ -148,9 +148,11 @@ def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs', mat
         ref = tiles.equirect(lon0, lon1, lat0, lat1, min(7, z))
         ref = grade.grade(ref, np.asarray(Image.fromarray((land * 255).astype(np.uint8)).resize((ref.shape[1], ref.shape[0]))) / 255.0, px_scale=1.0)
         ref = np.asarray(Image.fromarray(ref).resize((W, H), Image.BICUBIC)).astype(np.float32)
+        if match_gibs == 'town':
+            lm = land > 0.9; g = grade.grade_town(rgb, ref[lm].mean(0), (52, 116, 122), land, 1.1 / max(kx, 1e-3))
         rad = max(6, W // 60)
         blur = lambda a: np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(rad))).astype(np.float32)
-        g = np.clip(g.astype(np.float32) - blur(g.astype(np.float32)) + blur(ref), 0, 255).astype(np.uint8)
+        if match_gibs != 'town': g = np.clip(g.astype(np.float32) - blur(g.astype(np.float32)) + blur(ref), 0, 255).astype(np.uint8)
     Image.fromarray(g).save(os.path.join(outdir, name + '.jpg'), quality=94)
     ov = _overlay(grid, land)
     Image.fromarray(ov, 'RGBA').save(os.path.join(outdir, name + '_ov.png'), compress_level=3)

@@ -108,3 +108,20 @@ def grade_natural(rgb, g=GRADE):
     la = np.clip(la * 1.12, 0, 1) ** 0.85
     out = ocean * water + la * (1 - water)
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def grade_town(rgb, ref_land, ref_sea, land=None, inner=30, g=GRADE):
+    """Close-ups from z11 on: built-up areas also look dark and bluish, so only large connected water counts as sea; the sea gets one calm teal (hides
+    the joins between satellite scenes), the land keeps its own detail and is only brought to the mean colour of the wide map."""
+    a = rgb.astype(np.float32) / 255.0; L = _lum(a); blue = a[..., 2] - np.maximum(a[..., 0], a[..., 1] * 0.9)
+    sd = np.sqrt(np.maximum(ndimage.gaussian_filter(L * L, 4) - ndimage.gaussian_filter(L, 4) ** 2, 0))   # houses and trees are rough, water is smooth
+    cand = (blue > -0.004) & (L < 0.33) & (sd < 0.022)
+    if land is not None: cand &= ndimage.distance_transform_edt(land > 0.5) < inner   # never sea deep inside the coastline data
+    if land is not None: cand |= (ndimage.distance_transform_edt(land < 0.5) > inner * 0.35) & (blue > -0.06) & (L < 0.42)   # waves and shallows far from the coast are sea
+    w = ndimage.gaussian_filter(cand.astype(np.float32), 5) > 0.6
+    lab, n = ndimage.label(w); size = np.bincount(lab.ravel()); big = size > w.size * 0.004; big[0] = False
+    w = ndimage.gaussian_filter(ndimage.binary_dilation(big[lab], iterations=3).astype(np.float32), 1.6)[..., None]
+    tex = np.clip(ndimage.gaussian_filter(L, 2) - ndimage.gaussian_filter(L, 40), -0.05, 0.05)[..., None]
+    sea = np.asarray(ref_sea, np.float32) / 255 * (1 + tex * 1.6); mean = L[..., None]; la = np.clip((mean + (a - mean) * 1.12) * 1.1, 0, 1) ** 0.88
+    m = (1 - w[..., 0]) > 0.9; tgt = np.asarray(ref_land, np.float32) / 255; cur = la[m].mean(0); la = np.clip(la * (0.45 + 0.55 * tgt / np.maximum(cur, 1e-3)) * 1.12, 0, 1)
+    return (np.clip(sea * w + la * (1 - w), 0, 1) * 255 + 0.5).astype(np.uint8)
