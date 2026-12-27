@@ -4,10 +4,12 @@
 //   speech   Fredoka One, white, thick black outline, straight on the map, word by word, max 2 lines, small white tick above the flag
 //   name     Archivo Black caps, cream, thick extrusion in a dark shade of the country colour; the letters that matter turn gold
 //   caption  Roboto Bold 44 px, white, soft shadow, y 0.803
+import { CAM } from './camera.js';
 import { makeTales } from './globetales.js';
 export const TINT = { rose: '#c9566f', mustard: '#c2a31c', purple: '#8a62b8', orange: '#cf8420', brick: '#bd4a34', pink: '#f0808f', blue: '#4d72c4', teal: '#58c4ae', yellow: '#f2c93a' };
 export function makeBerry(api, o = {}) {
-  const G = makeTales(api, o), { W, H, u, clamp, lerp, sm, back, life, P } = G;
+  const f0 = CAM.fovY, G = makeTales(api, o); if (o.globe) CAM.fovY = f0;   // globe: true = curved world with sky, normal lens (reference openings)
+  const { W, H, u, clamp, lerp, sm, back, life, P } = G, SH = o.shapes || {};
   const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); return `rgb(${[n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k)).join(',')})`; };
   const step = (l, t, d) => { let v = d, t0 = -9; for (const [tt, x] of l || []) if (t >= tt) { v = x; t0 = tt; } return [v, t0]; };
   const MOOD = { calm: { b: 0, lid: 0 }, happy: { b: 0.05, lid: 0, m: 'smile' }, angry: { b: -0.5, lid: 0, m: 'flat' }, sad: { b: 0.4, lid: 0.12, m: 'frown' }, smug: { b: 0.02, lid: 0.45, m: 'smirk' }, bored: { b: 0.04, lid: 0.45, m: 'flat' }, shocked: { b: 0.22, lid: 0, m: 'open', p: 0.8 } };
@@ -55,7 +57,17 @@ export function makeBerry(api, o = {}) {
     ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0] + (o.dx || 0) * u, p[1] + (o.dy || 0) * u); ctx.rotate((o.rot ?? -6) * Math.PI / 180); ctx.scale(k, k); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = w * 0.06; ctx.shadowOffsetY = w * 0.035; ctx.fillStyle = o.color || '#d8232f'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = w * 0.022; ctx.strokeStyle = '#15110f'; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.fillRect(-w / 2 + w * 0.011, -h * 0.1, w * 0.978, h * 0.42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 ${w * 0.17}px Archivo`; ctx.fillText('HELLO', 0, -h * 0.335); ctx.font = `700 ${w * 0.075}px Roboto`; ctx.fillText('my name is', 0, -h * 0.175); const n = Math.ceil(clamp((t - o.t0 - 0.2) / 0.3) * o.text.length); ctx.fillStyle = '#17171c'; ctx.font = `400 ${Math.min(w * 0.3, w * 1.25 / Math.max(2.6, o.text.length))}px Marker`; ctx.fillText(o.text.slice(0, n), 0, h * 0.125); ctx.restore();
   }
+  // a country cut out of the map: flag inside its borders, white edge, shadow that moves away with the height
+  // o: {key, img, x, y (px, centre), w (px width), rot, lift 0..1, alpha, sq}
+  const LM = {}; const local = (key) => { if (LM[key]) return LM[key]; const mY = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI, R = SH[key].map((r) => r.map(([a, b]) => [a, -mY(b)])), xs = R.flat().map((q) => q[0]), ys = R.flat().map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); return (LM[key] = { R: R.map((r) => r.map(([a, b]) => [(a - (x0 + x1) / 2) / (x1 - x0), (b - (y0 + y1) / 2) / (x1 - x0)])), h: (y1 - y0) / (x1 - x0), lon: (x0 + x1) / 2, lat: (2 * Math.atan(Math.exp(-(y0 + y1) / 2 * Math.PI / 180)) - Math.PI / 2) * 180 / Math.PI, x0, x1 }); };
+  function piece(ctx, o) {
+    const L = local(o.key), path = () => { ctx.beginPath(); for (const r of L.R) { r.forEach((q, i) => i ? ctx.lineTo(q[0] * o.w, q[1] * o.w) : ctx.moveTo(q[0] * o.w, q[1] * o.w)); ctx.closePath(); } }, li = o.lift || 0;
+    ctx.save(); ctx.globalAlpha = o.alpha ?? 1; ctx.save(); ctx.translate(o.x + li * 60 * u, o.y + li * 120 * u); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(1, o.sq || 1); ctx.filter = `blur(${(3 + li * 14) * u}px)`; ctx.fillStyle = `rgba(0,0,0,${0.5 - 0.2 * li})`; path(); ctx.fill('evenodd'); ctx.restore();
+    ctx.translate(o.x, o.y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(1, o.sq || 1); if (o.under) o.under(ctx, o.w, o.w * L.h); path(); ctx.save(); ctx.clip('evenodd'); const h = o.w * L.h, k = Math.max(o.w / o.img.width, h / o.img.height) * 1.02; ctx.drawImage(o.img, -o.img.width * k / 2, -o.img.height * k / 2, o.img.width * k, o.img.height * k); const g = ctx.createLinearGradient(-o.w / 2, -h / 2, o.w / 2, h / 2); g.addColorStop(0, 'rgba(255,255,255,0.22)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.25)'); ctx.fillStyle = g; ctx.fillRect(-o.w, -h, o.w * 2, h * 2); ctx.restore(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.5 * u; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+  }
+  // picture on the map. o: {img, lon, lat | x, y (0..1), dx, dy, h (px), rot, sx, sy, t0, t1}
+  function pic(ctx, cs, t, o) { const a = life(t, o.t0, o.t1, 0.05, 0.18); if (a <= 0) return; const p = o.lon === undefined ? [o.x * W, o.y * H] : P(cs, o.lon, o.lat), k = back((t - o.t0) / 0.32, 1.9), h = o.h * u * k, w = h * o.img.width / o.img.height; ctx.save(); ctx.globalAlpha = a * (o.alpha ?? 1); ctx.translate(p[0] + (o.dx || 0) * u, p[1] + (o.dy || 0) * u); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(o.sx || 1, o.sy || 1); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16 * u; ctx.shadowOffsetY = 8 * u; ctx.drawImage(o.img, -w / 2, -h / 2, w, h); ctx.restore(); }
   function captions(words) { const c = G.captions(words, []); return { draw(ctx, t) { c.draw(ctx, t); } }; }
   function cap(ctx, text) { ctx.save(); ctx.font = `700 ${44 * u}px Roboto`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 9 * u; ctx.shadowOffsetY = 2 * u; ctx.fillStyle = '#fff'; ctx.fillText(text, W / 2, 0.803 * H); ctx.fillText(text, W / 2, 0.803 * H); ctx.restore(); }
-  return { ...G, G, flag, speech, name, tag, cap, shade, TINT };
+  return { ...G, G, piece, local, pic, flag, speech, name, tag, cap, shade, TINT };
 }

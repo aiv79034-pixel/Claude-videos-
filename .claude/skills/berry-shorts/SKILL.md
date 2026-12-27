@@ -22,6 +22,7 @@ Never just tint or flag-fill the countries. Before the timeline, write one line:
 | stolen, made in | cut-out objects fly between countries |
 | quarrel or punch line | 1-3 s cut to a photo place with two peg dolls in national dress |
 Peg dolls, photo places and object cut-outs come from Gemini prompts in `REQUIRED_IMAGE_PROMPTS.md`; never draw people.
+Peg doll prompts must ask for a completely blank face and no arms: the engine draws and animates eyes, brows, mouth and arms. Give the user all prompts together in ONE copyable block in chat.
 
 ## Look
 - Camera straight from above, whole globe on a green-to-navy sky for openings and finals, one subject centred at 0.45-0.5 H.

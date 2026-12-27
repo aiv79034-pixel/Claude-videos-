@@ -304,5 +304,5 @@ Style line used in every object prompt: glossy semi-realistic cartoon, thick cle
 2. `g_clock.png` (green): A red twin-bell alarm clock ringing hard, seen from the front, simple white dial with plain marks and no numbers.
 3. `g_frog.png` (MAGENTA background, the frog is green): A big round green frog sitting and facing the viewer, belly wide and flat, mouth closed, eyes open.
 4. `g_wings.png` (green): One pair of white airplane wings seen from directly above, left wing and right wing symmetrical, one jet engine under each wing, an empty gap in the middle, no fuselage.
-5. `g_dolls.png` (green): Two wooden peg dolls side by side, round heads, no legs, small simple faces: left a Norwegian man in a blue and white patterned sweater with folded arms and a stubborn face, right a Danish man in a red knitted hat, surprised.
+5. `g_dolls.png` (green): Two wooden peg dolls side by side, faces COMPLETELY BLANK (no eyes, brows, nose or mouth) and no arms, because the engine draws and animates the face and arms (user, 2026-12-27; valid for every peg doll). Left Norwegian man, blue and white patterned sweater, blond hair; right Danish man, red knitted hat and sweater.
 6. `g_fjord.png` (photo, no green): Realistic vertical photo of a wooden pier at a Norwegian fjord, steep mountains, calm water, cloudy daylight, empty foreground, no people.
