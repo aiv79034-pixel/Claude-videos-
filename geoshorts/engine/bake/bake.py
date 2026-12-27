@@ -132,7 +132,8 @@ def area_table(codes, step=0.5, maxkm=400):
 
 def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs', match_gibs=False):
     os.makedirs(outdir, exist_ok=True)
-    rgb = tiles.equirect_eox(lon0, lon1, lat0, lat1, z) if source == 'eox' else tiles.equirect(lon0, lon1, lat0, lat1, z)
+    air = source.split('+')[0] in tiles.AERIAL
+    rgb = tiles.equirect_aerial(source, lon0, lon1, lat0, lat1, z) if air else tiles.equirect_eox(lon0, lon1, lat0, lat1, z) if source == 'eox' else tiles.equirect(lon0, lon1, lat0, lat1, z)
     h, w = rgb.shape[:2]
     s = min(1.0, maxpx / max(w, h))
     W, H = int(round(w * s)), int(round(h * s))
@@ -142,7 +143,7 @@ def bake(outdir, name, lon0, lon1, lat0, lat1, z, maxpx=8192, source='gibs', mat
     lakes = [r for f in geo._load('ne_10m_lakes') for r in geo._rings(f['geometry'])]
     land = np.clip(grid.mask(geo.land_polys()) - grid.mask(lakes), 0, 1)
     kx, _ = grid.km_per_px()
-    g = grade.grade_natural(rgb) if source == 'eox' else grade.grade(rgb, land, px_scale=max(0.5, min(2.0, 1.0 / max(kx, 0.25))))
+    g = grade.grade_aerial(rgb) if air else grade.grade_natural(rgb) if source == 'eox' else grade.grade(rgb, land, px_scale=max(0.5, min(2.0, 1.0 / max(kx, 0.25))))
     if source == 'eox' and match_gibs:   # low-frequency colour transfer onto the GIBS grade, keeps EOX detail; seams vanish
         from PIL import ImageFilter
         ref = tiles.equirect(lon0, lon1, lat0, lat1, min(7, z))

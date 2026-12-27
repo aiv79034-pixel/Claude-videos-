@@ -54,6 +54,7 @@ Long 16:9 list videos ("like Glore"): narrator only, number badge with a countdo
 ## 3D scenes between the map shots (user, 2026-12-27; example `projects/crazyborders`)
 "three.js, Blender-like quality, use ready-made assets, build nothing in three.js; only if something cannot be found, build it so that it looks real."
 - Models: `python3 tools/fetch_models.py name=<sketchfab uid>` (licence CC-BY, credits go to `assets/models/CREDITS.json` AND the video description). Best: photo scans. Look at thumbnails first.
+- Characters that walk or move (user, 2026-12-27): only models that come WITH the animation (Sketchfab search `animated=true`), played with `kit.loadAnimated`. Never move limbs by hand, never slide a stiff figure.
 - Light + backdrop: Poly Haven HDRI (CC0) `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/<name>_4k.hdr` into `build/hdri/`. Overcast ones look best.
 - Scene file `projects/<p>/3d/<scene>.js` (`kit.Film`, `film.sky`, `kit.place` with real heights in metres), render frames with `node engine/render3d.mjs <p>/<scene> --w 1600 --h 900` (2-4 s per
   frame), the timeline draws them full screen (`SC`, `scene()`).

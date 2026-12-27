@@ -1,0 +1,1 @@
+{"ESP": {"country": "ESP", "tol": 0.01, "minArea": 0.05}, "FRA": {"country": "FRA", "tol": 0.01, "minArea": 0.05, "clip": [-6, 41, 10, 52]}, "AFG": {"country": "AFG", "tol": 0.01, "minArea": 0.05}, "CHN": {"country": "CHN", "tol": 0.03, "minArea": 0.3}, "USA": {"country": "USA", "tol": 0.05, "minArea": 0.6, "clip": [-126, 24, -66, 50]}}

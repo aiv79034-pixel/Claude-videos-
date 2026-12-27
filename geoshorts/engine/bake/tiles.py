@@ -105,3 +105,38 @@ def equirect_eox(lon0, lon1, lat0, lat1, z):
     R, C = np.meshgrid(rows, cols, indexing='ij')
     out = np.stack([ndimage.map_coordinates(merc[..., k].astype(np.float32), [R, C], order=1, mode='nearest') for k in range(3)], -1)
     return np.clip(out, 0, 255).astype(np.uint8)
+
+
+# Official aerial photos (open licences, credit them): 10-30 cm per pixel, for places of a few hundred metres
+AERIAL = {
+    'pnoa': 'https://www.ign.es/wmts/pnoa-ma?service=WMTS&request=GetTile&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}',   # Spain, PNOA CC BY 4.0 scne.es
+    'ign': 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',   # France, IGN, Licence Ouverte 2.0
+    'swiss': 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',   # swisstopo, open data
+    'pdok': 'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg',   # Netherlands, Beeldmateriaal.nl CC BY 4.0
+    'usgs': 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',   # USA, USGS, public domain
+}
+
+
+def _fetch_aerial(src):
+    def f(z, y, x):
+        p = os.path.join(CACHE, '..', 'aerial', src, str(z), f'{y}_{x}.jpg')
+        if not os.path.exists(p):
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            for k in range(4):
+                try:
+                    d = urllib.request.urlopen(urllib.request.Request(AERIAL[src].format(z=z, y=y, x=x), headers={'User-Agent': 'geo-shorts-tool'}), timeout=60).read(); Image.open(io.BytesIO(d)).convert('RGB'); break
+                except Exception: time.sleep(1.2 * (k + 1))
+            else: return np.full((ETS, ETS, 3), 128, np.uint8)
+            open(p, 'wb').write(d)
+        a = Image.open(p).convert('RGB'); return np.asarray(a if a.size == (ETS, ETS) else a.resize((ETS, ETS)))
+    return f
+
+
+def equirect_aerial(src, *box):
+    global fetch_eox
+    if '+' in src:   # 'ign+pnoa': the second photo fills the white part behind the border of the first one
+        a, b = src.split('+'); A, B = equirect_aerial(a, *box), equirect_aerial(b, *box); from scipy import ndimage
+        w = ndimage.gaussian_filter(ndimage.binary_dilation(ndimage.binary_opening(A.min(2) > 236, iterations=6), iterations=14).astype(np.float32), 5)[..., None]; w = np.clip(w * 2, 0, 1); return (A * (1 - w) + B * w).astype(np.uint8)
+    keep = fetch_eox; fetch_eox = _fetch_aerial(src)
+    try: return equirect_eox(*box)
+    finally: fetch_eox = keep

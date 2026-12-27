@@ -125,3 +125,9 @@ def grade_town(rgb, ref_land, ref_sea, land=None, inner=30, g=GRADE):
     sea = np.asarray(ref_sea, np.float32) / 255 * (1 + tex * 1.6); mean = L[..., None]; la = np.clip((mean + (a - mean) * 1.12) * 1.1, 0, 1) ** 0.88
     m = (1 - w[..., 0]) > 0.9; tgt = np.asarray(ref_land, np.float32) / 255; cur = la[m].mean(0); la = np.clip(la * (0.45 + 0.55 * tgt / np.maximum(cur, 1e-3)) * 1.12, 0, 1)
     return (np.clip(sea * w + la * (1 - w), 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def grade_aerial(rgb):
+    """Aerial photos: a little deeper and warmer, so that they sit next to the satellite map."""
+    a = rgb.astype(np.float32) / 255.0; L = _lum(a)[..., None]; a = L + (a - L) * 1.16; a = np.clip(a, 0, 1) ** 0.96 * np.array([1.0, 1.0, 0.93], np.float32)
+    return (np.clip(a * 1.03, 0, 1) * 255 + 0.5).astype(np.uint8)
