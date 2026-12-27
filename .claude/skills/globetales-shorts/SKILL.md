@@ -45,6 +45,8 @@ Voice, bake, mix and render commands: `../geoflow-shorts/SKILL.md`. Simple Hingl
 - The user liked "Pick any country..." and one-idea puzzles, and rejected list quizzes and the front-door story.
 
 ## Traps
+- Flat map: a border whose country is more than 180 degrees from the camera draws a line across the screen during long flights. Draw an edge only when the camera is within 85 degrees (see `E` in `projects/uslaw`).
+- Countries as actors (cut-outs with faces that talk, flip flags, walk out): `projects/uslaw`, `B.piece` + `G.face`. No more than about 8 s on one map view: fly to the real country instead.
 - Under 100 km the shader's circular fill is too coarse: paint the shape in 2D (`paint` in an edge entry).
 - India: use the soft fill without an outline, so no disputed border is drawn (the user is in India).
 - A quip under 0.7 s sounds rushed: take another take. Face or word above the caption line must not touch y 0.68-0.73.
