@@ -1,0 +1,145 @@
+[
+ {
+  "after_line": 1,
+  "country": "Austria",
+  "text": "That's a typo.",
+  "fish": "711cf3ed00ab441a8f54a45058047b7a",
+  "mood": "",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 0.64,
+  "engine": "fish"
+ },
+ {
+  "after_line": 1,
+  "country": "America",
+  "text": "Pack your skis.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.82,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "America",
+  "text": "Russia! You've got a U.S. too.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 1.79,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Russia",
+  "text": "Wrong house. I'm Rossiya.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 1.62,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Austria",
+  "text": "Wait. I'm \u00d6sterreich!",
+  "fish": "711cf3ed00ab441a8f54a45058047b7a",
+  "mood": "",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 1.49,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Cyprus",
+  "text": "I'm Kypros!",
+  "fish": "933563129e564b19a115bedd57b7406a",
+  "mood": "",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.94,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "America",
+  "text": "Fine. But I'm still in charge.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 6,
+  "file": "audio/reactions/r_06.wav",
+  "dur": 1.72,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "Australia",
+  "text": "Mate, spell your name.",
+  "fish": "ccbf574905db4a42a0062039f6603f00",
+  "mood": "",
+  "index": 7,
+  "file": "audio/reactions/r_07.wav",
+  "dur": 1.31,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "America",
+  "text": "United. States.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 8,
+  "file": "audio/reactions/r_08.wav",
+  "dur": 0.83,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "Australia",
+  "text": "So, where's the U.S.?",
+  "fish": "ccbf574905db4a42a0062039f6603f00",
+  "mood": "",
+  "index": 9,
+  "file": "audio/reactions/r_09.wav",
+  "dur": 1.49,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "Belarus",
+  "text": "No excuses!",
+  "fish": "e9b134e4c0b547a3894793be502314f1",
+  "mood": "",
+  "index": 10,
+  "file": "audio/reactions/r_10.wav",
+  "dur": 1.1,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "America",
+  "text": "Can I keep Hawaii?",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 11,
+  "file": "audio/reactions/r_11.wav",
+  "dur": 0.93,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "Australia",
+  "text": "Nope.",
+  "fish": "ccbf574905db4a42a0062039f6603f00",
+  "mood": "",
+  "index": 12,
+  "file": "audio/reactions/r_12.wav",
+  "dur": 0.36,
+  "engine": "fish"
+ }
+]

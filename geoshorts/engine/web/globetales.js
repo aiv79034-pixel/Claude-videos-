@@ -33,7 +33,7 @@ export function makeTales(api, { shapes = {}, images = {} } = {}) {
   function face(ctx, cs, t, o) {
     const a = life(t, o.t0, o.t1, 0.12, 0.2); if (a <= 0) return; const p = P(cs, o.lon, o.lat), R = (o.px ? o.px * u : clamp(o.km * kmPx(cs, o.lon, o.lat), (o.min || 14) * u, (o.max || 150) * u)) * back((t - o.t0) / 0.32, 2.2);
     let lx = 0, ly = 0; for (const [tt, x, y] of o.look || []) { const k = sm((t - tt) / 0.18); lx = lerp(lx, x, k); ly = lerp(ly, y, k); }
-    const blink = ((t + (o.seed || 0) * 1.7) % 3.1) < 0.12 ? 0.12 : 1, at = (l, d) => { let v = d; for (const [tt, x] of Array.isArray(l) ? l : [[0, l ?? d]]) if (t >= tt) v = x; return v; }, brow = at(o.brow, 'up'), mouth = at(o.mouth, 'flat'), talking = (o.talk || []).some(([x, y]) => t >= x && t <= y);
+    const shut = (o.shut || []).some(([x, y]) => t >= x && t <= y), blink = shut || ((t + (o.seed || 0) * 1.7) % 3.1) < 0.12 ? 0.12 : 1, at = (l, d) => { let v = d; for (const [tt, x] of Array.isArray(l) ? l : [[0, l ?? d]]) if (t >= tt) v = x; return v; }, brow = at(o.brow, 'up'), mouth = at(o.mouth, 'flat'), talking = (o.talk || []).some(([x, y]) => t >= x && t <= y);
     ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0] + (o.dx || 0) * u, p[1] + (o.dy || 0) * u); ctx.rotate(A.mapAngle(cs, o.lon, o.lat) * 0.5 + (o.rot || 0)); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const s of [-1, 1]) {
       const ex = s * R * 0.62, r = R * 0.5; ctx.save(); ctx.translate(ex, 0); ctx.scale(1, blink); ctx.beginPath(); ctx.ellipse(0, 0, r, r * 1.04, 0, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = R * 0.055; ctx.strokeStyle = '#0c0c0c'; ctx.stroke(); ctx.clip();
