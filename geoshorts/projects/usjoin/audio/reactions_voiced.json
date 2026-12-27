@@ -1,0 +1,145 @@
+[
+ {
+  "after_line": 0,
+  "country": "America",
+  "text": "If a U comes right before an S in your English name, you're in. Everybody else is out. No exceptions.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 5.16,
+  "engine": "fish"
+ },
+ {
+  "after_line": 1,
+  "country": "Austria",
+  "text": "They've mixed us up again.",
+  "fish": "711cf3ed00ab441a8f54a45058047b7a",
+  "mood": "",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 1.09,
+  "engine": "fish"
+ },
+ {
+  "after_line": 1,
+  "country": "Australia",
+  "text": "Mate, they took both of us.",
+  "fish": "ccbf574905db4a42a0062039f6603f00",
+  "mood": "",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 1.23,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Russia",
+  "text": "There. No S.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 1.39,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "America",
+  "text": "Full name. No abbreviations.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 2.09,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Russia",
+  "text": "Russian Federation.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 1.08,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "America",
+  "text": "R, U, S. Welcome to the United States.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 6,
+  "file": "audio/reactions/r_06.wav",
+  "dur": 2.79,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Russia",
+  "text": "I want a recount.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 7,
+  "file": "audio/reactions/r_07.wav",
+  "dur": 1.02,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "America",
+  "text": "Fine. Who'd we miss?",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 8,
+  "file": "audio/reactions/r_08.wav",
+  "dur": 1.42,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "Russia",
+  "text": "You.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 9,
+  "file": "audio/reactions/r_09.wav",
+  "dur": 0.41,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "Russia",
+  "text": "Full name. No abbreviations.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 10,
+  "file": "audio/reactions/r_10.wav",
+  "dur": 2.35,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "America",
+  "text": "United States of America.",
+  "fish": "536d3a5e000945adb7038665781a4aca",
+  "mood": "",
+  "index": 11,
+  "file": "audio/reactions/r_11.wav",
+  "dur": 1.34,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "Russia",
+  "text": "The U and the S aren't even in the same word. No exceptions.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "mood": "",
+  "index": 12,
+  "file": "audio/reactions/r_12.wav",
+  "dur": 3.79,
+  "engine": "fish"
+ }
+]

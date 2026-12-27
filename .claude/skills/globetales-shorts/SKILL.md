@@ -21,10 +21,21 @@ Voice, bake, mix and render commands: `../geoflow-shorts/SKILL.md`. Simple Hingl
 ## Look (measured)
 - Map grade `assets/grade/globetales.json` (sea error 2/255). High-detail close-ups: `source: eox, match_gibs`, z8-z11.
 - Fills: colour over terrain, alpha 0.8, thin white edge, soft glow. Red = subject, blue = neighbours, yellow = many.
-- Words: Libre Franklin 800-900, white (yellow #ffe21a for the key number), start inside the lens, land in 0.45 s, leave through the lens.
+- Words: Libre Franklin 700-900. See "How words come on": the word out of the lens is ONLY for the opening title (the user complained on 2026-12-27 that every word flew out of the camera).
 - Captions (new since Dec 2026): Rubik 550, 58 px, y 0.703, the spoken word turns yellow. Quips in italics.
 - Faces: eyes, brows, small mouth on the country; they look at what is being said. Dashed yellow arrows, 3D emoji props (Fluent, MIT).
 - History beats in the reference use a parchment map with teal sea and peg dolls. Dolls and painted scenes: write Gemini prompts, never draw them.
+
+## How words come on (frame-by-frame study of f1-f9, kit `engine/web/tales_text.js`, demo `projects/texttest`)
+Text is written ON the map at the map angle, small (country name about 10-40 % of the width), and stays there while the camera moves. Use at least 5 different ways per video:
+`track` country names, letters spread out then close up | `blur` seas and distances, word by word from blurred to sharp | `plate` white strip that wipes open and types (black strip + ping
+circle for cities) | `stem` flag + name on a thin line from a dot | `curve` letters along a coast | `neon` one glowing word per video | `strike` red marker, a letter crossed out and replaced |
+`loop` + `arrow` hand-drawn ellipse and arrow. Country fill: white flash that settles into the colour in 0.45 s (`st.flash`), or it grows from a square.
+## How he uses things
+- Photo-real objects ON the map, in the size of the country (a chili lies exactly on Chile), falling in from above with a real shadow; a real hand reaches in from the edge and takes them away.
+- The object IS the joke or the proof: an umbrella on Britain, a calendar page with 250, a signpost, swords stuck to flags, a paper map that rolls up. No emoji unless the line is a joke.
+- Two countries talk: a light beam or a dashed line between them, the camera follows it. Comparing: a border line down the middle, big names left and right.
+- Every sentence has a new action on the map. Between actions the camera moves 1 s and then rests, the roll goes on.
 
 ## Map library (reuse, never rebuild)
 - bake.json: `{"project": "P", "regions": [], "shared": ["europe", "africa", "west_asia", "east_asia", "north_america", "south_america", "oceania"], "grade": {"lut": "assets/grade/globetales.json"}}`.
