@@ -1,0 +1,67 @@
+{
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "Singapore",
+   "text": "La la laaa!",
+   "fish": "933563129e564b19a115bedd57b7406a",
+   "mood": ""
+  },
+  {
+   "after_line": 1,
+   "country": "Malaysia",
+   "text": "It's three a.m.!",
+   "fish": "e9b134e4c0b547a3894793be502314f1",
+   "mood": ""
+  },
+  {
+   "after_line": 2,
+   "country": "Russia",
+   "text": "Sorry, sorry, sorry!",
+   "fish": "711cf3ed00ab441a8f54a45058047b7a",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "Croatia",
+   "text": "Ribbit!",
+   "fish": "5c8dc6a69c0b4edfb32634db6384bf34",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "Slovenia",
+   "text": "Please stop.",
+   "fish": "536d3a5e000945adb7038665781a4aca",
+   "mood": ""
+  },
+  {
+   "after_line": 4,
+   "country": "Poland",
+   "text": "Where's the runway?",
+   "fish": "711cf3ed00ab441a8f54a45058047b7a",
+   "mood": ""
+  },
+  {
+   "after_line": 4,
+   "country": "Switzerland",
+   "text": "I'm neutral!",
+   "fish": "ccbf574905db4a42a0062039f6603f00",
+   "mood": ""
+  },
+  {
+   "after_line": 5,
+   "country": "Denmark",
+   "text": "Ow!",
+   "fish": "e9b134e4c0b547a3894793be502314f1",
+   "mood": ""
+  },
+  {
+   "after_line": 6,
+   "country": "Norway",
+   "text": "No way.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  }
+ ]
+}

@@ -297,3 +297,12 @@ splash (magenta), nightcap, pajama_pattern, clothes_iron, takeaway_box_closed/op
 ## kid_asia: child's hand with a crayon
 Save as `geoshorts/assets/props/kid_hand.png`.
 > Photorealistic top-down photo of a small child's right hand holding a thick purple wax crayon, as if writing. The crayon tip points to the upper left and is fully visible. The arm wears a chunky yellow knitted sweater sleeve that continues in a straight line to the lower right and runs out of the picture at the corner, so the end of the arm is never visible. Soft even daylight, natural skin, no shadow on the background, no rings, no text, no logo, nothing else in the picture. Plain flat pure green background (#00FF00). Vertical 9:16, highest resolution.
+
+## nameorders: props for "every country obeys its own name" (save in geoshorts/assets/props/nameorders/)
+Style line used in every object prompt: glossy semi-realistic cartoon, thick clean black outline, soft shading, whole object visible, centered, no text, no logo, no ground, no shadow, plain flat background.
+1. `g_mic.png` (green background): A vintage silver stage microphone with a short handle, tilted slightly to the left.
+2. `g_clock.png` (green): A red twin-bell alarm clock ringing hard, seen from the front, simple white dial with plain marks and no numbers.
+3. `g_frog.png` (MAGENTA background, the frog is green): A big round green frog sitting and facing the viewer, belly wide and flat, mouth closed, eyes open.
+4. `g_wings.png` (green): One pair of white airplane wings seen from directly above, left wing and right wing symmetrical, one jet engine under each wing, an empty gap in the middle, no fuselage.
+5. `g_dolls.png` (green): Two wooden peg dolls side by side, round heads, no legs, small simple faces: left a Norwegian man in a blue and white patterned sweater with folded arms and a stubborn face, right a Danish man in a red knitted hat, surprised.
+6. `g_fjord.png` (photo, no green): Realistic vertical photo of a wooden pier at a Norwegian fjord, steep mountains, calm water, cloudy daylight, empty foreground, no people.

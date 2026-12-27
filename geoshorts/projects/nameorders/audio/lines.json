@@ -1,0 +1,72 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth had to obey its own name.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 3.98
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Singapore goes first. Sing! And it just won't stop, so Malaysia can't sleep.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 4.54,
+  "t1": 9.26
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Way up north, Russia only hears one word. Rush! So it runs across eleven time zones, and it's still late.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 9.66,
+  "t1": 16.0
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Down by the sea, Croatia starts to croak.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 16.34,
+  "t1": 18.8
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "But then, it gets dangerous. Because seven countries end with the word, land. So they all take off, and now, they have to land.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 19.18,
+  "t1": 27.14
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Iceland, Ireland, Finland, Poland, all at the same time, right on top of tiny Denmark.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 27.16,
+  "t1": 32.88
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "In the end, the whole world obeys. Except for one country. Norway.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 33.48,
+  "t1": 37.58
+ }
+]

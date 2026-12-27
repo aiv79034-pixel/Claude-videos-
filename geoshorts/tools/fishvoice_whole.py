@@ -19,7 +19,7 @@ def say(s):
 text = ' '.join(say(l) for l in cfg.get('tts_lines', lines))
 def tts(temp):
     body = {'text': text, 'format': 'wav', 'sample_rate': 44100, 'normalize': True, 'latency': 'normal', 'temperature': temp, 'top_p': 0.7,
-            'chunk_length': 300, 'references': [{'audio': open(REF[0], 'rb').read(), 'text': REF[1]}]}
+            'chunk_length': 300, **({'reference_id': cfg['narrator_id']} if cfg.get('narrator_id') else {'references': [{'audio': open(REF[0], 'rb').read(), 'text': REF[1]}]})}
     req = urllib.request.Request('https://api.fish.audio/v1/tts', data=msgpack.packb(body), method='POST',
                                  headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/msgpack', 'model': cfg.get('fish_model', 's1')})
     return urllib.request.urlopen(req, timeout=300).read()
@@ -41,7 +41,7 @@ for k in range(TAKES):
     sc = difflib.SequenceMatcher(None, [w for w, _ in script_w], heard).ratio()
     print(f'take {k}: match {sc:.3f}, {len(ws)} words', flush=True)
     if best is None or sc > best[0]: best = (sc, raw, ws)
-    if sc >= 0.97: break
+    if sc >= 0.97 and '--all' not in sys.argv: break
 sc, raw, ws = best
 # map heard words -> script lines
 hw = []; [hw.extend([(x, s, e)] * 1) for (w, s, e) in ws for x in n(w)]
