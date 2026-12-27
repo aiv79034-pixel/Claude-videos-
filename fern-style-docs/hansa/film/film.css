@@ -1,0 +1,14 @@
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{background:#000;overflow:hidden}#f{position:relative;width:2160px;height:1080px;overflow:hidden;background:#0b0c0f;font-family:Plex;color:#fff}
+#gl,#gl2,#st,#ov{position:absolute;inset:0;width:2160px;height:1080px}#gl2{filter:blur(26px) brightness(1.25);mix-blend-mode:screen;opacity:.55}
+.abs{position:absolute}.c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.lb{position:absolute;display:inline-block;white-space:nowrap;padding:6px 18px;border:3px solid;background:rgba(8,9,12,.86);font-weight:500;overflow:hidden}
+.src{position:absolute;left:22px;bottom:16px;font:500 17px Inter;background:rgba(0,0,0,.55);padding:3px 7px;color:#e8e8ea}.tag{position:absolute;right:22px;top:16px;font:500 19px Inter;background:rgba(0,0,0,.45);padding:3px 9px;color:#dcdce0}
+.scr{position:absolute;inset:-6%;background:#eceef1;color:#101216;font-family:Inter;transform-origin:50% 50%}
+.px{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(255,0,0,.06) 0 1px,rgba(0,255,0,.05) 1px 3px,rgba(0,0,255,.07) 3px 5px)}
+.edge{position:absolute;inset:0;backdrop-filter:blur(9px);-webkit-mask-image:radial-gradient(ellipse 52% 48% at 50% 50%,transparent 62%,#000 100%)}
+.vg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.62) 100%)}
+.gr{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay}
+.gb{position:absolute;border:4px solid #dfe6ff;border-radius:22px;background:rgba(14,16,24,.9)}
+.hl{background:#8fa4ff;color:#0a1250;box-shadow:0 0 0 6px #8fa4ff}
