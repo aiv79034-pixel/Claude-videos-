@@ -51,6 +51,15 @@ Never show 2-3 countries tiny on one wide map or as floating cut-outs. Give each
 Default: only the narrator speaks. Countries do NOT talk back and forth. Peg dolls on the map may have a line, and at most one country may have one short line in a video when the joke needs it.
 Long 16:9 list videos ("like Glore"): narrator only, number badge with a countdown, straight to the map: where it is, what is odd, why, one last fact; about 30-40 s each, small to big.
 
+## 3D scenes between the map shots (user, 2026-12-27; example `projects/crazyborders`)
+"three.js, Blender-like quality, use ready-made assets, build nothing in three.js; only if something cannot be found, build it so that it looks real."
+- Models: `python3 tools/fetch_models.py name=<sketchfab uid>` (licence CC-BY, credits go to `assets/models/CREDITS.json` AND the video description). Best: photo scans. Look at thumbnails first.
+- Light + backdrop: Poly Haven HDRI (CC0) `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/<name>_4k.hdr` into `build/hdri/`. Overcast ones look best.
+- Scene file `projects/<p>/3d/<scene>.js` (`kit.Film`, `film.sky`, `kit.place` with real heights in metres), render frames with `node engine/render3d.mjs <p>/<scene> --w 1600 --h 900` (2-4 s per
+  frame), the timeline draws them full screen (`SC`, `scene()`), zoom + cross-fade in and out. Borders are painted onto the scan by the shader (hotel.js, door.js).
+- Things that move on the map must face the way they go: `tools/prop3d.mjs` makes 36 pictures of a model, the timeline picks one by the direction of the road (the user noticed a bus that did not turn).
+- 16:9: sizes in `u` (H / 1920) are about 1.8 times the 9:16 numbers. Close-ups from z11: `match_gibs: "town"`. White country flash at most 0.38 for big countries.
+
 ## Map library (reuse, never rebuild)
 - bake.json: `{"project": "P", "regions": [], "shared": ["europe", "africa", "west_asia", "east_asia", "north_america", "south_america", "oceania"], "grade": {"lut": "assets/grade/globetales.json"}}`.
   `shared` pieces (z6, 1-1.7 km per pixel, whole inhabited world) and the globe are baked once into `build/_world_globetales/` (about 8 minutes on a new

@@ -21,14 +21,14 @@
   {
    "name": "jura",
    "bbox": [
-    5.55,
-    6.65,
-    46.15,
-    46.8
+    5.1,
+    7.1,
+    45.95,
+    47.0
    ],
-   "z": 10,
+   "z": 11,
    "source": "eox",
-   "match_gibs": true
+   "match_gibs": "town"
   },
   {
    "name": "baarle",
