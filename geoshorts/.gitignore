@@ -51,3 +51,4 @@ node_modules/
 assets/props/villains/
 .venv/
 package-lock.json
+projects/*/audio/chunks/

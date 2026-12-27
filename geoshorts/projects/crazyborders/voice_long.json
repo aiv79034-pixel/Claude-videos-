@@ -1,0 +1,32 @@
+{
+ "ref": "assets/voice/narrator_ref.wav",
+ "exaggeration": 0.6,
+ "cfg_weight": 0.5,
+ "temperature": 0.75,
+ "respell": {
+  "Llívia": "Yeevia",
+  "Märket": "Mairket",
+  "Baarle": "Barla",
+  "Bir Tawil": "Beer Taweel",
+  "Dahala Khagrabari": "Dahala Kagra bari",
+  "Arbez": "Arbay",
+  "Ponthus": "Pontoos",
+  "Diomede": "Dyomeed",
+  "US": "U.S.",
+  "1846": "eighteen forty-six",
+  "1659": "sixteen fifty-nine",
+  "1984": "nineteen eighty-four",
+  "2022": "twenty twenty-two",
+  "1885": "eighteen eighty-five",
+  "1904": "nineteen oh four",
+  "2025": "twenty twenty-five",
+  "1862": "eighteen sixty-two",
+  "2015": "twenty fifteen",
+  "1899": "eighteen ninety-nine",
+  "2014": "twenty fourteen"
+ },
+ "gap": 0.36,
+ "section_gap": 1.1,
+ "ref_tempo": 1.15,
+ "_pace": "GeoGlobeTales f2,f3,f6,f7,f8: 5.9 syllables/s while speaking, pauses 0.41 s (measured 2026-12-27)"
+}
