@@ -38,6 +38,7 @@ circle for cities) | `stem` flag + name on a thin line from a dot | `curve` lett
 - Every sentence has a new action on the map. Between actions the camera moves 1 s and then rests, the roll goes on.
 
 ## Several countries at once: split screen (`engine/web/panels.js`, example `projects/usjoin`)
+**REJECTED by the user on 2026-12-27 ("visuals bilkul pasand nahi aaye", and the script too). Do not use split screen, the passed form or this look unless the user asks for it by name. Default = GeoGlobeTales visuals: one full-screen map, one camera, text written on the map, photo-real props, flags and pawns on the map.**
 Never show 2-3 countries tiny on one wide map or as floating cut-outs. Give each country its own map panel with its own camera and a thin white line between:
 - 2 that talk: left | right (panel of the speaker gets wider, `S.way`), or top / bottom for a phone call. 3: three strips that slide in from alternating sides, "?" on the outline until the name is said.
 - A panel sliding over the old one is also the scene change (no hard cut, no long flight). The timeline returns `panels(t)`; `drawWorld` gets the panel as its last argument.
