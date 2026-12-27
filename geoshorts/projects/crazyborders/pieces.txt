@@ -28,7 +28,8 @@ build/cb5/seg_312.9.video.mp4:9387:9387:9567
 build/cb5/seg_318.9.video.mp4:9567:9567:10158
 build/cb5/fix_338.6.video.mp4:10158:10158:10163
 build/cb5/seg_338.75.video.mp4:10163:10163:10281
-build/cb5/seg_338.7.video.mp4:10161:10281:11037
+build/cb5/seg_338.7.video.mp4:10161:10281:11010
+build/cb5/fix_367.video.mp4:11010:11010:11037
 build/cb5/seg_367.9.video.mp4:11037:11037:11241
 build/cb5/fix_374.7.video.mp4:11241:11241:11250
 build/cb5/seg_374.8.video.mp4:11244:11250:11466
@@ -36,10 +37,13 @@ build/cb5/seg_382.2.video.mp4:11466:11466:11838
 build/cb5/seg_374.8.video.mp4:11244:11838:12060
 build/cb5/seg_402.video.mp4:12060:12060:12207
 build/cb5/seg_406.9.video.mp4:12207:12207:12279
-build/cb5/seg_402.video.mp4:12060:12279:12720
-build/cb5/seg_424.video.mp4:12720:12720:12903
+build/cb5/seg_402.video.mp4:12060:12279:12690
+build/cb5/fix_423.video.mp4:12690:12690:12738
+build/cb5/fix_424.6.video.mp4:12738:12738:12819
+build/cb5/fix_427.3.video.mp4:12819:12819:12903
 build/cb5/seg_430.1.video.mp4:12903:12903:13074
-build/cb5/seg_435.8.video.mp4:13074:13074:13299
-build/cb5/seg_443.3.video.mp4:13299:13299:13410
+build/cb5/seg_435.8.video.mp4:13074:13074:13209
+build/cb5/fix_440.3.video.mp4:13209:13209:13302
+build/cb5/seg_443.3.video.mp4:13299:13302:13410
 build/cb5/fix_447.video.mp4:13410:13410:13422
 build/cb5/seg_447.1.video.mp4:13413:13422:13527
