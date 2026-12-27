@@ -14,7 +14,7 @@ Sources
 - US v. Cazes, indictment: https://www.justice.gov/archives/opa/press-release/file/982826/dl
 
 Music: "Dark Walk" and "Deep Haze" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/
-3D models (CC BY 4.0): "Business Man - Low Polygon game character" by manoeldarochadeoliveira, "Computer Desk" by CR!STALLL, both on Sketchfab.
+3D models (CC BY 4.0): "Business Man - Low Polygon game character" by manoeldarochadeoliveira, "Computer Desk" by CR!STALLL, "Cool Man" by ardhanaputra, "Home Worker Ant" by Jungle Jim, all on Sketchfab.
 Stock footage: Mixkit.
 
 Chapters: add when the full film is cut (the first must start at 0:00).
