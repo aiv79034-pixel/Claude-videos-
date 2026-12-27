@@ -22,6 +22,8 @@ Never just tint or flag-fill the countries. Before the timeline, write one line:
 | stolen, made in | cut-out objects fly between countries |
 | quarrel or punch line | 1-3 s cut to a photo place with two peg dolls in national dress |
 Peg dolls, photo places and object cut-outs come from Gemini prompts in `REQUIRED_IMAGE_PROMPTS.md`; never draw people.
+Peg dolls: use the recipe in `REQUIRED_IMAGE_PROMPTS.md` (chubby, head = half of the height, bell body, NOT wooden cones). Compare faces side by side with `projects/facetest` after any change.
+Memory: at most 5 map regions and 2 renderers at once; the renderer now stops when the GL context is lost.
 Peg doll prompts must ask for a completely blank face and no arms: the engine draws and animates eyes, brows, mouth and arms. Give the user all prompts together in ONE copyable block in chat.
 
 ## Look

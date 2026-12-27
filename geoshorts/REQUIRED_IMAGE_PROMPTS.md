@@ -306,3 +306,7 @@ Style line used in every object prompt: glossy semi-realistic cartoon, thick cle
 4. `g_wings.png` (green): One pair of white airplane wings seen from directly above, left wing and right wing symmetrical, one jet engine under each wing, an empty gap in the middle, no fuselage.
 5. `g_dolls.png` (green): Two wooden peg dolls side by side, faces COMPLETELY BLANK (no eyes, brows, nose or mouth) and no arms, because the engine draws and animates the face and arms (user, 2026-12-27; valid for every peg doll). Left Norwegian man, blue and white patterned sweater, blond hair; right Danish man, red knitted hat and sweater.
 6. `g_fjord.png` (photo, no green): Realistic vertical photo of a wooden pier at a Norwegian fjord, steep mountains, calm water, cloudy daylight, empty foreground, no people.
+
+## Peg doll recipe (use this for EVERY doll; measured on the reference 2026-12-27, the old "wooden peg doll, cone" wording was wrong)
+Cute chubby chibi figure: very big round head about half of the height, short wide bell-shaped body with flat bottom, no legs, NO ARMS, plain even peach skin (not wood), blank face, illustrated detailed clothes,
+thick dark outline, soft shading, body almost frontal, head slightly turned. National dress, small flag patch on the chest.

@@ -48,6 +48,7 @@ if (process.env.GS_PROBE) console.log('probe', await page.evaluate(() => { const
 
 async function grab(t) {
   await page.evaluate((t) => window.GS.frame(t), t);
+  if (await page.evaluate(() => { const c = document.getElementById('gl'), g = c && (c.getContext('webgl2')); return !g || g.isContextLost(); })) { console.error(`GL context lost at ${t}s (out of memory?): render fewer parts at once`); process.exit(3); }   // else the rest of the video is silently white
   return await page.locator('#gl').screenshot({ type: 'png', animations: 'disabled', caret: 'initial' });
 }
 
