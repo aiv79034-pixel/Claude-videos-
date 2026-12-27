@@ -7,4 +7,4 @@ for i, p in enumerate(P):
     if a > x or a + have < y: raise SystemExit(f'{n} holds {a}..{a + have}, needed {x}..{y}')
     pos = y; inp += ['-i', n]; f.append(f'[{i}:v]trim=start_frame={x - a}:end_frame={y - a},setpts=PTS-STARTPTS[v{i}]')
 fc = ';'.join(f) + ';' + ''.join(f'[v{i}]' for i in range(len(P))) + f'concat=n={len(P)}:v=1:a=0[v]'
-subprocess.run(['ffmpeg', '-y', '-v', 'error', *inp, '-i', mix, '-filter_complex', fc, '-map', '[v]', '-map', f'{len(P)}:a', '-r', fps, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', str(pos / float(fps)), '-movflags', '+faststart', out], check=True); print('joined', len(P), 'pieces', pos, 'frames')
+subprocess.run(['ffmpeg', '-y', '-v', 'error', *inp, '-i', mix, '-filter_complex', fc, '-map', '[v]', '-map', f'{len(P)}:a', '-r', fps, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', str(pos / float(fps)), '-movflags', '+faststart', out], check=True); print('joined', len(P), 'pieces', pos, 'frames')

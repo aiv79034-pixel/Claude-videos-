@@ -95,3 +95,11 @@ Long 16:9 list videos ("like Glore"): narrator only, number badge with a countdo
 ## What works for the reference (Oct-Dec 2026)
 Timely explainers: clock change 2.8M, midterms "House vs Senate" 3.2M, Christmas map 2.3M in one day. "The difference between..." 3.2M. Odd islands: Nauru 2.6M.
 World's longest fence 5.3M. Weaker: local US history (Florida 0.7M) and the Halifax tree 0.25M. Post timely topics 1-5 days before the date.
+
+## Long 16:9 list videos: how crazyborders was built (2026-12-27, 7:31 min, copy this)
+- Split the narration into projects (`crazyborders`, `cb2`..`cb5`), all on the ABSOLUTE time of one narration; each timeline uses `engine/web/longkit.js` (`K.w(chunk, 'word', n)`, `K.scene`, `K.camera` with `dive`/`land`, `K.area/line/prop/label/badge`). 3D scenes: `engine/web/scene_bits.js` (`sea`, `flagPole`, `paint`, `border`, `path`), rooms from a panorama: `F.sky(name, {height, room: [+x, -x, +z, -z, ceiling]})` gives straight walls.
+- Close-ups: official aerial photos in bake.json (`source`: pnoa, ign, swiss, pdok, vcgi, usgs, or "ign+swiss"); views below ~60 km use exact offsets, so they stay sharp down to 200 m.
+- Every jump between two far places: `dive` + `land` (rush zoom), never a flight over empty sea. No map without anything on it for more than ~2 s. White flash of a screen-filling area at most 0.28.
+- Countries never "say" anything, not even as written quotes: use name + flag, colours, arrows.
+- Render: 3D scenes first, then map pieces with `--from/--to` (2 renderers at once, not more: memory), then `tools/join_long.py` with `projects/<p>/pieces.txt`, one mix over all cues. Pieces rendered before their 3D frames existed must be made again (check the last/first frames at scene edges).
+- Check: contact sheet every 3.5 s, frame-difference list for odd single frames and jumps, labels cut at the picture edge. Files over 400 MB cannot be sent in the chat: use crf 20.
