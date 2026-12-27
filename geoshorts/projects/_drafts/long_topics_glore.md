@@ -7,3 +7,8 @@ Measured with Natural Earth 10m: islands shared by 2+ countries: New Guinea, Bor
 data: Saint Martin, Usedom, Market, Hans Island -> check). One land neighbour: LBN* KOR DNK IRL GBR(+Gibraltar) QAT SMR HTI DOM TLS BRN MCO PRT LSO CAN PNG GMB VAT.
 *Lebanon and Denmark/Canada (Hans Island 2022) need checking: the data leaves out Israel-Lebanon.
 Afghanistan-China: 3.5 h, the largest jump at a land border (Wikipedia); Wakhjir Pass is no official crossing. Siliguri corridor 20-22 km (Wikipedia).
+
+## 2026-12-27: the user rejected the 8 new topics: he wants the SAME topics that already worked for Glore, with our own script and our own GeoGlobeTales look (no copied lines).
+Offered (his views): 1 Shortest Borders 2.2M | 2 Last Places Discovered 1.7M | 3 Look Like Objects 1.3M | 4 Craziest Borders 832K | 5 Most Countries in a Straight Line 668K |
+6 Look Tiny But Are Huge 423K | 7 Most Countries You Can Stand In at Once 356K | 8 Should Touch But Never Do 337K. Recommended 1.
+To check: Zambia-Botswana ~150 m (length disputed), Penon de Velez ~85 m (not confirmed yet), Monaco-France 5.5 km, Vatican 3.2 km.
