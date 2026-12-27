@@ -2,7 +2,7 @@
 usage: cbenv/bin/python tools/longvoice.py projects/<p> prep                 script_long.md -> audio/chunks.json
        cbenv/bin/python tools/longvoice.py projects/<p> gen <k> <n>          chunks k, k+n, ... -> audio/chunks/NNN.wav (skips finished ones)
        cbenv/bin/python tools/longvoice.py projects/<p> join                 -> audio/voice_raw.wav + audio/chunks_timed.json
-voice_long.json: {"ref", "exaggeration", "cfg_weight", "temperature", "respell": {"written": "spoken"}, "gap", "section_gap", "ref_tempo"}. The speed is never changed (user rule)."""
+voice_long.json: {"ref", "exaggeration", "cfg_weight", "temperature", "respell": {"written": "spoken"}, "gap", "section_gap", "ref_tempo", "max_inner"}. The speed is never changed (user rule)."""
 import sys, os, re, json, difflib
 P, CMD = sys.argv[1], sys.argv[2]; A = os.path.join(P, 'audio'); C = os.path.join(A, 'chunks'); os.makedirs(C, exist_ok=True); V = json.load(open(os.path.join(P, 'voice_long.json')))
 def spoken(t):
@@ -46,7 +46,16 @@ else:
     L = json.load(open(os.path.join(A, 'chunks.json'))); out = []; t = 0.0; T = []
     def level(a, sr):   # loudness of the spoken parts (dB)
         f = int(0.03 * sr); e = np.sqrt(np.mean(a[:len(a) // f * f].reshape(-1, f) ** 2, 1)); return 20 * np.log10(np.sqrt(np.mean(e[e > e.max() * 0.1] ** 2)) + 1e-9)
-    raw = [sf.read(os.path.join(C, f"{c['i']:03d}.wav"), dtype='float32') for c in L]; lv = [level(*r) for r in raw]; mid = float(np.median(lv))
+    def tight(a, sr, mx):   # pauses inside a line longer than mx seconds are shortened (silence is cut, speech is never touched)
+        f = int(0.01 * sr); e = np.sqrt(np.mean(a[:len(a) // f * f].reshape(-1, f) ** 2, 1)); q = e < e.max() * 0.03; out, i, k = [], 0, 0
+        while k < len(q):
+            if not q[k]: k += 1; continue
+            j = k
+            while j < len(q) and q[j]: j += 1
+            if j < len(q) and (j - k) * 0.01 > mx: h = int(mx / 2 * sr); x, y = a[i:k * f + h].copy(), j * f - h; n = min(len(x), int(0.004 * sr)); x[-n:] *= np.linspace(1, 0, n); out.append(x); i = y
+            k = j
+        out.append(a[i:]); return np.concatenate(out)
+    raw = [(tight(r[0], r[1], V.get('max_inner', 9)), r[1]) for r in (sf.read(os.path.join(C, f"{c['i']:03d}.wav"), dtype='float32') for c in L)]; lv = [level(*r) for r in raw]; mid = float(np.median(lv))
     for j, c in enumerate(L):
         a, sr = raw[j]; a = np.clip(a * 10 ** (np.clip(mid - lv[j], -4, 4) / 20), -0.98, 0.98); f = int(0.01 * sr); a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f); last = j + 1 < len(L) and L[j + 1]['section'] != c['section']; g = V['section_gap'] if last else V['gap']
         T.append({**c, 't0': round(t, 3), 't1': round(t + len(a) / sr, 3)}); out += [a, np.zeros(int(g * sr), 'float32')]; t += len(a) / sr + int(g * sr) / sr

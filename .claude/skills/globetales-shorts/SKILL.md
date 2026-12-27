@@ -57,9 +57,11 @@ Long 16:9 list videos ("like Glore"): narrator only, number badge with a countdo
 - Light + backdrop: Poly Haven HDRI (CC0) `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/<name>_4k.hdr` into `build/hdri/`. Overcast ones look best.
 - Scene file `projects/<p>/3d/<scene>.js` (`kit.Film`, `film.sky`, `kit.place` with real heights in metres), render frames with `node engine/render3d.mjs <p>/<scene> --w 1600 --h 900` (2-4 s per
   frame), the timeline draws them full screen (`SC`, `scene()`).
-  SWITCHES (user complaint 2026-12-27: "first you show something else, then the scene"): the scene opens as a round window with a white ring at the very place it is about, on the first
-  word of its sentence, and with its action already running. Before it: no detour or zoom of the map. Never a cross-fade (double picture). Labels live inside the window. Coming back, the
-  map opens in the same way and already stands at the next subject. Borders are painted onto the scan by the shader (hotel.js, door.js).
+  SWITCHES, measured on f2, f5, f6 (never round windows, never cross-fades: the user rejected both on 2026-12-27; never show anything else in between):
+  `zoom` (map <-> scene): the picture rushes into the place for 0.32 s with radial blur, cut, the new picture comes out of a radial blur in 0.32 s (`DIVE`, `LAND`, `rush`).
+  `shut` (scene -> scene, change of map): a soft black shadow, 0.9 screens wide, sweeps from right to left in 0.34 s; the old picture is before it, the new one behind it.
+  Mix both. The new scene starts on the first word of its sentence with its action already running; the map already stands at the next subject.
+- Long narration pauses: section gap 0.62 s, line gap 0.4 s, pauses inside a line at most 0.32 s (`max_inner`): the user heard 1.3 s before "Number twelve" as a hole.
 - Things that move on the map must face the way they go: `tools/prop3d.mjs` makes 36 pictures of a model, the timeline picks one by the direction of the road (the user noticed a bus that did not turn).
 - 16:9: sizes in `u` (H / 1920) are about 1.8 times the 9:16 numbers. Close-ups from z11: `match_gibs: "town"`. White country flash at most 0.38 for big countries.
 
