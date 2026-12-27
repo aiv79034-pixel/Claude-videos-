@@ -44,7 +44,10 @@ elif CMD == 'gen':
 else:
     import numpy as np, soundfile as sf
     L = json.load(open(os.path.join(A, 'chunks.json'))); out = []; t = 0.0; T = []
+    def level(a, sr):   # loudness of the spoken parts (dB)
+        f = int(0.03 * sr); e = np.sqrt(np.mean(a[:len(a) // f * f].reshape(-1, f) ** 2, 1)); return 20 * np.log10(np.sqrt(np.mean(e[e > e.max() * 0.1] ** 2)) + 1e-9)
+    raw = [sf.read(os.path.join(C, f"{c['i']:03d}.wav"), dtype='float32') for c in L]; lv = [level(*r) for r in raw]; mid = float(np.median(lv))
     for j, c in enumerate(L):
-        a, sr = sf.read(os.path.join(C, f"{c['i']:03d}.wav"), dtype='float32'); f = int(0.01 * sr); a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f); last = j + 1 < len(L) and L[j + 1]['section'] != c['section']; g = V['section_gap'] if last else V['gap']
+        a, sr = raw[j]; a = np.clip(a * 10 ** (np.clip(mid - lv[j], -4, 4) / 20), -0.98, 0.98); f = int(0.01 * sr); a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f); last = j + 1 < len(L) and L[j + 1]['section'] != c['section']; g = V['section_gap'] if last else V['gap']
         T.append({**c, 't0': round(t, 3), 't1': round(t + len(a) / sr, 3)}); out += [a, np.zeros(int(g * sr), 'float32')]; t += len(a) / sr + int(g * sr) / sr
     sf.write(os.path.join(A, 'voice_raw.wav'), np.concatenate(out), sr); json.dump(T, open(os.path.join(A, 'chunks_timed.json'), 'w'), indent=1, ensure_ascii=False); print('total', round(t, 1), 's')
