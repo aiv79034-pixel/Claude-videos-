@@ -27,6 +27,8 @@ const fontsReady = (async () => {
     ['Rubik', '/assets/fonts/Rubik.ttf', { weight: '300 900' }],
     ['RobotoV', '/assets/fonts/RobotoVar.ttf', { weight: '100 900' }],
     ['Gochi', '/assets/fonts/GochiHand-Regular.ttf', {}],
+    ['FredokaOne', '/assets/fonts/FredokaOne-Regular.ttf', {}],
+    ['Marker', '/assets/fonts/PermanentMarker-Regular.ttf', {}],
   ];
   for (const [n, u, d] of faces) { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }
 })();
