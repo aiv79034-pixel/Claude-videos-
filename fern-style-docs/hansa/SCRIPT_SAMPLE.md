@@ -1,6 +1,6 @@
 # Hansa: 1-minute sample (16:9, 1080p)
 
-Status: DRAFT. Voice pick and SFX/music download permission are pending. Nothing is rendered yet.
+Status: DRAFT. Music and SFX are downloaded (`../audio/CREDITS.csv`). Voice pick and real clips are pending. Nothing is rendered yet.
 
 **Title options:** The Drug Market Run by Police / They Trusted the Wrong Website / 27 Days Inside a Fake Market
 **Thumbnail:** one glowing browser-window icon with a police light inside, red/black glow, repeated grid of dim windows behind, words: "27 DAYS"
@@ -33,10 +33,30 @@ Status: DRAFT. Voice pick and SFX/music download permission are pending. Nothing
 
 Links: https://www.cbc.ca/1.4215567 · https://nltimes.nl/2017/07/21/dutch-police-takes-international-dark-web-market · https://www.theregister.com/2017/07/20/dark_net_megabust/ · https://www.malwarebytes.com/blog/news/2017/07/hansa-market-dark-web-controlled-dutch-police · https://en.wikipedia.org/wiki/Operation_Bayonet_(darknet)
 
-## Sounds to download (waiting for permission)
+## Real clips and archive (user asked for these, 2026-12-27)
 
-- Music, Kevin MacLeod, incompetech.com, CC BY 4.0 (credit required): "Dark Walk", "Deep Haze"
-- freesound.org, CC0: 331656 Keyboard Typing, 475135 Swoosh Low Pitch, 512389 Bass Impact, 883869 Server Room Ambience, 464302 PaperSlide, 256455 Mouse Click, 688629 Cell Notification Vibrate, 540985 Heartbeat, 879264 Reverse Boom
+What the reference does, seen only from its thumbnail and three public preview stills (YouTube refused the video itself with a bot check):
+- Full-screen real photos and interview clips, not only animation. Picture sits in a 2:1 frame with thin black bars.
+- Two or three clips side by side, with a solid coloured divider (teal, gold).
+- Glowing slate name card bottom-left: name in white, role in pale blue.
+- Tiny source line bottom-left on every clip: source number, outlet, title, year.
+
+Clip plan (own licensed material only, never the reference's footage):
+
+| Beat | Real clip or image | Where to look |
+|---|---|---|
+| 1 | Dutch police or prosecution building, name card for Martijn Egberts | Wikimedia Commons |
+| 3 | 20 Jul 2017 US Justice Department press conference: Sessions, McCabe, Wainwright | US government or VOA-made footage; check rights per clip |
+| 3-4 | AlphaBay seizure notice | US government work, check source |
+| 5 | Wainwright quote card: "they flocked to Hansa in droves" | Krebs on Security, 20 Jul 2017 |
+| 6-7 | Parcel sorting, hands typing, server racks | CC0 / public-domain stock |
+| 8 | Siegen, Germany (town of the arrests) | Wikimedia Commons |
+
+Extra fact for the full film: while police secretly ran Hansa, its "admins" banned fentanyl sales (NYT, 18 Jul 2017, mentioned by Krebs; read the NYT piece before use).
+
+## Audio
+
+Music: "Dark Walk" and "Deep Haze" by Kevin MacLeod (CC BY 4.0, credit required). SFX: nine CC0 freesound recordings. The SFX files are freesound's high-quality MP3 previews, because the originals need a login.
 
 ## Voice
 
