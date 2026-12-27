@@ -15,8 +15,13 @@ Vertical Short, about 110 s. Narration: `narration.tsv` (version 2; the first, l
 | 13, 15-17 | 200 square metres (a singles tennis court is 196) in half an hour against up to four days by hand; too light to set mines off; scratches; banana | https://www.nationalgeographic.com/animals/article/151006-giant-rats-landmines-cambodia-science-animals , https://www.npr.org/2020/09/25/916892377/hero-rat-wins-a-top-animal-award-for-sniffing-out-landmines |
 
 ## Film
-`film/film.js` holds the whole timeline (scenes, camera, captions), driven by the word times in `film/w.json`. `head.js` is our own drawn head (eyes that follow things, lids, brows, mouth), `soldier.js` puts it on the uniform and plays the recorded motion with finger grips and foot contact, `camo.py` repaints the uniforms, `world.js` and `props.js` are the set, `probe.cjs` lists sudden jumps in the movement, `render.cjs from to` writes the frames, `sound.py` mixes voice and effects.
+`film/film.js` holds the whole timeline (scenes, camera, captions), driven by the word times in `film/w.json`.
 
-Not stored here: the voice recording (made by the channel owner in ElevenLabs) and the Rocketbox files (`rb/`).
+- `body.js`, `hand.js`, `head.js`: the figure, modelled from scratch. Sleeves and trouser legs are rebuilt for every frame so that elbows and knees bend cleanly; the hands close on an object until each finger touches it.
+- `soldier.js`: plays the recorded motion, keeps the soles on the ground and the hands out of the body. `mocap.js` carries CMU recordings over to the same joints.
+- `apron.js`: the blast apron as cloth. `props.js`, `world.js`: things and set. `toon.js`: the inked look.
+- Order of work: `rig.sh` (all joints, evened out), `bake.sh` (the apron), `touch.cjs` and `jerk.cjs` (tests: hands, soles, grips, jumps), `render.cjs from to`, `sound.py`.
 
-Credits: uniforms, bodies and recorded motion from the Microsoft Rocketbox Avatar Library (MIT licence), https://github.com/microsoft/Microsoft-Rocketbox . Fonts Poppins and Bagel Fat One (SIL OFL). Effects: CC0, listed in `fern-style-docs/audio/CREDITS.csv`.
+Not stored here: the voice recording (made by the channel owner in ElevenLabs), the motion files (`rb/`, `bvh/`) and the video.
+
+Credits: recorded motion from the Microsoft Rocketbox Avatar Library (MIT licence), https://github.com/microsoft/Microsoft-Rocketbox , and from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Fonts Poppins and Bagel Fat One (SIL OFL). Effects: CC0, listed in `fern-style-docs/audio/CREDITS.csv`.
