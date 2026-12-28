@@ -8,7 +8,7 @@ Name these in the description of every video that shows them (Sketchfab, CC Attr
 - "Medieval Market Asset Pack" by vmatthew https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2
 - "Park Bech Low-poly" by MaX3Dd https://sketchfab.com/3d-models/park-bech-low-poly-d9014318124c4013a3bd49cfd69e8b77
 - "Street Shrubs A2" by kj3dx https://sketchfab.com/3d-models/street-shrubs-a2-906b460c708142c0848bcd58924a3a5d
-- "Oak Tree" by Game Ready CC Attribution
+- "Oak Tree | Game Ready" by mapletree https://sketchfab.com/3d-models/oak-tree-game-ready-2f4ae6b907fd4741abda5d1b71c83b10
 - "Street lights" by Star3DArt https://sketchfab.com/3d-models/street-lights-a5c6a7b18f3d4a7c8bfae2b2a1fd9d34
 - "Stylized Basic Props" by avanar https://sketchfab.com/3d-models/stylized-basic-props-e40c858864054c968595ccb15c59384d
 
