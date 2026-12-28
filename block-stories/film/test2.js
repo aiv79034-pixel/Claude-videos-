@@ -1,0 +1,11 @@
+import * as T from 'three';import {start,frame,E,V,K,look,mat,envFrom} from './core.js';import {sky} from './look.js';import {hero} from './hero.js';import {avatar} from './avatar.js';import {CAST,folk} from './cast.js';
+let L=[];window.init=async ss=>{await document.fonts.load('140px "Bagel Fat One"');start(document.getElementById('c'),ss);look({r:9,sun:[-.45,.8,.95],ex:1.12});const s=sky();E.s.add(s);envFrom(s);const g=new T.Mesh(new T.CylinderGeometry(90,90,.2,64),mat('#c9d3df',{roughness:.8}));g.position.y=-.1;g.receiveShadow=true;E.s.add(g);
+ const add=(a,x,z,ry=0)=>{a.g.position.set(x,0,z);a.g.rotation.y=ry;E.s.add(a.g);L.push(a);return a};
+ add(hero(),0,2.2);['june','nana','mayor','grandpa','dad','mom'].forEach((k,i)=>add(avatar(CAST[k]),[-4.7,4.7,-9.6,9.6,-2.6,2.6][i],i>3?-3.6:-1-(i>>1)*2.0,[.2,-.2,.35,-.35,.05,-.05][i]));for(let i=0;i<8;i++)add(avatar(folk(i,i%2?'r':'b')),-17.5+i*5,-8.5);return 1};
+import {stand} from './avatar.js';
+const Q={front:{waist:[0,.08,0],neck:[.02,-.10,.03],l:[.06,.10,0,.28,.45],r:[.18,.14,0,.55,.55],mood:'smirk',Ll:[0,.05,0],Lr:[0,.05,0]},
+hold:{waist:[0,-.2,0],neck:[-.05,.15,-.05],l:[.05,.12,0,.3,.8],r:[1.45,.05,.15,1.35,.05,0,0,-1.2],mood:'smile',Ll:[.1,.08,.1],Lr:[-.1,.08,.1]},
+run:{y:stand([1.15,1.35],[-.55,.5])+.34,hip:[.16,.1,0],waist:[.12,.35,0],neck:[-.24,-.3,0],l:[-.8,.2,.1,1.4,.85],r:[.9,.2,.1,1.4,.85],Ll:[1.15,.02,1.35,0],Lr:[-.55,.02,.5,-.35],mood:'grin',wind:1.15},
+sit:{y:-1.50,Ll:[1.52,.10,.10,0],Lr:[1.95,.10,1.25,-.1],waist:[-.06,.1,0],neck:[.05,-.2,.08],l:[.55,.12,0,.9,.6],r:[.55,.12,0,.9,.4],mood:'proud'},
+jump:{y:1.1,hip:[.05,.2,0],waist:[-.1,-.2,0],neck:[-.15,0,0],l:[2.75,-.42,0,.30,.05],r:[2.65,-.48,0,.35,.05],Ll:[.9,.12,1.5,.4],Lr:[-.35,.15,.9,.5],mood:'happy',wind:.9}};
+window.shot=(m,ry,cam,N)=>{K.r=cam.r||6;if(m!=='cast'){L.forEach((a,i)=>a.g.visible=i===0);const h=L[0];h.g.position.set(0,0,0);frame(.3,t=>{h.g.rotation.y=ry;h.pose({t,...Q[m]});return cam},N);return}L.forEach(a=>a.g.visible=true);L[0].g.position.set(0,0,1.6);castShot(m,ry,cam,N)};const castShot=(m,ry,cam,N)=>{frame(.3,t=>{L.forEach((a,i)=>a.pose({t:t+i,l:[.1,.12,0,.25+i%3*.2,.3],r:[.1,.12,0,.35,.3],Ll:[0,.04,0],Lr:[0,.04,0],mood:i?undefined:'smirk'}));return cam},N)};
