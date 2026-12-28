@@ -52,3 +52,4 @@ assets/props/villains/
 .venv/
 package-lock.json
 projects/*/audio/chunks/
+assets/logos/
