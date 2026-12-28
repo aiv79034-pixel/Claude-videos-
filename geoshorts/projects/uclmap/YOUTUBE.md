@@ -18,7 +18,7 @@ Next: Real Madrid vs LASK, January 19, 2027.
 #championsleague #ucl #geography #maps #football #realmadrid #shorts
 
 Credits
-Satellite map and city lights: NASA Blue Marble and Black Marble (GIBS). Close-ups: Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data), CC BY 4.0. Stadium photos: PNOA © Instituto Geográfico Nacional de España, CC BY 4.0; Geoportale Nazionale, Italy, 2012, CC BY-SA 3.0 IT. Borders: Natural Earth. Ball: "Soccer Ball" by tinmanjuggernaut (Sketchfab), CC BY 4.0. Music and sound effects: Mixkit (Mixkit License).
+Satellite map and city lights: NASA Blue Marble and Black Marble (GIBS). Close-ups: Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data), CC BY 4.0. Borders: Natural Earth. Ball: "Soccer Ball" by tinmanjuggernaut (Sketchfab), CC BY 4.0. Music and sound effects: Mixkit (Mixkit License).
 Club names, crests and kits belong to their clubs and are shown only to identify the teams. GEOVEXIA is not affiliated with UEFA or any club.
 
 ## Tags (under 500 characters)
