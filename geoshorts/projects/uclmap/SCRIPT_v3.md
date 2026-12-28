@@ -9,7 +9,7 @@ Then they play the real games, and if you lose, the team that beat you takes eve
 After one round, sixteen teams already have nothing.
 Then Sporting goes on a run and gets big, until LASK beats them and takes all of it.
 Then Bodø beats LASK, and Lens beats Bodø, and Paris just won't stop.
-They take Bratislava, Manchester, and Barcelona, and nobody has beaten them yet.
+They beat Bratislava, Man City, and Barcelona, and nobody has beaten them yet.
 Real Madrid has won every single game, so now they own Milan, Rome, and London.
 Bayern gets almost as big, from Munich all the way up to the Arctic.
 And then Lille beats them.
@@ -24,3 +24,5 @@ So who ends up with all of Europe?
 Find your city on the map, because I want to know whose land you live on.
 
 Voice: the user's itswobbletv narrator (own ElevenLabs recording; file is not in any repo, user has to send it). Method in branch claude/nice-gates-9m8bu9, codebruh-style-shorts/voice.
+
+Checked on the map: Milan, Rome, London -> Real Madrid; Munich and the city of Manchester -> Lille (Old Trafford is nearer than the Etihad); Athens, Seville, Leipzig, Lille -> Dortmund; Dortmund -> Porto. Real Madrid: 6 games, 6 wins.
