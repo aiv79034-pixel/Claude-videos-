@@ -1,6 +1,6 @@
 """Whole script in the approved narrator voice (sample A, chosen by the user on 2026-12-28).
 usage: /home/user/cbenv/bin/python tools/voiceclone/say.py script.txt out.wav [--takes 3] [--voice projects/uclmap/audio/voice_src.wav]
-script.txt: one line = one or two sentences (5-20 words). Every line gets several takes; wrong words are thrown out, the take closest to the recording stays.
+script.txt: one line = two or three sentences (15-28 words, 6-9 s): 4 s lines scored only 0.92-0.93, 8 s lines 0.95. Every line gets several takes; wrong words are thrown out, the take closest to the recording stays.
 Nothing is stretched. Finished lines are kept in <out>_lines/, so an interrupted run goes on where it stopped."""
 import argparse,glob,os,re,difflib,subprocess,sys,warnings; warnings.filterwarnings('ignore')
 import numpy as np,librosa,soundfile as sf,torch,pyloudnorm as pyln
