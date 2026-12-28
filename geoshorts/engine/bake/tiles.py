@@ -1,3 +1,4 @@
+import math
 """Satellite base textures from NASA GIBS (public domain imagery, NASA EOSDIS).
 
 Layer: BlueMarble_ShadedRelief_Bathymetry (500 m, EPSG:4326). This is the closest match to the reference
@@ -113,6 +114,7 @@ AERIAL = {
     'ign': 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',   # France, IGN, Licence Ouverte 2.0
     'swiss': 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',   # swisstopo, open data
     'pdok': 'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg',   # Netherlands, Beeldmateriaal.nl CC BY 4.0
+    'pcn': 'http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.ORTOIMMAGINI.2012.33&SRS=EPSG:4326&BBOX={bbox}&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg&STYLES=',   # Italy, Geoportale Nazionale 2012, CC BY-SA 3.0 IT
     'vcgi': 'https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR_WM_CACHE/ImageServer/tile/{z}/{y}/{x}',   # Vermont, VCGI, public domain
     'usgs': 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',   # USA, USGS, public domain
 }
@@ -125,7 +127,7 @@ def _fetch_aerial(src):
             os.makedirs(os.path.dirname(p), exist_ok=True)
             for k in range(4):
                 try:
-                    d = urllib.request.urlopen(urllib.request.Request(AERIAL[src].format(z=z, y=y, x=x), headers={'User-Agent': 'geo-shorts-tool'}), timeout=60).read(); Image.open(io.BytesIO(d)).convert('RGB'); break
+                    d = urllib.request.urlopen(urllib.request.Request(AERIAL[src].format(z=z, y=y, x=x, bbox=','.join(f'{v:.8f}' for v in (x / 2 ** z * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + 1) / 2 ** z)))), (x + 1) / 2 ** z * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / 2 ** z))))))), headers={'User-Agent': 'geo-shorts-tool'}), timeout=60).read(); Image.open(io.BytesIO(d)).convert('RGB'); break
                 except Exception: time.sleep(1.2 * (k + 1))
             else: return np.full((ETS, ETS, 3), 128, np.uint8)
             open(p, 'wb').write(d)

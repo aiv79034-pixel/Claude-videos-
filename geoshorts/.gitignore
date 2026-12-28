@@ -53,3 +53,6 @@ assets/props/villains/
 package-lock.json
 projects/*/audio/chunks/
 assets/logos/
+
+# user voice recording: never in the public repo
+projects/uclmap/audio/*.wav

@@ -1,0 +1,13 @@
+{"project":"uclmap","regions":[
+{"name":"eur","bbox":[-30,60,28,73],"z":6},
+{"name":"mid","bbox":[-12,34,34.5,60],"z":7},
+{"name":"lazio","bbox":[10.4,14.4,40.6,43.2],"z":9,"source":"eox","match_gibs":"town"},
+{"name":"rome0","bbox":[12.25,12.66,41.80,42.06],"z":12,"source":"eox","match_gibs":"town"},
+{"name":"rome1","bbox":[12.438,12.472,41.922,41.946],"z":15,"source":"pcn"},
+{"name":"rome2","bbox":[12.4510,12.4585,41.9310,41.9372],"z":18,"source":"pcn"},
+{"name":"madr0","bbox":[-4.3,-3.1,40.1,40.9],"z":11,"source":"eox","match_gibs":"town"},
+{"name":"madr1","bbox":[-3.712,-3.664,40.436,40.470],"z":15,"source":"pnoa"},
+{"name":"madr2","bbox":[-3.6920,-3.6845,40.4502,40.4560],"z":18,"source":"pnoa"},
+{"name":"barc0","bbox":[1.6,2.7,41.05,41.75],"z":11,"source":"eox","match_gibs":"town"},
+{"name":"barc1","bbox":[2.099,2.147,41.364,41.398],"z":15,"source":"pnoa"},
+{"name":"barc2","bbox":[2.1190,2.1266,41.3780,41.3838],"z":18,"source":"pnoa"}],"grade":{"lut":"assets/grade/mapclean.json"}}

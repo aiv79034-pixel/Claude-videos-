@@ -296,7 +296,7 @@ uniform float radial; uniform vec2 rc;
 void main(){
   vec3 c = texture(acc, uv).rgb;
   if (radial > 0.) {               // extra radial zoom blur (zoom-through punches)
-    vec3 s = vec3(0.); for (int i = 0; i < 16; i++) { float k = 1. - radial * float(i) / 15.; s += texture(acc, rc + (uv - rc) * k).rgb; }
+    vec3 s = vec3(0.); float jt = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); for (int i = 0; i < 16; i++) for (int j = 0; j < 3; j++) { float k = 1. - radial * (float(i * 3 + j) + jt) / 48.; s += texture(acc, rc + (uv - rc) * k).rgb / 3.; }
     c = s / 16.;
   }
   vec4 h = texture(hud, vec2(uv.x, 1.-uv.y));
