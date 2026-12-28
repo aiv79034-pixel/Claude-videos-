@@ -42,6 +42,7 @@ export function frame(t,pose,N=16,shutter=.5){
   E.seed.value=i;r.setRenderTarget(E.a);r.setClearColor(0,1);r.render(E.s,cam);
   r.autoClear=false;E.add.uniforms.a.value=E.a.texture;E.add.uniforms.k.value=1/N;E.add.uniforms.o.value.set(-(a-.5)/E.w,(b-.5)/E.h);quad(E.add,E.sum);r.autoClear=true}
  const B=E.blur.uniforms;B.a.value=E.sum.texture;B.hi.value=1;B.d.value.set(2.2/E.b1.width,0);quad(E.blur,E.b1);B.hi.value=0;B.a.value=E.b1.texture;B.d.value.set(0,2.2/E.b1.height);quad(E.blur,E.b2);
+ if(E.cine){const q=E.quarter||(E.quarter=[0,1].map(()=>new T.WebGLRenderTarget(68,120,{type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false})));B.hi.value=0;B.a.value=E.sum.texture;B.d.value.set(1/135,0);quad(E.blur,q[0]);B.a.value=q[0].texture;B.d.value.set(0,1/240);quad(E.blur,q[1]);const c=E.cine.uniforms;c.a.value=E.sum.texture;c.b.value=E.b2.texture;c.c.value=q[1].texture;c.ex.value=K.cex||1;quad(E.cine,null);return}
  const U=E.post.uniforms;U.a.value=E.sum.texture;U.b.value=E.b2.texture;for(const k of ['ex','sat','con','bl','vig'])if(K[k]!=null)U[k].value=K[k];if(K.tint)U.tint.value.set(...K.tint);if(K.lift)U.lift.value.set(...K.lift);quad(E.post,null)}
 export const mat=(c,o={})=>new T.MeshStandardMaterial({color:new T.Color(c),roughness:.52,metalness:0,envMapIntensity:.55,...o});
 // Reflections: a small picture of the sky
