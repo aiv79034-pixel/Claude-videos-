@@ -19,6 +19,9 @@ Reply in simple Hinglish, scripts in English. Upload text goes to the channel GE
 - Render in 4 parts at once (about 1.1 s per frame each, 10 GB memory). Nothing heavy beside it (a bake at the same time killed 2 parts), and only 3 at once when stadium photos are loaded.
 - Never commit logos, kit photos or the voice recording (public repo): `assets/logos/` and `projects/uclmap/audio/*.wav` are git-ignored.
 
+## Narrator voice (user, 2026-12-28: "A sahi h")
+Cloned UCL narrator with Chatterbox: `geoshorts/tools/voiceclone/README.md`, one command `say.py`. Never stretch it. Script first, then let the user hear the voice, then the video.
+
 ## Measured on the reference
 - Camera: `G.glide(keys, rolls, END)` = 65 deg lens, tilt 6 on the whole map and 14-20 on close views, flights of 1.3 s, roll a separate curve that never stops (-10 to +9).
   The reference itself is flat and has 4 hard cuts; the user does not want them.
