@@ -51,7 +51,7 @@ knock(z['hinge']+.12,.2,1.3);knock(z['hinge']+.26,.2,1.4);put('drill',z['hinge']
 put('cable',z['plug']+.25,.24);put('game',z['plug']+.4,.12);put('game1',z['plug']+1.4,.07)
 for i in range(16):put('switch1',z['hour']+.1+i*.115,.05,1.5+.2*(i%2))
 put('breath',z['head']+.2,.18,1.0);put('breath',z['eyes']+.3,.13,.85);amb('air',z['same'],z['pipes'],.06,rate=.6)
-wh(z['pf']-.2);put('metal_pipe',z['pf']-.05,.17,1.1);put('metal_pipe',z['pc']+.0,.17,1.3);put('metal_pipe1',z['pc']+.75,.15);amb('air',z['warm']-.1,z['lose'],.10,rate=1.15);pop(z['vent']+.13,.20)
+wh(z['pipes']+.2);wh(z['pf']-.1,.08);put('metal_pipe',z['pipes']+.45,.17,1.1);put('metal_pipe',z['pipes']+1.1,.17,1.3);put('metal_pipe1',z['pipes']+2.1,.15);put('metal_pipe1',z['pc']+.1,.12,1.2);amb('air',z['warm']-.1,z['lose'],.10,rate=1.15);pop(z['vent']+.13,.20)
 # losing
 put('lose1',z['lose']+.75,.13);put('yell1',z['yell']-.05,.34,1.25);put('yell1',z['house']+.0,.12,1.25,lp=700);put('gasp',z['house']+.2,.08,1.4,start=.35)
 for i in range(4):put('wood_hit',z['wall2']+.55+i*.13,.17,.9+.05*i,start=6.55,dur=.35,fade=.15)

@@ -16,7 +16,7 @@ export function house(E){const g=new G.Group();E.S.add(g);const W={g};const up=n
  bx(out,60,.16,44,grassM,-33.05,-.24,-20.4,'grass',0,false);bx(out,40,.16,44,grassM,25.65,-.24,-20.4,'grass',0,false);bx(out,60,.16,20,grassM,0,-.24,-12.4,'grass',0,false);
  const S=(x0,x1,y0,y1,m=soil,z0=-2.6,z1=ZF,id='soil')=>bx(down,x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,id,0,false);
  S(-20,R1[0],YB,-.32);S(R1[0],SH[0],YT,-.10);S(SH[1],R1[1]+.0,YT,-.10);S(SH[0],SH[1],YT,-.10,soilD,-2.6,-1.95);S(R1[1],R2[0],YB,-1.75);S(R1[1],R2[0],-1.34,-.10);W.gap=S(R1[1],R2[0],-1.75,-1.34);S(R1[1],R2[0],-1.76,-1.33,soilD,-2.7,-1.98);W.shaft=S(SH[0],SH[1],YT,-.10);W.pit=S(.86,1.36,-3.22,YB);W.cells=[];for(let i=0;i<10;i++)for(let j=0;j<7;j++){const x0=R1[0]+i*.34,y1=YT-j*2.2/7,q=S(x0,x0+.34,y1-2.2/7,y1,soil,-2.0);q.userData.o=Math.hypot((x0+.17+.9)*.8,(y1-YT)*1.15)+.25*rnd(i*7+j);W.cells.push(q)}S(R2[0],R2[1],YT,-.10);S(R2[1],24,YB,-.32);
- S(-20,.86,-3.45,YB);S(1.36,24,-3.45,YB);S(.86,1.36,-3.45,-3.22);S(-20,24,-9,-3.45,deep,-2.6,ZF,'soilb');
+ S(-20,.86,-3.45,YB);S(1.36,2.04,-3.45,YB);S(2.54,24,-3.45,YB);S(2.04,2.54,-3.45,-3.22);W.pit2=S(2.04,2.54,-3.22,YB);S(.86,1.36,-3.45,-3.22);S(-20,24,-9,-3.45,deep,-2.6,ZF,'soilb');
  bx(down,3.4+.02,2.2,.2,soilD,-.2,(YT+YB)/2,-2.1,'back1',0,false);bx(down,3.3+.02,2.2,.2,soilD,3.55,(YT+YB)/2,-2.1,'back2',0,false);
  W.cover=bx(down,3.3,2.2,.30,soil,3.55,(YT+YB)/2,ZF-.15,'soil',0,false);
  // stones, roots and a bone in the cut face
