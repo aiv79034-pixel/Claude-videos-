@@ -1,0 +1,4 @@
+# Short topics offered 2026-12-28 (GeoGlobeTales look)
+Checked on the public Shorts pages (latest 48 per channel): GeoGlobeTales Chile 36M, Market border 32M, Louisiana 19M; Glore fastest internet 11M, everyone wants to leave 10M; Stalemate 48 states 4.6M, Jordan desert 3.1M. Working forms: "Why ..." about one odd place, strange borders, land swaps.
+A. scenes and checked facts exist from crazyborders: 1 Hans Island whisky war, 2 island that changes country twice a year (Pheasant), 3 land that no country wants (Bir Tawil), 4 house with the border through the door (Baarle)
+B. new, facts still to CHECK before the script: 5 Samoa deleted a day (30 Dec 2011), 6 Bolivia has a navy but no sea, 7 Sweden changed the side of the road in one night (3 Sep 1967), 8 loneliest tree on Earth (Tenere, 1973, hit by a truck), 9 why planes avoid Tibet
