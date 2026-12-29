@@ -1,0 +1,98 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country on Earth swapped places with the country people always confuse it with.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 4.859
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Austria goes first. It lands in the Australian outback, and within five minutes, everything is trying to kill it.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 5.199,
+  "t1": 10.5
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Australia drops into the Alps, covers most of Europe, and Germany wakes up with kangaroos in the garden.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 12.746,
+  "t1": 17.692
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Next door, Slovakia and Slovenia swap... and nobody notices. Not even them.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 20.579,
+  "t1": 24.86
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Up north, Sweden lands in the Alps and tries to flat-pack a mountain.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 27.432,
+  "t1": 30.771
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Down in Africa, the four Guineas try to swap, but nobody knows who's who, so they just keep spinning.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 32.869,
+  "t1": 37.605
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "But the big winner is Dominica.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 39.493,
+  "t1": 41.258
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "The tiny island swaps with the Dominican Republic and gets sixty-five times bigger overnight.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 41.598,
+  "t1": 45.915
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "And in the outback, Austria's famous T-shirt, \"No kangaroos in Austria\", is officially a lie.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 47.793,
+  "t1": 52.519
+ }
+]

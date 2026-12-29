@@ -1,0 +1,122 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "I bet you can't draw one line through every country in Europe.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 2.78
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Two rules. You can't lift your pencil, and you can't touch the same country twice.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 3.14,
+  "t1": 6.84
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Go ahead, pick any country to start. It doesn't matter which one, because I already know you're going to fail.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 7.22,
+  "t1": 11.88
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Watch. You go next door, then the next one, and the next one, and it feels easy, until you end up here. Portugal.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 12.2,
+  "t1": 17.66
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "And Portugal only touches Spain. So now you can't leave.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 18.48,
+  "t1": 21.3
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Okay, so you save Portugal for the very end. Smart. A dead end is fine if it's your last stop.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 21.56,
+  "t1": 26.5
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "But Denmark is a dead end too. So is Monaco. And San Marino. And the Vatican.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 26.66,
+  "t1": 31.08
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "That's five dead ends, and one line only has two ends. So it's impossible.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 31.4,
+  "t1": 35.04
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "But how close can you get? I had a computer solve it, and the best score is 37 out of 41.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 35.44,
+  "t1": 39.82
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "There are more than three thousand ways to do it, and every single one of them has Portugal at one end.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 40.72,
+  "t1": 45.06
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "So now it's your turn. Where would you start, and how many can you get? Tell me your score in the comments.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 45.22,
+  "t1": 49.84
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "And if anybody says 38, they're lying.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 50.16,
+  "t1": 52.0
+ }
+]

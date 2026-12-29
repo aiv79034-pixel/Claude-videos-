@@ -1,0 +1,98 @@
+[
+ {
+  "after_line": 2,
+  "country": "Bolivia",
+  "text": "Give us our sea back!",
+  "fish": "c59fb5d2c57042b788e32144c244e123",
+  "fish_say": "(angry) Give us our sea back!",
+  "mood": "angry",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 1.21,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Chile",
+  "text": "No.",
+  "fish": "bf322df2096a46f18c579d0baa36f41d",
+  "fish_say": "No.",
+  "mood": "smug",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 0.41,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "DR Congo",
+  "text": "Where's the rest of me?!",
+  "fish": "76d65c1e73774db69683a553b30b414f",
+  "fish_say": "(shocked) Where's the rest of me?!",
+  "mood": "shocked",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 1.14,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "Russia",
+  "text": "Recount.",
+  "fish": "a1413e509138430c972242c676cd105d",
+  "fish_say": "(angry) Recount.",
+  "mood": "angry",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 0.86,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "Canada",
+  "text": "Sorry.",
+  "fish": "deab529fb3d342bbadbce949d44d7d7e",
+  "fish_say": "Sorry.",
+  "mood": "nervous",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 0.62,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "China",
+  "text": "Excuse me?",
+  "fish": "654f19c7820c4c26a0ac74c0fbfeb70e",
+  "fish_say": "(surprised) Excuse me?",
+  "mood": "confused",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.76,
+  "engine": "fish"
+ },
+ {
+  "after_line": 10,
+  "country": "Canada",
+  "text": "Can we borrow that ruler?",
+  "fish": "deab529fb3d342bbadbce949d44d7d7e",
+  "fish_say": "(curious) Can we borrow that ruler?",
+  "mood": "happy",
+  "index": 6,
+  "file": "audio/reactions/r_06.wav",
+  "dur": 1.13,
+  "engine": "fish"
+ },
+ {
+  "after_line": 10,
+  "country": "Norway",
+  "text": "Nei.",
+  "fish": "602d0b3ea71248f7b982b3b81c28e77b",
+  "fish_say": "(confident) Nei.",
+  "mood": "smug",
+  "index": 7,
+  "file": "audio/reactions/r_07.wav",
+  "dur": 0.59,
+  "engine": "fish"
+ }
+]

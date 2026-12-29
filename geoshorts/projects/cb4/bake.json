@@ -1,0 +1,104 @@
+{
+ "project": "cb4",
+ "shared": [
+  "europe",
+  "north_america"
+ ],
+ "regions": [
+  {
+   "name": "vermont",
+   "bbox": [
+    -74.0,
+    -70.2,
+    43.9,
+    46.1
+   ],
+   "z": 9,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "derby0",
+   "bbox": [
+    -72.3,
+    -71.9,
+    44.9,
+    45.11
+   ],
+   "z": 13,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "derby",
+   "bbox": [
+    -72.118,
+    -72.078,
+    44.994,
+    45.017
+   ],
+   "z": 17,
+   "source": "vcgi"
+  },
+  {
+   "name": "haskell",
+   "bbox": [
+    -72.1006,
+    -72.0952,
+    45.004,
+    45.0075
+   ],
+   "z": 19,
+   "source": "vcgi"
+  },
+  {
+   "name": "jura",
+   "bbox": [
+    5.2,
+    7.2,
+    45.9,
+    47.0
+   ],
+   "z": 10,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "cure0",
+   "bbox": [
+    5.93,
+    6.22,
+    46.38,
+    46.55
+   ],
+   "z": 13,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "cure",
+   "bbox": [
+    6.055,
+    6.092,
+    46.4545,
+    46.4755
+   ],
+   "z": 17,
+   "source": "ign+swiss"
+  },
+  {
+   "name": "arbez",
+   "bbox": [
+    6.07,
+    6.0765,
+    46.4628,
+    46.4668
+   ],
+   "z": 19,
+   "source": "ign+swiss"
+  }
+ ],
+ "grade": {
+  "lut": "assets/grade/globetales.json"
+ }
+}

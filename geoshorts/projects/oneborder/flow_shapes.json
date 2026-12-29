@@ -1,0 +1,94 @@
+{
+ "CHE": {
+  "country": "CHE",
+  "tol": 0.004,
+  "minArea": 0.05
+ },
+ "ITA": {
+  "country": "ITA",
+  "tol": 0.012,
+  "minArea": 0.3
+ },
+ "NPL": {
+  "country": "NPL",
+  "tol": 0.01,
+  "minArea": 0.05
+ },
+ "IND": {
+  "country": "IND",
+  "tol": 0.03,
+  "minArea": 0.3
+ },
+ "KAZ": {
+  "country": "KAZ",
+  "tol": 0.02,
+  "minArea": 0.05
+ },
+ "RUS": {
+  "country": "RUS",
+  "tol": 0.04,
+  "minArea": 0.3,
+  "clip": [
+   20,
+   40,
+   180,
+   82
+  ]
+ },
+ "LIE": {
+  "country": "LIE",
+  "tol": 0.001,
+  "minArea": 0.0005
+ },
+ "AUT": {
+  "country": "AUT",
+  "tol": 0.006,
+  "minArea": 0.05
+ },
+ "UZB": {
+  "country": "UZB",
+  "tol": 0.012,
+  "minArea": 0.05
+ },
+ "TKM": {
+  "country": "TKM",
+  "tol": 0.015,
+  "minArea": 0.05
+ },
+ "AFG": {
+  "country": "AFG",
+  "tol": 0.015,
+  "minArea": 0.05
+ },
+ "TJK": {
+  "country": "TJK",
+  "tol": 0.012,
+  "minArea": 0.05
+ },
+ "KGZ": {
+  "country": "KGZ",
+  "tol": 0.012,
+  "minArea": 0.05
+ },
+ "FRA": {
+  "country": "FRA",
+  "tol": 0.02,
+  "minArea": 0.05,
+  "clip": [
+   -6,
+   41,
+   10,
+   52
+  ]
+ },
+ "DEU": {
+  "country": "DEU",
+  "tol": 0.02,
+  "minArea": 0.05
+ },
+ "CHN": {
+  "country": "CHN",
+  "tol": 0.04,
+  "minArea": 0.05
+ }
+}

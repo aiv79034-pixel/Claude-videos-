@@ -1,0 +1,15 @@
+{
+ "speakers": {
+  "Narrator": 0
+ },
+ "respell": {
+  "Angeln": "Ang-gulln",
+  "11:59 PM": "eleven fifty-nine P.M.",
+  "12:03 AM": "twelve oh three A.M.",
+  "12:00": "twelve o'clock",
+  "12:01": "twelve oh one",
+  "12:02": "twelve oh two",
+  "12:03": "twelve oh three",
+  "1550": "fifteen fifty"
+ }
+}

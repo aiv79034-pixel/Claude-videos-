@@ -1,0 +1,94 @@
+{
+ "project": "usafacts",
+ "shapes": [],
+ "regions": [
+  {
+   "name": "na",
+   "bbox": [
+    -170,
+    -60,
+    15,
+    75
+   ],
+   "z": 5
+  },
+  {
+   "name": "us",
+   "bbox": [
+    -126,
+    -66,
+    23,
+    50
+   ],
+   "z": 6
+  },
+  {
+   "name": "ak",
+   "bbox": [
+    -180,
+    -128,
+    50,
+    72
+   ],
+   "z": 6
+  },
+  {
+   "name": "sw",
+   "bbox": [
+    -120,
+    -106,
+    33,
+    40
+   ],
+   "z": 9,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "ne",
+   "bbox": [
+    -93,
+    -70,
+    36,
+    49.5
+   ],
+   "z": 7
+  },
+  {
+   "name": "dc",
+   "bbox": [
+    -77.6,
+    -76.6,
+    38.6,
+    39.2
+   ],
+   "z": 12,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "hi",
+   "bbox": [
+    -161,
+    -154,
+    18.5,
+    22.5
+   ],
+   "z": 9,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "fc",
+   "bbox": [
+    -114,
+    -104,
+    33,
+    41
+   ],
+   "z": 8,
+   "source": "eox",
+   "match_gibs": true
+  }
+ ]
+}

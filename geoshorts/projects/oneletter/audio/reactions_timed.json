@@ -1,0 +1,92 @@
+[
+ {
+  "index": 0,
+  "country": "Sudan",
+  "text": "Hey, we're neighbours too!",
+  "mood": "angry",
+  "after_line": 1,
+  "t0": 8.171,
+  "t1": 10.155
+ },
+ {
+  "index": 1,
+  "country": "Central African Republic",
+  "text": "With five letters?",
+  "mood": "smug",
+  "after_line": 1,
+  "t0": 10.275,
+  "t1": 11.117
+ },
+ {
+  "index": 2,
+  "country": "USA",
+  "text": "Twelve! Top that!",
+  "mood": "celebrating",
+  "after_line": 3,
+  "t0": 20.506,
+  "t1": 22.029
+ },
+ {
+  "index": 3,
+  "country": "Saint Vincent (off-screen)",
+  "text": "Twenty-eight.",
+  "mood": "neutral",
+  "after_line": 3,
+  "t0": 22.149,
+  "t1": 23.099
+ },
+ {
+  "index": 4,
+  "country": "USA2",
+  "text": "…Who's there?",
+  "mood": "nervous",
+  "after_line": 3,
+  "t0": 23.219,
+  "t1": 23.836
+ },
+ {
+  "index": 5,
+  "country": "Russia",
+  "text": "But I'm massive!",
+  "mood": "shocked",
+  "after_line": 4,
+  "t0": 28.26,
+  "t1": 29.545
+ },
+ {
+  "index": 6,
+  "country": "Afghanistan",
+  "text": "Wait… all of it?",
+  "mood": "shocked",
+  "after_line": 5,
+  "t0": 32.535,
+  "t1": 34.166
+ },
+ {
+  "index": 7,
+  "country": "Central African Republic 2",
+  "text": "I was winning!",
+  "mood": "sad",
+  "after_line": 6,
+  "t0": 38.06,
+  "t1": 39.049
+ },
+ {
+  "index": 8,
+  "country": "DR Congo",
+  "text": "Twenty-eight! Top that!",
+  "mood": "celebrating",
+  "after_line": 7,
+  "t0": 42.731,
+  "t1": 44.497
+ },
+ {
+  "index": 9,
+  "country": "Saint Vincent and the Grenadines",
+  "text": "Twenty-eight.",
+  "mood": "neutral",
+  "after_line": 7,
+  "t0": 44.617,
+  "t1": 45.645
+ }
+]

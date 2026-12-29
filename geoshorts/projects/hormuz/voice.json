@@ -1,0 +1,16 @@
+{
+ "speakers": {"Narrator": 0},
+ "engine": "fish",
+ "fish_model": "s1",
+ "tempo": 1.0,
+ "fish_temp": 0.75,
+ "max_inner_pause": 0.2,
+ "respell": {
+  "33": "thirty-three",
+  "20 million": "twenty million",
+  "3 kilometres": "three kilometres",
+  "the UAE": "the U A E",
+  "Hormuz": "Hor-mooz"
+ },
+ "fish_marks": {"0": "(curious) ", "10": "(serious) ", "11": "(excited) "}
+}

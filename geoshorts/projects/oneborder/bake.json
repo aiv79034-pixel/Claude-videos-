@@ -1,0 +1,7 @@
+{"project":"oneborder","regions":[
+ {"name":"eurasia","bbox":[-14,102,2,60],"z":5},
+ {"name":"alps","bbox":[2,18,38.5,50.5],"z":8,"source":"eox","match_gibs":true},
+ {"name":"lie","bbox":[8.2,11.2,46.3,48.1],"z":11,"source":"eox","match_gibs":true},
+ {"name":"himalaya","bbox":[74,94,18,33],"z":7},
+ {"name":"aral","bbox":[55,64.5,41.2,48.2],"z":9,"source":"eox","match_gibs":true},
+ {"name":"casia","bbox":[45,82,32,57],"z":6}],"grade":{"lut":"assets/grade/globetales.json"}}

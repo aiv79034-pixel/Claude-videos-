@@ -1,0 +1,140 @@
+{
+ "_doc": "Character reactions (written above characters; voice with charvoices.py only if the user asks). after_line = 0-based narration line.",
+ "reactions": [
+  {
+   "after_line": 14,
+   "country": "Portugal",
+   "text": "I would like to speak to Brazil about who the capital is.",
+   "voice": "pm_alex",
+   "sex": "m",
+   "say": "I would like to speak to Brazil about who the capital is.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 14,
+   "country": "Brazil",
+   "text": "We have two hundred million people.",
+   "voice": "pf_dora",
+   "sex": "f",
+   "say": "We have two hundred million people.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 14,
+   "country": "Portugal",
+   "text": "...Okay, you can be the capital.",
+   "voice": "pm_alex",
+   "sex": "m",
+   "say": "...Okay, you can be the capital.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 22,
+   "country": "Spain",
+   "text": "Hold on. Who's in charge here?",
+   "voice": "em_alex",
+   "sex": "m",
+   "say": "Hold on. Who's in charge here?",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 22,
+   "country": "Mexico",
+   "text": "Democracy, amigo.",
+   "voice": "em_santa",
+   "sex": "m",
+   "say": "Democracy, amigo.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 29,
+   "country": "DR Congo",
+   "text": "Bonjour, little brother.",
+   "voice": "am_onyx",
+   "sex": "m",
+   "say": "[fr] Bonjour, little brother.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 33,
+   "country": "Egypt",
+   "text": "Who's in charge?",
+   "voice": "am_michael",
+   "sex": "m",
+   "say": "[sarcastic] Who's in charge?",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 33,
+   "country": "Saudi Arabia",
+   "text": "We wrote the dictionary.",
+   "voice": "am_adam",
+   "sex": "m",
+   "say": "We wrote the dictionary.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 33,
+   "country": "Egypt",
+   "text": "We have the movies.",
+   "voice": "am_michael",
+   "sex": "m",
+   "say": "[sarcastic] We have the movies.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 39,
+   "country": "Switzerland",
+   "text": "We remain neutral.",
+   "voice": "bf_emma",
+   "sex": "f",
+   "say": "We remain neutral.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 45,
+   "country": "UK",
+   "text": "Right. Tea, everyone?",
+   "voice": "bm_george",
+   "sex": "m",
+   "say": "[chuckle] Right. Tea, everyone?",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 45,
+   "country": "USA",
+   "text": "Absolutely not.",
+   "voice": "am_puck",
+   "sex": "m",
+   "say": "[sarcastic] Absolutely not.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 51,
+   "country": "Angeln",
+   "text": "...Hallo?",
+   "voice": "am_michael",
+   "sex": "m",
+   "say": "[de] Hallo?",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 51,
+   "country": "Denmark",
+   "text": "Technically, that was our land for centuries.",
+   "voice": "bf_emma",
+   "sex": "f",
+   "say": "Technically, that was our land for centuries.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 58,
+   "country": "Vatican",
+   "text": "Amen.",
+   "voice": "am_onyx",
+   "sex": "m",
+   "say": "Amen.",
+   "mood": "neutral"
+  }
+ ]
+}

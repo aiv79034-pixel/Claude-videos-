@@ -1,0 +1,60 @@
+{
+ "tag": "REF01",
+ "fps": 30.0,
+ "frames": 1834,
+ "n_scenes": 4,
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 17.13,
+   "dur": 17.13,
+   "zoom": 3.196,
+   "pan_x": -1.346,
+   "pan_y": -1.156,
+   "roll": 65.56,
+   "mean_speed": 3.79,
+   "peak_speed": 47.71,
+   "transition_out": "soft (dissolve/morph)"
+  },
+  {
+   "scene": 2,
+   "start": 17.13,
+   "end": 29.77,
+   "dur": 12.63,
+   "zoom": 8.548,
+   "pan_x": -0.723,
+   "pan_y": -0.987,
+   "roll": -4.05,
+   "mean_speed": 2.43,
+   "peak_speed": 21.38,
+   "transition_out": "soft (dissolve/morph) + whip/fast move"
+  },
+  {
+   "scene": 3,
+   "start": 29.77,
+   "end": 40.67,
+   "dur": 10.9,
+   "zoom": 1.96,
+   "pan_x": 1.891,
+   "pan_y": -1.466,
+   "roll": 12.25,
+   "mean_speed": 5.16,
+   "peak_speed": 30.39,
+   "transition_out": "soft (dissolve/morph) + blur + zoom-through"
+  },
+  {
+   "scene": 4,
+   "start": 40.67,
+   "end": 61.13,
+   "dur": 20.47,
+   "zoom": 0.113,
+   "pan_x": -0.781,
+   "pan_y": 2.121,
+   "roll": 11.35,
+   "mean_speed": 3.22,
+   "peak_speed": 39.66,
+   "transition_out": "end"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "project": "oneline",
+ "custom": [
+  {
+   "code": "GUF",
+   "admin1": {
+    "adm0": "FRA",
+    "field": "iso_3166_2",
+    "values": [
+     "FR-GF"
+    ]
+   },
+   "within": "FRA"
+  }
+ ],
+ "regions": [
+  {
+   "name": "sam",
+   "bbox": [
+    -104,
+    -22,
+    -60,
+    30
+   ],
+   "z": 6
+  },
+  {
+   "name": "guianas",
+   "bbox": [
+    -64,
+    -47,
+    -3,
+    10
+   ],
+   "z": 7
+  },
+  {
+   "name": "europe",
+   "bbox": [
+    -14,
+    32,
+    34,
+    60
+   ],
+   "z": 6
+  }
+ ],
+ "grade": {
+  "lut": "assets/grade/mapclean.json"
+ }
+}

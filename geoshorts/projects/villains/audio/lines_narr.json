@@ -1,0 +1,152 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every supervillain on Earth went to war, until only one was left standing.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 4.598
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "North America. Green Goblin rockets across the continent on his glider, until he runs into the Joker.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.938,
+  "t1": 10.139
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "On paper, Joker doesn't stand a chance. So he cheats. One fake surrender later, the Goblin is caught in his own pumpkin bombs.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 10.479,
+  "t1": 17.329
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "South America. Bane breaks his way across the continent, until Venom wraps him up and snaps him like a toothpick.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 17.669,
+  "t1": 23.474
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Europe. Lex Luthor's high-tech armour sweeps in from the west, but Magneto holds the east, and armour is just metal.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 23.814,
+  "t1": 29.818
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "And somewhere in a tiny country called Latveria, Doctor Doom doesn't fight anyone. He just watches.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 30.158,
+  "t1": 35.173
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Asia. Loki floods the map with fake armies, and for a while, it works. But Ultron's machines don't see illusions. They see heat.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 35.513,
+  "t1": 42.528
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Africa. Apocalypse rises out of Egypt, while Thanos lands in the south. It isn't even close.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 42.868,
+  "t1": 48.488
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Round two. Venom goes after Joker, but Joker came ready with a speaker blasting high-pitched noise. Venom's done.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 48.828,
+  "t1": 55.004
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "In Asia, Magneto takes control of Ultron's robot army, and turns every single one against its maker.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 55.344,
+  "t1": 60.917
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "Three left. Joker convinces Magneto to team up against Thanos.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 61.257,
+  "t1": 64.676
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "Thanos crushes them both, but Magneto tears the Infinity Gauntlet off his hand.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 65.016,
+  "t1": 69.08
+ },
+ {
+  "line": 12,
+  "speaker": "Narrator",
+  "text": "It flies through the air, and Joker catches it. But before he can snap, a metal hand grabs his wrist.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 69.42,
+  "t1": 74.296
+ },
+ {
+  "line": 13,
+  "speaker": "Narrator",
+  "text": "Doctor Doom. He waited the whole war for this moment.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 74.636,
+  "t1": 77.263
+ },
+ {
+  "line": 14,
+  "speaker": "Narrator",
+  "text": "One snap\u2026 and the whole world belongs to Doom. Welcome to Doomsday.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 77.603,
+  "t1": 81.536
+ }
+]

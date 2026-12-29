@@ -1,0 +1,18 @@
+{
+ "PRK": {"country": "PRK"},
+ "KOR": {"country": "KOR"},
+ "JPN": {"country": "JPN"},
+ "TWN": {"country": "TWN"},
+ "_SAK1": {"admin1": ["RUS", ["Sakhalin"]], "box": [140, 40, 160, 50]},
+ "_SAK2": {"admin1": ["RUS", ["Sakhalin"]], "box": [145.4, 40, 160, 52]},
+ "KARAFUTO": {"union": ["_SAK1", "_SAK2"]},
+ "_IM110": {"admin1": ["CHN", ["Inner Mongol"]], "box": [110, 30, 130, 60]},
+ "_IM115": {"admin1": ["CHN", ["Inner Mongol"]], "box": [115, 30, 130, 60]},
+ "_MBASE": {"admin1": ["CHN", ["Heilongjiang", "Jilin", "Liaoning", "Hebei", "Beijing", "Tianjin", "Shanxi", "Shandong", "Henan", "Jiangsu", "Anhui", "Shanghai"]]},
+ "_HLJJL": {"admin1": ["CHN", ["Heilongjiang", "Jilin"]]},
+ "MANCH": {"union": ["_MBASE", "_IM110"], "box": [100, 20, 140, 48.6], "smooth": 0.02, "tol": 0.01},
+ "MANCH_N": {"union": ["_HLJJL", "_IM115"], "smooth": 0.02, "tol": 0.01},
+ "MANCH_S": {"union": ["MANCH"], "minus": "MANCH_N", "tol": 0.01},
+ "RUS": {"country": "RUS", "box": [60, 30, 180, 82], "tol": 0.02, "min_area": 0.01},
+ "MNG": {"country": "MNG", "tol": 0.02}
+}

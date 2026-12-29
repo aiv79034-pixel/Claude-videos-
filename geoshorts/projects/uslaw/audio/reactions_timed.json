@@ -1,0 +1,119 @@
+[
+ {
+  "index": 0,
+  "country": "Austria",
+  "text": "That's a typo.",
+  "mood": "",
+  "after_line": 1,
+  "t0": 11.08,
+  "t1": 11.719
+ },
+ {
+  "index": 1,
+  "country": "America",
+  "text": "Pack your skis.",
+  "mood": "",
+  "after_line": 1,
+  "t0": 11.859,
+  "t1": 12.681
+ },
+ {
+  "index": 2,
+  "country": "America",
+  "text": "Russia! You've got a U.S. too.",
+  "mood": "",
+  "after_line": 2,
+  "t0": 21.351,
+  "t1": 23.141
+ },
+ {
+  "index": 3,
+  "country": "Russia",
+  "text": "Wrong house. I'm Rossiya.",
+  "mood": "",
+  "after_line": 2,
+  "t0": 23.281,
+  "t1": 24.906
+ },
+ {
+  "index": 4,
+  "country": "Austria",
+  "text": "Wait. I'm Österreich!",
+  "mood": "",
+  "after_line": 3,
+  "t0": 31.776,
+  "t1": 33.265
+ },
+ {
+  "index": 5,
+  "country": "Cyprus",
+  "text": "I'm Kypros!",
+  "mood": "",
+  "after_line": 3,
+  "t0": 33.405,
+  "t1": 34.343
+ },
+ {
+  "index": 6,
+  "country": "America",
+  "text": "Fine. But I'm still in charge.",
+  "mood": "",
+  "after_line": 4,
+  "t0": 44.143,
+  "t1": 45.865
+ },
+ {
+  "index": 7,
+  "country": "Australia",
+  "text": "Mate, spell your name.",
+  "mood": "",
+  "after_line": 4,
+  "t0": 46.005,
+  "t1": 47.314
+ },
+ {
+  "index": 8,
+  "country": "America",
+  "text": "United. States.",
+  "mood": "",
+  "after_line": 4,
+  "t0": 47.454,
+  "t1": 48.287
+ },
+ {
+  "index": 9,
+  "country": "Australia",
+  "text": "So, where's the U.S.?",
+  "mood": "",
+  "after_line": 4,
+  "t0": 48.427,
+  "t1": 49.915
+ },
+ {
+  "index": 10,
+  "country": "Belarus",
+  "text": "No excuses!",
+  "mood": "",
+  "after_line": 5,
+  "t0": 52.665,
+  "t1": 53.768
+ },
+ {
+  "index": 11,
+  "country": "America",
+  "text": "Can I keep Hawaii?",
+  "mood": "",
+  "after_line": 6,
+  "t0": 59.388,
+  "t1": 60.314
+ },
+ {
+  "index": 12,
+  "country": "Australia",
+  "text": "Nope.",
+  "mood": "",
+  "after_line": 6,
+  "t0": 60.454,
+  "t1": 60.818
+ }
+]

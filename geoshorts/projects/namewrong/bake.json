@@ -1,0 +1,16 @@
+{"project": "namewrong",
+ "custom": [
+  {"code": "ENGLAND", "admin1": {"adm0": "GBR", "field": "geonunit", "values": ["England"]}},
+  {"code": "SCOTLAND", "admin1": {"adm0": "GBR", "field": "geonunit", "values": ["Scotland"]}},
+  {"code": "WALES", "admin1": {"adm0": "GBR", "field": "geonunit", "values": ["Wales"]}},
+  {"code": "NIRL", "admin1": {"adm0": "GBR", "field": "geonunit", "values": ["Northern Ireland"]}}
+ ],
+ "regions": [
+  {"name": "weu", "bbox": [-12, 25, 35, 62], "z": 6},
+  {"name": "britain", "bbox": [-11, 3, 49, 61], "z": 7},
+  {"name": "benelux", "bbox": [1, 9, 49, 54.5], "z": 9, "source": "eox", "match_gibs": true},
+  {"name": "eastasia", "bbox": [95, 150, 18, 50], "z": 5},
+  {"name": "oceania", "bbox": [110, 158, -45, -8], "z": 5},
+  {"name": "austria", "bbox": [8, 20, 45, 50.5], "z": 8, "source": "eox", "match_gibs": true},
+  {"name": "americas", "bbox": [-170, -30, -56, 75], "z": 4}
+ ]}

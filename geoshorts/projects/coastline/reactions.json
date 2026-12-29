@@ -1,0 +1,69 @@
+{
+ "_doc": "Written above the flag characters; voiced with Fish Audio library voices (field fish = reference_id).",
+ "reactions": [
+  {
+   "after_line": 2,
+   "country": "Bolivia",
+   "text": "Give us our sea back!",
+   "fish": "c59fb5d2c57042b788e32144c244e123",
+   "fish_say": "(angry) Give us our sea back!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 2,
+   "country": "Chile",
+   "text": "No.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "fish_say": "No.",
+   "mood": "smug"
+  },
+  {
+   "after_line": 4,
+   "country": "DR Congo",
+   "text": "Where's the rest of me?!",
+   "fish": "76d65c1e73774db69683a553b30b414f",
+   "fish_say": "(shocked) Where's the rest of me?!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 5,
+   "country": "Russia",
+   "text": "Recount.",
+   "fish": "a1413e509138430c972242c676cd105d",
+   "fish_say": "(angry) Recount.",
+   "mood": "angry"
+  },
+  {
+   "after_line": 5,
+   "country": "Canada",
+   "text": "Sorry.",
+   "fish": "deab529fb3d342bbadbce949d44d7d7e",
+   "fish_say": "Sorry.",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 6,
+   "country": "China",
+   "text": "Excuse me?",
+   "fish": "654f19c7820c4c26a0ac74c0fbfeb70e",
+   "fish_say": "(surprised) Excuse me?",
+   "mood": "confused"
+  },
+  {
+   "after_line": 10,
+   "country": "Canada",
+   "text": "Can we borrow that ruler?",
+   "fish": "deab529fb3d342bbadbce949d44d7d7e",
+   "fish_say": "(curious) Can we borrow that ruler?",
+   "mood": "happy"
+  },
+  {
+   "after_line": 10,
+   "country": "Norway",
+   "text": "Nei.",
+   "fish": "602d0b3ea71248f7b982b3b81c28e77b",
+   "fish_say": "(confident) Nei.",
+   "mood": "smug"
+  }
+ ]
+}

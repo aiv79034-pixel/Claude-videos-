@@ -1,0 +1,404 @@
+[
+ {
+  "text": "What if I",
+  "t0": 0.05,
+  "line": 0,
+  "t1": 0.51
+ },
+ {
+  "text": "told you a",
+  "t0": 0.48,
+  "line": 0,
+  "t1": 0.93
+ },
+ {
+  "text": "strip of sea",
+  "t0": 0.9,
+  "line": 0,
+  "t1": 1.51
+ },
+ {
+  "text": "just 33 kilometres",
+  "t0": 1.48,
+  "line": 0,
+  "t1": 2.65
+ },
+ {
+  "text": "wide could crash",
+  "t0": 2.62,
+  "line": 0,
+  "t1": 3.59
+ },
+ {
+  "text": "the world economy?",
+  "t0": 3.56,
+  "line": 0,
+  "t1": 4.799
+ },
+ {
+  "text": "Look,",
+  "t0": 4.769,
+  "line": 1,
+  "t1": 5.129
+ },
+ {
+  "text": "this is the",
+  "t0": 5.099,
+  "line": 1,
+  "t1": 5.489
+ },
+ {
+  "text": "Strait of Hormuz.",
+  "t0": 5.459,
+  "line": 1,
+  "t1": 6.854
+ },
+ {
+  "text": "On one side,",
+  "t0": 6.824,
+  "line": 2,
+  "t1": 7.544
+ },
+ {
+  "text": "Iran.",
+  "t0": 7.514,
+  "line": 2,
+  "t1": 8.344
+ },
+ {
+  "text": "On the other,",
+  "t0": 8.314,
+  "line": 2,
+  "t1": 8.764
+ },
+ {
+  "text": "Oman.",
+  "t0": 8.734,
+  "line": 2,
+  "t1": 9.617
+ },
+ {
+  "text": "And every single",
+  "t0": 9.587,
+  "line": 3,
+  "t1": 10.287
+ },
+ {
+  "text": "day,",
+  "t0": 10.257,
+  "line": 3,
+  "t1": 10.727
+ },
+ {
+  "text": "about 20 million",
+  "t0": 10.697,
+  "line": 3,
+  "t1": 11.447
+ },
+ {
+  "text": "barrels of oil",
+  "t0": 11.417,
+  "line": 3,
+  "t1": 12.207
+ },
+ {
+  "text": "pass through here.",
+  "t0": 12.177,
+  "line": 3,
+  "t1": 13.481
+ },
+ {
+  "text": "That's roughly one",
+  "t0": 13.451,
+  "line": 4,
+  "t1": 14.271
+ },
+ {
+  "text": "fifth of all",
+  "t0": 14.241,
+  "line": 4,
+  "t1": 14.831
+ },
+ {
+  "text": "the oil the",
+  "t0": 14.801,
+  "line": 4,
+  "t1": 15.351
+ },
+ {
+  "text": "world uses.",
+  "t0": 15.321,
+  "line": 4,
+  "t1": 16.551
+ },
+ {
+  "text": "Saudi Arabia,",
+  "t0": 16.528,
+  "line": 5,
+  "t1": 17.628
+ },
+ {
+  "text": "Iraq,",
+  "t0": 17.598,
+  "line": 5,
+  "t1": 18.168
+ },
+ {
+  "text": "Kuwait,",
+  "t0": 18.138,
+  "line": 5,
+  "t1": 18.808
+ },
+ {
+  "text": "the UAE and",
+  "t0": 18.778,
+  "line": 5,
+  "t1": 19.748
+ },
+ {
+  "text": "Qatar",
+  "t0": 19.718,
+  "line": 5,
+  "t1": 20.241
+ },
+ {
+  "text": "all send their",
+  "t0": 20.211,
+  "line": 6,
+  "t1": 20.891
+ },
+ {
+  "text": "oil and gas",
+  "t0": 20.861,
+  "line": 6,
+  "t1": 21.551
+ },
+ {
+  "text": "out through this",
+  "t0": 21.521,
+  "line": 6,
+  "t1": 22.131
+ },
+ {
+  "text": "one narrow gap.",
+  "t0": 22.101,
+  "line": 6,
+  "t1": 23.651
+ },
+ {
+  "text": "But it gets",
+  "t0": 23.724,
+  "line": 7,
+  "t1": 24.184
+ },
+ {
+  "text": "even tighter.",
+  "t0": 24.154,
+  "line": 7,
+  "t1": 25.351
+ },
+ {
+  "text": "The actual shipping",
+  "t0": 25.321,
+  "line": 8,
+  "t1": 26.101
+ },
+ {
+  "text": "lanes are only",
+  "t0": 26.071,
+  "line": 8,
+  "t1": 26.741
+ },
+ {
+  "text": "about 3 kilometres",
+  "t0": 26.711,
+  "line": 8,
+  "t1": 27.621
+ },
+ {
+  "text": "wide in each",
+  "t0": 27.591,
+  "line": 8,
+  "t1": 28.361
+ },
+ {
+  "text": "direction.",
+  "t0": 28.331,
+  "line": 8,
+  "t1": 29.221
+ },
+ {
+  "text": "Giant tankers,",
+  "t0": 29.191,
+  "line": 9,
+  "t1": 30.071
+ },
+ {
+  "text": "one after another,",
+  "t0": 30.041,
+  "line": 9,
+  "t1": 30.891
+ },
+ {
+  "text": "in a lane",
+  "t0": 30.861,
+  "line": 9,
+  "t1": 31.451
+ },
+ {
+  "text": "narrower than some",
+  "t0": 31.421,
+  "line": 9,
+  "t1": 32.371
+ },
+ {
+  "text": "cities.",
+  "t0": 32.341,
+  "line": 9,
+  "t1": 33.251
+ },
+ {
+  "text": "And Iran has",
+  "t0": 33.235,
+  "line": 10,
+  "t1": 33.915
+ },
+ {
+  "text": "threatened to close",
+  "t0": 33.885,
+  "line": 10,
+  "t1": 34.575
+ },
+ {
+  "text": "it many times.",
+  "t0": 34.545,
+  "line": 10,
+  "t1": 35.649
+ },
+ {
+  "text": "If that ever",
+  "t0": 35.619,
+  "line": 11,
+  "t1": 36.179
+ },
+ {
+  "text": "happened,",
+  "t0": 36.149,
+  "line": 11,
+  "t1": 36.739
+ },
+ {
+  "text": "oil prices around",
+  "t0": 36.709,
+  "line": 11,
+  "t1": 37.539
+ },
+ {
+  "text": "the world would",
+  "t0": 37.509,
+  "line": 11,
+  "t1": 38.119
+ },
+ {
+  "text": "explode.",
+  "t0": 38.089,
+  "line": 11,
+  "t1": 39.1
+ },
+ {
+  "text": "That's why Saudi",
+  "t0": 39.07,
+  "line": 12,
+  "t1": 39.83
+ },
+ {
+  "text": "Arabia and the",
+  "t0": 39.8,
+  "line": 12,
+  "t1": 40.71
+ },
+ {
+  "text": "UAE built pipelines",
+  "t0": 40.68,
+  "line": 12,
+  "t1": 41.97
+ },
+ {
+  "text": "to get around",
+  "t0": 41.94,
+  "line": 12,
+  "t1": 42.67
+ },
+ {
+  "text": "it.",
+  "t0": 42.64,
+  "line": 12,
+  "t1": 43.49
+ },
+ {
+  "text": "But they can",
+  "t0": 43.499,
+  "line": 13,
+  "t1": 43.939
+ },
+ {
+  "text": "only carry a",
+  "t0": 43.909,
+  "line": 13,
+  "t1": 44.599
+ },
+ {
+  "text": "small part of",
+  "t0": 44.569,
+  "line": 13,
+  "t1": 45.219
+ },
+ {
+  "text": "the oil.",
+  "t0": 45.189,
+  "line": 13,
+  "t1": 46.052
+ },
+ {
+  "text": "So for now,",
+  "t0": 46.022,
+  "line": 14,
+  "t1": 46.722
+ },
+ {
+  "text": "the whole world",
+  "t0": 46.692,
+  "line": 14,
+  "t1": 47.262
+ },
+ {
+  "text": "depends on this",
+  "t0": 47.232,
+  "line": 14,
+  "t1": 47.962
+ },
+ {
+  "text": "tiny strip of",
+  "t0": 47.932,
+  "line": 14,
+  "t1": 48.762
+ },
+ {
+  "text": "water,",
+  "t0": 48.732,
+  "line": 14,
+  "t1": 49.396
+ },
+ {
+  "text": "and everyone is",
+  "t0": 49.366,
+  "line": 15,
+  "t1": 50.146
+ },
+ {
+  "text": "watching it.",
+  "t0": 50.116,
+  "line": 15,
+  "t1": 51.286
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "reactions": [
+  {
+   "after_line": 0,
+   "country": "America",
+   "text": "If a U comes right before an S in your English name, you're in. Everybody else is out. No exceptions.",
+   "fish": "536d3a5e000945adb7038665781a4aca",
+   "mood": ""
+  },
+  {
+   "after_line": 1,
+   "country": "Austria",
+   "text": "They've mixed us up again.",
+   "fish": "711cf3ed00ab441a8f54a45058047b7a",
+   "mood": ""
+  },
+  {
+   "after_line": 1,
+   "country": "Australia",
+   "text": "Mate, they took both of us.",
+   "fish": "ccbf574905db4a42a0062039f6603f00",
+   "mood": ""
+  },
+  {
+   "after_line": 2,
+   "country": "Russia",
+   "text": "There. No S.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "America",
+   "text": "Full name. No abbreviations.",
+   "fish": "536d3a5e000945adb7038665781a4aca",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "Russia",
+   "text": "Russian Federation.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "America",
+   "text": "R, U, S. Welcome to the United States.",
+   "fish": "536d3a5e000945adb7038665781a4aca",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "Russia",
+   "text": "I want a recount.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "America",
+   "text": "Fine. Who'd we miss?",
+   "fish": "536d3a5e000945adb7038665781a4aca",
+   "mood": ""
+  },
+  {
+   "after_line": 3,
+   "country": "Russia",
+   "text": "You.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  },
+  {
+   "after_line": 4,
+   "country": "Russia",
+   "text": "Full name. No abbreviations.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  },
+  {
+   "after_line": 4,
+   "country": "America",
+   "text": "United States of America.",
+   "fish": "536d3a5e000945adb7038665781a4aca",
+   "mood": ""
+  },
+  {
+   "after_line": 4,
+   "country": "Russia",
+   "text": "The U and the S aren't even in the same word. No exceptions.",
+   "fish": "bf322df2096a46f18c579d0baa36f41d",
+   "mood": ""
+  }
+ ]
+}

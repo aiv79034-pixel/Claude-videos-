@@ -1,0 +1,442 @@
+{
+ "GBR": {
+  "country": "GBR",
+  "tol": 0.025,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "DEU": {
+  "country": "DEU",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "NOR": {
+  "country": "NOR",
+  "tol": 0.025,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "AUT": {
+  "country": "AUT",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "BGR": {
+  "country": "BGR",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "LTU": {
+  "country": "LTU",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "BIH": {
+  "country": "BIH",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "LUX": {
+  "country": "LUX",
+  "tol": 0.004,
+  "minArea": 0.002,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "ESP": {
+  "country": "ESP",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "DNK": {
+  "country": "DNK",
+  "tol": 0.012,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "BEL": {
+  "country": "BEL",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "MNE": {
+  "country": "MNE",
+  "tol": 0.004,
+  "minArea": 0.002,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "SVK": {
+  "country": "SVK",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "CZE": {
+  "country": "CZE",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "MKD": {
+  "country": "MKD",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "AND": {
+  "country": "AND",
+  "tol": 0.004,
+  "minArea": 0.002,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "ALB": {
+  "country": "ALB",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "FRA": {
+  "country": "FRA",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "CHE": {
+  "country": "CHE",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "ROU": {
+  "country": "ROU",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "FIN": {
+  "country": "FIN",
+  "tol": 0.025,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "NLD": {
+  "country": "NLD",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "GRC": {
+  "country": "GRC",
+  "tol": 0.025,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "RUS": {
+  "country": "RUS",
+  "tol": 0.025,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "IRL": {
+  "country": "IRL",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "HUN": {
+  "country": "HUN",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "POL": {
+  "country": "POL",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "LVA": {
+  "country": "LVA",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "KOS": {
+  "country": "KOS",
+  "tol": 0.004,
+  "minArea": 0.002,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "BLR": {
+  "country": "BLR",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "LIE": {
+  "country": "LIE",
+  "tol": 0.004,
+  "minArea": 0.002,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "HRV": {
+  "country": "HRV",
+  "tol": 0.012,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "EST": {
+  "country": "EST",
+  "tol": 0.012,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "UKR": {
+  "country": "UKR",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "SWE": {
+  "country": "SWE",
+  "tol": 0.025,
+  "minArea": 0.25,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "ITA": {
+  "country": "ITA",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "SVN": {
+  "country": "SVN",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "MDA": {
+  "country": "MDA",
+  "tol": 0.012,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "SRB": {
+  "country": "SRB",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ },
+ "PRT": {
+  "country": "PRT",
+  "tol": 0.025,
+  "minArea": 0.03,
+  "clip": [
+   -12,
+   34,
+   62,
+   71.5
+  ]
+ }
+}

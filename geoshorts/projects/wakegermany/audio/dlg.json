@@ -1,0 +1,42 @@
+{
+ "ge1": {
+  "dur": 1.836,
+  "match": 0.6,
+  "pitchvar": 0.099
+ },
+ "fr1": {
+  "dur": 1.56,
+  "match": 0.91,
+  "pitchvar": 0.142
+ },
+ "de2": {
+  "dur": 1.418,
+  "match": 0.86,
+  "pitchvar": 0.45
+ },
+ "us1": {
+  "dur": 1.211,
+  "match": 1.0,
+  "pitchvar": 0.165
+ },
+ "su1": {
+  "dur": 0.783,
+  "match": 1.0,
+  "pitchvar": 0.079
+ },
+ "de3": {
+  "dur": 3.216,
+  "match": 0.84,
+  "pitchvar": 0.241
+ },
+ "na1": {
+  "dur": 2.167,
+  "match": 1.0,
+  "pitchvar": 0.426
+ },
+ "na2": {
+  "dur": 1.651,
+  "match": 1.0,
+  "pitchvar": 0.177
+ }
+}

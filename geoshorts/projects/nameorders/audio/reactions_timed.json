@@ -1,0 +1,83 @@
+[
+ {
+  "index": 0,
+  "country": "Singapore",
+  "text": "La la laaa!",
+  "mood": "",
+  "after_line": 1,
+  "t0": 9.55,
+  "t1": 11.174
+ },
+ {
+  "index": 1,
+  "country": "Malaysia",
+  "text": "It's three a.m.!",
+  "mood": "",
+  "after_line": 1,
+  "t0": 11.314,
+  "t1": 12.281
+ },
+ {
+  "index": 2,
+  "country": "Russia",
+  "text": "Sorry, sorry, sorry!",
+  "mood": "",
+  "after_line": 2,
+  "t0": 19.211,
+  "t1": 20.26
+ },
+ {
+  "index": 3,
+  "country": "Croatia",
+  "text": "Ribbit!",
+  "mood": "",
+  "after_line": 3,
+  "t0": 23.27,
+  "t1": 24.063
+ },
+ {
+  "index": 4,
+  "country": "Slovenia",
+  "text": "Please stop.",
+  "mood": "",
+  "after_line": 3,
+  "t0": 24.203,
+  "t1": 24.837
+ },
+ {
+  "index": 5,
+  "country": "Poland",
+  "text": "Where's the runway?",
+  "mood": "",
+  "after_line": 4,
+  "t0": 33.337,
+  "t1": 33.95
+ },
+ {
+  "index": 6,
+  "country": "Switzerland",
+  "text": "I'm neutral!",
+  "mood": "",
+  "after_line": 4,
+  "t0": 34.09,
+  "t1": 34.734
+ },
+ {
+  "index": 7,
+  "country": "Denmark",
+  "text": "Ow!",
+  "mood": "",
+  "after_line": 5,
+  "t0": 41.194,
+  "t1": 41.703
+ },
+ {
+  "index": 8,
+  "country": "Norway",
+  "text": "No way.",
+  "mood": "",
+  "after_line": 6,
+  "t0": 46.553,
+  "t1": 47.201
+ }
+]

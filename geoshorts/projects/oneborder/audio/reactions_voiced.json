@@ -1,0 +1,35 @@
+[
+ {
+  "after_line": 5,
+  "country": "Switzerland",
+  "text": "Umm, don't look at me.",
+  "fish": "711cf3ed00ab441a8f54a45058047b7a",
+  "mood": "smug",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 0.94,
+  "engine": "fish"
+ },
+ {
+  "after_line": 6,
+  "country": "Uzbekistan",
+  "text": "Seriously? None of you?",
+  "fish": "e9b134e4c0b547a3894793be502314f1",
+  "mood": "angry",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 1.53,
+  "engine": "fish"
+ },
+ {
+  "after_line": 7,
+  "country": "Uzbekistan",
+  "text": "I just bought a boat!",
+  "fish": "e9b134e4c0b547a3894793be502314f1",
+  "mood": "angry",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 1.44,
+  "engine": "fish"
+ }
+]

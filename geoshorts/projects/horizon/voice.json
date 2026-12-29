@@ -1,0 +1,4 @@
+{"speakers": {"Narrator": 0}, "engine": "fish", "fish_model": "s1", "tempo": 1.0, "fish_temp": 0.8, "max_inner_pause": 0.25,
+ "respell": {"555-meter": "five hundred fifty-five meter", "to Nice.": "to Neece.", "so Nice belongs": "so Neece belongs", "UAE": "U A E"},
+ "fish_marks": {"0": "(curious) ", "1": "(amused) ", "2": "(chuckling) ", "3": "(interested) ", "4": "(amused) ", "5": "(excited) ",
+                "6": "(delighted) ", "7": "(amused) "}}

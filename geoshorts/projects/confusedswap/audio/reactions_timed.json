@@ -1,0 +1,83 @@
+[
+ {
+  "index": 0,
+  "country": "Austria",
+  "text": "Why is the spider looking at me?",
+  "mood": "nervous",
+  "after_line": 1,
+  "t0": 10.72,
+  "t1": 12.396
+ },
+ {
+  "index": 1,
+  "country": "Germany",
+  "text": "Was ist das?!",
+  "mood": "shocked",
+  "after_line": 2,
+  "t0": 17.912,
+  "t1": 19.369
+ },
+ {
+  "index": 2,
+  "country": "Australia",
+  "text": "G'day, mate.",
+  "mood": "happy",
+  "after_line": 2,
+  "t0": 19.489,
+  "t1": 20.229
+ },
+ {
+  "index": 3,
+  "country": "Slovakia",
+  "text": "Wait, which one are we?",
+  "mood": "confused",
+  "after_line": 3,
+  "t0": 25.08,
+  "t1": 26.214
+ },
+ {
+  "index": 4,
+  "country": "Slovenia",
+  "text": "Don't ask.",
+  "mood": "neutral",
+  "after_line": 3,
+  "t0": 26.334,
+  "t1": 27.082
+ },
+ {
+  "index": 5,
+  "country": "Sweden",
+  "text": "One screw is missing.",
+  "mood": "neutral",
+  "after_line": 4,
+  "t0": 30.991,
+  "t1": 32.519
+ },
+ {
+  "index": 6,
+  "country": "Papua New Guinea",
+  "text": "I'm not even in Africa!",
+  "mood": "angry",
+  "after_line": 5,
+  "t0": 37.825,
+  "t1": 39.143
+ },
+ {
+  "index": 7,
+  "country": "Dominican Republic",
+  "text": "We're not even related!",
+  "mood": "angry",
+  "after_line": 7,
+  "t0": 46.135,
+  "t1": 47.443
+ },
+ {
+  "index": 8,
+  "country": "Austria",
+  "text": "...Okay. Several.",
+  "mood": "nervous",
+  "after_line": 8,
+  "t0": 52.739,
+  "t1": 53.976
+ }
+]

@@ -1,0 +1,85 @@
+{
+ "project": "crazyborders",
+ "shared": [
+  "europe",
+  "africa",
+  "north_america"
+ ],
+ "regions": [
+  {
+   "name": "iberia",
+   "bbox": [
+    -8.9,
+    -5.4,
+    39.6,
+    42.3
+   ],
+   "z": 9,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "jura",
+   "bbox": [
+    5.1,
+    7.1,
+    45.95,
+    47.0
+   ],
+   "z": 11,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "baarle",
+   "bbox": [
+    4.55,
+    5.35,
+    51.25,
+    51.62
+   ],
+   "z": 11,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "birtawil",
+   "bbox": [
+    31.8,
+    37.6,
+    20.6,
+    23.6
+   ],
+   "z": 8,
+   "source": "eox",
+   "match_gibs": true
+  },
+  {
+   "name": "vancouver",
+   "bbox": [
+    -126.2,
+    -119.8,
+    47.4,
+    50.6
+   ],
+   "z": 9,
+   "source": "eox",
+   "match_gibs": "town"
+  },
+  {
+   "name": "ptroberts",
+   "bbox": [
+    -123.62,
+    -122.24,
+    48.72,
+    49.36
+   ],
+   "z": 12,
+   "source": "eox",
+   "match_gibs": "town"
+  }
+ ],
+ "grade": {
+  "lut": "assets/grade/globetales.json"
+ }
+}

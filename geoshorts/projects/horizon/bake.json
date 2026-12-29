@@ -1,0 +1,15 @@
+{"project": "horizon",
+ "shapes": ["RUS", "USA", "CAN", "KOR", "PRK", "MCO", "FRA", "VAT", "ITA", "ARE", "OMN", "SAU"],
+ "regions": [
+  {"name": "russia_w", "bbox": [22, 48, 50, 66], "z": 6},
+  {"name": "stpete",   "bbox": [28.2, 32.6, 59.1, 60.9], "z": 10, "source": "eox", "match_gibs": true},
+  {"name": "usa_ne",   "bbox": [-82, -66, 36, 47], "z": 6},
+  {"name": "nyc",      "bbox": [-75.4, -72.4, 39.8, 41.7], "z": 10, "source": "eox", "match_gibs": true},
+  {"name": "korea",    "bbox": [123.5, 131, 33, 43], "z": 7},
+  {"name": "seoul",    "bbox": [125.8, 128.4, 36.9, 38.5], "z": 10, "source": "eox", "match_gibs": true},
+  {"name": "europe_s", "bbox": [-2, 20, 36, 50], "z": 6},
+  {"name": "riviera",  "bbox": [6.4, 8.3, 43.3, 44.3], "z": 11, "source": "eox", "match_gibs": true},
+  {"name": "rome",     "bbox": [11.6, 13.4, 41.3, 42.5], "z": 11, "source": "eox", "match_gibs": true},
+  {"name": "uae",      "bbox": [50.5, 58, 22, 27], "z": 7},
+  {"name": "dubai",    "bbox": [53.6, 56.2, 23.8, 25.9], "z": 10, "source": "eox", "match_gibs": true}
+ ]}

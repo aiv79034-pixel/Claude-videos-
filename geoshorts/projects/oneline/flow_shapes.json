@@ -1,0 +1,94 @@
+{
+ "BRA": {
+  "country": "BRA",
+  "tol": 0.02,
+  "minArea": 0.4
+ },
+ "ARG": {
+  "country": "ARG",
+  "tol": 0.02,
+  "minArea": 0.4
+ },
+ "BOL": {
+  "country": "BOL",
+  "tol": 0.02,
+  "minArea": 0.02
+ },
+ "CHL": {
+  "country": "CHL",
+  "tol": 0.02,
+  "minArea": 0.6,
+  "clip": [
+   -77,
+   -57,
+   -66,
+   -17
+  ]
+ },
+ "COL": {
+  "country": "COL",
+  "tol": 0.02,
+  "minArea": 0.02
+ },
+ "ECU": {
+  "country": "ECU",
+  "tol": 0.015,
+  "minArea": 0.02,
+  "clip": [
+   -82,
+   -6,
+   -74,
+   2
+  ]
+ },
+ "GUY": {
+  "country": "GUY",
+  "tol": 0.015,
+  "minArea": 0.02
+ },
+ "PRY": {
+  "country": "PRY",
+  "tol": 0.02,
+  "minArea": 0.02
+ },
+ "PER": {
+  "country": "PER",
+  "tol": 0.02,
+  "minArea": 0.02
+ },
+ "SUR": {
+  "country": "SUR",
+  "tol": 0.015,
+  "minArea": 0.02
+ },
+ "URY": {
+  "country": "URY",
+  "tol": 0.015,
+  "minArea": 0.02
+ },
+ "VEN": {
+  "country": "VEN",
+  "tol": 0.02,
+  "minArea": 0.02
+ },
+ "GUF": {
+  "country": "FRA",
+  "tol": 0.01,
+  "clip": [
+   -55,
+   1.9,
+   -51,
+   6
+  ]
+ },
+ "FRA": {
+  "country": "FRA",
+  "tol": 0.015,
+  "clip": [
+   -6,
+   41,
+   10,
+   52
+  ]
+ }
+}

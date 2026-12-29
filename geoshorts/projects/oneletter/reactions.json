@@ -1,0 +1,15 @@
+{
+ "_doc": "Written above the flag characters; voiced with Fish Audio library voices (no real-person voices). '???' = Saint Vincent off-screen.",
+ "reactions": [
+  {"after_line": 1, "country": "Sudan", "text": "Hey, we're neighbours too!", "fish": "20f7ec74317047f28a760923c0f7aeea", "fish_say": "(annoyed) Hey, we're neighbours too!", "mood": "angry"},
+  {"after_line": 1, "country": "Central African Republic", "text": "With five letters?", "fish": "76d65c1e73774db69683a553b30b414f", "fish_say": "(laughing) With five letters?", "mood": "smug"},
+  {"after_line": 3, "country": "USA", "text": "Twelve! Top that!", "fish": "802e3bc2b27e49c2995d23ef70e6ac89", "fish_say": "(excited) Twelve! Top that!", "mood": "celebrating"},
+  {"after_line": 3, "country": "Saint Vincent (off-screen)", "text": "Twenty-eight.", "fish": "f248b08382a244a087ab5ee5fda8f6c2", "fish_say": "(calm) Twenty-eight.", "mood": "neutral"},
+  {"after_line": 3, "country": "USA2", "text": "…Who's there?", "fish": "802e3bc2b27e49c2995d23ef70e6ac89", "fish_say": "(scared) Who's there?", "mood": "nervous"},
+  {"after_line": 4, "country": "Russia", "text": "But I'm massive!", "fish": "a1413e509138430c972242c676cd105d", "fish_say": "(shocked) But I'm massive!", "mood": "shocked"},
+  {"after_line": 5, "country": "Afghanistan", "text": "Wait… all of it?", "fish": "6e5f3dccbc4146d1905d417a00b034b4", "fish_say": "(surprised) Wait... all of it?", "mood": "shocked"},
+  {"after_line": 6, "country": "Central African Republic 2", "text": "I was winning!", "fish": "76d65c1e73774db69683a553b30b414f", "fish_say": "(sad) I was winning!", "mood": "sad"},
+  {"after_line": 7, "country": "DR Congo", "text": "Twenty-eight! Top that!", "fish": "c59fb5d2c57042b788e32144c244e123", "fish_say": "(excited) Twenty-eight! Top that!", "mood": "celebrating"},
+  {"after_line": 7, "country": "Saint Vincent and the Grenadines", "text": "Twenty-eight.", "fish": "f248b08382a244a087ab5ee5fda8f6c2", "fish_say": "(calm) Twenty-eight.", "mood": "neutral"}
+ ]
+}

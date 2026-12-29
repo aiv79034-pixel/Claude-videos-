@@ -1,0 +1,92 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Pick any country on Earth. I can get you to the ocean by crossing just one border.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 3.92
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Let's try a hard one. Switzerland. No ocean, just mountains. But cross into Italy, and there's your beach.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 4.18,
+  "t1": 9.62
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Nepal? It's stuck behind the highest mountains in the world. But cross into India, and you're basically there.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 10.18,
+  "t1": 15.08
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Even Kazakhstan, the biggest country without an ocean. Cross into Russia, and technically, you've got an ocean. It's just frozen.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 15.46,
+  "t1": 21.28
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "You see, more than forty countries have no coast at all, and for almost all of them, the ocean is just one border away. Almost.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 21.62,
+  "t1": 27.86
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Because two countries on Earth break the rule. The first one is tiny. Liechtenstein. It only has two neighbors, and neither of them has an ocean either.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 27.88,
+  "t1": 35.81
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "And the second one is Uzbekistan. It has five neighbors. And not a single one of them has an ocean.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 37.351,
+  "t1": 42.061
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "And here's the saddest part. Uzbekistan used to have its own beach, on the Aral Sea. And then, almost all of it dried up.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 44.209,
+  "t1": 50.559
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "So how many borders are between you and the ocean? Tell me in the comments.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 52.585,
+  "t1": 55.485
+ }
+]

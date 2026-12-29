@@ -1,0 +1,26 @@
+{
+ "speakers": {
+  "Narrator": 0
+ },
+ "engine": "fish",
+ "fish_model": "s1",
+ "tempo": 1.0,
+ "fish_temp": 0.75,
+ "max_inner_pause": 0.2,
+ "respell": {
+  "1867": "eighteen sixty-seven",
+  "7.2": "seven point two",
+  "180th": "hundred-and-eightieth",
+  "2,400": "twenty-four hundred",
+  "D.C.": "D C",
+  "the US": "the U S",
+  "lower 48": "lower forty-eight",
+  "85": "eighty-five",
+  "400": "four hundred"
+ },
+ "fish_marks": {
+  "0": "(curious) ",
+  "3": "(amused) ",
+  "15": "(warm) "
+ }
+}

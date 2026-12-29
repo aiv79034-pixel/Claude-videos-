@@ -1,0 +1,8 @@
+{"_doc": "Written reactions above flag characters (not voiced). after_line = 0-based narration line index.",
+ "reactions": [
+  {"after_line": 2, "country": "TUR", "text": "Finally, no traffic.", "mood": "happy"},
+  {"after_line": 3, "country": "IRN", "text": "Who's going to share the caviar?", "mood": "confused"},
+  {"after_line": 4, "country": "COD", "text": "I'll take it.", "mood": "smug"},
+  {"after_line": 7, "country": "NPL", "text": "Best view in the solar system.", "mood": "happy"},
+  {"after_line": 8, "country": "JPN", "text": "...That's our job.", "mood": "annoyed"}
+ ]}

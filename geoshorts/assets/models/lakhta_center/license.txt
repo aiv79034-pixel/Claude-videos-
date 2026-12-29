@@ -1,0 +1,11 @@
+Model Information:
+* title:	Lakhta Center [lofi]
+* source:	https://sketchfab.com/3d-models/lakhta-center-lofi-aa303d06384a436cab6572a6e99d1153
+* author:	cjcjcj (https://sketchfab.com/cjcjcj)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lakhta Center [lofi]" (https://sketchfab.com/3d-models/lakhta-center-lofi-aa303d06384a436cab6572a6e99d1153) by cjcjcj (https://sketchfab.com/cjcjcj) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

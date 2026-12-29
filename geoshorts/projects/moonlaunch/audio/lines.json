@@ -1,0 +1,98 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine that every country with a Moon on its flag got launched to the Moon.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 2.99
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Turkey goes first, and takes Istanbul with it.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 3.33,
+  "t1": 5.408
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "The most famous city on two continents is now on zero.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 5.748,
+  "t1": 8.261
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Right next door, Azerbaijan and Turkmenistan blast off together, and the Caspian Sea loses two of its five shores.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 8.601,
+  "t1": 13.751
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "Down in Africa, Algeria and Libya leave, and DR Congo suddenly becomes the biggest country in Africa.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 14.091,
+  "t1": 19.32
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Meanwhile in Asia, Malaysia and Singapore launch together, so the tallest twin towers on the Moon are now in Kuala Lumpur.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 19.87,
+  "t1": 25.784
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "But the big winner is Nepal.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 26.334,
+  "t1": 27.814
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Its flag has a Moon and a Sun, so it can't decide where to go, and ends up orbiting the Earth with Mount Everest.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 28.154,
+  "t1": 33.059
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "And Japan, the Land of the Rising Sun, looks up and sees half of Asia rising instead.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 33.399,
+  "t1": 37.795
+ }
+]

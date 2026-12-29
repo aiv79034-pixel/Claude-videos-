@@ -1,0 +1,72 @@
+{
+ "project": "cinekorea",
+ "grade": {
+  "ocean_deep": [
+   6,
+   40,
+   60
+  ],
+  "ocean_mid": [
+   20,
+   92,
+   112
+  ],
+  "ocean_shallow": [
+   45,
+   175,
+   190
+  ],
+  "ocean_gamma": 0.8,
+  "ocean_detail": 3.0,
+  "land_sat": 1.2,
+  "land_gain": 1.25,
+  "land_gamma": 0.86,
+  "land_warm": [
+   0.97,
+   1.04,
+   0.95
+  ],
+  "land_local_contrast": 0.45,
+  "land_local_sigma": 5.0,
+  "snow_fill": 1
+ },
+ "shapes": [
+  "PRK",
+  "KOR",
+  "JPN",
+  "CHN",
+  "RUS"
+ ],
+ "regions": [
+  {
+   "name": "eastasia",
+   "bbox": [
+    95,
+    170,
+    -15,
+    62
+   ],
+   "z": 5
+  },
+  {
+   "name": "korea",
+   "bbox": [
+    122,
+    133,
+    32,
+    44
+   ],
+   "z": 7
+  },
+  {
+   "name": "japan",
+   "bbox": [
+    127,
+    147,
+    29,
+    46.5
+   ],
+   "z": 6
+  }
+ ]
+}

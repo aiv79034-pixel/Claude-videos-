@@ -1,0 +1,77 @@
+{
+ "_doc": "Written above the flag characters; voiced with Fish Audio library voices (fish = reference_id).",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "Austria",
+   "text": "Why is the spider looking at me?",
+   "fish": "90042f762dbf49baa2e7776d011eee6b",
+   "fish_say": "(nervous) Why is the spider looking at me?",
+   "mood": "nervous"
+  },
+  {
+   "after_line": 2,
+   "country": "Germany",
+   "text": "Was ist das?!",
+   "fish": "88b18e0d81474a0ca08e2ea6f9df5ff4",
+   "fish_say": "(shocked) Was ist das?!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 2,
+   "country": "Australia",
+   "text": "G'day, mate.",
+   "fish": "4c26db2c00a346f687aa8ed984c418b5",
+   "fish_say": "(delighted) G'day, mate.",
+   "mood": "happy"
+  },
+  {
+   "after_line": 3,
+   "country": "Slovakia",
+   "text": "Wait, which one are we?",
+   "fish": "a1413e509138430c972242c676cd105d",
+   "fish_say": "(confused) Wait, which one are we?",
+   "mood": "confused"
+  },
+  {
+   "after_line": 3,
+   "country": "Slovenia",
+   "text": "Don't ask.",
+   "fish": "bf75c2e80b0e441485eeec20330a75fa",
+   "fish_say": "Don't ask.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 4,
+   "country": "Sweden",
+   "text": "One screw is missing.",
+   "fish": "7afb6bd8e930445db9bbab33eabefceb",
+   "fish_say": "One screw is missing.",
+   "mood": "neutral"
+  },
+  {
+   "after_line": 5,
+   "country": "Papua New Guinea",
+   "text": "I'm not even in Africa!",
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+   "fish_say": "(frustrated) I'm not even in Africa!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 7,
+   "country": "Dominican Republic",
+   "text": "We're not even related!",
+   "fish": "fd6df5d0e54b4b3dbf018647c85a231a",
+   "fish_say": "(angry) We're not even related!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 8,
+   "country": "Austria",
+   "text": "...Okay. Several.",
+   "fish": "90042f762dbf49baa2e7776d011eee6b",
+   "fish_say": "(sighing) Okay. Several.",
+   "mood": "nervous"
+  }
+ ]
+}

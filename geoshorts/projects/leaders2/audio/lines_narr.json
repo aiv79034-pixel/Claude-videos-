@@ -1,0 +1,122 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "Imagine every world leader on Earth went to war, and only one could survive.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 4.346
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Asia first. Xi has the biggest army on the planet, two million soldiers.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 4.686,
+  "t1": 9.112
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Modi answers with the second biggest, one and a half million, and the Himalayas become a war zone.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 9.452,
+  "t1": 14.411
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "In Europe, Merz and Burnham team up, because Germany and Britain together spend more on defence than Russia.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 14.751,
+  "t1": 19.906
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "But Putin has the biggest nuclear arsenal on Earth, around five thousand four hundred warheads, and Europe backs off.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 20.456,
+  "t1": 26.753
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "South America. Lula has the biggest military in Latin America, and Milei's Argentina falls fast.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 27.093,
+  "t1": 32.377
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "Round two. Xi pushes into India, Putin pushes into Europe, and the world splits in two.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 32.717,
+  "t1": 37.815
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Then Trump enters the war, with a military budget of one point three trillion dollars,",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 38.155,
+  "t1": 42.289
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "more than the next five countries combined.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 42.429,
+  "t1": 44.327
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "American jets cross the Pacific, the fleets close the Atlantic, and one by one, every army falls.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 44.667,
+  "t1": 50.187
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "Final round. Trump against Xi. The two biggest economies, the two biggest military budgets on Earth.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 50.527,
+  "t1": 55.811
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "And when the smoke clears, only one flag is still standing. The United States.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 56.151,
+  "t1": 60.002
+ }
+]

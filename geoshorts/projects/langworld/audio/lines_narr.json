@@ -1,0 +1,614 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "It's 11:59 PM, and the world is completely normal.",
+  "tags": [
+   "curious"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 0.08,
+  "t1": 2.998
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Borders are where they've always been. Everyone's asleep. Probably.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 3.338,
+  "t1": 6.057
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Then, at exactly midnight, a new rule kicks in.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 6.397,
+  "t1": 8.848
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "Every country on Earth now owns every place on Earth that speaks its language.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 9.188,
+  "t1": 12.458
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "No wars. No treaties. No paperwork.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 12.798,
+  "t1": 15.091
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Just... language.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 15.431,
+  "t1": 16.621
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "And by 12:01, the world map is a complete disaster.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 16.961,
+  "t1": 19.933
+ },
+ {
+  "line": 7,
+  "speaker": "Narrator",
+  "text": "Let's start with Portugal.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 20.273,
+  "t1": 21.383
+ },
+ {
+  "line": 8,
+  "speaker": "Narrator",
+  "text": "Portugal is small. Like, really small.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 21.723,
+  "t1": 23.557
+ },
+ {
+  "line": 9,
+  "speaker": "Narrator",
+  "text": "You could drive across it in about two and a half hours.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 23.897,
+  "t1": 26.168
+ },
+ {
+  "line": 10,
+  "speaker": "Narrator",
+  "text": "At 12:00, it's a quiet country on the edge of Europe.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 26.508,
+  "t1": 28.891
+ },
+ {
+  "line": 11,
+  "speaker": "Narrator",
+  "text": "At 12:01, it owns Brazil.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 29.231,
+  "t1": 30.983
+ },
+ {
+  "line": 12,
+  "speaker": "Narrator",
+  "text": "A country more than ninety times bigger than Portugal itself.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 31.323,
+  "t1": 34.248
+ },
+ {
+  "line": 13,
+  "speaker": "Narrator",
+  "text": "Then Angola. Then Mozambique. Then Cape Verde, Guinea-Bissau, S\u00e3o Tom\u00e9, East Timor... and Macau, on the other side of the planet.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 34.588,
+  "t1": 40.945
+ },
+ {
+  "line": 14,
+  "speaker": "Narrator",
+  "text": "Portugal now stretches across four continents.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 41.285,
+  "t1": 43.676
+ },
+ {
+  "line": 15,
+  "speaker": "Narrator",
+  "text": "Next door, Spain is having an even better night.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 44.016,
+  "t1": 46.125
+ },
+ {
+  "line": 16,
+  "speaker": "Narrator",
+  "text": "Mexico, Cuba, all of Central America except Belize, and most of South America. Plus Equatorial Guinea, in Africa.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 46.465,
+  "t1": 52.421
+ },
+ {
+  "line": 17,
+  "speaker": "Narrator",
+  "text": "Spain goes from one country to about twenty.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 52.761,
+  "t1": 54.929
+ },
+ {
+  "line": 18,
+  "speaker": "Narrator",
+  "text": "For about ten minutes, Spain feels like it's 1550 again.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 55.269,
+  "t1": 58.094
+ },
+ {
+  "line": 19,
+  "speaker": "Narrator",
+  "text": "Then someone checks the numbers.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 58.434,
+  "t1": 59.808
+ },
+ {
+  "line": 20,
+  "speaker": "Narrator",
+  "text": "Mexico alone has more than twice as many Spanish speakers as Spain.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 60.148,
+  "t1": 63.598
+ },
+ {
+  "line": 21,
+  "speaker": "Narrator",
+  "text": "Colombia has more too.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 63.938,
+  "t1": 65.127
+ },
+ {
+  "line": 22,
+  "speaker": "Narrator",
+  "text": "Argentina is right behind.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 65.467,
+  "t1": 67.072
+ },
+ {
+  "line": 23,
+  "speaker": "Narrator",
+  "text": "France wakes up, makes a coffee, looks at the map and drops the coffee.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 67.412,
+  "t1": 70.68
+ },
+ {
+  "line": 24,
+  "speaker": "Narrator",
+  "text": "More than twenty African countries use French as an official language.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 71.02,
+  "t1": 74.397
+ },
+ {
+  "line": 25,
+  "speaker": "Narrator",
+  "text": "Senegal. Ivory Coast. Cameroon. Madagascar. The Republic of Congo.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 74.737,
+  "t1": 78.432
+ },
+ {
+  "line": 26,
+  "speaker": "Narrator",
+  "text": "And the biggest of them all, DR Congo, which on its own has more people than France.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 78.772,
+  "t1": 82.383
+ },
+ {
+  "line": 27,
+  "speaker": "Narrator",
+  "text": "Add Haiti, Quebec, half of Belgium and a slice of Switzerland...",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 82.723,
+  "t1": 85.518
+ },
+ {
+  "line": 28,
+  "speaker": "Narrator",
+  "text": "and France is suddenly one of the biggest countries on Earth.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 85.858,
+  "t1": 88.022
+ },
+ {
+  "line": 29,
+  "speaker": "Narrator",
+  "text": "Most of it is in Africa.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 88.362,
+  "t1": 89.666
+ },
+ {
+  "line": 30,
+  "speaker": "Narrator",
+  "text": "Some countries barely notice.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 90.006,
+  "t1": 91.827
+ },
+ {
+  "line": 31,
+  "speaker": "Narrator",
+  "text": "Russia grabs Belarus, Kazakhstan and Kyrgyzstan, where Russian is still official.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 92.167,
+  "t1": 95.896
+ },
+ {
+  "line": 32,
+  "speaker": "Narrator",
+  "text": "It was already the biggest country on Earth. Now it's just showing off.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 96.236,
+  "t1": 99.219
+ },
+ {
+  "line": 33,
+  "speaker": "Narrator",
+  "text": "In the Middle East, Arabic merges twenty-two countries into one, from Morocco to Iraq.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 99.559,
+  "t1": 103.531
+ },
+ {
+  "line": 34,
+  "speaker": "Narrator",
+  "text": "And then there's Switzerland.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 103.871,
+  "t1": 104.847
+ },
+ {
+  "line": 35,
+  "speaker": "Narrator",
+  "text": "Switzerland has four official languages, which, at 12:01, turns out to be a terrible idea.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 105.187,
+  "t1": 109.96
+ },
+ {
+  "line": 36,
+  "speaker": "Narrator",
+  "text": "Germany takes the north.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 110.3,
+  "t1": 111.514
+ },
+ {
+  "line": 37,
+  "speaker": "Narrator",
+  "text": "France takes the west.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 111.854,
+  "t1": 112.946
+ },
+ {
+  "line": 38,
+  "speaker": "Narrator",
+  "text": "Italy takes the south.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 113.286,
+  "t1": 114.458
+ },
+ {
+  "line": 39,
+  "speaker": "Narrator",
+  "text": "And what's left is a few valleys in the Alps that speak Romansh, a language nobody else on Earth wants to claim.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 114.798,
+  "t1": 119.45
+ },
+ {
+  "line": 40,
+  "speaker": "Narrator",
+  "text": "Of course you do.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 119.79,
+  "t1": 120.834
+ },
+ {
+  "line": 41,
+  "speaker": "Narrator",
+  "text": "And now, the main event.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 121.174,
+  "t1": 122.482
+ },
+ {
+  "line": 42,
+  "speaker": "Narrator",
+  "text": "English.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 122.822,
+  "t1": 123.431
+ },
+ {
+  "line": 43,
+  "speaker": "Narrator",
+  "text": "The United Kingdom wakes up with the United States, Canada, Australia, New Zealand, Ireland, India's official business, Nigeria, Kenya, South Africa and dozens of islands.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 123.771,
+  "t1": 131.619
+ },
+ {
+  "line": 44,
+  "speaker": "Narrator",
+  "text": "After eighty years of losing an empire, Britain gets it all back in one minute.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 131.959,
+  "t1": 135.503
+ },
+ {
+  "line": 45,
+  "speaker": "Narrator",
+  "text": "Without firing a single shot.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 135.843,
+  "t1": 137.166
+ },
+ {
+  "line": 46,
+  "speaker": "Narrator",
+  "text": "But here's the problem.",
+  "tags": [
+   "excited"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 137.716,
+  "t1": 138.76
+ },
+ {
+  "line": 47,
+  "speaker": "Narrator",
+  "text": "English didn't start in England.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 139.1,
+  "t1": 140.551
+ },
+ {
+  "line": 48,
+  "speaker": "Narrator",
+  "text": "Fifteen hundred years ago, a tribe called the Angles sailed across the North Sea from a small peninsula in what is now northern Germany.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 140.891,
+  "t1": 147.304
+ },
+ {
+  "line": 49,
+  "speaker": "Narrator",
+  "text": "It's called Angeln. It's mostly farms and cows.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 147.644,
+  "t1": 150.297
+ },
+ {
+  "line": 50,
+  "speaker": "Narrator",
+  "text": "And \"England\" literally means \"land of the Angles\".",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 150.637,
+  "t1": 153.652
+ },
+ {
+  "line": 51,
+  "speaker": "Narrator",
+  "text": "So at 12:02, the largest language empire in history officially belongs to a few villages near the Danish border.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 153.992,
+  "t1": 159.536
+ },
+ {
+  "line": 52,
+  "speaker": "Narrator",
+  "text": "And just when the world thinks it's over...",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 159.876,
+  "t1": 161.561
+ },
+ {
+  "line": 53,
+  "speaker": "Narrator",
+  "text": "someone remembers Latin.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 161.901,
+  "t1": 163.132
+ },
+ {
+  "line": 54,
+  "speaker": "Narrator",
+  "text": "Spanish, Portuguese, French and Italian all grew out of Latin.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 163.472,
+  "t1": 166.591
+ },
+ {
+  "line": 55,
+  "speaker": "Narrator",
+  "text": "And there's exactly one place on Earth where Latin is still an official language.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 166.931,
+  "t1": 170.113
+ },
+ {
+  "line": 56,
+  "speaker": "Narrator",
+  "text": "The Vatican.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 170.453,
+  "t1": 171.115
+ },
+ {
+  "line": 57,
+  "speaker": "Narrator",
+  "text": "A country smaller than most golf courses.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 171.455,
+  "t1": 173.232
+ },
+ {
+  "line": 58,
+  "speaker": "Narrator",
+  "text": "So by 12:03 AM, the smallest country in the world owns Brazil, Mexico, half of Africa and most of Europe.",
+  "tags": [
+   "punchline"
+  ],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 173.572,
+  "t1": 178.763
+ },
+ {
+  "line": 59,
+  "speaker": "Narrator",
+  "text": "And everyone else agrees to go back to bed and pretend this never happened.",
+  "tags": [],
+  "engine": "main",
+  "pitch_st": 0,
+  "t0": 179.103,
+  "t1": 181.94
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "total": 30.0, "sr": 48000, "pad": 0.03,
+  "note": "gap_before = silence before this line (seconds). Lines are trimmed to speech first.",
+  "lines": [
+    {"id": "L1", "take": "voiceover/takes/L1_t0.wav", "gap_before": 0.25, "why": "slower read, longer beat on 'dreams...'"},
+    {"id": "L2", "take": "voiceover/takes/L2_t1.wav", "gap_before": 0.55},
+    {"id": "L3", "take": "voiceover/takes/L3_t0.wav", "gap_before": 0.30},
+    {"id": "L4", "take": "voiceover/takes/L4_t2.wav", "gap_before": 0.65, "why": "tone shift to science"},
+    {"id": "L5", "take": "voiceover/takes/L5_t2.wav", "gap_before": 0.45},
+    {"id": "L6", "take": "voiceover/takes/L6_t2.wav", "gap_before": 0.40, "why": "t0 rejected: trailing artifact"},
+    {"id": "L7", "take": "voiceover/takes/L7_t0.wav", "gap_before": 0.85, "why": "suspense beat before 'imagine'"},
+    {"id": "L8", "take": "voiceover/takes/L8_t2.wav", "gap_before": 1.00, "why": "heartbeat silence; slowest, most deliberate question"}
+  ]
+}

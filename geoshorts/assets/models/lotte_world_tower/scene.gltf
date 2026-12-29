@@ -1,0 +1,373 @@
+{
+  "accessors": [
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 2864,
+      "max": [
+        16.80579948425293,
+        -35.99800109863281,
+        11.61240005493164
+      ],
+      "min": [
+        -6.183499813079834,
+        -144.0030059814453,
+        -8.916199684143066
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 34368,
+      "componentType": 5126,
+      "count": 2864,
+      "max": [
+        0.9992687702178955,
+        1.0,
+        0.9994430541992188
+      ],
+      "min": [
+        -0.9994493126869202,
+        -1.0,
+        -0.9993454217910767
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 7386,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 68736,
+      "componentType": 5126,
+      "count": 1409,
+      "max": [
+        16.732500076293945,
+        -35.99800109863281,
+        12.9375
+      ],
+      "min": [
+        -6.110599994659424,
+        -180.0,
+        -8.853699684143066
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 85644,
+      "componentType": 5126,
+      "count": 1409,
+      "max": [
+        1.0,
+        0.06653138995170593,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -0.9999983906745911
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 29544,
+      "componentType": 5125,
+      "count": 3762,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 102552,
+      "componentType": 5126,
+      "count": 295,
+      "max": [
+        11.32409954071045,
+        -172.9980010986328,
+        7.9781999588012695
+      ],
+      "min": [
+        -0.6381000280380249,
+        -192.0,
+        -3.9848999977111816
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 106092,
+      "componentType": 5126,
+      "count": 295,
+      "max": [
+        0.9967219829559326,
+        1.0,
+        0.9974222779273987
+      ],
+      "min": [
+        -0.995354950428009,
+        -1.0,
+        -0.9974290728569031
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 44592,
+      "componentType": 5125,
+      "count": 921,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 109632,
+      "componentType": 5126,
+      "count": 6063,
+      "max": [
+        17.606599807739258,
+        -0.0,
+        14.345000267028809
+      ],
+      "min": [
+        -6.90500020980835,
+        -172.9980010986328,
+        -10.163599967956543
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 182388,
+      "componentType": 5126,
+      "count": 6063,
+      "max": [
+        0.9999999403953552,
+        1.0,
+        0.9998393654823303
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -0.9997515082359314
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 48276,
+      "componentType": 5125,
+      "count": 17229,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "NanoRay (https://sketchfab.com/NanoRay)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/lotte-world-tower-a1fffe81ef5b419a92e423f59cd32f10",
+      "title": "Lotte World Tower"
+    },
+    "generator": "Sketchfab-12.68.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 117192,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 255144,
+      "byteOffset": 117192,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 372336,
+      "uri": "scene.bin"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "color_3632011",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.05784540732092628,
+          0.17953752518441196,
+          0.26651984652910465,
+          1.0
+        ],
+        "metallicFactor": 0.21451610941879626,
+        "roughnessFactor": 0.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "color_4552329",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.2953262110253833,
+          0.326139311992586,
+          0.3363895195294719,
+          1.0
+        ],
+        "metallicFactor": 0.46380320911539563,
+        "roughnessFactor": 0.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "color_5728370",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3411759999999998,
+          0.40784300000000023,
+          0.4470589999999999,
+          1.0
+        ],
+        "roughnessFactor": 0.5448764534883721
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "color_8438766",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.15297849204309946,
+          0.5373484777302604,
+          0.8648245820318267,
+          1.0
+        ],
+        "metallicFactor": 0.42023982558139533,
+        "roughnessFactor": 0.0
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Object_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0
+          },
+          "indices": 2,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Object_1",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 4,
+            "POSITION": 3
+          },
+          "indices": 5,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Object_2",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 6
+          },
+          "indices": 8,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Object_3",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 10,
+            "POSITION": 9
+          },
+          "indices": 11,
+          "material": 3,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -4.440892098500626e-16,
+        0.0,
+        0.0,
+        4.440892098500626e-16,
+        -1.0,
+        0.0,
+        0.0,
+        -93.90905761718753,
+        98.09049224853514,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "name": "tinker.obj.cleaner.materialmerger.gles"
+    },
+    {
+      "mesh": 0,
+      "name": "Object_2"
+    },
+    {
+      "mesh": 1,
+      "name": "Object_3"
+    },
+    {
+      "mesh": 2,
+      "name": "Object_4"
+    },
+    {
+      "mesh": 3,
+      "name": "Object_5"
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ]
+}

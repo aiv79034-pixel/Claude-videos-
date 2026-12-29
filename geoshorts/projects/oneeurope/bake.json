@@ -1,0 +1,1 @@
+{"project":"oneeurope","regions":[{"name":"eur","bbox":[-26,58,30,73],"z":6},{"name":"mid","bbox":[-11,32,34.5,56],"z":7}],"grade":{"lut":"assets/grade/mapclean.json"}}

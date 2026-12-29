@@ -1,0 +1,74 @@
+[
+ {
+  "after_line": 1,
+  "country": "England",
+  "text": "Wait, come back!",
+  "fish": "beb44e5fac1e4b33a15dfcdcc2a9421d",
+  "fish_say": "(shouting) Wait, come back!",
+  "mood": "shocked",
+  "index": 0,
+  "file": "audio/reactions/r_00.wav",
+  "dur": 1.5,
+  "engine": "fish"
+ },
+ {
+  "after_line": 2,
+  "country": "Costa Rica",
+  "text": "It's 3 PM.",
+  "fish": "c59fb5d2c57042b788e32144c244e123",
+  "fish_say": "(confused) It's three P.M.",
+  "mood": "confused",
+  "index": 1,
+  "file": "audio/reactions/r_01.wav",
+  "dur": 1.35,
+  "engine": "fish"
+ },
+ {
+  "after_line": 3,
+  "country": "USA",
+  "text": "Not again.",
+  "fish": "802e3bc2b27e49c2995d23ef70e6ac89",
+  "fish_say": "(sighing) Not again.",
+  "mood": "nervous",
+  "index": 2,
+  "file": "audio/reactions/r_02.wav",
+  "dur": 0.74,
+  "engine": "fish"
+ },
+ {
+  "after_line": 4,
+  "country": "UAE",
+  "text": "My beaches!",
+  "fish": "14f1000b77d547eeb5f03b474dd29e0f",
+  "fish_say": "(upset) (shouting) My beaches!",
+  "mood": "angry",
+  "index": 3,
+  "file": "audio/reactions/r_03.wav",
+  "dur": 1.69,
+  "engine": "fish"
+ },
+ {
+  "after_line": 5,
+  "country": "Nigeria",
+  "text": "I didn't order this.",
+  "fish": "f248b08382a244a087ab5ee5fda8f6c2",
+  "fish_say": "(confused) I didn't order this.",
+  "mood": "confused",
+  "index": 4,
+  "file": "audio/reactions/r_04.wav",
+  "dur": 1.2,
+  "engine": "fish"
+ },
+ {
+  "after_line": 7,
+  "country": "Egypt",
+  "text": "Who added me?",
+  "fish": "20f7ec74317047f28a760923c0f7aeea",
+  "fish_say": "(frustrated) Who added me?",
+  "mood": "angry",
+  "index": 5,
+  "file": "audio/reactions/r_05.wav",
+  "dur": 0.96,
+  "engine": "fish"
+ }
+]

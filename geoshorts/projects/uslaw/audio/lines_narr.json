@@ -1,0 +1,72 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "America just made a new law. If your name has U.S. in it, you belong to the United States. No excuses.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 6.44
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "First call, Austria. Because, look. There it is. U.S.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 7.0,
+  "t1": 10.88
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Australia, Cyprus, Mauritius, Belarus. By lunch, everybody's in. Then, America knocks on the biggest door on Earth.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 10.92,
+  "t1": 19.06
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "And it's true. In Russian, there's no U.S. in Russia. So America leaves. And the whole room goes quiet.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 19.48,
+  "t1": 25.82
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "And just like that, everybody walks out. Only two stay. Belarus, because its real name is, Belarus. And Australia, because it was asleep.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 26.28,
+  "t1": 35.52
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Nowhere. The two letters never touch.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 35.96,
+  "t1": 38.04
+ },
+ {
+  "line": 6,
+  "speaker": "Narrator",
+  "text": "So, America has to leave America. And its new owners are Australia, and Belarus.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 38.5,
+  "t1": 43.4
+ }
+]

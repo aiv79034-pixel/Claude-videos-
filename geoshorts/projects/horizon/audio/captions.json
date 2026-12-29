@@ -1,0 +1,320 @@
+[
+ {
+  "text": "Imagine that every",
+  "t0": 0.05,
+  "line": 0,
+  "t1": 1.15
+ },
+ {
+  "text": "country on Earth",
+  "t0": 1.12,
+  "line": 0,
+  "t1": 1.87
+ },
+ {
+  "text": "can only keep",
+  "t0": 1.84,
+  "line": 0,
+  "t1": 2.75
+ },
+ {
+  "text": "the land it",
+  "t0": 2.72,
+  "line": 0,
+  "t1": 3.23
+ },
+ {
+  "text": "sees from the",
+  "t0": 3.2,
+  "line": 0,
+  "t1": 3.83
+ },
+ {
+  "text": "top of its",
+  "t0": 3.8,
+  "line": 0,
+  "t1": 4.37
+ },
+ {
+  "text": "tallest building.",
+  "t0": 4.34,
+  "line": 0,
+  "t1": 5.615
+ },
+ {
+  "text": "Russia goes first.",
+  "t0": 5.585,
+  "line": 1,
+  "t1": 7.105
+ },
+ {
+  "text": "Its tallest tower",
+  "t0": 7.075,
+  "line": 1,
+  "t1": 8.025
+ },
+ {
+  "text": "is in Saint",
+  "t0": 7.995,
+  "line": 1,
+  "t1": 8.845
+ },
+ {
+  "text": "Petersburg,",
+  "t0": 8.815,
+  "line": 1,
+  "t1": 9.345
+ },
+ {
+  "text": "so Russia shrinks",
+  "t0": 9.315,
+  "line": 1,
+  "t1": 10.265
+ },
+ {
+  "text": "to one city,",
+  "t0": 10.235,
+  "line": 1,
+  "t1": 10.945
+ },
+ {
+  "text": "and loses Moscow.",
+  "t0": 10.915,
+  "line": 1,
+  "t1": 12.825
+ },
+ {
+  "text": "Across the ocean,",
+  "t0": 13.905,
+  "line": 2,
+  "t1": 15.265
+ },
+ {
+  "text": "America climbs One",
+  "t0": 15.235,
+  "line": 2,
+  "t1": 16.365
+ },
+ {
+  "text": "World Trade Center,",
+  "t0": 16.335,
+  "line": 2,
+  "t1": 17.325
+ },
+ {
+  "text": "and becomes a",
+  "t0": 17.295,
+  "line": 2,
+  "t1": 18.265
+ },
+ {
+  "text": "little circle around",
+  "t0": 18.235,
+  "line": 2,
+  "t1": 19.145
+ },
+ {
+  "text": "New York.",
+  "t0": 19.115,
+  "line": 2,
+  "t1": 20.225
+ },
+ {
+  "text": "Over in Asia,",
+  "t0": 21.483,
+  "line": 3,
+  "t1": 22.583
+ },
+ {
+  "text": "Seoul's 555-meter tower",
+  "t0": 22.553,
+  "line": 3,
+  "t1": 24.363
+ },
+ {
+  "text": "sees right over",
+  "t0": 24.333,
+  "line": 3,
+  "t1": 25.203
+ },
+ {
+  "text": "the border,",
+  "t0": 25.173,
+  "line": 3,
+  "t1": 25.723
+ },
+ {
+  "text": "so South Korea",
+  "t0": 25.693,
+  "line": 3,
+  "t1": 26.603
+ },
+ {
+  "text": "takes a bite",
+  "t0": 26.573,
+  "line": 3,
+  "t1": 27.243
+ },
+ {
+  "text": "of the North.",
+  "t0": 27.213,
+  "line": 3,
+  "t1": 28.283
+ },
+ {
+  "text": "On the Riviera,",
+  "t0": 30.028,
+  "line": 4,
+  "t1": 31.448
+ },
+ {
+  "text": "Monaco's tallest tower",
+  "t0": 31.418,
+  "line": 4,
+  "t1": 32.508
+ },
+ {
+  "text": "sees all the",
+  "t0": 32.478,
+  "line": 4,
+  "t1": 33.368
+ },
+ {
+  "text": "way to Nice.",
+  "t0": 33.338,
+  "line": 4,
+  "t1": 34.388
+ },
+ {
+  "text": "France's tallest is",
+  "t0": 34.358,
+  "line": 4,
+  "t1": 35.328
+ },
+ {
+  "text": "in Paris,",
+  "t0": 35.298,
+  "line": 4,
+  "t1": 36.248
+ },
+ {
+  "text": "so Nice belongs",
+  "t0": 36.218,
+  "line": 4,
+  "t1": 37.068
+ },
+ {
+  "text": "to Monaco now.",
+  "t0": 37.038,
+  "line": 4,
+  "t1": 38.588
+ },
+ {
+  "text": "But the big",
+  "t0": 39.996,
+  "line": 5,
+  "t1": 40.496
+ },
+ {
+  "text": "winner is the",
+  "t0": 40.466,
+  "line": 5,
+  "t1": 41.196
+ },
+ {
+  "text": "Vatican.",
+  "t0": 41.166,
+  "line": 5,
+  "t1": 42.096
+ },
+ {
+  "text": "Italy's tallest tower",
+  "t0": 42.107,
+  "line": 6,
+  "t1": 43.107
+ },
+ {
+  "text": "is in Milan,",
+  "t0": 43.077,
+  "line": 6,
+  "t1": 44.027
+ },
+ {
+  "text": "so the dome",
+  "t0": 43.997,
+  "line": 6,
+  "t1": 44.507
+ },
+ {
+  "text": "of Saint Peter's",
+  "t0": 44.477,
+  "line": 6,
+  "t1": 45.127
+ },
+ {
+  "text": "swallows all of",
+  "t0": 45.097,
+  "line": 6,
+  "t1": 46.207
+ },
+ {
+  "text": "Rome.",
+  "t0": 46.177,
+  "line": 6,
+  "t1": 47.087
+ },
+ {
+  "text": "And the UAE?",
+  "t0": 48.652,
+  "line": 7,
+  "t1": 50.172
+ },
+ {
+  "text": "It has the",
+  "t0": 50.142,
+  "line": 7,
+  "t1": 50.772
+ },
+ {
+  "text": "tallest building on",
+  "t0": 50.742,
+  "line": 7,
+  "t1": 51.672
+ },
+ {
+  "text": "Earth.",
+  "t0": 51.642,
+  "line": 7,
+  "t1": 52.132
+ },
+ {
+  "text": "It sees a",
+  "t0": 52.102,
+  "line": 7,
+  "t1": 52.612
+ },
+ {
+  "text": "hundred kilometers,",
+  "t0": 52.582,
+  "line": 7,
+  "t1": 53.312
+ },
+ {
+  "text": "and still can't",
+  "t0": 53.282,
+  "line": 7,
+  "t1": 54.552
+ },
+ {
+  "text": "see its own",
+  "t0": 54.522,
+  "line": 7,
+  "t1": 55.012
+ },
+ {
+  "text": "capital.",
+  "t0": 54.982,
+  "line": 7,
+  "t1": 56.012
+ }
+]

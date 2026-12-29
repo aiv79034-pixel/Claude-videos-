@@ -1,0 +1,25 @@
+{
+ "title": "Nobody Was Watching — Jeffrey Epstein (60 s, 9:16)",
+ "voice": {"ref": "TBD (deep documentary narrator)", "exaggeration": 0.45, "cfg_weight": 0.35, "temperature": 0.7},
+ "factcheck": {
+  "L1-L2": "IG report 23-085 (June 2023): required 30-minute checks not done for hours overnight; Epstein had been on suicide watch/psych observation in July 2019.",
+  "L3-L4": "Properties: NYC townhouse, Palm Beach, Zorro Ranch (New Mexico), Paris apartment, Little St. James (USVI) — court filings/major reporting.",
+  "L5": "2008: pleaded guilty to Florida state charges incl. procuring a person under 18 for prostitution; ~13 months in Palm Beach County jail with work release (major reporting).",
+  "L6": "Arrested July 6, 2019 (Teterboro, NJ); federal sex trafficking charges (SDNY).",
+  "L7": "Found unresponsive Aug 10, 2019 (~6:30 a.m.) = 35 days after arrest; IG: skipped checks, falsified records, camera problems, cellmate transferred Aug 9 and not replaced.",
+  "L9": "DOJ/FBI memo July 2025: video shows no one entered the tier; no incriminating 'client list'. OIG found no evidence contradicting suicide.",
+  "L10": "~3 million pages released Jan 2026; DOJ withheld ~3 million more; Senate passed follow-up enforcement bill Dec 2, 2026."
+ },
+ "lines": [
+  {"id": "L1", "text": "He was supposed to be one of the most closely watched prisoners in America."},
+  {"id": "L2", "text": "But on August tenth, twenty nineteen... nobody was watching."},
+  {"id": "L3", "text": "Jeffrey Epstein. Billionaire financier. A private island in the Caribbean."},
+  {"id": "L4", "text": "Homes in New York, Palm Beach, New Mexico and Paris. Friends at the very top."},
+  {"id": "L5", "text": "In two thousand eight, he pleaded guilty in Florida to procuring a minor. His sentence? Thirteen months... and he left jail to work, six days a week."},
+  {"id": "L6", "text": "July twenty nineteen. Federal agents arrest him for sex trafficking of minors."},
+  {"id": "L7", "text": "Thirty-five days later, he's dead. The guards skipped their checks for hours, then falsified the records. The cameras had problems. His cellmate was moved out the day before."},
+  {"id": "L8", "text": "That's why millions still say: Epstein didn't kill himself."},
+  {"id": "L9", "text": "Officially, it was suicide. Investigators say no one entered his unit that night. And in twenty twenty-five, the FBI said there is no client list."},
+  {"id": "L10", "text": "But three million pages later, Congress is still fighting for the rest. So what's still in the files?"}
+ ]
+}

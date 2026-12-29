@@ -1,0 +1,1 @@
+{"BRT": {"country": "BRT", "tol": 0.003, "minArea": 0.001}, "EGY": {"country": "EGY", "tol": 0.02, "minArea": 0.05}, "SDN": {"country": "SDN", "tol": 0.03, "minArea": 0.05}, "USA": {"country": "USA", "tol": 0.04, "minArea": 0.4}, "CAN": {"country": "CAN", "tol": 0.06, "minArea": 1.5}}

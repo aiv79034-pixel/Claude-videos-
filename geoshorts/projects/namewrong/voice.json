@@ -1,0 +1,4 @@
+{"speakers": {"Narrator": 0}, "engine": "fish", "fish_model": "s1", "tempo": 1.0, "fish_temp": 0.8, "max_inner_pause": 0.22,
+ "respell": {"the US,": "the U S,", "the USA": "the U S A", "Allemagne": "Al-mahn-yuh", "Alemania": "Ah-leh-mah-nya", "Nippon": "Nee-pon"},
+ "fish_marks": {"0": "(curious) ", "1": "(amused) ", "2": "(amused) ", "3": "(interested) ", "4": "(amused) ", "5": "(excited) ",
+                "6": "(amused) ", "7": "(excited) ", "8": "(excited) ", "9": "(confident) "}}

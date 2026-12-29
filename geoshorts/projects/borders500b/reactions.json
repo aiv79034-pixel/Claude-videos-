@@ -1,0 +1,47 @@
+{
+ "_doc": "Written reactions above flag characters (not voiced). after_line = 0-based narration line index.",
+ "reactions": [
+  {
+   "after_line": 2,
+   "country": "NLD",
+   "text": "Who's Charles?!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 3,
+   "country": "FRA",
+   "text": "Not him again.",
+   "mood": "annoyed"
+  },
+  {
+   "after_line": 4,
+   "country": "SWE",
+   "text": "Bye, Denmark!",
+   "mood": "happy"
+  },
+  {
+   "after_line": 4,
+   "country": "NOR",
+   "text": "Wait, take me too!",
+   "mood": "sad"
+  },
+  {
+   "after_line": 5,
+   "country": "BLR",
+   "text": "Where did I go?",
+   "mood": "confused"
+  },
+  {
+   "after_line": 8,
+   "country": "MLI",
+   "text": "Hey, that's my Timbuktu!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 10,
+   "country": "PHL",
+   "text": "Fine. I'll wait.",
+   "mood": "deadpan"
+  }
+ ]
+}

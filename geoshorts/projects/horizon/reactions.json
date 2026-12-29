@@ -1,0 +1,53 @@
+{
+ "_doc": "Written above the flag characters; voiced with Fish Audio library voices (no real-person voices).",
+ "reactions": [
+  {
+   "after_line": 1,
+   "country": "Russia",
+   "text": "Moscow?!",
+   "fish": "a1413e509138430c972242c676cd105d",
+   "fish_say": "(shocked) Moscow?!",
+   "mood": "shocked"
+  },
+  {
+   "after_line": 2,
+   "country": "Canada",
+   "text": "Finally, I'm the big one.",
+   "fish": "deab529fb3d342bbadbce949d44d7d7e",
+   "fish_say": "(delighted) Finally, I'm the big one.",
+   "mood": "happy"
+  },
+  {
+   "after_line": 3,
+   "country": "North Korea",
+   "text": "Hey! Give it back!",
+   "fish": "654f19c7820c4c26a0ac74c0fbfeb70e",
+   "fish_say": "(angry) Hey! Give it back!",
+   "mood": "angry"
+  },
+  {
+   "after_line": 4,
+   "country": "France",
+   "text": "Not nice.",
+   "fish": "29509e20f1a14a8698ffb42134fc944d",
+   "fish_say": "Hmph. Not nice.",
+   "mood": "angry"
+  },
+  {
+   "after_line": 6,
+   "country": "Italy",
+   "text": "Mamma mia.",
+   "fish": "082bacec67934b428fddb55f4597c00d",
+   "fish_say": "(sighing) Mamma mia.",
+   "mood": "sad"
+  },
+  {
+   "after_line": 7,
+   "country": "UAE",
+   "text": "Abu Dhabi?",
+   "fish": "14f1000b77d547eeb5f03b474dd29e0f",
+   "fish_say": "(confused) Ah-boo Dah-bee?",
+   "mood": "confused"
+  }
+ ]
+}

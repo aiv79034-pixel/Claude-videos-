@@ -1,0 +1,27 @@
+// Style proof for the BERRY kit: four moments of the "person hiding in its name" idea. Not a finished video.
+import { makeBerry } from '/engine/web/berry.js';
+export async function build(api) {
+  const SH = await (await fetch('/projects/berrytest/shapes.json')).json(), I = {}; for (const c of ['ke', 'hu', 'sv', 'it', 'dz', 'al', 'pt', 'ru']) I[c] = await api.image(`/assets/flags/${c}.png`);
+  const B = makeBerry(api, { shapes: SH }), { TINT, u } = B, W = api.W, H = api.H, P = (cs, a, b) => api.project(cs, a, b);
+  const V = [{ lon: 38.6, lat: -0.6, span: 1500 }, { lon: 19.4, lat: 46.6, span: 900 }, { lon: -88.9, lat: 13.55, span: 430 }, { lon: 8.5, lat: 36.2, span: 3700 }], at = (t) => V[Math.min(3, Math.floor(t / 3))];
+  const FL = [['KEN', TINT.brick, 0], ['HUN', TINT.rose, 1], ['SLV', '#bfe6f5', 2], ['ITA', TINT.mustard, 3], ['DZA', TINT.orange, 3], ['PRT', TINT.purple, 3], ['ALB', TINT.rose, 3], ['MLI', TINT.pink, 3]], rnd = (i) => { const x = Math.sin(i * 127.1) * 43758.5; return x - Math.floor(x); };
+  const FLAGS = [{ img: I.ke, lon: 37.9, lat: -0.9, w: 0.3, t0: 0.3, t1: 2.95, mood: [[0, 'calm'], [1.6, 'happy']], arms: [[0, 'down'], [1.6, 'wide']] },
+    { img: I.hu, lon: 19.3, lat: 46.75, w: 0.3, t0: 3.2, t1: 5.95, mood: [[0, 'sad']], look: [[3, 0.2, -0.8]], talk: [[4.4, 5.7]] },
+    { img: I.sv, lon: -88.9, lat: 13.62, w: 0.26, t0: 6.2, t1: 8.95, mood: [[0, 'bored']], talk: [[7.5, 8.8]] },
+    { img: I.it, lon: 12.4, lat: 43.2, w: 0.17, t0: 9.3, t1: 12, mood: [[0, 'happy']], arms: [[0, 'up']] }, { img: I.dz, lon: 2.6, lat: 27.6, w: 0.24, t0: 9.5, t1: 12, mood: [[0, 'smug']] }, { img: I.pt, lon: -8.4, lat: 39.8, dx: -8, w: 0.14, t0: 9.6, t1: 12, mood: [[0, 'happy']] }, { img: I.al, lon: 20.1, lat: 41.2, w: 0.13, t0: 9.7, t1: 12, mood: [[0, 'shocked']], arms: [[0, 'up']] }];
+  function ice(ctx, cs, t) {   // topic visual: El Salvador freezes over
+    if (t < 6.9 || t >= 9) return; const k = B.sm((t - 6.9) / 0.5), r = SH.SLV[0].map((q) => P(cs, q[0], q[1])); ctx.save(); ctx.globalAlpha = k; ctx.beginPath(); r.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.save(); ctx.clip(); const g = ctx.createLinearGradient(0, 700 * u, 0, 1150 * u); g.addColorStop(0, 'rgba(236,250,255,0.92)'); g.addColorStop(1, 'rgba(120,200,232,0.9)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 26; i++) { let x = rnd(i) * W, y = (0.33 + rnd(i + 50) * 0.3) * H, a = rnd(i + 90) * 6.3; ctx.lineWidth = (1.5 + rnd(i + 7) * 3) * u; ctx.beginPath(); ctx.moveTo(x, y); for (let s = 0; s < 5; s++) { a += rnd(i * 9 + s) - 0.5; x += Math.cos(a) * 46 * u; y += Math.sin(a) * 46 * u; ctx.lineTo(x, y); } ctx.stroke(); } ctx.restore(); ctx.lineWidth = 6 * u; ctx.strokeStyle = '#f4fcff'; ctx.stroke();
+    ctx.fillStyle = 'rgba(214,242,253,0.96)'; ctx.strokeStyle = 'rgba(90,150,185,0.55)'; ctx.lineWidth = 1.5 * u; const b = [...r].sort((p, q) => p[0] - q[0]); let last = -99; for (const p of b) { if (p[0] - last < 17 * u) continue; const c = r.filter((q) => Math.abs(q[0] - p[0]) < 14 * u).reduce((m, q) => q[1] > m[1] ? q : m, [0, -1]); last = p[0]; const l = (30 + rnd(p[0]) * 70) * u * k; ctx.beginPath(); ctx.moveTo(c[0] - 8 * u, c[1] - 3 * u); ctx.lineTo(c[0] + 8 * u, c[1] - 3 * u); ctx.lineTo(c[0], c[1] + l); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    ctx.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { const y = ((rnd(i) + (t - 6) * (0.1 + rnd(i + 3) * 0.12)) % 1) * H, x = (rnd(i + 200) + 0.02 * Math.sin(t * 2 + i)) * W; ctx.globalAlpha = k * (0.5 + 0.5 * rnd(i + 9)); ctx.beginPath(); ctx.arc(x, y, (2.5 + rnd(i + 31) * 6) * u, 0, 7); ctx.fill(); } ctx.restore();
+  }
+  return { duration: 12, flat: true, sharp: true, T: {}, sfx: [], camera: { at: (t) => ({ ...at(t), tilt: 0, roll: 0, heading: 0 }) },
+    update(t, st) { st.params.baseBorder = 0; st.params.exposure = 1; for (const [c, col, i] of FL) if (Math.floor(t / 3) === i && c !== 'SLV') st.fill(c, col, 0.62); },
+    drawWorld(t, ctx, cs) {
+      for (const [c, , i] of FL) if (Math.floor(t / 3) === i) B.edge(ctx, cs, t, { key: c, t0: i * 3, t1: i * 3 + 3, edge: '#fff', w: 3, lift: 0, glow: null }); ice(ctx, cs, t);
+      B.name(ctx, cs, t, { text: 'KENYA', hi: [0, 3], hiT: 0.8, fallT: 1.3, lon: 38, lat: 3.6, size: 170, ext: B.shade(TINT.brick, 0.5), t0: 0.2, t1: 2.95 }); B.name(ctx, cs, t, { text: 'HUNGARY', hi: [3, 7], hiT: 3.8, lon: 19.4, lat: 44.75, size: 150, ext: B.shade(TINT.rose, 0.45), t0: 3.2, t1: 5.95 }); B.name(ctx, cs, t, { text: 'EL SALVADOR', hi: [0, 5], hiT: 6.8, lon: -88.9, lat: 12.55, size: 112, ext: '#1f5f86', t0: 6.2, t1: 8.95 });
+      const bx = FLAGS.map((f) => B.flag(ctx, cs, t, f)); B.tag(ctx, cs, t, { text: 'Ken', lon: 39.9, lat: -2.9, w: 250, t0: 1.5, t1: 2.95, rot: -8 }); B.tag(ctx, cs, t, { text: 'Gary', lon: 21.6, lat: 46.0, w: 200, t0: 4, t1: 5.95, rot: 7 });
+      for (const [lo, la, r, w] of [[14.8, 39.9, 8, 140], [4.8, 24.2, -7, 190], [-5.6, 36.9, 6, 120], [22.6, 38.6, -9, 120], [14.4, 35.6, 5, 110], [-3.5, 19.5, -5, 170]]) B.tag(ctx, cs, t, { text: 'Al', lon: lo, lat: la, w, t0: 10 + (w % 7) * 0.08, t1: 12, rot: r });
+      B.speech(ctx, t, bx[1], { lines: ['Does anybody', 'have a snack?'], t0: 4.4, dur: 0.9, t1: 5.9, size: 72 }); B.speech(ctx, t, bx[2], { lines: ["Please don't sing."], t0: 7.5, dur: 0.7, t1: 8.95, size: 72 });
+    },
+    drawHud(t, ctx) { if (t > 1 && t < 3) B.cap(ctx, 'Kenya becomes Ken.'); if (t > 9.2) B.cap(ctx, 'Al is about to'); } };
+}

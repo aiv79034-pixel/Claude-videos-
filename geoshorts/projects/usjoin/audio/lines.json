@@ -1,0 +1,62 @@
+[
+ {
+  "line": 0,
+  "speaker": "Narrator",
+  "text": "What if every country with U.S. in its name became part of the United States? America passes a law to take over Russia. It gets... Austria.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 0.0,
+  "t1": 8.41
+ },
+ {
+  "line": 1,
+  "speaker": "Narrator",
+  "text": "Austria calls Australia.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 14.11,
+  "t1": 15.59
+ },
+ {
+  "line": 2,
+  "speaker": "Narrator",
+  "text": "Where's the U.S. in these three? Belarus. Cyprus. Mauritius. Last two letters, every time. America hands Russia a form. Russia writes, R.U.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 18.646,
+  "t1": 29.346
+ },
+ {
+  "line": 3,
+  "speaker": "Narrator",
+  "text": "America slides it back.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 31.332,
+  "t1": 32.632
+ },
+ {
+  "line": 4,
+  "speaker": "Narrator",
+  "text": "America writes, U.S.A., on the same form. Russia slides it back.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 42.583,
+  "t1": 47.183
+ },
+ {
+  "line": 5,
+  "speaker": "Narrator",
+  "text": "Russia stays. America just kicked itself out of the United States.",
+  "tags": [],
+  "engine": "fish_whole",
+  "pitch_st": 0,
+  "t0": 55.52,
+  "t1": 59.66
+ }
+]

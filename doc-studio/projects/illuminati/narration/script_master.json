@@ -1,0 +1,70 @@
+{
+ "title": "The Illuminati: The Secret Society That Lasted 9 Years (9:16)",
+ "voice": {
+  "ref": "bm_lewis",
+  "exaggeration": 0.3,
+  "cfg_weight": 0.38,
+  "temperature": 0.7
+ },
+ "lines": [
+  {
+   "id": "L1",
+   "text": "This secret society existed for only nine years."
+  },
+  {
+   "id": "L2",
+   "text": "So why do millions still believe it controls the world?"
+  },
+  {
+   "id": "L3",
+   "text": "On May first, seventeen seventy-six, in Bavaria, a law professor named Adam Weishaupt founded the Order of the Illuminati.",
+   "caption": "On May 1st, 1776, in Bavaria, a law professor named Adam Weishaupt founded the Order of the Illuminati."
+  },
+  {
+   "id": "L4",
+   "text": "His goal: a secret network of thinkers who could challenge the power of the Church and the monarchy."
+  },
+  {
+   "id": "L5",
+   "text": "Members used code names. Weishaupt called himself Spartacus. Recruits were chosen in private, and slowly moved up through secret ranks."
+  },
+  {
+   "id": "L6",
+   "text": "Within a few years, it had thousands of members. Nobles, officials, and reportedly, even the poet Goethe."
+  },
+  {
+   "id": "L7",
+   "text": "And its symbol wasn't an eye in a pyramid. It was the owl of Minerva, the goddess of wisdom."
+  },
+  {
+   "id": "L8",
+   "text": "But in seventeen eighty-five, the Bavarian government banned the order. The Illuminati collapsed.",
+   "caption": "But in 1785, the Bavarian government banned the order. The Illuminati collapsed."
+  },
+  {
+   "id": "L9",
+   "text": "Then, something strange happened."
+  },
+  {
+   "id": "L10",
+   "text": "In seventeen eighty-nine, the French Revolution began. A few years later, two best-selling books claimed the Illuminati had secretly caused it, with no real evidence.",
+   "caption": "In 1789, the French Revolution began. A few years later, two best-selling books claimed the Illuminati had secretly caused it, with no real evidence."
+  },
+  {
+   "id": "L11",
+   "text": "From then on, the name was blamed for almost everything. Revolutions, assassinations, even the music industry."
+  },
+  {
+   "id": "L12",
+   "text": "Even the eye on the dollar bill got linked to them, though it has nothing to do with the Illuminati."
+  },
+  {
+   "id": "L13",
+   "text": "There's no credible evidence the original order survived. But the idea of the Illuminati became more powerful than the society ever was."
+  },
+  {
+   "id": "L14",
+   "text": "So... did it really disappear? Or did it just become a story we can't stop telling?"
+  }
+ ]
+}

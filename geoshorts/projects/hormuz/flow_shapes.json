@@ -1,0 +1,10 @@
+{
+ "IRN": {"country": "IRN", "tol": 0.02, "minArea": 0.01},
+ "OMN": {"country": "OMN", "tol": 0.01, "minArea": 0.002},
+ "MUS": {"country": "OMN", "tol": 0.004, "minArea": 0.0005, "clip": [55.9, 25.6, 56.6, 26.6]},
+ "ARE": {"country": "ARE", "tol": 0.01, "minArea": 0.005},
+ "SAU": {"country": "SAU", "tol": 0.03, "minArea": 0.02},
+ "IRQ": {"country": "IRQ", "tol": 0.03},
+ "KWT": {"country": "KWT", "tol": 0.01, "minArea": 0.005},
+ "QAT": {"country": "QAT", "tol": 0.01, "minArea": 0.005}
+}

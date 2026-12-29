@@ -1,0 +1,3 @@
+{"speakers": {"Narrator": 0}, "engine": "fish", "fish_model": "s1", "tempo": 1.0, "fish_temp": 0.8, "max_inner_pause": 0.22,
+ "fish_marks": {"0": "(curious) ", "1": "(amused) ", "2": "(excited) ", "3": "(amused) ", "4": "(interested) ", "5": "(chuckling) ",
+                "6": "(excited) ", "7": "(delighted) ", "8": "(amused) "}}

@@ -1,0 +1,6 @@
+{
+  "name": "geoshorts",
+  "private": true,
+  "description": "GeoShorts frame renderer",
+  "dependencies": { "playwright": "1.63.0" }
+}

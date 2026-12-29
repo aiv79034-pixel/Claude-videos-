@@ -1,0 +1,138 @@
+{
+ "project": "smallest",
+ "custom": [
+  {
+   "code": "MCO_GB",
+   "geojson": "projects/smallest/geo/monaco_geoboundaries.geojson",
+   "export": true
+  },
+  {
+   "code": "VAT_GB",
+   "geojson": "projects/smallest/geo/vatican_geoboundaries.geojson",
+   "export": true
+  }
+ ],
+ "borders": [
+  [
+   "USA",
+   "MEX"
+  ]
+ ],
+ "shapes": [],
+ "regions": [
+  {
+   "name": "na",
+   "bbox": [
+    -125,
+    -85,
+    14,
+    50
+   ],
+   "z": 6
+  },
+  {
+   "name": "weu",
+   "bbox": [
+    -11,
+    20,
+    35,
+    60
+   ],
+   "z": 6
+  },
+  {
+   "name": "britain",
+   "bbox": [
+    -11,
+    3,
+    49,
+    61
+   ],
+   "z": 7
+  },
+  {
+   "name": "asia",
+   "bbox": [
+    60,
+    180,
+    8,
+    78
+   ],
+   "z": 5
+  },
+  {
+   "name": "korea",
+   "bbox": [
+    118,
+    140,
+    32,
+    48
+   ],
+   "z": 6
+  },
+  {
+   "name": "himalaya",
+   "bbox": [
+    84,
+    97,
+    23,
+    32
+   ],
+   "z": 7
+  },
+  {
+   "name": "italy",
+   "bbox": [
+    6,
+    19,
+    36,
+    47.5
+   ],
+   "z": 7
+  },
+  {
+   "name": "riviera",
+   "bbox": [
+    5.5,
+    9.5,
+    42.9,
+    44.9
+   ],
+   "z": 12,
+   "source": "eox"
+  },
+  {
+   "name": "lazio",
+   "bbox": [
+    11.4,
+    13.6,
+    41.2,
+    42.7
+   ],
+   "z": 13,
+   "source": "eox"
+  },
+  {
+   "name": "monaco",
+   "bbox": [
+    7.3,
+    7.56,
+    43.66,
+    43.82
+   ],
+   "z": 15,
+   "source": "eox"
+  },
+  {
+   "name": "rome",
+   "bbox": [
+    12.4,
+    12.51,
+    41.87,
+    41.94
+   ],
+   "z": 16,
+   "source": "eox"
+  }
+ ]
+}

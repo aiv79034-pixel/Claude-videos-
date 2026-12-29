@@ -1,0 +1,207 @@
+{
+ "lines": [
+  {
+   "id": "l00",
+   "who": "de",
+   "text": "POLAND!!",
+   "say": "(shouting) POLAND!!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l01",
+   "who": "pl",
+   "text": "WHAT?!",
+   "say": "(surprised) WHAT?!",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l02",
+   "who": "de",
+   "text": "Nothing, just checking you're still there!",
+   "say": "Nothing, just checking you're still there!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l03",
+   "who": "pl",
+   "text": "Oh, hi, I guess.",
+   "say": "Oh, hi, I guess.",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l04",
+   "who": "pl",
+   "text": "Everything alright?",
+   "say": "Everything alright?",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l05",
+   "who": "de",
+   "text": "Totally fine, neighbour.",
+   "say": "(relaxed) Totally fine, neighbour.",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l06",
+   "who": "de",
+   "text": "Huh, what?",
+   "say": "Huh, what?",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l07",
+   "who": "pl",
+   "text": "What now?",
+   "say": "What now?",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l08",
+   "who": "de",
+   "text": "My arm, it won't listen to me!",
+   "say": "My arm, it won't listen to me!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l09",
+   "who": "pl",
+   "text": "WHAT?!",
+   "say": "(shouting) WHAT?!",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l10",
+   "who": "de",
+   "text": "AAAAHHH!!!",
+   "say": "(screaming) AAAAHHH!!!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l11",
+   "who": "fr",
+   "text": "Excuse me?! What was that?!",
+   "say": "(angry) Excuse me?! What was that?!",
+   "fish": "9f0935a47689459480b820ed3f6d782d"
+  },
+  {
+   "id": "l12",
+   "who": "de",
+   "text": "Not me, blame the arm!",
+   "say": "Not me, blame the arm!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l13",
+   "who": "fr",
+   "text": "Oh sure, blame the arm.",
+   "say": "Oh sure, blame the arm.",
+   "fish": "9f0935a47689459480b820ed3f6d782d"
+  },
+  {
+   "id": "l14",
+   "who": "us",
+   "text": "Germany, I've seen a lot, but THIS?!",
+   "say": "Germany, I've seen a lot, but THIS?!",
+   "fish": "802e3bc2b27e49c2995d23ef70e6ac89"
+  },
+  {
+   "id": "l15",
+   "who": "ru",
+   "text": "Belarus, they're distracted, go!",
+   "say": "Belarus, they're distracted, go!",
+   "fish": "7312c38557eb4fb384e3874e8e9cea67"
+  },
+  {
+   "id": "l16",
+   "who": "pl",
+   "text": "Oh no.",
+   "say": "Oh no.",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l17",
+   "who": "it",
+   "text": "Great job NATO, great job.",
+   "say": "Great job NATO, great job.",
+   "fish": "066e4751b43743afa427d76d72b3e080"
+  },
+  {
+   "id": "l18",
+   "who": "it",
+   "text": "Arguing while the house is on fire.",
+   "say": "Arguing while the house is on fire.",
+   "fish": "066e4751b43743afa427d76d72b3e080"
+  },
+  {
+   "id": "l19",
+   "who": "fr",
+   "text": "This is all Germany's fault!",
+   "say": "(angry) This is all Germany's fault!",
+   "fish": "9f0935a47689459480b820ed3f6d782d"
+  },
+  {
+   "id": "l20",
+   "who": "de",
+   "text": "Not the arm again!!",
+   "say": "(screaming) Not the arm again!!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l21",
+   "who": "uk",
+   "text": "Have you lost your mind?!",
+   "say": "(angry)(shouting) Have you lost your mind?!",
+   "fish": "704c5fae399d423ab34cddfef5730b6f"
+  },
+  {
+   "id": "l22",
+   "who": "de",
+   "text": "Maybe.",
+   "say": "Maybe.",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l23",
+   "who": "pl",
+   "text": "Guys, Russia is coming for us!",
+   "say": "Guys! Rusha is coming for us!",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l24",
+   "who": "ru",
+   "text": "Me? No, never!",
+   "say": "Me? No, never!",
+   "fish": "7312c38557eb4fb384e3874e8e9cea67"
+  },
+  {
+   "id": "l25",
+   "who": "pl",
+   "text": "Guys, we need a plan!",
+   "say": "Guys, we need a plan!",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  },
+  {
+   "id": "l26",
+   "who": "de",
+   "text": "Not now!",
+   "say": "Not now!",
+   "fish": "d83fade735f4447698a08986de772c82"
+  },
+  {
+   "id": "l27",
+   "who": "uk",
+   "text": "Right, you asked for it.",
+   "say": "Right, you asked for it.",
+   "fish": "704c5fae399d423ab34cddfef5730b6f"
+  },
+  {
+   "id": "l28",
+   "who": "pl",
+   "text": "Ugh, this is gonna get messy.",
+   "say": "Ugh, this is gonna get messy.",
+   "fish": "ac51382dfdc24b9da75f155d7152797d"
+  }
+ ]
+}

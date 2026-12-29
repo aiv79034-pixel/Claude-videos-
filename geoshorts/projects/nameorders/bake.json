@@ -1,0 +1,4 @@
+{"project":"nameorders","shared":["europe","east_asia"],"regions":[
+ {"name":"mid","bbox":[2,28,41,61],"z":7},
+ {"name":"penin","bbox":[98.5,106,0.2,7.8],"z":8,"source":"eox","match_gibs":true},
+ {"name":"sing","bbox":[103.25,104.45,0.4,2.3],"z":11,"source":"eox","match_gibs":true}],"grade":{"lut":"assets/grade/geoberry.json"}}
