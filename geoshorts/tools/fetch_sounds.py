@@ -8,7 +8,7 @@ jobs = {}
 for r in json.load(open(os.path.join(A, 'sfx', 'library.json')))['roles'].values():
     i = re.search(r'(\d+)\.mp3$', r['file']).group(1)
     jobs[os.path.join(A, 'sfx', 'mixkit', r['file'])] = f'https://assets.mixkit.co/active_storage/sfx/{i}/{i}-preview.mp3'
-for i in (667, 564, 616): jobs[os.path.join(A, 'music', f'mixkit_{i}.mp3')] = f'https://assets.mixkit.co/music/{i}/{i}.mp3'
+for i in (667, 564, 616, 364): jobs[os.path.join(A, 'music', f'mixkit_{i}.mp3')] = f'https://assets.mixkit.co/music/{i}/{i}.mp3'
 def get(job):
     path, url = job
     if os.path.exists(path): return True

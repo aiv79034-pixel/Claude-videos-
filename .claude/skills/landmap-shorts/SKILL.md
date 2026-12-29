@@ -13,7 +13,7 @@ Reply in simple Hinglish, scripts in English. Upload text goes to the channel GE
   CAMERA and TRANSITIONS from `../globetales-shorts/SKILL.md`. One unbroken camera from first to last frame: NO cuts, no blur rushes, no opening in a stadium,
   no 3D scenes (user, 2026-12-28).
 - The stadium dives DO belong in the middle ("closest to its stadium", "they don't have Barcelona"; the user asked for them back): GeoGlobeTales zoom with tilt 21, 1.25-1.75 s
-  in, 1.25-1.6 s out to the next place, no cut, no blur, high quality. That needs photos for every height: eox z11 + z13, aerial z16 + z18 + z19 (`projects/uclmap/bake2.json`). Start of the video: Open straight on the map with the action running.
+  in, 1.25-1.6 s out to the next place, no cut, no blur, high quality. That needs photos for every height: eox z11 + z13, aerial z16 + z18 + z19 (`projects/uclmap/bake.json`). Start of the video: Open straight on the map with the action running.
 - Real logos and REAL kits: never draw a shirt. Take the current season's kit photo and cut it out (`G.kit`). Check the season and home/away in the article.
 - Name big clubs in the narration. Script order and rhythm follow the reference; every fact comes from the results data, never from memory.
 - Render in 4 parts at once (about 1.1 s per frame each, 10 GB memory). Nothing heavy beside it (a bake at the same time killed 2 parts), and only 3 at once when stadium photos are loaded.
