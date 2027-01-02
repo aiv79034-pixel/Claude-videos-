@@ -1,0 +1,13 @@
+{
+  "total": 30.0, "sr": 48000, "pad": 0.03, "tempo": 1.05,
+  "lines": [
+    {"id": "L1", "take": "voice/takes/L1_t2.wav", "gap_before": 0.30},
+    {"id": "L2", "take": "voice/takes/L2_t2.wav", "gap_before": 0.50, "why": "title card lands"},
+    {"id": "L3", "take": "voice/takes/L3_t2.wav", "gap_before": 0.40},
+    {"id": "L4", "take": "voice/takes/L4_t2.wav", "gap_before": 0.20},
+    {"id": "L5", "take": "voice/takes/L5_t2.wav", "gap_before": 0.15},
+    {"id": "L6", "take": "voice/takes/L6_t2.wav", "gap_before": 0.30},
+    {"id": "L7", "take": "voice/takes/L7_t0.wav", "gap_before": 0.50, "why": "turn from claims to evidence"},
+    {"id": "L8", "take": "voice/takes/L8_t0.wav", "gap_before": 0.40}
+  ]
+}

@@ -1,0 +1,1 @@
+const W0=require('./w.json');const src=require('fs').readFileSync('film.js','utf8');const a=src.indexOf('const T=(p,after=0)'),b=src.indexOf('// ---- camera:');const f=new Function('W0',src.slice(a,b)+';return t0');require('fs').writeFileSync('t0.json',JSON.stringify(f(W0)))

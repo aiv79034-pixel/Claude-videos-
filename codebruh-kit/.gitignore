@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+package-lock.json
+films/*/build/
+films/*/frames/
+films/*/shots/
+films/*/takes/
+films/*/vo.wav
+films/*/mix.wav
+films/*/final.wav
+films/*/*.mp4
+voice/*.wav
+voice/*.json
+voice/*.mp3
+voice/*.m4a

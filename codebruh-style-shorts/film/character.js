@@ -1,0 +1,3 @@
+import {engine,THREE,V} from './toon.js';import {actor,HERO} from './actor.js';import {yard} from './yard.js';import {village} from './village.js';
+window.init=async()=>{const E=await engine(1080,1350,1.5);document.body.appendChild(E.el);yard(E);village(E);const a=await actor(E,'cool',HERO);const W=(x,y,z)=>a.g.localToWorld(V(x,y,z));const P=[()=>{a.g.rotation.y=.15;a.g.updateMatrixWorld(true);a.pose({idle:[1,1.2]})},()=>{a.g.rotation.y=.1;a.g.updateMatrixWorld(true);a.pose({idle:[1,1.2]},{look:[.05,0]})},()=>{a.g.rotation.y=1.0;a.g.updateMatrixWorld(true);a.pose({walk:[1,.35]})}];
+window.sh=(k,p,t,f)=>{P[k]();E.cam.fov=f;E.cam.updateProjectionMatrix();E.cam.position.set(...p);E.cam.lookAt(...t);E.render()}};

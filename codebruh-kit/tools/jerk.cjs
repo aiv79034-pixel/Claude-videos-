@@ -1,0 +1,2 @@
+// node tools/jerk.cjs FILM from to   lists joints that jump (metres per second, metres per second squared)
+const {open}=require('./browser.cjs');const [,,film,a,b]=process.argv;(async()=>{const {p,close}=await open(film,.2);const R=await p.evaluate(([a,b])=>jerk(a,b),[+a,+b]),m={};for(const [t,k,v,c] of R){const q=Math.round(t*2)/2+' '+k;if(!m[q]||m[q][1]<c)m[q]=[v,c]}console.log(Object.entries(m).map(([k,v])=>k+': '+v).join('\n')||'no jumps');await close()})();

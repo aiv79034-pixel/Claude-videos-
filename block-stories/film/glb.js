@@ -1,0 +1,6 @@
+import * as T from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {merge} from './geo.js';
+export const HG={};
+// Free hair models (CC BY), brought to the size of the head
+export async function loadHair(){for(const [k,u] of [['a','h00'],['b','h01'],['c','h21']]){const g=await new GLTFLoader().loadAsync('hair/'+u+'.glb');g.scene.updateMatrixWorld(true);const L=[];g.scene.traverse(m=>{if(m.isMesh){const q=m.geometry.clone().applyMatrix4(m.matrixWorld);for(const n of Object.keys(q.attributes))if(!['position','normal','uv'].includes(n))q.deleteAttribute(n);if(!q.attributes.normal)q.computeVertexNormals();L.push(q)}});const x=merge(L);x.computeBoundingBox();HG[k]=x;const b=x.boundingBox;console.log('rror? '+k,L.length,JSON.stringify([b.min,b.max]))}return HG}
+export function fit(k,sx,sy,sz,x=0,y=0,z=0,tint){const g=HG[k].clone();g.computeBoundingBox();const b=g.boundingBox,c=b.getCenter(new T.Vector3()),d=b.getSize(new T.Vector3());g.translate(-c.x,-c.y,-c.z);g.scale(sx/d.x,sy/d.y,sz/d.z);g.computeVertexNormals();g.translate(x,y,z);
+ if(tint){const p=g.attributes.position,A=new T.Color(tint[0]),B=new T.Color(tint[1]),C=[];for(let i=0;i<p.count;i++){const u=Math.min(1,Math.max(0,(y+sy/2-p.getY(i))/sy*1.15)),q=A.clone().lerp(B,u);C.push(q.r,q.g,q.b)}g.setAttribute('color',new T.Float32BufferAttribute(C,3))}return g}

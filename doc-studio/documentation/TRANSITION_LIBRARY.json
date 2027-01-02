@@ -1,0 +1,29 @@
+{
+ "_about": "Transitions observed in the references (analysis/*_scenes.json + frame inspection). Durations at 30 fps.",
+ "transitions": {
+  "camera_continuity": {"ref": "REF01 (4 segments in 61 s), REF03", "how": "no cut: the camera flies from one subject to the next; overlays leave/enter during the flight", "duration_s": "whole move"},
+  "whip_blur": {"ref": "REF01 2.0-3.5, 16.5, 29.8; REF02 5.2", "how": "fast move 0.3-0.5 s, directional motion blur, content swaps at peak blur", "duration_s": [0.3, 0.5], "sfx": "whoosh + sub hit 0.05-0.15 s before the swap"},
+  "zoom_through": {"ref": "REF01 40.7 (blur + zoom-through)", "how": "push into a point until it fills/blurs, next scene starts from the same point", "duration_s": [0.4, 0.8]},
+  "dip_to_dark": {"ref": "REF01 30.4, 41.0; REF03 66.5", "how": "map darkens to near-black (not pure 0) for 4-8 frames between chapters, sometimes with blur", "duration_s": [0.25, 0.5], "sfx": "low boom / riser tail"},
+  "hard_cut_on_word": {"ref": "REF02 4.3, 10.8, 22.1", "how": "straight cut exactly on the stressed syllable", "duration_s": 0},
+  "blur_dissolve": {"ref": "REF02 8.0, 18.0", "how": "6-10 frame dissolve where both shots are gaussian-blurred (σ up to 2 % of width)", "duration_s": [0.2, 0.35]},
+  "flash_dissolve": {"ref": "REF02 10.8", "how": "short white/grey bloom peaking at the cut", "duration_s": [0.1, 0.2], "sfx": "impact"},
+  "ink_brush_reveal": {"ref": "REF03 4.5-9", "how": "animated brush-stroke mask paints the next layer in (red ink on edges)", "duration_s": [0.6, 1.2], "sfx": "brush/paper swish"},
+  "photo_drop": {"ref": "REF03 10.5, 16-18", "how": "a print falls onto a table/board from above with slight rotation, contact shadow, settles with tiny bounce", "duration_s": [0.4, 0.7], "sfx": "paper slap + soft thud"},
+  "paper_flip_in": {"ref": "REF01 12-16.5 (BBC article)", "how": "page rotates in 3D from off-screen edge (yaw 60°→0), torn edge, settles, highlighter sweeps; exits with blur", "duration_s": [0.5, 0.8], "sfx": "paper movement"},
+  "card_swing_in": {"ref": "REF01 stat/footage cards", "how": "card scales 0.85→1 and swings from 25° yaw to its tilted rest pose, slight overshoot; leaves with blur/scale", "duration_s": [0.3, 0.5], "sfx": "short swish + click"},
+  "glitch_card": {"ref": "REF01 18-20.5 '$10 BILLION'", "how": "RGB split + horizontal slice offsets on the card for 3-6 frames in/out", "duration_s": [0.1, 0.2], "use": "sparingly, max once per video"},
+  "type_on": {"ref": "REF02 date, 'THE VAULT'", "how": "letters appear left→right ~12-18 chars/s with slight blur-in", "duration_s": [0.5, 1.2], "sfx": "typewriter or soft ticks"},
+  "handwriting_on": {"ref": "REF02 calendar 'BRAQUAGE', wall note", "how": "strokes drawn along their path, then circled/underlined", "duration_s": [0.8, 2.5], "sfx": "marker squeak / brush"},
+  "text_behind_subject": {"ref": "REF02 'TWO MONTHS', REF03 'FEARED'", "how": "type placed between background and a cut-out foreground (building roof / person)", "duration_s": "hold"},
+  "chapter_card": {"ref": "REF03 67-81", "how": "dip to black, red atmosphere, serif title typed with glitch, music swell, held 3-6 s", "duration_s": [3, 6]},
+  "censor_bar": {"ref": "REF02 27, REF03 35", "how": "red bar wipes across the eyes in 4-6 frames", "duration_s": [0.15, 0.2]}
+ },
+ "rules": [
+  "Maps: never hard-cut between places; fly, whip or dip.",
+  "Non-map: cut on the word, or use an object-based transition (drop, brush, flip).",
+  "No generic template transitions (no spins, cube turns, light-leak packs).",
+  "Use glitch at most once per video, only for a shock number.",
+  "Every transition gets a sound; impacts lead the visual by 0-0.15 s."
+ ]
+}

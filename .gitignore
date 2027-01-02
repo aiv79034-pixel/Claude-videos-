@@ -14,3 +14,6 @@ videos/*/*.wav
 videos/*/*.log
 videos/antipodes/lines/
 videos/*/lines_bak/
+skills/*.skill
+skills/*.zip
+skills/**/__pycache__/
